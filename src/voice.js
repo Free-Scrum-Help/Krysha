@@ -14,7 +14,7 @@ const find = (who, ru) => { if (!list) return null; let k = key(who, ru); if (li
 export const seconds = (who, ru) => { const k = find(who, ru); return k ? list.where[k].lines[k] / 100 : 0; };
 export const load = async (who, ru) => {
   const k = find(who, ru), C = snd.context(); if (!k || !C) return null; if (made.has(k)) return made.get(k); const job = (async () => { const p = await open(list.where[k]), a = p?.at[k]; if (!a) return null; const b = await C.decodeAudioData(p.data.slice(p.from + a[0], p.from + a[0] + a[1])), d = b.getChannelData(0), n = Math.floor(b.sampleRate / 40), lips = new Float32Array(Math.ceil(d.length / n)); let top = 0.01; for (let i = 0; i < lips.length; i++) { let s = 0; for (let j = i * n, e = Math.min(d.length, j + n); j < e; j += 3) s += d[j] * d[j]; lips[i] = Math.sqrt((s * 3) / n); top = Math.max(top, lips[i]); } for (let i = 0; i < lips.length; i++) lips[i] = Math.pow(lips[i] / top, 0.7); return { b, lips }; })().catch(() => null);
-  made.set(k, job); if (made.size > 160) made.delete(made.keys().next().value); return job;
+  made.set(k, job); if (made.size > 70) made.delete(made.keys().next().value); return job;
 };
 const wires = (C) => { if (bus) return; bus = C.createGain(); bus.gain.value = volume * 1.15; bus.connect(snd.output()); room = C.createDelay(0.2); room.delayTime.value = 0.055; const g = C.createGain(), f = C.createBiquadFilter(); g.gain.value = 0.13; f.type = 'lowpass'; f.frequency.value = 2200; room.connect(f).connect(g).connect(bus); };
 // Say it. `place` gives how far off they are and which side. Returns something you can stop.
