@@ -53,6 +53,10 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/sound.js` | Every noise and all three radio stations, also made in code |
 | `src/hud.js`, `style.css` | Money, map, pager, menus |
 
+## The realistic street
+
+`street/` is a trial of how real the game could look: one street with its own people, models and light. It's a separate page, so nothing in the game depends on it. Open `street/index.html` to walk round it. `street/CREDITS.md` says what it's made from, and `tools/street/` has the scripts that made it.
+
 ## Testing
 
 ```

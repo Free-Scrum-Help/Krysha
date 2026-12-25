@@ -1,0 +1,18 @@
+"""Packs the street for the page: shapes, baked light, and what covers the ground"""
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); import street as S, numpy as np, cv2; from pack import *; from PIL import Image
+OUT = '/home/claude/krysha/street/data'; M = S.B.done(); K = np.load('/tmp/k/st/bake.npz'); arr, meta = {}, dict(parts={}, **S.LAYOUT); SC = dict(sky=1.25, lamp=4.0, win=9.0); enc = lambda a, k: np.round(np.sqrt(np.clip(np.nan_to_num(a) / SC[k], 0, 1)) * 255).astype(np.uint8); ax = lambda p: np.column_stack([p[:, 0], p[:, 2], -p[:, 1]])
+for k, d in M.items():
+    P = ax(d['pos']); N = ax(d['nor']); T = d['tri']; use = np.unique(T); re = np.full(len(P), -1); re[use] = np.arange(len(use)); T = re[T]; q, lo, sz = q16(P[use]); n = len(use); arr[k + '.pos'] = np.column_stack([q, np.zeros(n, np.uint16)]); arr[k + '.nor'] = n8(N[use]); arr[k + '.tri'] = T.astype(np.uint16 if n < 65536 else np.uint32).reshape(-1, 3); m = dict(lo=lo, size=sz)
+    if k not in ('ground', 'panel'): arr[k + '.col'] = np.round(np.clip(d['col'][use], 0, 1) ** np.array([1/2.2, 1/2.2, 1/2.2, 1] if k not in ('glass',) else [1, 1, 1, 1]) * 255).astype(np.uint8)
+    if k in ('glass', 'goods', 'print', 'panel', 'cloth'): uv = d['uv'][use]; ulo, us = uv.min(0), np.maximum(uv.max(0) - uv.min(0), 1e-6); arr[k + '.uv'] = np.round((uv - ulo) / us * 65535).astype(np.uint16); m.update(ulo=ulo.tolist(), us=us.tolist())
+    if k in ('ground', 'panel'): arr[k + '.lm'] = np.round(np.clip(d['lm'][use], 0, 1) * 65535).astype(np.uint16)
+    if k + '_sky' in K: arr[k + '.bake'] = np.column_stack([enc(K[f'{k}_{c}'][use], c) for c in ('sky', 'lamp', 'win')] + [np.full(n, 255, np.uint8)])
+    meta['parts'][k] = m
+print('shapes', pack(f'{OUT}/street.bin', meta, arr) // 1024, 'KB')
+lm = np.stack([K['lm_sky'], K['lm_lamp'], K['lm_win']], -1)[::-1]; n = lm.shape[0]; f = cv2.GaussianBlur(lm, (0, 0), .8 * n / 2048); val = (lm.sum(-1) > 0); f = np.where(val[..., None], f / np.maximum(cv2.GaussianBlur(val.astype(np.float32), (0, 0), .8 * n / 2048), .3)[..., None], 0); g0 = f.copy()
+for _ in range(6): d = cv2.dilate(f, np.ones((3, 3))); f = np.where((f.sum(-1) > 0)[..., None], f, d)
+im = Image.fromarray(np.dstack([enc(f[..., i], c) for i, c in enumerate(('sky', 'lamp', 'win'))])); im.save(f'{OUT}/light.webp', quality=88, method=6); print('light', im.size, os.path.getsize(f'{OUT}/light.webp') // 1024, 'KB')
+W, H = 2048, 546; x = S.X0 + (np.arange(W) + .5) / W * (S.X1 - S.X0); y = S.Y1 - (np.arange(H) + .5) / H * (S.Y1 - S.Y0); X, Y = np.meshgrid(x, y); g = S.ground(X, Y); a = np.dstack([g['snow'], g['wet'], g['mud'], .25 + .75 * g['patch']]); im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); im.save(f'{OUT}/ground.webp', quality=85, method=6, alpha_quality=60); print('ground', os.path.getsize(f'{OUT}/ground.webp') // 1024, 'KB')
+# how open the sky is at waist height, for lighting people
+PX, PY = 240, 64; sky = cv2.resize(g0[..., 0], (n, n)); u = (S.LM['ground'][0] + (np.arange(PX) + .5) / PX * 120 * S.GPX) / 2048 * n; v = n - (S.LM['ground'][1] + (1 - (np.arange(PY) + .5) / PY) * 32 * S.GPX) / 2048 * n; pr = np.stack([cv2.GaussianBlur(cv2.remap(g0[..., i], np.tile(u.astype(np.float32), (PY, 1)), np.tile(v.astype(np.float32)[:, None], (1, PX)), 1), (0, 0), 1.2) for i in range(3)], -1); Image.fromarray(np.dstack([enc(pr[..., i], c) for i, c in enumerate(('sky', 'lamp', 'win'))])).save(f'{OUT}/probe.webp', lossless=True)
+Image.fromarray(np.vstack([np.asarray(Image.open(f'{OUT}/light.webp').resize((1024, 1024))), np.asarray(Image.open(f'{OUT}/ground.webp').convert('RGB').resize((1024, 273)))])).save('/tmp/k/st/light.png')

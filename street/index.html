@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Krysha: one realistic street</title>
+<meta name="description" content="A trial for Krysha: one street in a Russian factory town, January 1992, made as real as a browser can manage.">
+<meta name="theme-color" content="#14110E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F6E94C'/%3E%3Cpath d='M4 17 16 6l12 11h-4v9H8v-9z' fill='%2314110E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The street"></canvas>
+<main id="title">
+  <h1>Улица Заводская</h1>
+  <h2>Zavodskaya Street</h2>
+  <p>One street, January 1992, a thaw. Lyokha’s by the lamp post, Zina’s in the kiosk, and there’s a car if you ask nicely.</p>
+  <div id="bar"><i></i></div>
+  <button id="start" hidden>Step outside</button>
+  <p id="sorry" hidden>This page couldn’t draw the street. Try another browser, or turn on hardware acceleration.</p>
+</main>
+<div id="hud" hidden>
+  <div id="tools"><button id="time">Day / dusk</button><button id="q">High quality</button><button id="rate">Frame rate</button></div>
+  <p id="fps" hidden></p>
+  <p id="hint" role="status"></p>
+  <button id="act" hidden><kbd>E</kbd><span></span></button>
+  <button id="swig" aria-label="Take a swig" hidden>Swig</button>
+  <div id="words" role="status"><b id="who"></b><p id="line"></p></div>
+  <div id="stick"><i></i></div>
+</div>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
