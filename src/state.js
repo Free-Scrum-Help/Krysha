@@ -24,7 +24,7 @@ export const dollars = (n) => '$' + Math.floor(n).toLocaleString('en-GB');
 export const fresh = () => ({
   v: 1, m: 0, hour: 9, rub: 2500, usd: 0, muscle: 1, nerve: 1, name: 0, hp: 100, drunk: 0, sore: 0, heat: 0,
   weapon: 'fists', bat: false, gun: false, ammo: 0, vodka: 0, kefir: 0, jacket: 'coat', car: 'kopeyka', cars: ['kopeyka'],
-  crew: [], lost: [], roofs: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, plot: 2, x: 0, z: 0, secs: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
+  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, plot: 2, x: 0, z: 0, secs: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
 });
 
 export let S = fresh();
@@ -42,7 +42,7 @@ export const worth = (s = S) => s.usd + s.rub / rate(s.m);
 export const can = (usd, s = S) => worth(s) >= usd - 0.01;
 export const pay = (usd, s = S) => { if (!can(usd, s)) return false; const r = Math.min(s.rub, usd * rate(s.m)); s.rub -= r; s.usd = Math.max(0, s.usd - (usd - r / rate(s.m))); return true; };
 export const earn = (usd, s = S, inDollars = false) => { if (inDollars) s.usd += usd; else s.rub += usd * rate(s.m); };
-export const change = (s = S) => { const d = Math.floor(s.rub / (rate(s.m) * 1.03)); s.rub -= d * rate(s.m) * 1.03; s.usd += d; return d; };
+export const change = (s = S, keep = 0) => { const d = Math.max(0, Math.floor((s.rub - keep * rate(s.m)) / (rate(s.m) * 1.03))); s.rub -= d * rate(s.m) * 1.03; s.usd += d; return d; };
 
 // ── The businesses. `cash` is what one makes in a month, in dollars. Twenty to thirty per cent is what a roof really cost. ──
 export const TRADE = {
@@ -65,16 +65,25 @@ export const theirs = (s = S) => Object.keys(TRADE).filter((k) => TRADE[k].rival
 export const takeRoof = (k, how, s = S) => { s.roofs[k] = { by: 'you', share: how === 'hard' ? 0.33 : 0.2, mood: how === 'hard' ? 35 : 70, due: 0 }; };
 export const loseRoof = (k, s = S) => { if (TRADE[k].rival || s.flags.war) s.roofs[k] = { by: 'them' }; else delete s.roofs[k]; };
 
-// A new month: the envelopes fill, people make up their minds about you, and the roubles in your pocket melt.
+// You can put money into a place that's yours. It makes half as much again each time, and more of that is yours, because now you're partners.
+export const built = (k, s = S) => s.built?.[k] || 0;
+export const makes = (k, s = S) => TRADE[k].cash * (1 + 0.5 * built(k, s));
+export const cut = (k, s = S) => Math.max(s.roofs[k]?.share || 0, built(k, s) ? 0.2 : 0) + 0.1 * built(k, s);
+export const pays = (k, s = S) => makes(k, s) * cut(k, s);
+export const COST = [1.5, 4]; // in months of what it makes
+export const build = (k, s = S) => { const n = built(k, s); if (n >= COST.length || !pay(TRADE[k].cash * COST[n], s)) return false; (s.built ||= {})[k] = n + 1; const r = s.roofs[k]; if (r) { r.mood = Math.min(100, r.mood + 25); r.share = 0.2; } return true; };
+
+// A new month. Last month's envelopes come in, whether you went round for them or not; new ones start to fill; people make up their minds about you.
 export const month = (s = S, roll = Math.random) => {
-  const news = [], before = rate(s.m); s.m += 1; const now = rate(s.m); let kept = 0;
+  const news = [], before = rate(s.m); s.m += 1; const now = rate(s.m), from = mine(s).filter((k) => s.roofs[k].due >= 1), got = from.reduce((n, k) => n + s.roofs[k].due, 0); let kept = 0; if (got) { earn(got, s); s.stats.envelopes += from.length; news.push(['in', { usd: got, from }]); }
   for (const k of mine(s)) {
-    const r = s.roofs[k]; r.due = Math.min(r.due + TRADE[k].cash * r.share * (0.85 + roll() * 0.3), TRADE[k].cash * r.share * 3);
+    const r = s.roofs[k]; r.due = pays(k, s) * (0.85 + roll() * 0.3);
     r.mood = clamp(r.mood + (r.share > 0.25 ? -4 : 1), 0, 100); if (r.mood <= 0 && roll() < 0.35) { delete s.roofs[k]; news.push(['shut', k]); }
   }
   for (const c of s.crew) if (!c.hurt) kept += 25; else c.hurt = Math.max(0, c.hurt - 1);
   if (kept) { if (pay(kept, s)) news.push(['wages', kept]); else { s.nerve = Math.max(1, s.nerve - 0.2); news.push(['unpaid', kept]); } }
   if (s.pyramid) { if (s.m >= 31) { news.push(['pyramid', s.pyramid]); s.pyramid = 0; } else s.pyramid *= 1.6; }
+  if (!s.flags.keeprub && s.rub / now > 25) { const r = s.rub, d = change(s, 10); if (d) news.push(['changed', { rub: r - s.rub, usd: d }]); }
   if (s.m === 72) news.push(['noughts', 0]); if (now > before * 1.18) news.push(['prices', Math.round((now / before - 1) * 100)]);
   s.heat = Math.max(0, s.heat - 1); s.sore = 0; return news;
 };
