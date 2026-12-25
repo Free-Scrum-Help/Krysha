@@ -1,0 +1,17 @@
+// Everybody with a voice. A line of script reads 'zina: What they say | Что говорят', and the first word is one of these.
+// Name for the subtitles in English and Russian. `sex` picks a stand-in when somebody hasn't got their own recording of a line.
+const P = (name, ru, sex = 'm') => ({ name, ru, sex });
+export const WHO = {
+  me: P('Kostya', 'Костя'), mum: P('Mum', 'Мама', 'f'), lyokha: P('Lyokha', 'Лёха'), tolik: P('Tolik', 'Толик'), sanya: P('Sanya', 'Саня'), shurup: P('Shurup', 'Шуруп'),
+  zina: P('Zina', 'Зина', 'f'), dima: P('Dima', 'Димка'), sveta: P('Sveta', 'Света', 'f'), palych: P('Viktor Palych', 'Виктор Палыч'), kastet: P('Kastet', 'Кастет'),
+  captain: P('Captain Ryabov', 'Капитан Рябов'), director: P('The director', 'Директор'), foreman: P('Stepanych', 'Степаныч'), teacher: P('Arkady Lvovich', 'Аркадий Львович'),
+  mason: P('Savelich', 'Савелич'), lena: P('Lena', 'Лена', 'f'), gia: P('Gia', 'Гия'), genka: P('Genka', 'Генка'), misha: P('Misha', 'Миша'), vovka: P('Vovka', 'Вовка'), slava: P('Uncle Slava', 'Дядя Слава'), pasha: P('Pasha', 'Паша'), tyoma: P('Tyoma', 'Тёма'),
+  vera: P('Baba Vera', 'Баба Вера', 'f'), klava: P('Baba Klava', 'Баба Клава', 'f'), lyuda: P('Lyuda', 'Люда', 'f'), doctor: P('The doctor', 'Доктор', 'f'), changer: P('The money changer', 'Меняла'), radio: P('Radio', 'Радио', 'f'),
+  man: P('', ''), worker: P('', ''), clerk: P('', ''), lad: P('', ''), rival: P('', ''), drunk: P('', ''), militsiya: P('', ''), woman: P('', '', 'f'), girl: P('', '', 'f'), babushka: P('', '', 'f'),
+};
+// Whose voice a face has, when nobody's said
+const VOICE = { boss: 'palych', coat: 'me', track: 'me', leather: 'me', crimson: 'man', mason: 'mason' };
+export const voiceOf = (n) => (!n ? 'radio' : n.team === 'you' ? 'me' : n.code || VOICE[n.look] || (WHO[n.look] ? n.look : 'man'));
+const LINE = /^(\w+): (.+?) \| (.+)$/, kept = new Map();
+// 'zina: Hello | Привет' into { who, en, ru }
+export const read = (s) => { let r = kept.get(s); if (!r) { r = s.split('\n').map((t) => t.trim()).filter(Boolean).map((t) => { const m = LINE.exec(t); if (!m) throw new Error(`That isn’t a line: ${t}`); return { who: m[1], en: m[2], ru: m[3] }; }); kept.set(s, r); } return r; };
