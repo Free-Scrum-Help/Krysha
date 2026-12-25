@@ -1,0 +1,13 @@
+# Recording the voices
+
+You need Node, Python, ffmpeg, `pip install sherpa-onnx soundfile scipy numpy`, and two models from the [sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases): Supertonic 3 (under `tts-models`) and GigaAM v2 for Russian (under `asr-models`, the transducer one).
+
+```
+node tools/voice/lines.mjs lines.json
+python tools/voice/speak.py lines.json <supertonic folder> <gigaam folder> <a folder for the takes>
+python tools/voice/pack.py lines.json <the takes>
+```
+
+- `lines.mjs` finds every line in the code.
+- `speak.py` records the ones that are new or have changed, listens to each one, and does it again if the words came out wrong. All of them takes about 45 minutes. `log.txt` in the takes folder says what it heard. The table at the top says who sounds like what.
+- `pack.py` puts each chapter's lines into one file in `voice/`, and writes `voice/index.json`.

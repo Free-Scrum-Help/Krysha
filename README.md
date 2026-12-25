@@ -15,7 +15,9 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Defend them when somebody else turns up, or arrange a *strelka* and take a place off the Centre.
 - Pick up a crew of four, train in a basement gym, buy a crimson jacket, change roubles into dollars before they melt, and give people lifts.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
-- Follow twelve jobs through the decade to one of five endings.
+- Follow a story of 26 chapters through the decade, from the platform in 1992 to the crash of 1998, to one of six endings. Your father fell off the factory roof while he was clearing the snow, they say. It was October.
+- Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
+- Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
 ## What's real
 
@@ -40,7 +42,12 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 
 | File | What's in it |
 | --- | --- |
-| `src/story.js` | The twelve jobs, everything people say in them, and the endings |
+| `src/chapters1.js` to `chapters3.js` | The story: 26 chapters, and everything people say in them, in English and Russian |
+| `src/sides1.js`, `src/sides2.js` | The hundred favours |
+| `src/story.js`, `src/sides.js` | What starts and finishes a chapter or a favour, who's waiting for you, and the endings |
+| `src/stage.js` | What scenes are built from: talking, chasing, racing, tailing, carrying, sneaking, passengers |
+| `src/barks.js`, `src/who.js` | What people say in passing, and who everybody is |
+| `src/voice.js`, `voice/` | Playing the voices and moving the mouths, and the recordings |
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/state.js` | What's saved, and all the sums: money, the dollar, months |
 | `src/city.js` | The town, block by block |
@@ -65,13 +72,18 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 
 ## The realistic street
 
+## Changing what people say
+
+Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не ходи, Костя.` Change the Russian and it has to be recorded again. `tools/voice/README.md` says how. A line without a recording still works, it's just silent.
+
 `street/` is a trial of how real the game could look: one street with its own people, models and light. It's a separate page, so nothing in the game depends on it. Open `street/index.html` to walk round it. `street/CREDITS.md` says what it's made from, and `tools/street/` has the scripts that made it.
 
 ## Testing
 
 ```
 node tools/test-rules.mjs          # the sums
-python tools/test-game.py          # a bot lives the whole story (needs Playwright and Chrome)
+python tools/test-game.py 0        # a bot lives the whole story, liking the first choice best (needs Playwright and Chrome)
+python tools/test-game.py sides 0  # a bot does all hundred favours
 ```
 
 Work happens on `dev`, and `main` is what people play.

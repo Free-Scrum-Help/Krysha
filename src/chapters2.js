@@ -52,11 +52,11 @@ export const ACT2 = [
       lyuda: How many? Has somebody died? | Сколько? У вас умер кто?
       lyokha: Not yet. | Пока нет.
       lyuda: It’s an even number for a funeral and an odd one for a wedding. Take fifty-one, you look terrible. | На похороны чётное, на свадьбу нечётное. Берите пятьдесят одну, на вас лица нет.`);
-    G.you.play('give', 0.8); snd.play('cash'); await go('Fifty more. There’s a vase in the window of the Restaurant Ural.', W, 4); if (G.car) leave(true); await say(`
+    G.you.play('give', 0.8); snd.play('cash'); G.you.hold('roses'); await go('Fifty more. There’s a vase in the window of the Restaurant Ural.', W, 4); if (G.car) leave(true); await say(`
       clerk: Those are for the tables. | Это на столы.
       me: How much are the tables? | А столы почём?
       clerk: Take the roses. Please. Only not in your teeth. | Берите розы. Ради бога. Только не в зубах.`);
-    G.you.play('give', 0.8); snd.play('cash'); await go('A hundred and one. Back to Sveta before she shuts!', at('flowers', 0, 3), 5); if (G.car) leave(true); st.noLimit(); const v = st.who('sveta') || cast('sveta', at('flowers', 1.5, -0.5)); const l = mate('lyokha'); if (l.inCar) st.outOf(l); l.hold('bag'); l.x = v.x + Math.sin(v.face) * 1.7; l.z = v.z + Math.cos(v.face) * 1.7; G.city.push(l, 0.4); l.face = v.face + Math.PI; l.mode = 'script'; l.script = () => { l.speed = 0; }; now.bin.push({ remove: () => { l.hold(null); l.mode = 'follow'; } });
+    G.you.play('give', 0.8); snd.play('cash'); await go('A hundred and one. Back to Sveta before she shuts!', at('flowers', 0, 3), 5); if (G.car) leave(true); st.noLimit(); G.arm(); const v = st.who('sveta') || cast('sveta', at('flowers', 1.5, -0.5)); const l = mate('lyokha'); if (l.inCar) st.outOf(l); l.hold('roses'); l.x = v.x + Math.sin(v.face) * 1.7; l.z = v.z + Math.cos(v.face) * 1.7; G.city.push(l, 0.4); l.face = v.face + Math.PI; l.mode = 'script'; l.script = () => { l.speed = 0; if (!l.act) l.play('give', 9); l.act.t = 4.4; }; now.bin.push({ remove: () => { l.act = null; l.hold(null); l.mode = 'follow'; } });
     G.cutting = true; G.hud.hide(true); { const a = v.face + 1.35, mx = (v.x + l.x) / 2, mz = (v.z + l.z) / 2, k = G.city.ray(mx, 1.6, mz, mx + Math.sin(a) * 3.2, 1.6, mz + Math.cos(a) * 3.2) > 0.9 ? 1 : -1, b = v.face + 1.35 * k; st.shot(mx + Math.sin(b) * 3, 1.65, mz + Math.cos(b) * 3, mx, 1.45, mz, 40); }
     try { await say(`
       lyokha: Good evening. This is the news. | Добрый вечер. В эфире новости.

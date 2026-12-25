@@ -24,14 +24,14 @@ export const ACT1 = [
       lyokha: And I got your dad’s old car going. You drive. I’ve seen how I drive. | А я батину твою машину завёл. Садись за руль. Я-то знаю, как я вожу.`);
     const q = join('lyokha', L); if (q !== L) { q.x = L.x; q.z = L.z; q.face = L.face; L.remove(); }
     todo(`Get in the car. ${input.touch ? '' : '<b>F</b>'}`, G.garage.all.find((c) => c.yours)); await until(() => G.car?.yours);
-    G.after(6, () => now.job && chat(`
+    const news = chat(`
       lyokha: They let go of the prices on the second of January. Everything, all in one day. | Второго января цены отпустили. Все сразу, в один день.
       lyokha: Bread was sixty kopecks. Now it’s nearly four roubles. | Хлеб был шестьдесят копеек. Теперь почти четыре рубля.
       lyokha: The factory’s stopped paying people. They got their wages in saucepans. | На заводе денег не платят. Зарплату кастрюлями выдали.
       me: Did you go to Dad’s funeral? | А на похоронах отца ты был?
-      lyokha: I carried him. I went to the army office and shouted, so they’d let you come. They said a funeral isn’t a reason. | Я гроб нёс. Я в военкомат ходил, орал, чтоб тебя отпустили. Сказали, похороны не причина.`, 1));
+      lyokha: I carried him. I went to the army office and shouted, so they’d let you come. They said a funeral isn’t a reason. | Я гроб нёс. Я в военкомат ходил, орал, чтоб тебя отпустили. Сказали, похороны не причина.`, 0.8);
     await go('Drive home, to Old Town.', { x: -159, z: -7 }, 7);
-    const M = cast('mum', at('home', 0, 0.4)); await go('Go and see Mum.', M, 3);
+    const M = cast('mum', at('home', 0, 0.4)); await go('Go and see Mum.', M, 3); await news;
     await talk(M, `
       mum: Oh, look at you. You’re so thin. | Ой, ты посмотри на себя. Худой какой!
       me: I’m the same as I was, Mum. | Какой был, такой и есть, мам.
@@ -101,7 +101,7 @@ export const ACT1 = [
       mum: You’ll see the stone. Don’t be cross. | Там камень увидишь. Ты только не ругайся.
       me: Why would I be cross? | А чего мне ругаться?
       mum: Just don’t be. | Просто не ругайся.`);
-    free(M); G.after(20, () => M.remove()); const s = G.city.stones[5], men = [foe('worker', { x: s.x - 6, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 40 }), foe('lad', { x: s.x - 7.6, z: s.z + 2.4, face: Math.PI }, { code: 'lad', mode: 'stand', hp: 42 }), foe('worker', { x: s.x + 5, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 44 })]; men[2].hold('bat'); men.forEach((m) => (m.watch = false));
+    G.you.hold('roses'); free(M); G.after(20, () => M.remove()); const s = G.city.stones[5], men = [foe('worker', { x: s.x - 6, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 40 }), foe('lad', { x: s.x - 7.6, z: s.z + 2.4, face: Math.PI }, { code: 'lad', mode: 'stand', hp: 42 }), foe('worker', { x: s.x + 5, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 44 })]; men[2].hold('bat'); men.forEach((m) => (m.watch = false));
     let t = 0; st.each((dt) => { t -= dt; if (t < 0) { t = rnd(0.7, 1.6); const m = pick(men); if (!m.down && m.mode === 'stand') { m.play('jab', 0.5); snd.play('clank'); } } });
     await go('Take the flowers to your dad.', { x: s.x, z: s.z + 5 }, 7); if (G.car) leave(true);
     await say(`
@@ -161,7 +161,7 @@ export const ACT1 = [
       foreman: Your dad asked that. Out loud. | Твой отец тоже спросил. Вслух.
       foreman: I’ve got a wife and a bad heart. You’ve got a car. | У меня жена и сердце. А у тебя машина.`);
     if (S.hour < 21 && S.hour > 4) await black(() => { S.hour = 22; }); F.mode = 'script'; F.script = (dt) => st.step(F, -1, -0.4, 1.4, dt);
-    todo('Get in a car. The lorry’s about to leave.', G.garage.all.find((c) => c.yours) || at('works')); await until(() => G.car && near(at('works'), 60)); const t = st.drives('truck', [[1, 2], [2, 2], [3, 2], [3, 3], [2, 3], [2, 4], [1, 4], [1, 3]], 9.5, '#4B6E4F'); await wait(0.8); mate('lyokha');
+    todo('Get in a car, and wait near the gates. The lorry’s about to leave.'); await until(() => { aim(G.car ? at('works', 0, 6) : G.garage.all.find((c) => c.yours) || at('works')); return G.car && near(at('works'), 45); }); const t = st.drives('truck', [[1, 2], [2, 2], [3, 2], [3, 3], [2, 3], [2, 4], [1, 4], [1, 3]], 9.5, '#4B6E4F'); await wait(0.8); mate('lyokha');
     G.after(4, () => now.job && chat(`
       lyokha: Not so close. He’ll see us. | Не жмись так. Заметит.
       lyokha: And not so far, or we won’t see him. | И не отставай, а то потеряем.

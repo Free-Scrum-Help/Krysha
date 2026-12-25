@@ -4,6 +4,7 @@ import { Mesher, hex } from './mesher.js';
 import { gym, table } from './rooms.js';
 import { Person } from './people.js';
 import { S, clamp, rnd, pick, CREW } from './state.js';
+import { read } from './who.js';
 import * as snd from './sound.js';
 import * as input from './input.js';
 let G, cv, g; const TAG = '#F6E94C', INK = '#14110E', HOT = '#FF4B2E', PAPER = '#F4EFDF';
@@ -42,6 +43,6 @@ export const bench = async (watcher = 'tolik') => {
 // Drinking with people. If somebody's been lost, the third glass is for them, and nobody touches glasses.
 export const toasts = async ({ guests = [], lines = [], n = 4, silent = false }) => {
   await G.hud.fade(true, 350); G.cutting = true; G.hud.hide(true); const r = inside('table', [0.35, 1.75, 2.5], [-0.05, 0.95, -0.7], '#FFD0A0', 7), seat = [[-1.2, -1.05, 0.15], [-0.35, -1.15, 0], [0.5, -1.15, -0.05], [1.35, -1.05, -0.2]]; const cast = guests.slice(0, 4).map((l, i) => { const p = actor(r, l, seat[i][0], seat[i][1], seat[i][2], 'sit', 0.02); p.hold('glass'); return p; }); await G.hud.fade(false, 350); const skip = silent ? [2] : [];
-  const good = await beats({ n, gap: 1.9, label: 'Clink', quicken: 0.97, skip, each: (i, ok, hush) => { cast.forEach((p, k) => G.after(k * 0.05, () => p.play('drink', 1.3))); if (!hush && ok) snd.play('clink'); G.after(0.4, () => snd.play('gulp')); S.drunk = Math.min(0.92, S.drunk + 0.13); const l = lines[i]; if (l) G.after(0.5, () => G.hud.say(cast[l[0]] || cast[0], l[1], 2.6)); } }); await G.wait(1.6); await G.hud.fade(true, 350); outside(); G.cutting = false; G.hud.hide(false); await G.hud.fade(false, 350); S.toasted = S.m; return good;
+  const good = await beats({ n, gap: 1.9, label: 'Clink', quicken: 0.97, skip, each: (i, ok, hush) => { cast.forEach((p, k) => G.after(k * 0.05, () => p.play('drink', 1.3))); if (!hush && ok) snd.play('clink'); G.after(0.4, () => snd.play('gulp')); S.drunk = Math.min(0.92, S.drunk + 0.13); const l = lines[i]; if (l) G.after(0.5, () => { const c = cast[l[0]] || cast[0]; if (l[1].includes(' | ')) { const [q] = read(l[1]); G.hud.say(c, `${q.en} | ${q.ru}`, 2.6, q.who); } else G.bark(c, l[1], 2.6); }); } }); await G.wait(1.6); await G.hud.fade(true, 350); outside(); G.cutting = false; G.hud.hide(false); await G.hud.fade(false, 350); S.toasted = S.m; return good;
 };
 export const tick = (dt) => { if (G.game) G.game(dt); if (G.room) for (const p of G.room.cast) { p.tickle?.(dt); p.animate(dt); } };
