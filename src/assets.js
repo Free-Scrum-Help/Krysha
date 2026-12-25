@@ -12,3 +12,5 @@ export const shape = (name) => once(name, async () => {
 export const picture = (name, { srgb = false, clamp = false } = {}) => once(name + '.webp', () => new Promise((ok, no) => {
   const i = new Image(); i.onerror = () => no(Error(`${name}: picture`)); i.onload = () => { let s = i; if (load.small && i.width > 256) { s = document.createElement('canvas'); s.width = i.width / 2; s.height = i.height / 2; s.getContext('2d').drawImage(i, 0, 0, s.width, s.height); } const t = new T.Texture(s); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = clamp ? T.ClampToEdgeWrapping : T.RepeatWrapping; t.flipY = false; t.anisotropy = load.sharp; t.needsUpdate = true; ok(t); }; i.src = base + name + '.webp';
 }));
+// A picture by itself, for stacking up with others
+export const image = (name) => once(name + '.img', () => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(`${name}: picture`)); i.src = base + name + '.webp'; }));

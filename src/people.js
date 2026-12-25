@@ -1,5 +1,6 @@
 // People: real bodies, dressed for the job, moving the way somebody once really moved.
 import * as T from '../vendor/three.js';
+import { lit } from './light.js';
 import { shape, picture, load } from './assets.js';
 import { LOOKS, SUMMER, read } from './cast.js';
 import { clamp, lerp, rnd } from './state.js';
@@ -24,7 +25,7 @@ const rig = (d) => { const f = d.name.includes('F'), id = f ? 'F' : 'M'; if (rig
 const wrap = (m, { skin, cloth, tone } = {}) => { // skin glows a little, cloth has a soft edge, and hands match the face
   if (tone) m.userData.tone = tone; m.onBeforeCompile = (s) => {
     if (tone) s.uniforms.uTone = tone; s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${tone ? 'uniform vec3 uTone;' : ''}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${tone ? 'float hand = texture2D(roughnessMap, vRoughnessMapUv).b; diffuseColor.rgb *= mix(vec3(1.0), uTone, hand); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11))), diffuseColor.rgb, 0.80) * 0.62, 1.0 - hand);' : ''}${skin || tone ? 'diffuseColor.rgb *= 0.80;' : ''}`)
-      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n{ float e = 1.0 - saturate(dot(geometryNormal, geometryViewDir)); ${skin ? 'vec3 soft_ = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; reflectedLight.indirectDiffuse += soft_ * vec3(0.16, 0.085, 0.06) * (0.45 + 0.55 * e); reflectedLight.directDiffuse *= vec3(1.10, 1.16, 1.22); reflectedLight.indirectDiffuse *= vec3(1.10, 1.16, 1.22); reflectedLight.indirectSpecular *= 0.6;' : ''} ${cloth ? 'reflectedLight.indirectDiffuse += reflectedLight.indirectDiffuse * e * e * e * 0.6 * smoothstep(0.5, 0.9, roughnessFactor);' : ''} }`);
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n{ float e = 1.0 - saturate(dot(geometryNormal, geometryViewDir)); ${skin ? 'vec3 soft_ = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; reflectedLight.indirectDiffuse += soft_ * vec3(0.16, 0.085, 0.06) * (0.45 + 0.55 * e); reflectedLight.directDiffuse *= vec3(1.10, 1.16, 1.22); reflectedLight.indirectDiffuse *= vec3(1.10, 1.16, 1.22); reflectedLight.indirectSpecular *= 0.6;' : ''} ${cloth ? 'reflectedLight.indirectDiffuse += reflectedLight.indirectDiffuse * e * e * e * 0.6 * smoothstep(0.5, 0.9, roughnessFactor);' : ''} }`); lit(s);
   }; m.customProgramCacheKey = () => `person${skin ? 1 : 0}${cloth ? 1 : 0}${tone ? 1 : 0}`; m.envMapIntensity = 0.55; return m;
 };
 const readyBody = (o) => (bodies[o.body] ||= shape('b-' + o.body).then(async (d) => { const [n, r, ...kit] = await Promise.all([picture(`b-${o.body}-n`), picture(`b-${o.body}-r`), ...Object.keys(d.parts).filter((k) => k !== 'body').map((k) => picture(`b-${o.body}-${k}`, { srgb: true }).then((t) => [k, t]))]); return { d, rig: rig(d), n, r, kit, geo: {} }; }));
