@@ -76,7 +76,7 @@ export const YARD = { code: 'vera', name: 'Baba Vera', spot: ['home', 6.4, 2.6],
       klava: The television’s gone! It went pop! And it starts in three minutes! | Телевизор сдох! Хлопнул! А через три минуты начинается!
       vera: Today she finds out who his father is. | Сегодня она узнает, кто его отец.
       klava: Slava at the car repair’s got valves. Run! | У Славы в автосервисе лампы есть. Беги!`, run: async () => { st.limit(200, 'It’s over. She found out who his father was, and nobody in the building knows.'); const s = P('slava', 'tyres', 4, 4); await go('Get a valve from the car repair, up north.', s, 3.6); out(); await say('slava: A six pe three es. For the serial? Say no more. Mine’s watching as well. | Шесть пэ три эс. На сериал? Молчу. Моя тоже смотрит.'); await go('Back to Vera and Klava before it starts!', ours(), 4); st.noLimit(); out(); await talk(ours(), `
-      vera: Sh! | Тс-с!
+      vera: Sh! | Тихо!
       klava: It’s his uncle. I knew it was his uncle. | Это его дядя. Я так и знала, что дядя.`); } },
   { id: 'door', at: 30, title: 'ДВЕРЬ', sub: 'The door', pay: 0, soul: 1, name: 3, open: `
       vera: Every building’s got an iron door now. We’ve got a curtain. | У всех уже двери железные. А у нас занавеска.

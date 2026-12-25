@@ -94,7 +94,7 @@ export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
       me: That’s more than my first car. It didn’t have brakes. | Это дороже моей первой машины. Она была без тормозов.`); const c = await choose([{ icon: 'cash', title: 'Pay for it', sub: 'It’s got springs. It’s got a hood. It’s got a bell.', price: '$120', off: !can(120) }, { icon: 'hand', title: 'Tell her who it’s for', sub: 'The market knew Lyokha.' }]); if (c === 0) pay(120); else await say(`
       lyuda: Lyokha’s? Our Lyokha’s? | Лёхин? Нашего Лёхи?
       lyuda: He bought fifty-one roses off me. Take it. Take it, before I change my mind. | Он у меня пятьдесят одну розу купил. Забирай. Забирай, пока не передумала.`); await st.carry('case', 'Take the pram to Sveta.', at('flowers', 0, 1.6), { gently: 4, spilt: 'It’s a very good flower stand now.' }); await say(`
-      sveta: It’s got a bell! | С звоночком!
+      sveta: It’s got a bell! | Со звоночком!
       sveta: He’s going to be unbearable. | Он же теперь невыносимый будет.`); } },
   { id: 'milk', at: 44, title: 'МОЛОЧНАЯ КУХНЯ', sub: 'The milk kitchen', pay: 0, soul: 1, need: () => S.flags.baby, open: `
       sveta: The milk kitchen’s open from six until half past, and I’ve got a delivery. And he’s awake. Listen. | Молочная кухня с шести до полседьмого, а у меня привоз. И он проснулся. Слышишь?

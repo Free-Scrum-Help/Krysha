@@ -20,7 +20,7 @@ export const talk = (j) => { const n = ownerOf(j.thread.owner); if (n) begin(j.t
 export const clear = () => { for (const p of people.values()) p.forEach((n) => n.remove()); people = new Map(); G.askers = []; };
 export const reset = clear;
 export const update = (dt) => {
-  if ((t -= dt) > 0) return; t = 0.5; const y = G.car || G.you, busy = G.story.running() || S.flags.end, ask = [];
+  if ((t -= dt) > 0) return; t = 0.5; const y = G.car || G.you, busy = G.story.running(), ask = [];
   for (const h of THREADS) {
     const j = next(h); if (h.owner) { const n = ownerOf(h.owner), p = G.city.spots[h.owner]; if (j && !busy) { ask.push(n || { x: p.x + 1, z: p.z, y: 0, job: j }); if (far(p.x, p.z, y.x, y.z) < 16) voice.ready(j.pack); } continue; }
     const p = spot(...h.spot), d = far(p.x, p.z, y.x, y.z); let l = people.get(h.code); if (l?.some((n) => n.gone)) { l.forEach((n) => n.remove()); people.delete(h.code); l = null; }
