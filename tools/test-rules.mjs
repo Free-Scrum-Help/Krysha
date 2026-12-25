@@ -11,9 +11,9 @@ for (let run = 0; run < 400; run++) { // a few hundred whole decades, played at 
 }
 // Drawing finer or coarser. A pretend computer: `cost` is the milliseconds a frame takes at each scale.
 const { Pace } = await import('../src/pace.js');
-const drive = (p, secs, cost, hitch) => { let lo = 1, n = 0; for (let t = 0; t < secs;) { let ms = Math.max(1000 / 60, cost(p.scale)); if (hitch && Math.random() < hitch) ms = 100; if (p.frame(ms / 1000)) n++; lo = Math.min(lo, p.scale); t += ms / 1000; } return { lo, n }; };
-{ const p = new Pace(); ok('a quick computer stays sharp', drive(p, 300, () => 5).lo === 1); ok('and a few hiccups don’t matter', drive(p, 300, () => 5, 0.02).lo === 1); }
-{ const p = new Pace(0.37); drive(p, 12, (s) => 60 * s * s); ok('a slow one eases off within seconds', 60 * p.scale ** 2 < 27 && p.scale >= 0.37); const { n } = drive(p, 600, (s) => 60 * s * s); ok('and doesn’t keep changing its mind', n < 24); ok('and ends up smooth', 60 * p.scale ** 2 < 30); }
-{ const p = new Pace(); drive(p, 6, () => 60); ok('a bad patch makes it coarser', p.scale < 1); drive(p, 90, () => 5); ok('and it comes all the way back', p.scale === 1); }
-{ const p = new Pace(); drive(p, 40, () => 34); ok('if drawing less doesn’t help, it stays sharp', p.scale === 1); }
+const drive = (p, secs, cost, { hitch = 0, hz = 60 } = {}) => { let lo = 1, n = 0, low = 0; for (let t = 0; t < secs;) { let ms = Math.ceil(cost(p.scale) / (1000 / hz) - 1e-6) * (1000 / hz) || 1000 / hz; if (Math.random() < hitch) ms = 100; if (p.frame(ms / 1000)) n++; lo = Math.min(lo, p.scale); if (p.scale < 0.999) low += ms / 1000; t += ms / 1000; } return { lo, n, low }; };
+for (const hz of [60, 120, 144]) { const p = new Pace(); ok(`a quick computer stays sharp at ${hz}`, drive(p, 300, () => 5, { hz }).lo === 1); ok('and a few hiccups don’t matter', drive(p, 300, () => 5, { hz, hitch: 0.02 }).lo === 1); }
+for (const full of [30, 45, 60, 90]) { const p = new Pace(0.37), cost = (s) => 3 + full * s * s; drive(p, 10, cost); ok(`a slow one (${full} ms) eases off within seconds`, cost(p.scale) < 27 || p.scale < 0.371); drive(p, 120, cost); const r = drive(p, 900, cost); ok('and doesn’t keep changing its mind', r.n < 20); }
+{ const p = new Pace(); drive(p, 5, (s) => 60 * s * s); ok('a bad patch makes it coarser', p.scale < 1); drive(p, 60, () => 5); ok('and it comes all the way back', p.scale === 1); }
+for (const hz of [30, 24]) { const p = new Pace(0.37), r = drive(p, 1800, () => 5, { hz }); ok(`a battery saver at ${hz} doesn’t make it blurry`, p.scale === 1 && r.low < 8); }
 console.log(bad ? `${bad} wrong` : 'All the sums are right.'); process.exit(bad ? 1 : 0);
