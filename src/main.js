@@ -15,7 +15,8 @@ import * as games from './games.js';
 import * as trade from './trade.js';
 import * as story from './story.js';
 import { load as loading } from './assets.js';
-import { prepare, world } from './people.js';
+import { Person, prepare, world } from './people.js';
+import { LOOKS } from './cast.js';
 import { prepareCars } from './autos.js';
 import { prepareTown } from './surface.js';
 import { prepareStreet } from './street.js';
@@ -79,10 +80,14 @@ G.restart = () => { wipe(); location.reload(); }; G.carryOn = async () => { G.lo
 const begin = async (carry) => {
   snd.start(); await hud.fade(true, 600); hud.close(); if (!carry) wipe(); else load(saved()); for (const n of [...G.folk]) n.remove(); for (const c of [...G.garage.all]) G.garage.remove(c); for (const p of bays || []) p.car = null; trade.reset(); G.look.season(S.m); warmth(); G.shot = null; G.you.wear(S.jacket); if (carry && (S.x || S.z)) { G.you.x = S.x; G.you.z = S.z; } else { const p = G.city.spots[carry ? 'home' : 'platform']; G.you.x = p.x; G.you.z = p.z; } G.city.push(G.you, 0.36); if (carry && S.job > 0) { const p = S.flags.parked; if (p) G.bring(p.kind, p.x, p.z, p.face); for (const c of S.crew) crowd.callCrew(c.id, G.you.x + rnd(-2, 2), G.you.z + rnd(-2, 2)); } for (const i in S.flags.stones || {}) story.stone(+i, S.flags.stones[i]); G.arm(); player.cam.tx = undefined; player.cam.yaw = G.you.face; rollWeather(); sky = { ...want }; if (!carry) { want = { fall: 0.45, fog: 0.1, wet: 0 }; sky = { ...want }; } G.warm = false; G.mode = 'play'; G.cutting = false; hud.hide(false); hud.busy(false); input.lock(true); await hud.fade(false, 900);
 };
+// Everybody and everything stands in front of the camera once, while the loading bar's still up
+const wake = async () => {
+  const L = G.look, gone = [], say = (k) => hud.loading(k, k < 0.45 ? 'Shovelling the snow…' : 'Opening the kiosks…'); say(0); if (L.quality > 1) { Object.keys(LOOKS).forEach((k, i) => { try { const p = new Person(L.scene, k); p.x = -40 + (i % 8); p.z = -30 + Math.floor(i / 8); p.animate(0.03); gone.push(p); } catch { /* one that isn't a person */ } }); for (const k in KINDS) gone.push(G.garage.make(k, 0, 0, 0)); } L.update(0, 0, G.you); L.surround(false); G.garage.draw(0, 1, L.camera.position, 0); await L.ready(G.city, () => { for (const p of gone) p.kind ? G.garage.remove(p) : p.remove(); }, say); for (let i = 0; i < 2; i++) { tick(0.016); draw(0.016); } input.clear();
+};
 const boot = async () => {
   try { await Promise.all([['600 40px Oswald', 'КОAa'], ['400 40px Oswald', 'КОAa'], ['40px Neucha', 'КОAa']].map(([f, t]) => document.fonts.load(f, t))); } catch { /* the signs will use whatever font there is */ }
   const small = matchMedia('(pointer: coarse)').matches, q = options.get('quality', small ? 1 : 2); try { G.look = new Look(document.querySelector('#view'), q); } catch (e) { document.querySelector('#screen').className = 'on full'; document.querySelector('#screen').textContent = 'This game draws in 3D, and this browser won’t let it. Try another browser, or turn on hardware acceleration.'; throw e; }
   loading.small = q < 1 || small; loading.sharp = q > 1 ? 8 : 2; loading.tell = (k) => hud.loading(k); await Promise.all([prepare(), prepareCars(), prepareTown(), prepareStreet(), preparePlants()]); G.city = new City(G.look.scene, G.look); G.garage = new Garage(G.look, G.city); hud.init(G); crowd.init(G); law.init(G); world.you = player.init(G); games.init(G); trade.init(G); story.init(G); input.start(document.querySelector('#view'), hud.ui); addEventListener('resize', () => G.look.resize()); document.addEventListener('visibilitychange', () => { snd.hush(document.hidden); if (document.hidden && G.mode === 'play' && !G.cutting && !new URLSearchParams(location.search).has('dev')) pause(); });
-  const old = saved(); if (old) { load(old); } S.hour = old ? S.hour : 8.8; G.look.season(S.m); warmth(); G.you.x = -40; G.you.z = -30; G.you.body.visible = false; G.look.hour(S.hour, 0, 0.4, 0); hud.hide(true); hud.title(!!old && old.job > 0, begin); G.begin = begin; G.sky = (fall, fog, wet) => { sky = { fall, fog, wet }; want = { ...sky }; }; G.tick = tick; G.draw = draw; G.S = () => S; G.mods = { seat: seatOf, crowd, law, player, games, trade, story, state, input, hud }; if (new URLSearchParams(location.search).has('dev')) window.__k = G; else requestAnimationFrame(frame); if (new URLSearchParams(location.search).get('dev') === 'run') requestAnimationFrame(frame);
+  const old = saved(); if (old) { load(old); } S.hour = old ? S.hour : 8.8; G.look.season(S.m); warmth(); G.you.x = -40; G.you.z = -30; G.you.body.visible = false; G.look.hour(S.hour, 0, 0.4, 0); hud.hide(true); await wake(); hud.title(!!old && old.job > 0, begin); G.begin = begin; G.sky = (fall, fog, wet) => { sky = { fall, fog, wet }; want = { ...sky }; }; G.tick = tick; G.draw = draw; G.S = () => S; G.mods = { seat: seatOf, crowd, law, player, games, trade, story, state, input, hud }; if (new URLSearchParams(location.search).has('dev')) window.__k = G; else requestAnimationFrame(frame); if (new URLSearchParams(location.search).get('dev') === 'run') requestAnimationFrame(frame);
 };
 boot();
