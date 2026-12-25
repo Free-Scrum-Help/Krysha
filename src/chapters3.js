@@ -285,7 +285,7 @@ export const ACT3 = [
           palych: I wondered which of you I’d get. Him or me. | А я всё гадал, кто мне достанется. Он или я.`); return G.story.finale('truth'); } if (d === 1) { S.soul -= 4; S.weapon = 'gun'; S.gun = true; G.arm(); G.you.play('shoot', 0.3); snd.play('shot'); return G.story.finale(S.soul < 3 ? 'granite' : 'authority'); } await say(`
           me: Come on Saturdays. She’d want to see your face. | Приходите по субботам. Она захочет на вас посмотреть.
           palych: That’s worse than prison. | Это хуже тюрьмы.
-          me: Yes. | Да.`); return G.story.finale('roof'); }
+          me: Yes. | Да.`); S.flags.left = true; return G.story.finale('roof'); }
     const k = at('casino'), men = [-7, -3, 3, 7].map((x, i) => foe('rival', at('casino', x, 1 + (i % 2) * 2), { mode: 'stand', gun: i % 2 === 0, hp: 60, hit: 9, sees: 45, wary: true })), P = foe('palych', at('casino', 0, 0), { code: 'palych', mode: 'stand', gun: true, hp: 130, hit: 14, sees: 45 }); S.gun = true; S.ammo = Math.max(S.ammo, 32); await go(S.flags.casino === 'burnt' ? 'He’s at what’s left of the casino.' : 'He’s at the casino. He’s always at the casino.', k, 17, { stop: false }); G.lawless = true; if (G.car) leave(true); S.weapon = 'gun'; G.arm(); await say(`
       palych: Kostya. I said I’d send flowers. | Костя. Я же говорил, цветы пришлю.
       me: You sent a stone. | Вы камень прислали.`); [P, ...men].forEach((n) => (n.mode = 'fight')); await beaten([P, ...men], 'Finish it.'); G.lawless = false; return G.story.finale(S.soul < 1 ? 'granite' : 'authority'); } },

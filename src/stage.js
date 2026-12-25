@@ -35,7 +35,7 @@ export const wheels = async (text, p, r = 12) => { doing('drive'); todo(text, p)
 export const who = (code) => (code === 'me' ? G.you : named[code] && !named[code].gone ? named[code] : crewNpc(code) || ownerOf(code) || null);
 export const know = (code, n) => { named[code] = n; n.code = code; return n; };
 // Whoever's needed in a scene isn't also standing where they usually stand
-const usual = (code, p) => { const c = crewNpc(code); if (c) { c.remove(); now.away.add(code); } for (const n of G.folk) if (n.code === code && !n.gone && !n.crew && !now.bin.includes(n) && WHO[code]?.name && far(n.x, n.z, p.x, p.z) < 60) { n.remove(); now.away.add(code); } };
+const usual = (code, p) => { const c = crewNpc(code); now.away.add(code); if (c) c.remove(); for (const n of G.folk) if (n.code === code && !n.gone && !n.crew && !now.bin.includes(n) && WHO[code]?.name && far(n.x, n.z, p.x, p.z) < 60) n.remove(); };
 export const cast = (code, p, o = {}) => { if (o.code !== null && WHO[o.code || code]?.name) usual(o.code || code, p); const n = new Npc(o.look || code, p.x, p.z, { mode: 'stand', keep: true, safe: true, ...o }); if (o.code !== null) know(o.code || code, n); if (p.face !== undefined) n.face = p.face; now.bin.push(n); return n; };
 export const foe = (look, p, o = {}) => cast(look, p, { team: 'them', mode: 'fight', safe: false, hit: 7, code: null, ...o, hp: (o.hp || 44) * (S.job > 2 ? 1.35 : 1) });
 export const free = (n) => { n.keep = false; n.safe = false; now.bin = now.bin.filter((q) => q !== n); };

@@ -4,7 +4,7 @@ export const LOOKS = {
   coat: ['M15:shinel M08 ushanka:#77756E:star'], track: ['M10:blue M08'], leather: ['M04:vest M08'], crimson: ['BM01:crimson M08'],
   lyokha: ['M10:red M16'], tolik: ['M10:grey M11 big:1.07 wide:3.4'], sanya: ['P01:sanya BM06'], shurup: ['C05:blue M01 kepka:#55524B big:0.95 wide:-0.8'],
   boss: ['M15:black M03 collar:#2B2420 wide:2'], rival: ['M04:maroon M20 wide:1.6', 'M04:dark M14 wide:1.6', 'M04:brown BM04 wide:2.4'],
-  palych: ['M15:black M03 collar:#2B2420 wide:2'], kastet: ['M04:maroon M20 wide:1.6'], director: ['M15:black BM03 fur:#1F1B19 collar:#1F1B19 wide:1.4'], foreman: ['C02:blue C02 kepka:#4B4F57'], teacher: ['M13:argyle M14 kepka:#5E584A'],
+  father: ['C02:blue M08 kepka:#4B4F57'], palych: ['M15:black M03 collar:#2B2420 wide:2'], kastet: ['M04:maroon M20 wide:1.6'], director: ['M15:black BM03 fur:#1F1B19 collar:#1F1B19 wide:1.4'], foreman: ['C02:blue C02 kepka:#4B4F57'], teacher: ['M13:argyle M14 kepka:#5E584A'],
   sveta: ['F09:plum F02 knit:#D8D2C4'], lena: ['F15:grey F15 knit:#7A2F3A'], dima: ['M02:green SM04 knit:#2E3238'], gia: ['M15:navy M07 ushanka:#2E2722'], genka: ['M17:blue M02'], misha: ['M20:brown BM07 ushanka:#4B4037'], vovka: ['M10:green M20 big:0.93 wide:-1'],
   vera: ['F06:red F06:red big:0.9'], klava: ['F06:blue F06:blue big:0.93'], lyuda: ['F09:brown F09 fur:#6A4F3A collar:#6A4F3A'], doctor: ['BF03:green BF03'], changer: ['BM03:grey M13'], slava: ['C05:grey C05 kepka:#36342F'], pasha: ['P01:sanya D01 ushanka:#665D4B'], tyoma: ['M04:dark M14 wide:1.6'],
   zina: ['BF02:wine BF02'], mum: ['F06:cream F06:cream big:0.97'], mason: ['M05:dark M05 kepka:#3F3B36'],

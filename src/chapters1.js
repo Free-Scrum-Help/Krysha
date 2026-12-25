@@ -14,7 +14,7 @@ const Z = () => ownerOf('zina') || cast('zina', at('zina', 1.5, -0.5));
 export const ACT1 = [
   { id: 'home', at: 0, where: 'platform', title: 'ДЕМБЕЛЬ', sub: 'Coming home', run: async () => {
     const p = at('platform'), y = G.you; y.x = p.x; y.z = p.z + 4; y.face = Math.PI / 2; cam.yaw = Math.PI / 2; snd.play('train'); S.hour = 9;
-    G.stone(5, { name: 'НИКОЛАЙ', nick: 'Дёмин', years: '1944 – 1990', look: 'worker' });
+    G.stone(5, { name: 'НИКОЛАЙ', nick: 'Дёмин', years: '1944 – 1990', look: 'father' });
     const L = cast('lyokha', { x: -222, z: -34, face: -1.6 }); G.bring('kopeyka', -206.4, -30, 0, '#C8C2A8'); await wait(4.4);
     await go('Your friend Lyokha’s waiting outside the station. Walk round to him.', L, 3.2);
     await talk(L, `
