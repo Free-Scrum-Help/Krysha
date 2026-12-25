@@ -9,7 +9,7 @@ import { W, materials, make } from './surface.js';
 const c = (h) => new T.Color(h), V = (x, y, z) => new T.Vector3(x, y, z);
 //   sun's height, sky overhead, sky at the horizon, how bright the sky is, colour of the sun, how strong, exposure
 const SKY = [
-  [-0.35, c('#0D183C'), c('#303B5C'), 0.58, c('#9DB4E8'), 0.5, 2.9], [-0.08, c('#24386E'), c('#8E7E88'), 0.56, c('#B8A8C4'), 0.24, 2.5], [0.06, c('#4C70AC'), c('#E8BC98'), 0.9, c('#FFB070'), 2.4, 2.2],
+  [-0.35, c('#0D183C'), c('#303B5C'), 0.58, c('#9DB4E8'), 0.5, 2.9], [-0.08, c('#24386E'), c('#8E7E88'), 0.72, c('#B8A8C4'), 0.28, 2.7], [0.06, c('#4C70AC'), c('#E8BC98'), 1.02, c('#FFB070'), 2.4, 2.35],
   [0.3, c('#3F7EC6'), c('#CFDDE8'), 1.05, c('#FFDFB0'), 4.4, 1.95], [1, c('#3474C2'), c('#CBDFEE'), 1.12, c('#FFF0D6'), 5.4, 1.75],
 ];
 const HASH = 'float h_(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } float n_(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h_(i), h_(i + vec2(1, 0)), f.x), mix(h_(i + vec2(0, 1)), h_(i + vec2(1, 1)), f.x), f.y); }';

@@ -44,14 +44,21 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/state.js` | What's saved, and all the sums: money, the dollar, months |
 | `src/city.js` | The town, block by block |
+| `src/house.js` | How a building's put together: walls with holes in them, windows, balconies, front doors, roofs |
+| `src/street.js`, `src/plants.js` | Lamps, kiosks, stalls, garages, fences; birches, spruces and grass |
+| `src/ground.js` | Roads, pavements and yards: tarmac, slush, puddles, snow, mud, grass |
+| `src/surface.js` | What everything's made of, and how it wears, rusts, gets wet and gets snowed on |
+| `src/light.js` | The light everything shares: haze, street lamps, and how much sky each spot can see |
+| `src/rooms.js` | The gym, and the table with food on it |
 | `src/cast.js` | Who everybody is: a body, an outfit, a head and a hat |
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
-| `src/autos.js`, `models/` | Bodywork, dirt, rust and number plates; the modelled people and cars |
+| `src/autos.js`, `models/` | Bodywork, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
 | `src/games.js` | The pressure gauge, the bench press, the toasts |
-| `src/look.js`, `src/paint.js`, `src/mesher.js` | Light, weather, and the town's textures and shapes, which are painted in code |
+| `src/look.js` | Sky, weather, seasons, reflections and the film look |
+| `src/paint.js`, `src/mesher.js` | Shop signs and graffiti, which are painted in code; and the shape collector |
 | `src/pace.js` | How finely the picture is drawn: coarser if the computer is struggling, and back again when it isn't |
 | `src/sound.js` | Every noise and all three radio stations, also made in code |
 | `src/hud.js`, `style.css` | Money, map, pager, menus |
