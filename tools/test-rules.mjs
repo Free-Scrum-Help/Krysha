@@ -9,4 +9,11 @@ for (let m = 0; m < 80; m++) ok(`the rate in month ${m}`, T.rate(m) > 0 && Numbe
 for (let run = 0; run < 400; run++) { // a few hundred whole decades, played at random
   const s = T.fresh(); for (let i = 0; i < 90; i++) { const k = Object.keys(T.TRADE)[Math.floor(Math.random() * 12)], r = Math.random(); if (r < 0.2) T.takeRoof(k, r < 0.1 ? 'hard' : 'fair', s); else if (r < 0.24) T.loseRoof(k, s); if (r > 0.6) for (const q of T.mine(s)) { T.earn(s.roofs[q].due, s); s.roofs[q].due = 0; } if (r > 0.8) T.change(s); if (r > 0.9) T.pay(Math.random() * 300, s); if (r < 0.05 && s.crew.length < 4) s.crew.push({ id: Object.keys(T.CREW)[s.crew.length], hurt: 0 }); T.month(s); for (const v of [s.rub, s.usd, s.nerve, T.worth(s), T.due(s)]) ok('money stays sensible', Number.isFinite(v) && v >= -0.01); ok('nobody’s mood goes off the scale', T.mine(s).every((q) => s.roofs[q].mood >= 0 && s.roofs[q].mood <= 100)); }
 }
+// Drawing finer or coarser. A pretend computer: `cost` is the milliseconds a frame takes at each scale.
+const { Pace } = await import('../src/pace.js');
+const drive = (p, secs, cost, hitch) => { let lo = 1, n = 0; for (let t = 0; t < secs;) { let ms = Math.max(1000 / 60, cost(p.scale)); if (hitch && Math.random() < hitch) ms = 100; if (p.frame(ms / 1000)) n++; lo = Math.min(lo, p.scale); t += ms / 1000; } return { lo, n }; };
+{ const p = new Pace(); ok('a quick computer stays sharp', drive(p, 300, () => 5).lo === 1); ok('and a few hiccups don’t matter', drive(p, 300, () => 5, 0.02).lo === 1); }
+{ const p = new Pace(0.37); drive(p, 12, (s) => 60 * s * s); ok('a slow one eases off within seconds', 60 * p.scale ** 2 < 27 && p.scale >= 0.37); const { n } = drive(p, 600, (s) => 60 * s * s); ok('and doesn’t keep changing its mind', n < 24); ok('and ends up smooth', 60 * p.scale ** 2 < 30); }
+{ const p = new Pace(); drive(p, 6, () => 60); ok('a bad patch makes it coarser', p.scale < 1); drive(p, 90, () => 5); ok('and it comes all the way back', p.scale === 1); }
+{ const p = new Pace(); drive(p, 40, () => 34); ok('if drawing less doesn’t help, it stays sharp', p.scale === 1); }
 console.log(bad ? `${bad} wrong` : 'All the sums are right.'); process.exit(bad ? 1 : 0);

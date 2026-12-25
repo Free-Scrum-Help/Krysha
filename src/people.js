@@ -36,22 +36,61 @@ const build = (o) => {
   if (hat === 'scarf') { m.lathe(k, 0, 0.0, -0.012, [[0, 0.075, 0.08, -0.01], [0.09, 0.104, 0.1, -0.02], [0.19, 0.108, 0.112, -0.008], [0.27, 0.085, 0.092], [0.305, 0.01, 0.01]], { col: hc, n: 12 }); m.box(k, 0, -0.01, 0.075, 0.05, 0.05, 0.04, { col: hc }); m.box(k, 0, 0.06, 0.098, 0.125, 0.155, 0.014, { col: skin }); for (const s of [-1, 1]) { m.box(k, s * 0.034, 0.15, 0.106, 0.022, 0.014, 0.01, { col: C('#23303A') }); } m.box(k, 0, 0.115, 0.115, 0.026, 0.04, 0.03, { col: skin.map((v) => v * 0.93) }); m.box(k, 0, 0.085, 0.106, 0.04, 0.01, 0.01, { col: C('#A04A44') }); } if (hat === 'beret') { m.lathe(k, 0.015, 0.215, -0.01, [[0, 0.105, 0.115], [0.04, 0.145, 0.15], [0.075, 0.09, 0.1], [0.085, 0.01, 0.01]], { col: hc, n: 12 }); m.lathe(k, 0, 0.0, -0.04, [[0.02, 0.08, 0.06], [0.12, 0.112, 0.09], [0.22, 0.1, 0.1]], { col: H, n: 10 }); }
   const arm = W > 1.1 ? 1.2 : F ? 0.88 : 1; for (const [a, f, s] of [['la', 'lf', 1], ['ra', 'rf', -1]]) { bone(a); m.lathe(k, 0, -0.3, 0, [[0, 0.048 * arm, 0.05 * arm], [0.14, 0.058 * arm, 0.062 * arm], [0.27, 0.068 * arm, 0.072 * arm], [0.33, 0.045, 0.05], [0.345, 0.01, 0.01]], { col: top, n: 8 }); if (o.stripe) m.box(k, s * 0.058 * arm, -0.28, 0, 0.014, 0.52 / 2, 0.022, { col: C(o.stripe) }); bone(f); m.lathe(k, 0, -0.24, 0, [[0, 0.04 * arm, 0.042 * arm], [0.13, 0.046 * arm, 0.05 * arm], [0.25, 0.048 * arm, 0.05 * arm], [0.27, 0.02, 0.02]], { col: top, n: 8 }); if (o.stripe) m.box(k, s * 0.045 * arm, -0.22, 0, 0.012, 0.22, 0.02, { col: C(o.stripe) }); m.lathe(k, 0, -0.35, 0.005, [[0, 0.015, 0.02], [0.02, 0.034, 0.042], [0.08, 0.036, 0.046], [0.12, 0.028, 0.032]], { col: skin, n: 8 }); }
   for (const [t, s, q] of [['lt', 'ls', 1], ['rt', 'rs', -1]]) { bone(t); m.lathe(k, 0, -0.45, 0, [[0, 0.056, 0.06], [0.16, 0.072 * W, 0.08], [0.38, 0.086 * W, 0.092 * W], [0.46, 0.06, 0.06]], { col: legs, n: 8 }); if (o.stripe) m.box(k, q * 0.078 * W, -0.43, 0, 0.014, 0.4, 0.022, { col: C(o.stripe) }); bone(s); m.lathe(k, 0, -0.42, 0, [[0, 0.046, 0.052], [0.2, 0.054, 0.062], [0.42, 0.055, 0.06], [0.45, 0.02, 0.02]], { col: legs, n: 8 }); if (o.stripe) m.box(k, q * 0.052, -0.38, 0, 0.012, 0.36, 0.02, { col: C(o.stripe) }); m.box(k, 0, -0.49, 0.045, 0.092, 0.08, 0.235, { col: C(o.shoes), taper: 0.82, under: true }); }
-  const g = m.geometry('plain'); g.computeBoundingSphere(); return g;
+  const g = m.geometry('plain'); if (o.shine || o.lapel) { const q = m.part(k), same = (i, h) => h.every((v, j) => Math.abs(q.c[i * 3 + j] - v) < 1e-4), on = [B.chest, B.la, B.lf, B.ra, B.rf]; g.setAttribute('gloss', new T.Float32BufferAttribute(q.b.map((b, i) => (on.includes(b) && (same(i, top) || same(i, dark)) ? 1 : 0)), 1)); } /* the jacket shines; the face, the trousers and the chain don't */ g.computeBoundingSphere(); return g;
 };
 export const lookOf = (id) => { const o = { ...LOOKS[id] }, given = LOOKS[id]; o.skin ||= pick(SKIN); o.hairCol ||= given.old ? '#B8B8B4' : pick(HAIR); o.top ||= pick(TOPS); o.legs ||= pick(LEGS); o.shoes ||= '#22201E'; if (given.hat === 'scarf' && !given.hatCol) o.hatCol = pick(SCARF); if (given.stripe && !given.top) o.legs = o.top; return o; };
 const geo = (id) => { const fixed = LOOKS[id].skin || LOOKS[id].name || ['coat', 'track', 'leather', 'crimson', 'zina', 'mum', 'boss', 'mason', 'captain'].includes(id), n = fixed ? 0 : Math.floor(rnd(id === 'rival' || id === 'militsiya' ? 3 : 5)), key = id + n; if (!cache.has(key)) { const o = lookOf(id); if (fixed && !LOOKS[id].skin) { o.skin = SKIN[0]; if (!LOOKS[id].hairCol) o.hairCol = HAIR[1]; } cache.set(key, { g: build(o), o }); } return cache.get(key); };
 
-let mat; const E = new T.Euler(), QA = new T.Quaternion();
+let MATS, shadowGeo, shadowMat;
+const E = new T.Euler(), QA = new T.Quaternion();
+const sheen = (o) => {
+  const m = new T.MeshPhongMaterial({ vertexColors: true, ...o });
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float gloss; varying float vGloss;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGloss = gloss;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGloss;').replace('#include <specularmap_fragment>', 'float specularStrength = vGloss;');
+  };
+  m.customProgramCacheKey = () => 'sheen'; return m;
+};
+const getMats = () => (MATS ||= {
+  base: new T.MeshLambertMaterial({ vertexColors: true }),
+  leather: sheen({ shininess: 26, specular: '#26282E' }),
+  crimson: sheen({ shininess: 18, specular: '#3A1C24' }),
+});
+const matFor = (o) => {
+  const m = getMats();
+  if (o.shine) return m.leather;
+  if (o.lapel) return m.crimson;
+  return m.base;
+};
+const getShadow = () => {
+  if (shadowGeo) return [shadowGeo, shadowMat];
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const q = g.createRadialGradient(32, 32, 4, 32, 32, 30);
+  q.addColorStop(0, 'rgba(0,0,0,0.42)');
+  q.addColorStop(0.6, 'rgba(0,0,0,0.18)');
+  q.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = q;
+  g.fillRect(0, 0, 64, 64);
+  const tex = new T.CanvasTexture(c);
+  shadowGeo = new T.PlaneGeometry(0.9, 0.9).rotateX(-Math.PI / 2);
+  shadowMat = new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+  return [shadowGeo, shadowMat];
+};
+
 const PROPS = {}; const prop = (id) => { if (PROPS[id]) return PROPS[id]; const m = new Mesher(); if (id === 'bat') { m.lathe('plain', 0, -0.06, 0, [[0, 0.02, 0.02], [0.25, 0.022, 0.022], [0.55, 0.036, 0.036], [0.8, 0.038, 0.038], [0.82, 0.01, 0.01]], { col: hex('#B98A52'), n: 8 }); } if (id === 'gun') { m.box('plain', 0, 0, 0, 0.028, 0.2, 0.034, { col: hex('#2A2C30') }); m.box('plain', 0, -0.06, 0.03, 0.026, 0.09, 0.04, { col: hex('#4A2E1C') }); } if (id === 'bottle') { m.lathe('plain', 0, -0.02, 0, [[0, 0.032, 0.032], [0.15, 0.034, 0.034], [0.2, 0.014, 0.014], [0.27, 0.014, 0.014], [0.275, 0.005, 0.005]], { col: hex('#CFE6EA'), n: 8 }); m.lathe('plain', 0, 0.02, 0, [[0, 0.036, 0.036], [0.08, 0.036, 0.036]], { col: hex('#2F62B0'), n: 8 }); } if (id === 'glass') m.lathe('plain', 0, 0, 0, [[0, 0.018, 0.018], [0.07, 0.026, 0.026]], { col: hex('#DDEEF2'), n: 8 }); if (id === 'bag') { m.box('plain', 0, -0.42, 0, 0.32, 0.4, 0.2, { col: hex('#4F6FB0') }); for (let i = 0; i < 4; i++) m.box('plain', -0.12 + i * 0.08, -0.421, 0, 0.02, 0.402, 0.204, { col: hex('#E9E6DD') }); } if (id === 'case') m.box('plain', 0, -0.4, 0, 0.12, 0.34, 0.46, { col: hex('#2A1B14') }); return (PROPS[id] = m.geometry('plain')); };
 
 export class Person {
   constructor(scene, look) {
-    mat ||= new T.MeshLambertMaterial({ vertexColors: true }); this.scene = scene; this.look = look; const { g, o } = geo(look); this.o = o; this.bones = REST.map(([p, x, y, z]) => { const b = new T.Bone(); b.position.set(x, y, z); b.userData.p = p; return b; }); this.bones.forEach((b) => b.userData.p >= 0 && this.bones[b.userData.p].add(b));
-    this.mesh = new T.SkinnedMesh(g, mat); this.mesh.castShadow = true; this.mesh.frustumCulled = false; this.body = new T.Group(); this.body.add(this.mesh); this.mesh.add(this.bones[0]); this.mesh.updateMatrixWorld(true); this.mesh.bind(new T.Skeleton(this.bones, this.bones.map(() => new T.Matrix4())), new T.Matrix4()); /* every part is built round its own joint, so there's nothing to undo */ const s = (o.big || 1); this.tall = s; this.mesh.scale.setScalar(s); scene.add(this.body);
+    this.scene = scene; this.look = look; const { g, o } = geo(look); this.o = o; this.bones = REST.map(([p, x, y, z]) => { const b = new T.Bone(); b.position.set(x, y, z); b.userData.p = p; return b; }); this.bones.forEach((b) => b.userData.p >= 0 && this.bones[b.userData.p].add(b));
+    this.mesh = new T.SkinnedMesh(g, matFor(o)); this.mesh.castShadow = true; this.mesh.frustumCulled = false;
+    const [sg, sm] = getShadow(); this.shadow = new T.Mesh(sg, sm); this.shadow.position.y = 0.03; this.shadow.renderOrder = 1;
+    this.body = new T.Group(); this.body.add(this.shadow, this.mesh); this.mesh.add(this.bones[0]); this.mesh.updateMatrixWorld(true); this.mesh.bind(new T.Skeleton(this.bones, this.bones.map(() => new T.Matrix4())), new T.Matrix4()); /* every part is built round its own joint, so there's nothing to undo */ const s = (o.big || 1); this.tall = s; this.mesh.scale.setScalar(s); this.shadow.scale.set(s * (o.wide || 1), 1, s); scene.add(this.body);
     this.x = this.z = this.y = 0; this.face = 0; this.speed = 0; this.phase = rnd(6); this.pose = 'idle'; this.t = 0; this.act = null; this.lie = 0; this.sway = 0; this.q = this.bones.map(() => new T.Quaternion()); this.hipY = 0.96; this.blink = rnd(5);
   }
-  wear(look) { const { g, o } = geo(look); this.look = look; this.o = o; this.mesh.geometry = g; this.tall = o.big || 1; this.mesh.scale.setScalar(this.tall); }
-  hold(id) { if (this.held === id) return; this.prop?.removeFromParent(); this.prop = null; this.held = id; if (id) { this.prop = new T.Mesh(prop(id), mat); this.prop.castShadow = true; this.prop.position.set(0, -0.31, 0.02); if (id === 'bat') this.prop.rotation.x = 1.9; if (id === 'gun') { this.prop.rotation.x = Math.PI; } if (id === 'bottle' || id === 'glass') { this.prop.position.set(0, -0.31, 0.05); this.prop.rotation.x = 1.4; } this.bones[B.rf].add(this.prop); } }
+  wear(look) { const { g, o } = geo(look); this.look = look; this.o = o; this.mesh.geometry = g; this.mesh.material = matFor(o); this.tall = o.big || 1; this.mesh.scale.setScalar(this.tall); this.shadow.scale.set(this.tall * (o.wide || 1), 1, this.tall); }
+  hold(id) { if (this.held === id) return; this.prop?.removeFromParent(); this.prop = null; this.held = id; if (id) { this.prop = new T.Mesh(prop(id), getMats().base); this.prop.castShadow = true; this.prop.position.set(0, -0.31, 0.02); if (id === 'bat') this.prop.rotation.x = 1.9; if (id === 'gun') { this.prop.rotation.x = Math.PI; } if (id === 'bottle' || id === 'glass') { this.prop.position.set(0, -0.31, 0.05); this.prop.rotation.x = 1.4; } this.bones[B.rf].add(this.prop); } }
   remove() { this.scene.remove(this.body); this.mesh.skeleton.dispose(); this.gone = true; }
   play(name, secs) { this.act = { name, t: 0, d: secs }; }
   head(v = new T.Vector3()) { return v.set(this.x, this.y + 1.78 * this.tall * (1 - this.lie * 0.75), this.z); }
@@ -81,5 +120,6 @@ export class Person {
     if (this.sway) { const d = this.sway; R.hips[2] += Math.sin(t * 1.4) * 0.11 * d; R.chest[2] += Math.sin(t * 1.4 + 1) * 0.14 * d; R.chest[0] += Math.cos(t * 1.1) * 0.12 * d; R.head[2] += Math.sin(t * 1.9) * 0.2 * d; }
     const L = this.lie; if (L > 0.01 && this.pose !== 'bench') { rootX = -L * Math.PI / 2; hip = lerp(hip, 0.14, L); set('la', -0.3, 0, 1.1 * L); set('ra', -0.2, 0, -1.3 * L); set('lf', -0.4); set('rf', -0.3); set('lt', -0.15, 0, 0.2); set('rt', -0.4, 0, -0.1); set('ls', 0.3); set('rs', 0.7); set('chest', 0, 0.2, 0); set('head', 0.1, 0.5, 0); }
     const f = 1 - Math.exp(-dt * k); this.hipY = lerp(this.hipY, hip, f); for (const n in B) { const r = R[n], i = B[n]; E.set(r[0] + (n === 'hips' ? rootX : 0), r[1], r[2]); this.q[i].slerp(QA.setFromEuler(E), f); this.bones[i].quaternion.copy(this.q[i]); } this.bones[0].position.y = this.hipY; this.body.position.set(this.x, this.y, this.z); this.body.rotation.y = this.face;
+    this.shadow.visible = !this.inCar; this.shadow.scale.set(this.tall * (this.o.wide || 1) * (1 + this.lie * 0.35), 1, this.tall * (1 + this.lie * 0.85));
   }
 }

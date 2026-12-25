@@ -23,7 +23,7 @@ export class City {
     this.look = look; this.solids = []; this.grid = new Map(); this.lamps = []; this.spots = {}; this.smoke = []; this.trees = []; this.spruce = []; this.parks = []; this.glass = {}; this.blocks = []; this.hot = []; this.decks = [];
     look.addMaterials(signs(LIST)); this.group = new T.Group(); scene.add(this.group);
     this.roads(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) this.block(PLAN[r][c], c, r);
-    this.outskirts(); this.plant(); for (const [x, y, z] of this.hot) this.lamps.push([x, y, z]); look.addLamps(this.lamps); look.addSmoke(this.smoke);
+    this.outskirts(); this.plant(); this.group.traverse((q) => (q.renderOrder = -0.5)); for (const [x, y, z] of this.hot) this.lamps.push([x, y, z]); look.addLamps(this.lamps); look.addSmoke(this.smoke);
   }
   // ── Things you can't walk through ──
   solid(x, z, w, d, h = 3, tag) { const f = this.m?.f; if (f) { const [X, , Z] = this.m.put([x, 0, z]), side = Math.abs(f.s) > 0.7; if (side) [w, d] = [d, w]; x = X; z = Z; } const b = { x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, h, tag }; this.solids.push(b); for (let i = Math.floor(b.x0 / 20); i <= Math.floor(b.x1 / 20); i++) for (let j = Math.floor(b.z0 / 20); j <= Math.floor(b.z1 / 20); j++) { const k = i * 1000 + j; this.grid.has(k) ? this.grid.get(k).push(b) : this.grid.set(k, [b]); } return b; }
@@ -43,7 +43,7 @@ export class City {
     for (let i = 0; i <= n; i++) for (const b of this.near(ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n)) { if (b.gone || seen.has(b)) continue; seen.add(b); let t0 = 0, t1 = best; for (const [a, d, lo, hi] of [[ax, bx - ax, b.x0, b.x1], [ay, by - ay, -1, b.h], [az, bz - az, b.z0, b.z1]]) { if (Math.abs(d) < 1e-6) { if (a < lo || a > hi) { t1 = -1; break; } continue; } let u = (lo - a) / d, v = (hi - a) / d; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); } if (t0 <= t1) best = Math.min(best, t0); }
     return best;
   }
-  height(x, z) { for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.h; const f = (v) => Math.abs((((v + HALF) % PITCH) + PITCH) % PITCH - PITCH / 2) < PITCH / 2 - ROAD / 2; return Math.abs(x) < HALF && Math.abs(z) < HALF && f(x) && f(z) ? 0.14 : 0; }
+  height(x, z) { for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.h; const f = (v) => Math.abs((((v + HALF) % PITCH) + PITCH) % PITCH - PITCH / 2) < PITCH / 2 - ROAD / 2 + 0.15; /* the kerbstone sticks out a bit */ return Math.abs(x) < HALF && Math.abs(z) < HALF && f(x) && f(z) ? 0.14 : 0; }
   spot(id, x, z, face = 0) { const p = this.m.put([x, 0, z]); this.spots[id] = { x: p[0], z: p[2], face: face + (this.m.f?.turn || 0) }; }
 
   // ── Parts ──

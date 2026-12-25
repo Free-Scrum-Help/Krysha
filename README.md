@@ -49,6 +49,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
 | `src/games.js` | The pressure gauge, the bench press, the toasts |
 | `src/look.js`, `src/paint.js`, `src/mesher.js` | Light, weather, textures and shapes. Every picture is painted in code. |
+| `src/pace.js` | How finely the picture is drawn: coarser if the computer is struggling, and back again when it isn't |
 | `src/sound.js` | Every noise and all three radio stations, also made in code |
 | `src/hud.js`, `style.css` | Money, map, pager, menus |
 
