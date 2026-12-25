@@ -1,3 +1,64 @@
 # Krysha (Крыша)
 
-An open-city game set in a made-up Russian factory town, 1992 to 1998. It's being built on the `dev` branch.
+An open-city game set in Zavodogorsk, a made-up Russian factory town, between January 1992 and August 1998.
+
+You're twenty and you've just come home from the army. The country you served has gone, your mum's savings will buy a pair of boots, and the factory pays its workers in saucepans. But every kiosk in town needs a *krysha*: a roof, somebody to keep the others off.
+
+It runs in a browser, on a computer or a phone. There's nothing to install, no account and no server. Your game is saved in the browser you play it in.
+
+**It's for adults.** There's fighting, guns, crime and a lot of vodka.
+
+## What you can do
+
+- Walk, run and drive round a 3D city of 36 blocks, with traffic, passers-by, weather, day and night, and all four seasons.
+- Become the roof for twelve businesses, from Zina's kiosk to the casino. Offer a fair fifth, or lean on people for a third and be hated for it.
+- Defend them when somebody else turns up, or arrange a *strelka* and take a place off the Centre.
+- Pick up a crew of four, train in a basement gym, buy a crimson jacket, change roubles into dollars before they melt, and give people lifts.
+- Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
+- Follow twelve jobs through the decade to one of five endings.
+
+## What's real
+
+The town and everybody in it are invented. How it worked isn't:
+
+- The price of a roof (20 to 30 per cent of what a business made), the first question anybody asked ("who do you work with?"), the *strelka* and what happened if it went wrong, and the 1992 law that turned gangs into security firms: Vadim Volkov, [*Who is strong when the state is weak*](https://web.stanford.edu/group/Russia20/volumepdf/Volkov.pdf).
+- Lifters and boxers who lost their state funding and became muscle, and what became of them: [RFE/RL, *Blood Sport*](https://www.rferl.org/a/blood-sports-rise-of-russia-gangster-athletes/27722386.html).
+- The dollar rate from October 1992: the OECD series kept by [FRED](https://fred.stlouisfed.org/data/CCUSSP02RUM650N). Earlier months are approximate.
+- The three-metre granite gravestones with car keys: [RFE/RL, *Russia's 'Gangster Graveyards'*](https://www.rferl.org/a/gaudy-gravestones-in-siberia/28126602.html).
+
+## Running it
+
+Any web server will do, because browsers won't load the files straight off a disk:
+
+```
+python3 -m http.server
+```
+
+Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` branch from the root. There's no build step.
+
+## Where things are
+
+| File | What's in it |
+| --- | --- |
+| `src/story.js` | The twelve jobs, everything people say in them, and the endings |
+| `src/trade.js` | Businesses, shops, raids, giving lifts |
+| `src/state.js` | What's saved, and all the sums: money, the dollar, months |
+| `src/city.js` | The town, block by block |
+| `src/people.js`, `src/crowd.js` | What people look like and wear, how they move, fight and run away |
+| `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
+| `src/player.js`, `src/input.js` | You, the camera, and the controls |
+| `src/games.js` | The pressure gauge, the bench press, the toasts |
+| `src/look.js`, `src/paint.js`, `src/mesher.js` | Light, weather, textures and shapes. Every picture is painted in code. |
+| `src/sound.js` | Every noise and all three radio stations, also made in code |
+| `src/hud.js`, `style.css` | Money, map, pager, menus |
+
+## Testing
+
+```
+node tools/test-rules.mjs          # the sums
+python tools/test-game.py          # a bot lives the whole story (needs Playwright and Chrome)
+```
+
+Work happens on `dev`, and `main` is what people play.
+
+Made with [three.js](https://threejs.org) (MIT). Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.

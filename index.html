@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Krysha: Russia, 1992</title>
+<meta name="description" content="An open-city game in a Russian factory town after the Soviet Union. January 1992: you've come home from the army, the factory's shut, and every kiosk needs a roof.">
+<meta name="theme-color" content="#14110E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F6E94C'/%3E%3Cpath d='M4 17 16 6l12 11h-4v9H8v-9z' fill='%2314110E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The city of Zavodogorsk"></canvas>
+<div id="ui">
+  <div id="thumbs"></div>
+  <div id="tags"><div id="rub"></div><div id="usd"></div></div>
+  <div id="when"><b></b><span></span></div>
+  <div id="heat" aria-label="How badly the militsiya want you"></div>
+  <div id="job" role="status"></div>
+  <div id="round"><canvas id="map" width="440" height="440"></canvas></div>
+  <div id="arms"></div>
+  <div id="bubbles"></div>
+  <div id="prompt"></div>
+  <div id="pager" role="status"><i></i><p></p></div>
+  <div id="card"><h2></h2><p></p></div>
+  <div id="ask"></div>
+  <canvas id="dial" width="720" height="560"></canvas>
+  <div id="stick"><i></i></div>
+  <div id="pad" aria-label="Touch controls">
+    <button data-key="hit" class="b1" aria-label="Hit, or shoot"></button><button data-key="use" class="b2" aria-label="Use"></button><button data-key="run" class="b3" aria-label="Run"></button><button data-key="car" class="b4" aria-label="Get in or out of a car"></button><button data-key="block" class="b5" aria-label="Block, or aim"></button><button data-key="swap" class="b6" aria-label="Change weapon"></button><button data-key="drink" class="b7" aria-label="Drink vodka"></button><button data-key="pause" class="b8" aria-label="Pause and map"></button><button data-key="space" class="b9" aria-label="Handbrake, or dodge"></button>
+  </div>
+  <div id="fade"></div>
+  <section id="screen"></section>
+</div>
+<noscript><p style="color:#fff;padding:2em;font:18px sans-serif">This game needs JavaScript.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

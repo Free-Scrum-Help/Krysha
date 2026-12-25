@@ -1,0 +1,89 @@
+// Everything that is remembered between visits, and all the sums. No drawing in here, so it can be tested on its own.
+
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+export const pick = (list) => list[Math.floor(Math.random() * list.length)];
+export const angle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+export const far = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
+
+// The street rate for a dollar, in the roubles of the day. [months since January 1992, roubles]. End-of-month figures from
+// October 1992 are the OECD series held by FRED; the first nine months are round numbers either side of the 125 it began at in July.
+const RATE = [[0, 110], [3, 160], [6, 125], [8, 254], [9, 398], [10, 447], [11, 415], [12, 572], [14, 684], [16, 991], [18, 990], [20, 1201], [23, 1247],
+  [26, 1753], [29, 1985], [32, 2596], [35, 3550], [36, 4004], [38, 4897], [39, 5100], [42, 4415], [47, 4640], [50, 4854], [59, 5560], [71, 5960], [78, 6240], [79, 7905], [80, 16060], [83, 20650]];
+export const LAST = 79; // August 1998
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const rate = (m) => { for (let i = 1; i < RATE.length; i++) if (m <= RATE[i][0]) { const [a, p] = RATE[i - 1], [b, q] = RATE[i]; return lerp(p, q, clamp((m - a) / (b - a))); } return RATE.at(-1)[1]; };
+export const dateOf = (m) => ({ year: 1992 + Math.floor(m / 12), month: MONTHS[Math.floor(m) % 12] });
+
+// In January 1998 three noughts came off everything
+const noughts = (m) => (m >= 72 ? 1000 : 1);
+export const roubles = (n, m) => { const v = n / noughts(m); return (v >= 1e9 ? (v / 1e9).toFixed(1) + ' bn' : v >= 1e7 ? (v / 1e6).toFixed(1) + ' m' : Math.round(v).toLocaleString('en-GB').replace(/,/g, ' ')) + ' ₽'; };
+export const dollars = (n) => '$' + Math.floor(n).toLocaleString('en-GB');
+
+export const fresh = () => ({
+  v: 1, m: 0, hour: 9, rub: 2500, usd: 0, muscle: 1, nerve: 1, name: 0, hp: 100, drunk: 0, sore: 0, heat: 0,
+  weapon: 'fists', bat: false, gun: false, ammo: 0, vodka: 0, kefir: 0, jacket: 'coat', car: 'kopeyka', cars: ['kopeyka'],
+  crew: [], lost: [], roofs: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, x: 0, z: 0, secs: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
+});
+
+export let S = fresh();
+const KEY = 'krysha.save';
+export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private window: the game still works, it just isn't kept */ } };
+export const saved = () => { try { const t = JSON.parse(localStorage.getItem(KEY)); return t && t.v === 1 ? t : null; } catch { return null; } };
+export const load = (from) => { S = { ...fresh(), ...from }; S.stats = { ...fresh().stats, ...from?.stats }; return S; };
+export const wipe = () => { S = fresh(); try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ } return S; };
+export const options = { get: (k, d) => { try { const v = localStorage.getItem('krysha.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('krysha.' + k, JSON.stringify(v)); } catch { /* same */ } } };
+
+// ── Money ──
+export const worth = (s = S) => s.usd + s.rub / rate(s.m);
+export const can = (usd, s = S) => worth(s) >= usd - 0.01;
+export const pay = (usd, s = S) => { if (!can(usd, s)) return false; const r = Math.min(s.rub, usd * rate(s.m)); s.rub -= r; s.usd = Math.max(0, s.usd - (usd - r / rate(s.m))); return true; };
+export const earn = (usd, s = S, inDollars = false) => { if (inDollars) s.usd += usd; else s.rub += usd * rate(s.m); };
+export const change = (s = S) => { const d = Math.floor(s.rub / (rate(s.m) * 1.03)); s.rub -= d * rate(s.m) * 1.03; s.usd += d; return d; };
+
+// ── The businesses. `cash` is what one makes in a month, in dollars. Twenty to thirty per cent is what a roof really cost. ──
+export const TRADE = {
+  zina: { sign: 'ЛАРЁК', title: 'Auntie Zina’s kiosk', cash: 220, nerve: 0, rival: false },
+  station: { sign: 'ПИРОЖКИ', title: 'Station pies', cash: 260, nerve: 1, rival: false },
+  estate: { sign: 'ПРОДУКТЫ 24', title: 'All-night kiosk', cash: 240, nerve: 1, rival: false },
+  flowers: { sign: 'ЦВЕТЫ', title: 'Flower stall', cash: 160, nerve: 1, rival: false },
+  video: { sign: 'ВИДЕОСАЛОН', title: 'Video salon', cash: 420, nerve: 2, rival: false },
+  shashlik: { sign: 'ШАШЛЫК', title: 'Shashlik grill', cash: 380, nerve: 2, rival: true },
+  tyres: { sign: 'АВТОСЕРВИС', title: 'Car repair', cash: 620, nerve: 2, rival: false },
+  cafe: { sign: 'КАФЕ «ЛАСТОЧКА»', title: 'Café Swallow', cash: 700, nerve: 3, rival: true },
+  market: { sign: 'РЫНОК', title: 'The market', cash: 1800, nerve: 4, rival: true },
+  exchange: { sign: 'ОБМЕН ВАЛЮТЫ', title: 'Money exchange', cash: 1400, nerve: 3, rival: true },
+  sauna: { sign: 'БАНЯ', title: 'Bathhouse', cash: 900, nerve: 3, rival: false },
+  casino: { sign: 'КАЗИНО', title: 'Casino Ural', cash: 3600, nerve: 5, rival: true },
+};
+export const mine = (s = S) => Object.keys(TRADE).filter((k) => s.roofs[k]?.by === 'you');
+export const theirs = (s = S) => Object.keys(TRADE).filter((k) => TRADE[k].rival && s.roofs[k]?.by !== 'you');
+// `how`: 'fair' takes a fifth and they like you for it, 'hard' takes a third and they don't
+export const takeRoof = (k, how, s = S) => { s.roofs[k] = { by: 'you', share: how === 'hard' ? 0.33 : 0.2, mood: how === 'hard' ? 35 : 70, due: 0 }; };
+export const loseRoof = (k, s = S) => { if (TRADE[k].rival || s.flags.war) s.roofs[k] = { by: 'them' }; else delete s.roofs[k]; };
+
+// A new month: the envelopes fill, people make up their minds about you, and the roubles in your pocket melt.
+export const month = (s = S, roll = Math.random) => {
+  const news = [], before = rate(s.m); s.m += 1; const now = rate(s.m); let kept = 0;
+  for (const k of mine(s)) {
+    const r = s.roofs[k]; r.due = Math.min(r.due + TRADE[k].cash * r.share * (0.85 + roll() * 0.3), TRADE[k].cash * r.share * 3);
+    r.mood = clamp(r.mood + (r.share > 0.25 ? -4 : 1), 0, 100); if (r.mood <= 0 && roll() < 0.35) { delete s.roofs[k]; news.push(['shut', k]); }
+  }
+  for (const c of s.crew) if (!c.hurt) kept += 25; else c.hurt = Math.max(0, c.hurt - 1);
+  if (kept) { if (pay(kept, s)) news.push(['wages', kept]); else { s.nerve = Math.max(1, s.nerve - 0.2); news.push(['unpaid', kept]); } }
+  if (s.pyramid) { if (s.m >= 31) { news.push(['pyramid', s.pyramid]); s.pyramid = 0; } else s.pyramid *= 1.6; }
+  if (s.m === 72) news.push(['noughts', 0]); if (now > before * 1.18) news.push(['prices', Math.round((now / before - 1) * 100)]);
+  s.heat = Math.max(0, s.heat - 1); s.sore = 0; return news;
+};
+export const due = (s = S) => mine(s).reduce((n, k) => n + s.roofs[k].due, 0);
+
+// What people call you, from nobody upwards
+export const RANKS = [[0, 'Nobody'], [6, 'Lad'], [16, 'Fighter'], [32, 'Brigadier'], [60, 'The Roof'], [100, 'Authority']];
+export const rank = (s = S) => RANKS.filter(([n]) => s.name >= n).at(-1)[1];
+export const known = (n, s = S) => { const was = rank(s); s.name = Math.max(0, s.name + n); return rank(s) !== was ? rank(s) : null; };
+export const CREW = {
+  lyokha: { title: 'Lyokha', was: 'boxer', hp: 90, hit: 12, look: 'lyokha' }, tolik: { title: 'Tolik', was: 'weightlifter', hp: 150, hit: 18, look: 'tolik' },
+  sanya: { title: 'Sanya', was: 'back from Afghanistan', hp: 110, hit: 13, look: 'sanya', gun: true }, shurup: { title: 'Shurup', was: 'mechanic', hp: 75, hit: 9, look: 'shurup' },
+};
+export const CARS = { kopeyka: 900, volga: 2600, devyatka: 4200, bumer: 14000, shestisoty: 48000 };
