@@ -3,6 +3,7 @@ import { Person } from './people.js';
 import { S, clamp, lerp, angle, far, rnd, pick, options } from './state.js';
 import { hurt, shoot, foes, everyone, facing, step, clearShot, scare, Npc, faceTo } from './crowd.js';
 import * as input from './input.js';
+import { seatOf } from './cars.js';
 import * as snd from './sound.js';
 let G, combo = 0, swing = 0, struck = true, cool = 0, footT = 0, idleT = 0, quiet = 0, kickBack = 0; export const cam = { yaw: Math.PI, pitch: 0.16, dist: 4, x: 0, y: 2, z: 0, lx: 0, ly: 1, lz: 0 };
 export const init = (g) => { G = g; const y = new Person(g.look.scene, S.jacket); G.you = Object.assign(y, { team: 'you', keep: true, x: S.x, z: S.z, dodge: 0, stun: 0, down: false, vx: 0, vz: 0 }); G.sens = options.get('sens', 1); G.swayBy = options.get('sway', 1); return y; };
@@ -36,7 +37,7 @@ const onFoot = (dt) => {
 };
 const inCar = (dt) => {
   const c = G.car, y = G.you, [ax, ay] = input.axis(), f = G.garage.speed(c); let st = -ax; if (S.drunk > 0.15) st += (Math.sin(G.time * 1.7) * 0.42 + Math.sin(G.time * 0.63 + 2) * 0.4) * S.drunk * clamp(Math.abs(f) / 9) * lerp(0.5, 1, G.swayBy); c.steer = clamp(lerp(c.steer, st, Math.min(1, dt * 9)), -1, 1); const run = input.held('gas'), go = run ? 1 : ay; c.hand = input.held('space') ? 1 : 0; c.brake = 0; c.gas = 0; if (go > 0.05) { if (f < -1) c.brake = go; else c.gas = go; } else if (go < -0.05) { if (f > 1.2) c.brake = -go; else c.gas = go * 0.75; }
-  if (input.eat('horn') || input.eat('hit')) { snd.play('horn'); scareAhead(c); } y.x = c.x + 0.36 * Math.cos(c.face) + 0.1 * Math.sin(c.face); y.z = c.z - 0.36 * Math.sin(c.face) + 0.1 * Math.cos(c.face); y.y = c.y - 0.06 + (c.k.H > 1.7 ? 0.3 : 0); y.face = c.face; y.pose = 'drive'; y.speed = 0; y.sway = 0; if (c.skid && rnd() < dt * 26) { snd.play('skid'); for (const s of [-1, 1]) G.look.burst(c.x - Math.sin(c.face) * 1.3 + Math.cos(c.face) * 0.7 * s, 0.2, c.z - Math.cos(c.face) * 1.3 - Math.sin(c.face) * 0.7 * s, { n: 1, col: G.look.snow > 0.4 ? '#EEF3F8' : '#B9B4AA', v: 0.6, up: 1, g: 0, life: 0.8, size: 0.7, a: 0.4, grow: 1.6 }); } if (c.hp <= 0 && !c.dead) { G.wreck(c); }
+  if (input.eat('horn') || input.eat('hit')) { snd.play('horn'); scareAhead(c); } const seat = seatOf(c, -1); y.x = seat.x; y.y = seat.y; y.z = seat.z; y.face = c.face; y.pose = 'drive'; y.speed = 0; y.sway = 0; if (c.skid && rnd() < dt * 26) { snd.play('skid'); for (const s of [-1, 1]) G.look.burst(c.x - Math.sin(c.face) * 1.3 + Math.cos(c.face) * 0.7 * s, 0.2, c.z - Math.cos(c.face) * 1.3 - Math.sin(c.face) * 0.7 * s, { n: 1, col: G.look.snow > 0.4 ? '#EEF3F8' : '#B9B4AA', v: 0.6, up: 1, g: 0, life: 0.8, size: 0.7, a: 0.4, grow: 1.6 }); } if (c.hp <= 0 && !c.dead) { G.wreck(c); }
 };
 const scareAhead = (c) => { for (const n of G.folk) if (n.team === 'civ' && !n.down && far(n.x, n.z, c.x + Math.sin(c.face) * 7, c.z + Math.cos(c.face) * 7) < 6 && n.mode === 'walk') { n.sideT = 1; n.side = rnd() < 0.5 ? 1 : -1; n.speed = 3; } };
 export const update = (dt) => {

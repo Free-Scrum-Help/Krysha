@@ -44,11 +44,14 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/state.js` | What's saved, and all the sums: money, the dollar, months |
 | `src/city.js` | The town, block by block |
-| `src/people.js`, `src/crowd.js` | What people look like and wear, how they move, fight and run away |
+| `src/cast.js` | Who everybody is: a body, an outfit, a head and a hat |
+| `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
+| `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
+| `src/autos.js`, `models/` | Bodywork, dirt, rust and number plates; the modelled people and cars |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
 | `src/games.js` | The pressure gauge, the bench press, the toasts |
-| `src/look.js`, `src/paint.js`, `src/mesher.js` | Light, weather, textures and shapes. Every picture is painted in code. |
+| `src/look.js`, `src/paint.js`, `src/mesher.js` | Light, weather, and the town's textures and shapes, which are painted in code |
 | `src/pace.js` | How finely the picture is drawn: coarser if the computer is struggling, and back again when it isn't |
 | `src/sound.js` | Every noise and all three radio stations, also made in code |
 | `src/hud.js`, `style.css` | Money, map, pager, menus |
@@ -66,4 +69,4 @@ python tools/test-game.py          # a bot lives the whole story (needs Playwrig
 
 Work happens on `dev`, and `main` is what people play.
 
-Made with [three.js](https://threejs.org) (MIT). Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.
+Made with [three.js](https://threejs.org) (MIT). The people and their movements come from Microsoft Rocketbox and Carnegie Mellon; see `models/CREDITS.md`. Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.
