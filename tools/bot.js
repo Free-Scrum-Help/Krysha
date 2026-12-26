@@ -6,7 +6,7 @@ if(G.asking){b.a=(b.a||0)+1;if(b.a>8){b.a=0;const bs=[...document.querySelectorA
 if(G.talking>G.time||N.chat||(/Become the roof/.test(J)&&!G.cutting))tap('use',14);else I.lift('use');
 if(G.mode==='pause')return G.resume(); // the browser let go of the mouse
 if(G.cutting||G.mode!=='play'){I.lift('up');return}
-const c=G.car,m=G.mark||G.story.marking(),W=N.doing,T=N.target,me=c||y; if(!m&&!N.job)return;
+const c=G.car,m=G.halls.toward(G.mark||G.story.marking()),W=N.doing,T=N.target,me=c||y; if(!m&&!N.job)return;
 const getIn=(q)=>{y.x=q.x+(q.s.w+.8)*Math.cos(q.face);y.z=q.z-(q.s.w+.8)*Math.sin(q.face);y.speed=0;tap('car',10)}, own=()=>{let q=G.garage.all.find(q=>q.yours&&!q.gone);if(!q||far(q.x,q.z,y.x,y.z)>30){const n=G.mods.stage.node(y),s=G.mods.stage.spotOf(n);q=G.bring(S.car,s.x,s.z,0)}return q};
 if(W==='ram'&&T){T.hp=Math.min(T.hp,T.k.hp*.3);return} if(W==='wreck'&&T){T.hp=0;return}
 if(W==='chase'&&T&&!c){y.x=T.x+1;y.z=T.z;return}
@@ -19,6 +19,8 @@ if(W==='tail'&&T&&c){const a=T.ai?.a,bb=T.ai?.b;c.x=T.x-Math.sin(T.face)*32;c.z=
 if(/Get up to a hundred/.test(J)){if(!c)return getIn(own());c.x=m.x-20;c.z=m.z;c.face=1.57;c.vx=24;c.vz=0;return}
 if(/horn/.test(J)&&c)tap('horn',9);
 const d=far(me.x,me.z,m.x,m.z);
+if(m.door&&d<3&&!c){tap('use',12);if(d>.4)I.press('up');else I.lift('up');P.cam.yaw=Math.atan2(m.x-me.x,m.z-me.z);return} // through a door
+if(m.door&&c&&d<12){c.vx=c.vz=0;tap('car',10);return}
 if(W==='foot'&&c&&d<30&&!/lose the/i.test(J)){c.vx=c.vz=0;tap('car',10);return}
 if(W==='lead'&&T&&!T.inCar&&far(T.x,T.z,me.x,me.z)>6){T.x=me.x+1.5;T.z=me.z}
 if(W==='ask'&&T&&!c){y.x=T.x+1.2;y.z=T.z;tap('use',12);return}

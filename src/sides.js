@@ -22,11 +22,11 @@ export const reset = clear;
 export const update = (dt) => {
   if ((t -= dt) > 0) return; t = 0.5; const y = G.car || G.you, busy = G.story.running(), ask = [];
   for (const h of THREADS) {
-    const j = next(h); if (h.owner) { const n = ownerOf(h.owner), p = G.city.spots[h.owner]; if (j && !busy) { ask.push(n || { x: p.x + 1, z: p.z, y: 0, job: j }); if (far(p.x, p.z, y.x, y.z) < 16) voice.ready(j.pack); } continue; }
+    const j = next(h), taken = G.sagas?.asks().some((n) => n.code && n.code === (h.owner ? ownerOf(h.owner)?.code : h.code)); if (h.owner) { const n = ownerOf(h.owner), p = G.city.spots[h.owner]; if (j && !busy) { ask.push(n || { x: p.x + 1, z: p.z, y: 0, job: j }); if (far(p.x, p.z, y.x, y.z) < 16) voice.ready(j.pack); } continue; }
     const p = spot(...h.spot), d = far(p.x, p.z, y.x, y.z); let l = people.get(h.code); if (l?.some((n) => n.gone)) { l.forEach((n) => n.remove()); people.delete(h.code); l = null; }
     if (l && !busy && (!j || d > 95)) { if (!j && d < 40) continue; l.forEach((n) => n.remove()); people.delete(h.code); continue; }
     if (!j || busy) continue; if (!l && d < 78 && (!G.warm || d > 9)) { l = [[h.code, p], ...(h.pal ? [[h.pal[0], spot(h.spot[0], h.pal[1], h.pal[2])]] : [])].map(([code, q]) => { G.city.push(q, 0.5); const n = new Npc(code, q.x, q.z, { code, mode: 'stand', keep: true, safe: true }); n.face = q.face; n.idle = n.pose = h.idle || 'idle'; return n; }); people.set(h.code, l); }
-    ask.push(l ? l[0] : { x: p.x, z: p.z, y: 0 }); if (l) { l[0].useLabel = h.name; l[0].use = () => begin(h, next(h), l[0]); if (d < 16) voice.ready(j.pack); }
+    ask.push(l ? l[0] : { x: p.x, z: p.z, y: 0 }); if (l && !taken) { l[0].useLabel = h.name; l[0].use = () => begin(h, next(h), l[0]); if (d < 16) voice.ready(j.pack); }
   }
-  G.askers = ask; if (ask.length && S.job > 1 && !busy && !S.flags.asked && ask.some((n) => far(n.x, n.z, y.x, y.z) < 45)) { S.flags.asked = true; G.hud.page('Somebody with a ! over them could do with a hand. There are a hundred favours in this town, and you can do them whenever you like.'); } for (const l of people.values()) if (busy) l[0].use = null;
+  G.askers = [...ask, ...(G.sagas?.asks() || [])]; if (ask.length && S.job > 1 && !busy && !S.flags.asked && ask.some((n) => far(n.x, n.z, y.x, y.z) < 45)) { S.flags.asked = true; G.hud.page('Somebody with a ! over them could do with a hand. There are a hundred favours in this town, and you can do them whenever you like.'); } for (const l of people.values()) if (busy) l[0].use = null;
 };

@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { Mesher, hex } from './mesher.js';
 import { clamp } from './state.js';
 import { rnd, pick, again, now } from './dice.js';
-import { signs, signAt, stencils } from './paint.js';
+import { signs, signAt, stencils, boards } from './paint.js';
 import { tex, W } from './surface.js';
 import { houses } from './house.js';
 import { furniture, C } from './street.js';
@@ -20,13 +20,13 @@ const LIST = [
   ['cars', 'АВТОСЕРВИС', '#26323A', '#F5C542'], ['cafe', 'КАФЕ «ЛАСТОЧКА»', '#2B6C7A', '#F7F1E1'], ['market', 'РЫНОК', '#B52A22', '#FFFFFF', '600'], ['exchange', 'ОБМЕН ВАЛЮТЫ', '#0E6B3C', '#FFFFFF'], ['sauna', 'БАНЯ', '#5A3A22', '#FFE2B0'], ['casino', 'КАЗИНО УРАЛ', '#2A0C3F', '#FFD23E'],
   ['station', 'ЗАВОДОГОРСК', '#3E4A52', '#FFFFFF'], ['works', 'ЗАВОДОГОРСКИЙ МАШЗАВОД', '#6C2A22', '#F3E7CC'], ['gum', 'УНИВЕРМАГ', '#8C1E2B', '#FFFFFF'], ['militsiya', 'МИЛИЦИЯ', '#1D3C78', '#FFFFFF'], ['hospital', 'БОЛЬНИЦА', '#F2F2EE', '#C62828'], ['gym', 'КАЧАЛКА', '#1F2326', '#E6E6E6', 'hand'],
   ['restaurant', 'РЕСТОРАН «УРАЛ»', '#7C1524', '#FFE1A0'], ['lot', 'АВТОСАЛОН', '#0F2A44', '#FFFFFF'], ['bank', 'ГОРОДСКОЙ БАНК', '#33424A', '#E9D9A6'], ['town', 'АДМИНИСТРАЦИЯ', '#5A5F63', '#FFFFFF'], ['voucher', 'КУПЛЮ ВАУЧЕР', '#F6EFD8', '#1B3FA0', 'hand'], ['wonder', 'ФОНД «ЧУДО-ИНВЕСТ»', '#F6D32D', '#B3142B'],
-  ['bread', 'ХЛЕБ', '#C98B3C', '#FFF7E3'], ['shoe', 'ОБУВЬ КОЖА ДЁШЕВО', '#EEE4C8', '#A3211B', 'hand'], ['pager', 'ПЕЙДЖЕРЫ', '#101418', '#7CFF9B'], ['glory', 'СЛАВА ТРУДУ', '#B3231C', '#F6E7C4'], ['yard', 'НЕ ВЛЕЗАЙ УБЬЁТ', '#F2D53C', '#1D1D1D'], ['pyramidAd', 'ВЛОЖИ 1 ПОЛУЧИ 10', '#B3142B', '#F6D32D'],
+  ['bread', 'ХЛЕБ', '#C98B3C', '#FFF7E3'], ['shoe', 'ОБУВЬ КОЖА ДЁШЕВО', '#EEE4C8', '#A3211B', 'hand'], ['pager', 'ПЕЙДЖЕРЫ', '#101418', '#7CFF9B'], ['glory', 'СЛАВА ТРУДУ', '#B3231C', '#F6E7C4'], ['yard', 'НЕ ВЛЕЗАЙ УБЬЁТ', '#F2D53C', '#1D1D1D'], ['pyramidAd', 'ВЛОЖИ 1 ПОЛУЧИ 10', '#B3142B', '#F6D32D'], ['bar', 'РЮМОЧНАЯ', '#2A1712', '#F2C062'], ['studio', 'РАДИО «ВОЛНА»', '#12324A', '#BFE6F2'],
 ];
 const G = hex;
 
 export class City {
   constructor(scene, look) {
-    Object.assign(this, { look, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [], trees: [], spruce: [], outer: [], parks: [], glass: {}, blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt }); again(); tex.signs = signs(LIST); tex.stencils = stencils(); look.materials(); this.ground = groundMaterial(); this.group = new T.Group(); scene.add(this.group);
+    Object.assign(this, { look, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [], trees: [], spruce: [], outer: [], parks: [], glass: {}, blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt }); again(); tex.signs = signs(LIST); tex.stencils = stencils(); tex.boards = boards(); look.materials(); this.ground = groundMaterial(); this.group = new T.Group(); scene.add(this.group);
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { W.uKinds.value[r * N + c] = KINDS[PLAN[r][c]]; this.block(PLAN[r][c], c, r); } this.roads(); this.outskirts(); this.newcomers(); paintMask(this); this.group.traverse((q) => (q.renderOrder ||= -0.5)); this.plants = new Plants(look, this.trees, this.spruce, this.outer); this.grass = new Grass(look, SHARED.replace('uniform vec4 kMap;', 'uniform vec4 kMap; uniform sampler2D tMask, tZ; uniform float uSnow;')); for (const l of this.hot) this.lamps.push(l); look.addLamps(this.lamps, this); look.addSmoke(this.smoke);
   }
   // Near things get their details, far ones don't
@@ -44,11 +44,18 @@ export class City {
       for (const x of [-9.4, -5.2, -2.4, 1.2, 5, 9.4]) post(x, 11.6); bars(-9.4, -5.2, 11.6); bars(1.2, 9.4, 11.6); for (const s of [-1, 1]) m.frame(s * 9.4, 3.2, Math.PI / 2, () => bars(-8.4, 8.4, 0)); this.path([[-0.6, 6], [-0.6, 18]], 2.4); this.path([[-3.8, 4], [-3.8, 18]], 3.4, 'lane'); this.spot('cottage', -0.6, 7.8, 0); this.spot('cottageCar', -7.2, 6.5, 0);
     }); this.finish(T_.x, T_.z);
     // The front door on Bank Street, between the exchange and the bank
-    this.start(); const q = this.m; q.frame(B.x - 20.4, B.z - 13.9, 0, () => { q.box('planks', 0, 0.3, 0.02, 1.7, 2.7, 0.14, { col: G('#4E2C1A') }); for (const k of [-0.42, 0.42]) for (const y of [0.6, 1.75]) q.box('planks', k, y, 0.1, 0.56, 0.9, 0.03, { col: G('#3E2214') }); for (const k of [-1.15, 1.15]) q.box('plaster', k, 0, 0.12, 0.42, 3.35, 0.32, { col: G('#DDD3BC') }); q.box('plaster', 0, 3.3, 0.22, 2.9, 0.34, 0.6, { col: G('#DDD3BC'), under: true }); q.box('granite', 0, 0, 0.6, 2.4, 0.28, 1.0, { col: G('#6E6A66') }); q.box('gold', 0.12, 1.45, 0.12, 0.05, 0.2, 0.05, {}); this.lamps.push([...q.put([0, 3.05, 0.7]), 0xffe0a8]); this.spot('rooms', 0, 2.9, 0); }); this.finish(B.x, B.z); again(was);
+    this.start(); const q = this.m; q.frame(B.x - 20.4, B.z - 13.9, 0, () => { q.box('planks', 0, 0.3, 0.02, 1.7, 2.7, 0.14, { col: G('#4E2C1A') }); for (const k of [-0.42, 0.42]) for (const y of [0.6, 1.75]) q.box('planks', k, y, 0.1, 0.56, 0.9, 0.03, { col: G('#3E2214') }); for (const k of [-1.15, 1.15]) q.box('plaster', k, 0, 0.12, 0.42, 3.35, 0.32, { col: G('#DDD3BC') }); q.box('plaster', 0, 3.3, 0.22, 2.9, 0.34, 0.6, { col: G('#DDD3BC'), under: true }); q.box('granite', 0, 0, 0.6, 2.4, 0.28, 1.0, { col: G('#6E6A66') }); q.box('gold', 0.12, 1.45, 0.12, 0.05, 0.2, 0.05, {}); this.lamps.push([...q.put([0, 3.05, 0.7]), 0xffe0a8]); this.spot('rooms', 0, 2.9, 0); }); this.finish(B.x, B.z);
+    // Down some steps at the end of your building: the Ryumochnaya
+    const O = this.blocks.find((b) => b.x === -150 && b.z === -50), R = this.blocks.find((b) => b.x === -50 && b.z === 150); this.start(); const p = this.m; p.frame(O.x + 28.03, O.z + 19, Math.PI / 2, () => { const br = G('#7E3E2C'); p.box('brick', -1.75, 0, 1.15, 0.3, 1.0, 2.3, { col: br }); p.box('brick', 1.75, 0, 1.15, 0.3, 1.0, 2.3, { col: br }); for (const s of [-1, 1]) { p.box('concrete', s * 1.75, 1.0, 1.15, 0.4, 0.08, 2.4, { col: WHITE, under: true }); this.solid(s * 1.75, 1.15, 0.35, 2.3, 1.1); p.rod('steel', [[s * 1.55, 1.08, 2.2], [s * 1.55, 2.62, 2.2]], 0.03, { col: [0.05, 0.05, 0.05] }); } p.box('steel', 0, 2.62, 1.15, 3.9, 0.08, 2.5, { col: G('#4A2A20'), under: true }); p.box('dry', 0, 0.005, 1.1, 3.2, 0.012, 2.2, { col: [0.02, 0.02, 0.022] }); for (let i = 0; i < 4; i++) p.box('concrete', 0, 0.01, 0.35 + i * 0.5, 3.1, 0.02 + i * 0.035, 0.42, { col: C.grey }); p.box('planks', 0, 0.02, 0.06, 1.3, 2.15, 0.12, { col: G('#5A2A1E') }); for (const k of [0.25, 1.2]) p.box('planks', 0, k, 0.125, 0.9, 0.7, 0.03, { col: G('#3E1C14') }); p.box('gold', 0.5, 1.05, 0.15, 0.05, 0.18, 0.05, {}); this.sign('bar', 0, 2.74, 2.42, 3.6, 0.62); this.tube([[1.35, 1.35, 0.1], [1.35, 1.75, 0.1], [1.42, 1.85, 0.1], [1.42, 2.1, 0.1], [1.54, 2.1, 0.1], [1.54, 1.85, 0.1], [1.61, 1.75, 0.1], [1.61, 1.35, 0.1], [1.35, 1.35, 0.1]], [1, 0.45, 0.1], 0.018); this.lamps.push([...p.put([0, 2.5, 1.2]), 0xffc070]); this.hot.push([...p.put([0, 2.5, 3.2]), 0xffc070]); this.spot('bar', 0, 3.5, 0); this.path([[0, 2], [0, 6]], 3); }); this.finish(O.x, O.z);
+    // Radio Volna, and its aerial, which you can see from everywhere
+    this.start(); const u = this.m; u.frame(R.x + 28.03, R.z - 5, Math.PI / 2, () => { u.box('planks', 0, 0.16, 0.04, 1.15, 2.3, 0.12, { col: G('#2E4A5A') }); for (const k of [0.35, 1.35]) u.box('planks', 0, k, 0.1, 0.8, 0.75, 0.03, { col: G('#22384A') }); for (const k of [-0.75, 0.75]) u.box('plaster', k, 0, 0.1, 0.24, 2.7, 0.24, { col: G('#DDD3BC') }); u.box('concrete', 0, 0, 0.6, 2.2, 0.16, 1.1, { col: C.grey }); u.box('steel', 0, 2.66, 0.55, 2.4, 0.07, 1.2, { col: G('#3E4A50'), under: true }); this.sign('studio', 0, 2.85, 0.14, 4.2, 0.62); this.lamps.push([...u.put([0, 2.5, 0.9]), 0xbfe0ff]); this.hot.push([...u.put([0, 2.5, 2.2]), 0xbfe0ff]); this.spot('studio', 0, 2.9, 0); this.path([[0, 1.2], [0, 6]], 1.8); });
+    { const X = R.x + 14, Z = R.z - 5, Y = 13.4, top = 25; for (let i = 0; i < 3; i++) { const a = (i / 3) * 6.283, x = Math.sin(a), z = Math.cos(a); u.rod('steel', [[X + x * 1.1, Y, Z + z * 1.1], [X + x * 0.12, Y + top, Z + z * 0.12]], 0.045, { n: 5, col: G('#B3281F') }); for (let k = 0; k < 9; k++) { const q = 1 - k / 9.3, b = a + 2.0944, q2 = 1 - (k + 1) / 9.3; for (const [e, f] of [[q, q], [q, q2]]) u.rod('steel', [[X + x * 1.1 * e, Y + (1 - e) * top, Z + z * 1.1 * e], [X + Math.sin(b) * 1.1 * f, Y + (1 - f) * top, Z + Math.cos(b) * 1.1 * f]], 0.022, { n: 4, col: k % 2 ? G('#D8D2C4') : G('#B3281F') }); } } for (const k of [0.5, 1]) u.ball('neon', X, Y + top * k + 0.1, Z, 0.16, { col: [1, 0.06, 0.03] }); } this.finish(R.x, R.z); again(was);
   }
   // ── Things you can't walk through ──
   solid(x, z, w, d, h = 3, tag) { const f = this.m?.f; if (f) { const [X, , Z] = this.m.put([x, 0, z]), side = Math.abs(f.s) > 0.7; if (side) [w, d] = [d, w]; x = X; z = Z; } const b = { x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, h, tag }; this.solids.push(b); for (let i = Math.floor(b.x0 / 20); i <= Math.floor(b.x1 / 20); i++) for (let j = Math.floor(b.z0 / 20); j <= Math.floor(b.z1 / 20); j++) { const k = i * 1000 + j; this.grid.has(k) ? this.grid.get(k).push(b) : this.grid.set(k, [b]); } return b; }
-  near(x, z) { return this.grid.get(Math.floor(x / 20) * 1000 + Math.floor(z / 20)) || []; }
+  // A long way east there's no town: only the insides of places, each a long way from the next
+  hallAt() { return null; }
+  near(x, z) { if (x > 900) return this.hallAt(x)?.solids || []; return this.grid.get(Math.floor(x / 20) * 1000 + Math.floor(z / 20)) || []; }
   // Push a circle out of anything it's in. Returns how it was pushed, or null.
   push(p, r, tall = 0) {
     let hit = null;
@@ -56,15 +63,16 @@ export class City {
       if (b.gone || b.h <= tall || (b.tag === 'step' && !tall)) continue; const cx = clamp(p.x, b.x0, b.x1), cz = clamp(p.z, b.z0, b.z1); let dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
       if (d >= r) continue; if (d < 1e-4) { const e = [[p.x - b.x0, -1, 0], [b.x1 - p.x, 1, 0], [p.z - b.z0, 0, -1], [b.z1 - p.z, 0, 1]].sort((a, c) => a[0] - c[0])[0]; dx = e[1]; dz = e[2]; p.x += dx * (e[0] + r); p.z += dz * (e[0] + r); } else { dx /= d; dz /= d; p.x += dx * (r - d); p.z += dz * (r - d); } hit = { x: dx, z: dz, b };
     }
+    if (p.x > 900) { const q = this.hallAt(p.x); if (q) { p.x = clamp(p.x, q.x - q.W + r, q.x + q.W - r); p.z = clamp(p.z, -q.D + r, q.D - r); } return hit; }
     if (Math.abs(p.x) > EDGE) { hit = { x: -Math.sign(p.x), z: 0 }; p.x = clamp(p.x, -EDGE, EDGE); } if (Math.abs(p.z) > EDGE) { hit = { x: 0, z: -Math.sign(p.z) }; p.z = clamp(p.z, -EDGE, EDGE); } return hit;
   }
   // How far along a line you get before something's in the way (0 to 1)
   ray(ax, ay, az, bx, by, bz) {
-    let best = 1; const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 10) + 1, seen = new Set();
+    if (ax > 900) { const q = this.hallAt(ax); if (q) { ay -= q.y; by -= q.y; } } let best = 1; const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 10) + 1, seen = new Set();
     for (let i = 0; i <= n; i++) for (const b of this.near(ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n)) { if (b.gone || seen.has(b)) continue; seen.add(b); let t0 = 0, t1 = best; for (const [a, d, lo, hi] of [[ax, bx - ax, b.x0, b.x1], [ay, by - ay, -1, b.h], [az, bz - az, b.z0, b.z1]]) { if (Math.abs(d) < 1e-6) { if (a < lo || a > hi) { t1 = -1; break; } continue; } let u = (lo - a) / d, v = (hi - a) / d; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); } if (t0 <= t1) best = Math.min(best, t0); }
     return best;
   }
-  height(x, z) { for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.h; const f = (v) => Math.abs((((v + HALF) % PITCH) + PITCH) % PITCH - PITCH / 2) < PITCH / 2 - ROAD / 2 + 0.15; /* the kerbstone sticks out a bit */ return Math.abs(x) < HALF && Math.abs(z) < HALF && f(x) && f(z) ? 0.14 : 0; }
+  height(x, z) { if (x > 900) { const q = this.hallAt(x); if (!q) return 0; for (const d of q.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return q.y + d.h; return q.y; } for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.h; const f = (v) => Math.abs((((v + HALF) % PITCH) + PITCH) % PITCH - PITCH / 2) < PITCH / 2 - ROAD / 2 + 0.15; /* the kerbstone sticks out a bit */ return Math.abs(x) < HALF && Math.abs(z) < HALF && f(x) && f(z) ? 0.14 : 0; }
   spot(id, x, z, face = 0) { const p = this.m.put([x, 0, z]); this.spots[id] = { x: p[0], z: p[2], face: face + (this.m.f?.turn || 0) }; }
 
 

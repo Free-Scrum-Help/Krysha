@@ -19,8 +19,11 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Take other people’s cars. Pick the lock quietly, break the window loudly, or stop somebody and pull him out. It stays yours to get back into, and Uncle Slava will put new plates on it so it’s yours for good, buy it for parts, or send you out for one he’s already got a buyer for.
 - Turn the radio on. Three stations play real records, or put your own music in, or find a real station off the internet from the menu.
 - Get mended with a pie, a bowl of soup, a steam, a bandage or a night’s sleep. The heart on the map in the menu takes you to the nearest.
+- Go inside. There’s a vodka bar at the end of your building, with a regular who’s been to sea, a man who’ll arm wrestle you for money, and a barmaid who’s heard everything. You can queue at the bank, walk round the department store, play roulette, twenty-one and the fruit machines at the casino, and sit in at a radio station at night.
+- Listen to what people say in the bar. Five of the rumours are true, and they pay.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
 - Follow a story of 37 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
+- Follow two more stories whenever you like. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -57,6 +60,11 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/stage.js` | What scenes are built from: talking, chasing, racing, tailing, carrying, sneaking, passengers |
 | `src/barks.js`, `src/who.js` | What people say in passing, and who everybody is |
 | `src/voice.js`, `voice/` | Playing the voices and moving the mouths, and the recordings |
+| `src/friends.js`, `src/katya.js`, `src/sagas.js` | The other two stories, and what starts them |
+| `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
+| `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
+| `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |
+| `src/air.js` | What she says on the radio at night |
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/goods.js` | Everything you can buy, what it costs, and what it does for you |
 | `src/shop.js` | The shops you can see into: clothes, cars, what Slava does to them, and homes |
@@ -85,11 +93,11 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/radio.js`, `music/` | The car radio, and what it plays |
 | `src/hud.js`, `style.css` | Money, health, the round map and the way there, speech, choices |
 
-## The realistic street
-
 ## Changing what people say
 
 Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не ходи, Костя.` Change the Russian and it has to be recorded again. `tools/voice/README.md` says how. A line without a recording still works, it's just silent.
+
+## The realistic street
 
 `street/` is a trial of how real the game could look: one street with its own people, models and light. It's a separate page, so nothing in the game depends on it. Open `street/index.html` to walk round it. `street/CREDITS.md` says what it's made from, and `tools/street/` has the scripts that made it.
 
@@ -101,6 +109,7 @@ python tools/test-game.py 0        # a bot lives the whole story, liking the fir
 python tools/test-game.py sides 0  # a bot does all hundred favours
 python tools/test-steal.py         # picks locks, gets plates, and does a dozen cars to order
 python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
+python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both other stories
 ```
 
 Work happens on `dev`, and `main` is what people play.

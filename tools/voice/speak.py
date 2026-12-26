@@ -17,6 +17,7 @@ V = {
     'mum': (4, 0.97, 0.94), 'zina': (3, 0.9, 1.06), 'sveta': (1, 0.98, 1.03), 'lena': (2, 1.05, 1.1), 'doctor': (2, 0.94, 1.04), 'lyuda': (0, 1.03, 1.05), 'vera': (0, 0.9, 0.84, 'old'), 'klava': (3, 0.84, 0.92, 'old'),
     'babushka': (4, 0.88, 0.87, 'old'), 'woman': (0, 0.98, 1.05), 'girl': (1, 1.05, 1.08), 'man': (7, 0.95, 1.04), 'worker': (6, 0.98, 1.0), 'clerk': (8, 0.94, 1.05), 'lad': (5, 1.05, 1.1), 'rival': (6, 1.02, 1.02),
     'nina': (2, 0.9, 0.97), 'rimma': (1, 0.9, 0.97), 'raisa': (0, 0.9, 1.06), 'semyonych': (9, 0.89, 0.84), 'edik': (8, 1.0, 1.12),
+    'tamara': (0, 0.95, 0.98), 'boris': (7, 0.89, 0.88), 'zhora': (6, 0.87, 0.95), 'ryzhy': (5, 1.03, 1.14), 'marat': (9, 1.03, 0.95), 'inga': (2, 0.99, 1.0), 'katya': (3, 1.07, 0.98), 'valentin': (5, 0.93, 0.96), 'guard': (7, 0.92, 1.0),
     'drunk': (9, 1.0, 0.8), 'militsiya': (7, 1.0, 1.08), 'radio': (2, 1.0, 1.0, 'radio'),
 }
 # Words the voice might stress the wrong way, with the stress put in. The marks are only for the recording, never for the subtitles.

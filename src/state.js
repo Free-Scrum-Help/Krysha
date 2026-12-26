@@ -23,7 +23,7 @@ export const dollars = (n) => '$' + Math.floor(n).toLocaleString('en-GB');
 export const fresh = () => ({
   v: 1, m: 0, day: 0, hour: 9, usd: 23, muscle: 1, nerve: 1, name: 0, hp: 100, drunk: 0, sore: 0, heat: 0,
   weapon: 'fists', bat: false, gun: false, ammo: 0, vodka: 0, kefir: 0, pies: 0, jacket: 'coat', hat: 'army', gold: 'none', clothes: ['coat'], hats: ['none', 'army'], golds: ['none'], homes: ['mum'], home: 'mum', car: 'kopeyka', cars: ['kopeyka'], tune: {},
-  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, clues: [], plot: 3, x: 0, z: 0, secs: 0, paid: -999, fund: 0, ride: null, orders: 0, sold: null, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
+  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, clues: [], plot: 3, x: 0, z: 0, secs: 0, paid: -999, fund: 0, ride: null, orders: 0, sold: null, bank: 0, gifts: {}, told: {}, saga: {}, tips: { i: 0, done: -1 }, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
 });
 
 export let S = fresh();
@@ -43,8 +43,8 @@ export const can = (usd, s = S) => s.usd >= usd - 0.01;
 export const pay = (usd, s = S) => { if (!can(usd, s)) return false; s.usd = Math.max(0, s.usd - usd); return true; };
 export const earn = (usd, s = S) => { s.usd += usd; };
 export const worth = (s = S) => s.usd;
-export const cap = (s = S) => most(s);
-export const heal = (n, s = S) => { s.hp = Math.min(most(s), s.hp + n); };
+export const cap = (s = S) => most(s) + (s.flags.katya === 'with' ? 10 : 0); // somebody to come home to
+export const heal = (n, s = S) => { s.hp = Math.min(cap(s), s.hp + n); };
 
 // ── The businesses. `cash` is what one makes in a day, in dollars, which is a lot better than they really did. Twenty to thirty per cent is what a roof really cost. ──
 export const TRADE = {
@@ -76,6 +76,7 @@ export const income = (s = S) => mine(s).reduce((n, k) => n + pays(k, s), 0) - s
 export const COST = [2.5, 7]; // in days of what it makes
 export const build = (k, s = S) => { const n = built(k, s); if (n >= COST.length || !pay(TRADE[k].cash * COST[n], s)) return false; (s.built ||= {})[k] = n + 1; const r = s.roofs[k]; if (r) { r.mood = Math.min(100, r.mood + 25); r.share = 0.2; } return true; };
 
+export const CAFE = 90; // what a quarter of a café by the sea brings in
 // Morning. Yesterday's envelopes come in, whether you went round for them or not; new ones start to fill; people make up their minds about you.
 // If you've only just been paid, sleeping again doesn't get you paid again.
 export const dawn = (s = S, roll = Math.random) => {
@@ -87,6 +88,7 @@ export const dawn = (s = S, roll = Math.random) => {
   }
   for (const c of s.crew) if (!c.hurt) kept += WAGE;
   if (kept) { if (pay(kept, s)) news.push(['wages', kept]); else { s.nerve = Math.max(1, s.nerve - 0.2); news.push(['unpaid', kept]); } }
+  if (s.bank > 0) { const v = Math.min(120, s.bank * 0.01); s.bank += v; } if (s.flags.cafe === true) { earn(CAFE, s); news.push(['cafe', CAFE]); }
   if (s.pyramid && s.m < 31 && s.fund < 6) { s.fund++; s.pyramid *= 1.6; } return news;
 };
 // The story moves on. Nobody's told how long it's been.

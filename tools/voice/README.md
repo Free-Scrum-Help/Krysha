@@ -10,6 +10,6 @@ python tools/voice/pack.py lines.json <that folder>
 ```
 
 - `lines.mjs` finds every line in the code.
-- `speak.py` records the ones that are new or have changed, listens to each one, and does it again if the words came out wrong. All of them takes about 45 minutes. `log.txt` in the takes folder says what it heard. The table at the top says who sounds like what.
+- `speak.py` records the ones that are new or have changed, listens to each one, and does it again if the words came out wrong. All of them takes about an hour. `log.txt` in the takes folder says what it heard. The table at the top says who sounds like what.
 - `breathe.py` finds where each sentence ends and leaves a proper pause there, because the voice runs them together.
 - `pack.py` puts each chapter's lines into one file in `voice/`, and writes `voice/index.json`.
