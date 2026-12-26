@@ -15,7 +15,7 @@ export const everyone = () => [G.you, ...G.folk];
 // Walking: go this way at this speed, slide round whatever's in the way
 export const step = (n, dx, dz, v, dt, turn = 9) => {
   const l = Math.hypot(dx, dz); if (l < 0.001 || v < 0.01) { n.speed += (0 - n.speed) * Math.min(1, dt * 10); return null; } dx /= l; dz /= l; if (n.sideT > 0) { n.sideT -= dt; const k = 1.1 * n.side, x = dx - dz * k, z = dz + dx * k, m = Math.hypot(x, z); dx = x / m; dz = z / m; }
-  n.speed += (v - n.speed) * Math.min(1, dt * 7); n.x += dx * n.speed * dt; n.z += dz * n.speed * dt; if (turn) n.face = angle(n.face + clamp(angle(Math.atan2(dx, dz) - n.face), -turn * dt, turn * dt)); const h = G.city.push(n, 0.34); if (h && -(h.x * dx + h.z * dz) > 0.55 && n.sideT <= 0) { n.sideT = rnd(0.5, 1); n.side = rnd() < 0.5 ? 1 : -1; } n.y += (G.city.height(n.x, n.z) - n.y) * Math.min(1, dt * 14); return h;
+  n.speed += (v - n.speed) * Math.min(1, dt * 7); n.x += dx * n.speed * dt; n.z += dz * n.speed * dt; if (turn) n.face = angle(n.face + clamp(angle(Math.atan2(dx, dz) - n.face), -turn * dt, turn * dt)); const h = G.city.push(n, 0.34); if (h && -(h.x * dx + h.z * dz) > 0.55 && n.sideT <= 0) { n.sideT = rnd(0.5, 1); n.side = rnd() < 0.5 ? 1 : -1; } if (!n.air) n.y += (G.city.height(n.x, n.z) - n.y) * Math.min(1, dt * 14); return h;
 };
 export const faceTo = (n, x, z, dt = 1, k = 9) => (n.face = angle(n.face + clamp(angle(Math.atan2(x - n.x, z - n.z) - n.face), -k * dt, k * dt)));
 export const facing = (a, b) => Math.abs(angle(Math.atan2(b.x - a.x, b.z - a.z) - a.face));

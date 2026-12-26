@@ -9,7 +9,9 @@ RB = dict(idle=('m_idle_neutral_01',0,9), idle2=('m_idle_breathe_01',0,8), look=
   fidle=('f_idle_neutral_01',0,9), fidle2=('f_idle_neutral_03',0,9), fwait=('f_idle_waiting_01',0,9), ftalk=('f_gestic_talk_neutral_01',0,9), ftalk2=('f_gestic_talk_neutral_02',0,9), fangry=('f_gestic_talk_angry_01',0,9), fwalk=('f_walk_neutral_01',0,0), fstroll=('f_walk_stroll_01',0,0), fslow=('f_walk_slow_01',0,0), frun=('f_run_neutral_01',0,0))
 #   name: file, from, to, seconds it should take, the moment it lands (None: just play), loops, mirrored in time
 CM = dict(guard=('14_02',4.93,5.42,None,None,1), jab=('14_02',2.02,2.62,None,2.23,0), cross=('13_18',23.98,24.62,None,24.22,0), hook=('14_03',25.10,25.72,None,25.33,0), upper=('14_01',37.12,37.80,None,37.40,0), kick=('135_04',2.74,3.90,None,3.21,0), swing=('02_07',2.75,4.35,None,3.62,0),
-  fall=('90_18',.60,2.30,None,None,0), crumple=('140_01',4.35,1.0,1.15,None,0), getup=('140_08',1.05,6.2,2.3,None,0), getup2=('140_01',1.0,5.3,2.1,None,0), shake=('141_23',0,99,None,None,0))
+  fall=('90_18',.60,2.30,None,None,0), crumple=('140_01',4.35,1.0,1.15,None,0), getup=('140_08',1.05,6.2,2.3,None,0), getup2=('140_01',1.0,5.3,2.1,None,0), shake=('141_23',0,99,None,None,0),
+  hop=('16_03',1.46,2.62,None,None,0), leap=('49_05',.36,1.34,None,None,0))
+AIR = dict(hop=(1.54,2.08), leap=(.42,.88))   # off the ground, and back on it: how high he goes is up to the game
 bones, _ = avatar('Adults/Male_Adult_08'); names = [b['name'] for b in bones]; par = [b['parent'] for b in bones]; keep = [i for i, n in enumerate(names) if not (names.index('Bip01 REye') <= i <= names.index('Bip01 MNose'))]; W0 = np.array([b['world'] for b in bones]); at = {n[6:]: i for i, n in enumerate(names)}
 arr, meta = {}, dict(bones=[names[i][6:] for i in keep], clips={})
 def quat(m):   # rotation matrices to x y z w
@@ -87,6 +89,8 @@ for k, (f, a, b, secs, hit, loop) in CM.items():
     if k == 'guard': q, p = loopend(q, p, n, 30, .5)
     if hit is not None or k == 'guard': p[:, [0, 2]] -= np.linspace(0, 1, n)[:, None] * (p[-1] - p[0])[[0, 2]]   # the game moves him, not the recording
     if k in ('getup', 'getup2'): p[:, [0, 2]] -= p[-1:, [0, 2]]
+    if k in AIR:
+        a0, a1 = [np.clip((x - a) / (b - a), 0, 1) for x in AIR[k]]; u = np.linspace(0, 1, n); up = (u >= a0) & (u <= a1); p[:, [0, 2]] -= u[:, None] * (p[-1] - p[0])[[0, 2]]; p[up, 1] = np.interp(u[up], [a0, a1], np.interp([a0, a1], u, p[:, 1]))
     put(k, q, p, dur, 0, loop); print(k, f, n, round(dur, 2), 'hips', np.round(p[:, 1].min(), 3), np.round(p[:, 1].max(), 3), 'drift', np.round(np.ptp(p[:, [0, 2]], 0), 2))
 # ── Hands: a fist, and a grip on something round ──
 def curl(deg, thumb):
@@ -106,4 +110,5 @@ for nm, deg, th in (('fist', (72, 88, 60), (12, 28, 38)), ('grip', (48, 58, 40),
     for i, m in C_.items(): q[i] = quat(m[None])[0]
     arr[nm + '.q'] = np.round(q[keep] * 32767).astype(np.int16)[None].reshape(1, -1)
 arr['rest.q'] = np.round(base[keep] * 32767).astype(np.int16).reshape(1, -1)
+for k, (a0, a1) in AIR.items(): f, a, b, *_ = CM[k]; meta['clips'][k]['air'] = [round((a0 - a) / (b - a), 3), round((a1 - a) / (b - a), 3)]
 print(pack(f'{OUT}/moves.bin', meta, arr) // 1024, 'KB', len(meta['clips']), 'movements')
