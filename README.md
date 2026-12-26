@@ -64,6 +64,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/barks.js`, `src/who.js` | What people say in passing, and who everybody is |
 | `src/voice.js`, `voice/` | Playing the voices and moving the mouths, and the recordings |
 | `src/friends.js`, `src/katya.js`, `src/sagas.js` | The old friends and Katya: their chapters, and where they come in the story |
+| `src/front.js`, `src/windows.js`, `src/frontpaint.js` | Outside the department store: the windows, the way in, the mosaic, and who’s there |
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
 | `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
 | `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |

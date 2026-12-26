@@ -40,7 +40,7 @@ export class Look {
   }
   // Works out how the lamps and the sky light the town, once everything's been built
   addLamps(list, city) {
-    this.lamps = list; openness(city.solids); lampLight(list, (ax, az, bx, bz) => city.ray(ax, 3.2, az, bx, 3.2, bz)); const tall = list.filter((l) => l[1] > 5); this.posts = tall;
+    this.lamps = list; openness(city.solids); lampLight(list, (ax, az, bx, bz) => city.ray(ax, 3.2, az, bx, 3.2, bz)); const tall = list.filter((l) => l[1] > 5); this.posts = list.filter((l) => l[1] > 5 || l[4]);
     const p = new T.BufferGeometry(); p.setAttribute('position', new T.Float32BufferAttribute(tall.flatMap((l) => l.slice(0, 3)), 3)); this.halos = new T.Points(p, new T.PointsMaterial({ map: glow(), color: '#FFB765', size: 7, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0, fog: false })); this.halos.frustumCulled = false; this.scene.add(this.halos);
   }
   addSmoke(list) {
@@ -115,7 +115,7 @@ export class Look {
   }
   update(dt, time, at) {
     W.uTime.value = time; const cam = this.camera; this.dome.position.copy(cam.position); this.flakeMat.uniforms.eye.value.copy(cam.position); const g = 124 / this.sun.shadow.mapSize.x, x = Math.round(at.x / g / 8) * g * 8, z = Math.round(at.z / g / 8) * g * 8; this.sun.target.position.set(x, 0, z); this.sun.position.set(x, 0, z).addScaledVector(this.dir, 130);
-    if (this.posts && this.night > 0.05) { if (!this.post_ || (this.tick = (this.tick || 0) + 1) % 10 === 0) { let best = 1e9; for (const l of this.posts) { const d = (l[0] - at.x) ** 2 + (l[2] - at.z) ** 2; if (d < best) { best = d; this.post_ = l; } } } const p = this.post_, q = V(p[0] - at.x, p[1] - 0.8, p[2] - at.z).normalize(); this.lampSun.target.position.set(at.x, 0.8, at.z); this.lampSun.position.set(at.x, 0.8, at.z).addScaledVector(q, 17); } this.lampSun.shadow.autoUpdate = this.night > 0.05 || !this.lampDone; this.lampDone = true;
+    if (this.posts && this.night > 0.05) { if (!this.post_ || (this.tick = (this.tick || 0) + 1) % 10 === 0) { let best = 1e9; for (const l of this.posts) { const d = (l[0] - at.x) ** 2 + (l[2] - at.z) ** 2; if (d < best) { best = d; this.post_ = l; } } } const p = this.post_, q = V(p[0] - at.x, p[1] - 0.8, p[2] - at.z).normalize(); this.lampSun.target.position.set(at.x, 0.8, at.z); this.lampSun.position.set(at.x, 0.8, at.z).addScaledVector(q, 17); /* and nothing on the far side of the lamp gets in its light */ const v = this.lampSun.shadow.camera, near = Math.max(1, 16.8 - Math.hypot(p[0] - at.x, p[1] - 0.8, p[2] - at.z)); if (Math.abs(v.near - near) > 0.03) { v.near = near; v.updateProjectionMatrix(); } } this.lampSun.shadow.autoUpdate = this.night > 0.05 || !this.lampDone; this.lampDone = true;
     this.boom.intensity = Math.max(0, this.boom.intensity - dt * 900); const P = this.bitP; for (let k = 0; k < this.bitN; k++) { const b = this.bitV[k]; if (b.t <= 0) { if (this.bitC[k * 4 + 3]) this.bitC[k * 4 + 3] = 0; continue; } b.t -= dt; b.y -= b.g * dt; const i = k * 3; P[i] += b.x * dt; P[i + 1] += b.y * dt; P[i + 2] += b.z * dt; if (P[i + 1] < 0.03 && b.g > 0) { P[i + 1] = 0.03; b.y *= -0.3; b.x *= 0.5; b.z *= 0.5; } this.bitS[k] = b.s * (1 + b.grow * (1 - b.t / b.l)); this.bitC[k * 4 + 3] = clamp(b.t / b.l) * b.a; } const G = this.bitMesh.geometry.attributes; G.position.needsUpdate = G.col.needsUpdate = G.size.needsUpdate = true;
   }
   // Shadows cost as much as anything, so they go coarser too when things are tight

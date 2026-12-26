@@ -44,7 +44,9 @@ export const make = (name, { code, attrs = '', send = '', bend = '', extra = '',
   }; m.customProgramCacheKey = () => 'town-' + name; m.name = name; return m;
 };
 // Weather, shared by everything out of doors: snow on top, damp all over
-const WEATHER = `{ vec2 f_ = face(vAt, wN); vec4 za = texture2D(tZ, f_ * 0.055), zb = texture2D(tZ, f_ * 0.47); float up = smoothstep(0.55, 0.82, wN.y) * snowy; float sn = up * smoothstep(0.40, 0.62, uSnow * 1.25 - (za.r - 0.5) * 0.5 - (zb.g - 0.5) * 0.7 - 0.12); if (sn > 0.003) { vec3 sc = see(6, f_), sb = feel(6, f_); C = mix(C, sc * (0.86 + 0.28 * zb.r), sn); bN = normalize(mix(bN, tilt(wN, (sb.xy - 0.5) * 1.8), sn)); R = mix(R, 0.62 + sb.z * 0.3, sn); } float damp = uWet * (1.0 - sn) * (wN.y > 0.5 ? 1.0 : 0.45 + 0.4 * za.g); C *= 1.0 - 0.42 * damp; R = mix(R, R * 0.42, damp * (wN.y > 0.5 ? 1.0 : 0.5)); }`;
+export const WEATHER = `{ vec2 f_ = face(vAt, wN); vec4 za = texture2D(tZ, f_ * 0.055), zb = texture2D(tZ, f_ * 0.47); float up = smoothstep(0.55, 0.82, wN.y) * snowy; float sn = up * smoothstep(0.40, 0.62, uSnow * 1.25 - (za.r - 0.5) * 0.5 - (zb.g - 0.5) * 0.7 - 0.12); if (sn > 0.003) { vec3 sc = see(6, f_), sb = feel(6, f_); C = mix(C, sc * (0.86 + 0.28 * zb.r), sn); bN = normalize(mix(bN, tilt(wN, (sb.xy - 0.5) * 1.8), sn)); R = mix(R, 0.62 + sb.z * 0.3, sn); } float damp = uWet * (1.0 - sn) * (wN.y > 0.5 ? 1.0 : 0.45 + 0.4 * za.g); C *= 1.0 - 0.42 * damp; R = mix(R, R * 0.42, damp * (wN.y > 0.5 ? 1.0 : 0.5)); }`;
+// Paint, polish and cloth, for things that have never been out in the rain
+export const INSIDE = `int l = int(vSurf.x + 0.5); float shine = vSurf.y / 255.0; vec2 f = face(vAt, wN); vec3 k = see(l, f), b = feel(l, f); vec4 z = texture2D(tZ, f * 0.21), y = texture2D(tZ, f * 1.3); k = mix(k, vec3(0.4), smoothstep(0.6, 0.8, shine)); C = vColor.rgb * k * 2.5 * mix(0.80 + 0.40 * z.r, 1.0, smoothstep(0.6, 0.8, shine)); C *= 1.0 - 0.35 * smoothstep(0.5, 0.0, vAt.y + 60.0 + (y.r - 0.5) * 0.4) * step(shine, 0.1); R = mix(0.55 + 0.4 * b.z, 0.06, shine); bN = tilt(wN, (b.xy - 0.5) * mix(1.3, 0.0, smoothstep(0.3, 0.75, shine)) * (1.0 - vSurf.z / 255.0));`;
 // Whether the electricity's on, in the places you can walk into
 const LIVE = '(kIn > 0.0 && kIn < 1.5 ? 0.04 : 1.0)';
 export const materials = () => {
@@ -57,7 +59,7 @@ export const materials = () => {
     if (l == 0) C *= mix(vec3(1.0), vec3(0.74, 0.71, 0.66), smoothstep(0.50, 0.72, z.g) * wear);
     C = mix(C, vec3(0.055, 0.046, 0.037), out_ * snowy * smoothstep(0.75, 0.0, vAt.y + (y.r - 0.5) * 0.7) * smoothstep(0.7, 0.2, wN.y) * (0.22 + 0.4 * wear));
     bN = tilt(wN, (b.xy - 0.5) * K); ${WEATHER}` });
-  M.inside = make('inside', { vertexColors: true, attrs: 'vec4 surf', code: `int l = int(vSurf.x + 0.5); float shine = vSurf.y / 255.0; vec2 f = face(vAt, wN); vec3 k = see(l, f), b = feel(l, f); vec4 z = texture2D(tZ, f * 0.21), y = texture2D(tZ, f * 1.3); k = mix(k, vec3(0.4), smoothstep(0.6, 0.8, shine)); C = vColor.rgb * k * 2.5 * mix(0.80 + 0.40 * z.r, 1.0, smoothstep(0.6, 0.8, shine)); C *= 1.0 - 0.35 * smoothstep(0.5, 0.0, vAt.y + 60.0 + (y.r - 0.5) * 0.4) * step(shine, 0.1); R = mix(0.55 + 0.4 * b.z, 0.06, shine); bN = tilt(wN, (b.xy - 0.5) * mix(1.3, 0.0, smoothstep(0.3, 0.75, shine)) * (1.0 - vSurf.z / 255.0));` });
+  M.inside = make('inside', { vertexColors: true, attrs: 'vec4 surf', code: INSIDE });
   M.bulb = make('bulb', { code: `C = vec3(0.9); G = vec3(1.0, 0.74, 0.42) * 9.0 * ${LIVE};` }); M.daylight = make('daylight', { code: 'C = vec3(0.2); G = mix(vec3(0.62, 0.70, 0.80), vec3(0.05, 0.07, 0.12), kNight) * (0.7 + 0.5 * texture2D(tZ, vAt.xy * 0.4 + vAt.z).r);' }); M.mirror = new T.MeshStandardMaterial({ color: '#B8BEBE', roughness: 0.08, metalness: 1 });
   // The outside walls. `grid` counts panels and floors, `surf` is: surface, kind of wall, number of floors, seed
   M.wall = make('wall', { vertexColors: true, attrs: 'vec4 surf; vec4 grid; vec2 uv', code: `

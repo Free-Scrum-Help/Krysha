@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { rnd, pick } from './dice.js';
 
 export const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-const texture = (c, colour = true) => { const t = new T.CanvasTexture(c); if (colour) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const texture = (c, colour = true) => { const t = new T.CanvasTexture(c); if (colour) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
 // All the shop signs on one sheet, each a painted tin board that's been out in the weather
 const SIGNS = [];
 export const signs = (list) => {
