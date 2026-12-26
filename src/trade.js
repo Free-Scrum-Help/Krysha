@@ -2,6 +2,7 @@
 import { Npc, faceTo, step, callCrew, crewNpc, hurt, knock } from './crowd.js';
 import { S, TRADE, CREW, mine, takeRoof, loseRoof, can, pay, earn, rate, dollars, known, build, built, makes, pays, COST, rnd, pick, clamp, far, worth, save, cap, heal } from './state.js';
 import { HOMES, dressed } from './goods.js';
+import { eatWord } from './input.js';
 import * as shop from './shop.js';
 import { KINDS } from './cars.js';
 import { pressure, bench, toasts } from './games.js';
@@ -37,7 +38,7 @@ const collect = (k) => { const r = S.roofs[k], n = owners[k]; if (r.due < 1) ret
 // ── Shops ──
 const buy = (usd, fn) => { if (!pay(usd)) { snd.play('block'); G.hud.page('You haven’t got the money.'); return false; } snd.play('cash'); fn?.(); save(); return true; };
 const FULL = 6, kiosk = async (k) => {
-  const n = owners[k] || G.you, c = await G.hud.ask([{ icon: 'food', title: 'Pie and tea', sub: S.hp >= cap() ? 'You’re not hurt. It’s still a good pie.' : 'Eat it here. Puts half of you right.', price: dollars(1), off: !can(1) || S.hp >= cap() }, { icon: 'bag', title: 'Three pies to take away', sub: S.pies >= FULL ? 'Your pockets are full of pies.' : 'For later. Press Z when you’re hurt.', price: dollars(3), off: !can(3) || S.pies >= FULL }, { icon: 'bottle', title: 'Vodka', sub: 'Dulls the pain. Dulls everything.', price: dollars(1), off: !can(1) }, { icon: 'glass', title: 'Kefir', sub: 'For the morning after.', price: dollars(1), off: !can(1) }]);
+  const n = owners[k] || G.you, c = await G.hud.ask([{ icon: 'food', title: 'Pie and tea', sub: S.hp >= cap() ? 'You’re not hurt. It’s still a good pie.' : 'Eat it here. Puts half of you right.', price: dollars(1), off: !can(1) || S.hp >= cap() }, { icon: 'bag', title: 'Three pies to take away', sub: S.pies >= FULL ? 'Your pockets are full of pies.' : `For later. ${eatWord()} when you’re hurt.`, price: dollars(3), off: !can(3) || S.pies >= FULL }, { icon: 'bottle', title: 'Vodka', sub: 'Dulls the pain. Dulls everything.', price: dollars(1), off: !can(1) }, { icon: 'glass', title: 'Kefir', sub: 'For the morning after.', price: dollars(1), off: !can(1) }]);
   if (c === 0) buy(1, () => { heal(50); snd.play('gulp'); }); if (c === 1) buy(3, () => { S.pies = Math.min(FULL, S.pies + 3); }); if (c === 2) buy(1, () => S.vodka++); if (c === 3) buy(1, () => S.kefir++); if (c >= 0) says(n, 'bought', 1.8);
 };
 const ACT = {

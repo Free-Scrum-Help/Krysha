@@ -4,7 +4,6 @@ const J=document.querySelector('#job').textContent.replace(/\s*\d:\d\d$/,''),eve
 for(const e of document.querySelectorAll('.bub,#subs.on')){const t=e.textContent;if(e.seen!==t&&t){e.seen=t;b.log.push(Math.round(b.t)+' SAY '+t)}} if(/Buy a crimson/.test(J))S.jacket='crimson';
 if(G.asking){b.a=(b.a||0)+1;if(b.a>8){b.a=0;const bs=[...document.querySelectorAll('#ask button')],T=bs.map(q=>q.querySelector('b').textContent),k=/^(Offer them|Ask who|I’ll do it)/.test(T[0])||(b.first&&!b.began)?0:b.choose??0,i=bs[k]&&!bs[k].disabled?k:bs.findIndex(q=>!q.disabled);if(b.first)b.began=true;b.log.push(Math.round(b.t)+' ASK '+T.join(' | ')+' -> '+i);G.answer(i)}return}
 if(G.talking>G.time||N.chat||(/Become the roof/.test(J)&&!G.cutting))tap('use',14);else I.lift('use');
-if(/Nothing pressing/.test(J)&&!G.cutting&&!b.nap&&!b.first){b.nap=1;const n=G.story.waiting();G.sleep(n-S.m).then(()=>b.nap=0);return}
 if(G.mode==='pause')return G.resume(); // the browser let go of the mouse
 if(G.cutting||G.mode!=='play'){I.lift('up');return}
 const c=G.car,m=G.mark||G.story.marking(),W=N.doing,T=N.target,me=c||y; if(!m&&!N.job)return;

@@ -46,13 +46,13 @@ export const mate = (id) => { const n = crewNpc(id); if (n) return n; const y = 
 export const crewed = (id) => S.crew.some((c) => c.id === id);
 
 // ── Lines ──
-const one = async (l, held) => {
-  await until(() => !G.hud.carded()); await Promise.race([voice.load(l.who, l.ru), G.wait(1.4)]); if (now.stop) throw new Fail(); const n = who(l.who), s = G.hud.tell(n, l); let t = 0;
-  await until(() => { if (!held) G.talking = G.time + 0.7; t += G.dt; return t > s || (t > 0.35 && (input.eat('use') || (!held && (input.eat('hit') || input.eat('space'))))); });
+const one = async (l, held, stale) => {
+  await until(() => !G.hud.carded()); await Promise.race([voice.load(l.who, l.ru), G.wait(1.4)]); if (now.stop) throw new Fail(); if (stale?.()) return; /* somebody else has started talking in the meantime */ const n = who(l.who), s = G.hud.tell(n, l); let t = 0;
+  await until(() => { if (!held) G.talking = G.time + 0.7; t += G.dt; return t > s || stale?.() || (t > 0.5 && (input.eat('use') || (!held && (input.eat('hit') || input.eat('space'))))); });
 };
 let turn = 0; export const say = async (s) => { turn++; now.chat = false; for (const l of read(s)) await one(l); G.hud.untell(); };
 // Talking while something else is going on, in a car or a fight. It stops when somebody says something that matters more. Wait for it, and you'll hear the end.
-export const chat = (s, gap = 0.5) => { const id = ++turn; now.chat = true; return (async () => { for (const l of read(s)) { if (id !== turn) return; await one(l, true); if (id !== turn) return; G.hud.untell(); await wait(gap); } if (id === turn) now.chat = false; })().catch(() => { now.chat = false; }); };
+export const chat = (s, gap = 0.5) => { const id = ++turn; now.chat = true; return (async () => { for (const l of read(s)) { if (id !== turn) return; await one(l, true, () => id !== turn); if (id !== turn) return; G.hud.untell(); await wait(gap); } if (id === turn) now.chat = false; })().catch(() => { now.chat = false; }); };
 export const talk = async (n, s) => {
   if (G.car) leave(true); G.you.hold(null); await until(() => !G.you.act && G.you.stun <= 0); if (n) { const d = far(n.x, n.z, G.you.x, G.you.z); if (d < 1.3 || d > 3) { const a = Math.atan2(G.you.x - n.x, G.you.z - n.z) || 0; G.you.x = n.x + Math.sin(a) * 1.9; G.you.z = n.z + Math.cos(a) * 1.9; G.city.push(G.you, 0.36); } faceOff(n); } try { await say(s); } finally { if (n) faceOff(n, false); G.arm(); }
 };
