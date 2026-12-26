@@ -37,7 +37,7 @@ export const SOLDIERS = { code: 'pasha', name: 'Pasha', spot: ['square', 9, 2], 
   { id: 'boots', at: 28, title: 'БЕРЦЫ', sub: 'The boots', pay: 60, name: 2, open: `
       pasha: There’s a quartermaster selling boots at the market. New ones. | Прапорщик на рынке берцы продаёт. Новые.
       me: So? | И что?
-      pasha: So the lads they were for are walking about in slippers. In February. | А то, что пацаны, которым их выдать должны, в тапочках ходят. В феврале.`, run: async () => { const n = P('clerk', 'market', -5, 4, { look: 'captain' }); await go('Find the man who’s selling army boots.', n, 3.6); out(); await say(`
+      pasha: So the lads they were for are walking about in slippers. In step. | А то, что пацаны, которым их выдать должны, в тапочках ходят. Строем.`, run: async () => { const n = P('clerk', 'market', -5, 4, { look: 'captain' }); await go('Find the man who’s selling army boots.', n, 3.6); out(); await say(`
       clerk: All sizes! Straight from the factory! | Все размеры! Прямо со склада!
       me: What are the soldiers wearing? | А солдаты в чём?
       clerk: They’re wearing out. | Солдаты изнашиваются.`); const r = await lean(n, { from: 0.58, width: 0.18, shake: 0.7 }); if (r !== 'ok') { const l = gang(at('market', -5, 9), 3, { bat: 1, hp: 50 }); await say('clerk: Lads, we’ve got a pacifist! | Ребята, тут пацифист!'); await beaten(l, 'Discuss it with his helpers.'); } await say('clerk: Take them! Take the lot! Only don’t write to anybody! | Забирай! Всё забирай! Только не пиши никуда!'); const v = st.parkAt('van', at('market', -12, 14), 0, '#7C8A76'); await st.fetch1(v, 'Get in the van. The boots are in the back.', at('station', 0, 6), 'Get them to the station. There’s a troop train at the platform.', { r: 12, fit: 0.3 }); snd.play('train'); await say('pasha: Two hundred pairs. Somebody’s going to have warm feet, and never know why. | Двести пар. У кого-то ноги будут тёплые, и он не узнает почему.'); } },
@@ -69,8 +69,8 @@ export const SOLDIERS = { code: 'pasha', name: 'Pasha', spot: ['square', 9, 2], 
 ] };
 
 export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
-  { id: 'tulips', at: 2, title: 'ВОСЬМОЕ МАРТА', sub: 'The eighth of March', pay: 25, open: `
-      sveta: It’s the eighth of March tomorrow, and I haven’t got one tulip. The van’s broken down behind the hospital. | Завтра восьмое марта, а у меня ни одного тюльпана. Фургон сломался за больницей.
+  { id: 'tulips', at: 2, title: 'ТЮЛЬПАНЫ', sub: 'The tulips', pay: 25, open: `
+      sveta: It’s Women’s Day tomorrow, and I haven’t got one tulip. The van’s broken down behind the hospital. | Завтра женский день, а у меня ни одного тюльпана. Фургон сломался за больницей.
       sveta: Four thousand of them. If they freeze, every man in this town’s getting divorced. | Четыре тысячи штук. Если замёрзнут, весь город разведётся.`, run: async () => { const v = st.parkAt('van', at('hospital', 14, 12), 1.57, '#B9B4A2'); v.hp = 90; st.limit(190, 'They’ve frozen. You could cut glass with them.'); await st.fetch1(v, 'Get in the van. It’s broken down by the hospital.', at('flowers', 0, 6), 'Get the tulips to Sveta before they freeze.', { r: 11, fit: 0.15 }); st.noLimit(); await say(`
       sveta: They’re alive! Smell them! | Живые! Понюхай!
       me: They smell of diesel. | Соляркой пахнут.
@@ -103,7 +103,7 @@ export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
       me: Mine or his? | Моя или его?
       doctor: Whoever’s crying. | Кто плачет.`); await st.carry('bag', 'Get the milk to Sveta. It’s in glass bottles.', at('flowers', 0, 1.6), { gently: 3, spilt: 'You smell like a baby.' }); st.noLimit(); await wait(1); await say(`
       sveta: Quiet. | Тихо.
-      sveta: That’s the first time since June. Don’t move. Don’t even breathe. | Первый раз с июня. Не шевелись. Даже не дыши.`); } },
+      sveta: That’s the first time since he was born. Don’t move. Don’t even breathe. | Первый раз, как родился. Не шевелись. Даже не дыши.`); } },
   { id: 'video', at: 48, title: 'КАССЕТА', sub: 'The tape', pay: 0, soul: 2, need: () => S.flags.baby, open: `
       sveta: I haven’t got a photo of him. Not one. He always had his thumb over it. | У меня ни одной его фотографии. Ни одной. Он вечно палец на объектив ставил.
       sveta: Genka from the video salon had a camera at Zina’s birthday. He says he’s taped over it. He says he doesn’t know what with. | Генка из видеосалона у Зины на дне рождения снимал. Говорит, стёр. Чем, не помнит.`, run: async () => { const g = P('genka', 'video', 5, 4); await go('Ask Genka about the tape.', g, 3.6); out(); await say(`

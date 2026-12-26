@@ -71,7 +71,7 @@ export const loseRoof = (k, s = S) => { if (TRADE[k].rival || s.flags.war) s.roo
 export const built = (k, s = S) => s.built?.[k] || 0;
 export const makes = (k, s = S) => TRADE[k].cash * (1 + 0.5 * built(k, s));
 export const cut = (k, s = S) => Math.max(s.roofs[k]?.share || 0, built(k, s) ? 0.2 : 0) + 0.1 * built(k, s);
-export const pays = (k, s = S) => makes(k, s) * cut(k, s) * (1 + 0.02 * dressed(s).smart); // people pay more to somebody who looks the part
+export const pays = (k, s = S) => makes(k, s) * cut(k, s) * (1 + 0.02 * dressed(s).smart) * (minding('lyokha', s) ? 1.125 : 1); // people pay more to somebody who looks the part
 export const income = (s = S) => mine(s).reduce((n, k) => n + pays(k, s), 0) - s.crew.filter((c) => !c.hurt).length * WAGE; export const WAGE = 15;
 export const COST = [2.5, 7]; // in days of what it makes
 export const build = (k, s = S) => { const n = built(k, s); if (n >= COST.length || !pay(TRADE[k].cash * COST[n], s)) return false; (s.built ||= {})[k] = n + 1; const r = s.roofs[k]; if (r) { r.mood = Math.min(100, r.mood + 25); r.share = 0.2; } return true; };
@@ -99,7 +99,15 @@ export const due = (s = S) => mine(s).reduce((n, k) => n + s.roofs[k].due, 0);
 export const RANKS = [[0, 'Nobody'], [6, 'Lad'], [16, 'Fighter'], [32, 'Brigadier'], [60, 'The Roof'], [100, 'Authority']];
 export const rank = (s = S) => RANKS.filter(([n]) => s.name >= n).at(-1)[1];
 export const known = (n, s = S) => { const was = rank(s); s.name = Math.max(0, s.name + n); return rank(s) !== was ? rank(s) : null; };
+// What each of them's good at, out of five. `near` is what he does for you when he's with you, and `left` what he does when he's minding the places.
 export const CREW = {
-  lyokha: { title: 'Lyokha', was: 'boxer', hp: 90, hit: 12, look: 'lyokha' }, tolik: { title: 'Tolik', was: 'weightlifter', hp: 150, hit: 18, look: 'tolik' },
-  sanya: { title: 'Sanya', was: 'back from Afghanistan', hp: 110, hit: 13, look: 'sanya', gun: true }, shurup: { title: 'Shurup', was: 'mechanic', hp: 75, hit: 9, look: 'shurup' },
+  lyokha: { title: 'Lyokha', was: 'Boxer', hp: 90, hit: 12, look: 'lyokha', fists: 3, grit: 3, nerve: 5, hands: 2, near: 'People pay more easily when he’s smiling at them.', left: 'Everybody likes him. An eighth more in the envelopes.' },
+  tolik: { title: 'Tolik', was: 'Weightlifter', hp: 150, hit: 18, look: 'tolik', fists: 5, grit: 5, nerve: 3, hands: 1, near: 'Stands in front. A quarter off every blow you take.', left: 'Stands outside with his arms folded. Half as much trouble.' },
+  sanya: { title: 'Sanya', was: 'Back from Afghanistan', hp: 110, hit: 13, look: 'sanya', gun: true, fists: 4, grit: 4, nerve: 4, hands: 3, near: 'Carries a pistol, and loses the militsiya twice as fast.', left: 'Sees them coming. You get half as long again to turn up.' },
+  shurup: { title: 'Shurup', was: 'Mechanic', hp: 75, hit: 9, look: 'shurup', fists: 2, grit: 2, nerve: 1, hands: 5, near: 'Locks open more easily, and cars to order pay a sixth more.', left: 'Your car’s mended every morning, for nothing.' },
 };
+export const SEATS = 3; // there's room for three beside you
+export const coming = (s = S) => s.crew.filter((c) => !c.out), beside = (id, s = S) => s.crew.some((c) => c.id === id && !c.out && !c.hurt), minding = (id, s = S) => s.crew.some((c) => c.id === id && c.out && !c.hurt);
+// How much easier it is to lean on somebody with them standing behind you
+export const backing = (s = S) => coming(s).reduce((n, c) => n + (c.hurt ? 0 : CREW[c.id].nerve * 0.0065), 0);
+export const enlist = (id, s = S) => { if (!s.crew.some((c) => c.id === id)) s.crew.push({ id, hurt: 0, out: coming(s).length >= SEATS }); return s.crew.find((c) => c.id === id); };

@@ -26,7 +26,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       me: Ryzhy. They told me you were in Germany. | Рыжий. А мне сказали, ты в Германии.
       ryzhy: I was. Then they took Germany away. We sold the tanks for scrap, and changed the saucepans for beer. | Был. Потом Германию забрали. Танки сдали на лом, кастрюли поменяли на пиво.
       ryzhy: Look what I found in my kitbag. | Смотри, что в вещмешке нашёл.
-      me: Tenth B. The quarry. June, eighty-eight. | Десятый «Б». Карьер. Июнь восемьдесят восьмого.
+      me: Tenth B. The quarry. The summer of eighty-eight. | Десятый «Б». Карьер. Лето восемьдесят восьмого.
       ryzhy: You, me, Marat, Inga and Lyokha. We swore an oath, on a bottle of lemonade. Do you remember what it was? | Ты, я, Марат, Инга и Лёха. Мы клятву давали, на бутылке лимонада. Помнишь, какую?
       me: That we’d open a café by the sea. With five chairs. | Что откроем кафе у моря. На пять стульев.`); await say(gone() ? `
       ryzhy: I went to the cemetery first. That’s why this is the second bottle. | Я сначала на кладбище заехал. Поэтому и бутылка вторая.
@@ -67,7 +67,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       me: You said forty. | Ты сказал сорок.
       marat: And three boxes of galoshes. Somebody at the customs was an honest man. | И три коробки калош. Кто-то на таможне оказался честный.`); G.gain(1500, true); } },
 
-  { id: 'window', title: 'ОКОШКО № 3', sub: 'Window three', who: 'inga', at: ['bank.clerk1', 0, 0], near: 2.8, hour: () => S.hour >= 9 && S.hour < 18, hint: 'Inga’s behind the first window at the <b>City Bank</b>. She’s sent Ryzhy’s carnation back, with a note in it for you. It’s open from nine till six.', run: async () => {
+  { id: 'window', title: 'ОКОШКО № 3', sub: 'Window three', who: 'inga', at: ['bank.clerk1', 0, 0], near: 2.8, hour: () => S.hour >= 9 && S.hour < 18, wait: [9.1, 'Wait till it opens', 'Nine o’clock, and there’s a queue already.'], hint: 'Inga’s behind the first window at the <b>City Bank</b>. She’s sent Ryzhy’s carnation back, with a note in it for you. It’s open from nine till six.', run: async () => {
     const I = ours(); await talk(I, `
       inga: Don’t smile. He’s watching. Fill this in. | Не улыбайся. Он смотрит. Заполняй бланк.
       me: What is it? | Это что?

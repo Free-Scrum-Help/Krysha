@@ -46,9 +46,9 @@ const BORIS = [`
       boris: They’ve written to me. They’ve sold the boat. For scrap, to the Norwegians. They’ll make saucepans out of her. | Мне письмо пришло. Лодку продали. На лом, норвежцам. Кастрюль из неё наделают.
       me: They’ll be good saucepans. | Хорошие будут кастрюли.
       boris: They’ll hold pressure. | Давление держать будут.`, `
-      boris: My wife said: it’s me or the sea. I was four hundred metres down at the time. I got the letter in March. | Жена сказала: или я, или море. А я на глубине четыреста метров. Письмо только в марте получил.
+      boris: My wife said: it’s me or the sea. I was four hundred metres down at the time. The letter took three months. | Жена сказала: или я, или море. А я на глубине четыреста метров. Письмо три месяца шло.
       me: What did you write back? | И что ты ответил?
-      boris: That I’d chosen her. That got there in June. | Что её выбираю. Дошло в июне.`, `
+      boris: That I’d chosen her. That took three months as well. | Что её выбираю. Тоже три месяца шло.`, `
       boris: I’ve worked out why I like it here. Two portholes, one hatch, and everybody knows his place. | Я понял, почему мне здесь нравится. Два иллюминатора, один люк, и каждый знает своё место.
       me: And if it sinks? | А если потонет?
       boris: Then we’ll go down together, quietly, with a cucumber. | Тогда пойдём вместе. Тихо. С огурчиком.`];
@@ -108,7 +108,7 @@ people('store', (h) => {
   const B = guest(h, 'clerk', -11.6, -1.6, { face: P2, useLabel: 'Electrical goods', near: 2.6, fixed: true }); B.use = sell(['player'], ['clerk: It’s Japanese. It says so here in Polish. | Японский. Вот тут по-польски написано.']); const C = guest(h, 'girl', 0, 1.05, { face: 0, useLabel: 'Scent, chocolates and gold', near: 2.4, fixed: true }); C.use = sell(['scent', 'sweets', 'ring'], ['girl: They’re French. Don’t smell them, just give them to her. | Французские. Не нюхайте. Сразу дарите.', 'girl: They’re fresh. They were fresh. | Свежие. Были свежие.', 'girl: Size? You don’t know the size? Oh, you poor boy. | Размер? Не знаете размер? Ой, бедный.']);
   const D = guest(h, 'babushka', -9.4, 7.5, { face: Math.PI, useLabel: 'Toys', near: 2.5, fixed: true }); D.use = sell(['bear'], ['babushka: The bear growls. We don’t know why. | Мишка рычит. Почему, не знаем.']);
   [['woman', 1.4, 2.5, Math.PI], ['girl', -1.9, 2.6, Math.PI], ['man', -9.8, -2.6, -P2], ['lad', -9.7, -0.4, -P2], ['babushka', 3.6, 8.2, Math.PI], ['woman', 7.6, 0.4, 0.3], ['babushka', 0.6, -2.9, Math.PI], ['clerk', 5.2, 5.4, 2.2]].forEach(([l, x, z, f], i) => { const n = guest(h, l, x, z, { face: f, watch: false, chats: 1 }); if (i % 3 === 0) n.hold('bag'); n.useLabel = 'Ask'; n.use = () => line(n, i % 2 ? 'man: What are they giving out? | Что дают?' : 'woman: I don’t know. I’m eleventh. | Не знаю. Я одиннадцатая.'); });
-  h.uses.push({ at: 'stock', label: 'The stockroom', act: () => G.hud.page('It’s locked. Somebody’s written “galoshes” on it, in a hurry.', true) }, { at: 'lift', label: 'The escalator', act: () => G.hud.page('It hasn’t moved since the seventh of November. Nobody says which one.', true) }); h.noise = 0.55;
+  h.uses.push({ at: 'stock', label: 'The stockroom', act: () => G.hud.page('It’s locked. Somebody’s written “galoshes” on it, in a hurry.', true) }, { at: 'lift', label: 'The escalator', act: () => G.hud.page('It hasn’t moved since the grand opening. Nobody’ll say when that was.', true) }); h.noise = 0.55;
 });
 
 // ── The casino ──

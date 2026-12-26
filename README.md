@@ -14,16 +14,17 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Become the roof for twelve businesses, from Zina's kiosk to the casino. Offer a fair fifth, or lean on people for a third and be hated for it.
 - Defend them when somebody turns up, and find out why they have: a rival's bill, a thief with the till, men with petrol, or a man with a clipboard. Or arrange a *strelka* and take a place off the Centre.
 - Or put your own money in. A colour television for the video salon, a stove for the bathhouse, a roof over the market. It pays better than frightening people, and you can see it in the street.
-- Pick up a crew of four, train in a basement gym, and give people lifts.
+- Pick up a crew of four, and choose which three come with you. Each of them’s good at something: one gets people to pay, one stands in front of you, one shoots straight, and one can open anything. Whoever stays behind minds your places. Train in a basement gym, and give people lifts.
 - Spend it. Twelve outfits, hats and gold at the department store, tried on before you pay. Six cars at the showroom, in twelve colours. Engines, tyres and plating at Uncle Slava’s. Three homes to move into, from one room on the Estate to a brick cottage with a tower. Every one of them makes you tougher, quicker or better paid.
+- Find your own car waiting outside whenever you’ve finished a job, or have it brought round from the menu.
 - Take other people’s cars. Pick the lock quietly, break the window loudly, or stop somebody and pull him out. It stays yours to get back into, and Uncle Slava will put new plates on it so it’s yours for good, buy it for parts, or send you out for one he’s already got a buyer for.
 - Turn the radio on. Three stations play real records, or put your own music in, or find a real station off the internet from the menu.
 - Get mended with a pie, a bowl of soup, a steam, a bandage or a night’s sleep. The heart on the map in the menu takes you to the nearest.
 - Go inside. There’s a vodka bar at the end of your building, with a regular who’s been to sea, a man who’ll arm wrestle you for money, and a barmaid who’s heard everything. You can queue at the bank, walk round the department store, play roulette, twenty-one and the fruit machines at the casino, and sit in at a radio station at night.
 - Listen to what people say in the bar. Five of the rumours are true, and they pay.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
-- Follow a story of 37 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
-- Follow two more stories whenever you like. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
+- Follow a story of 51 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It hadn’t snowed yet. Every place you look after knows a piece of what really happened.
+- Two more threads run through it. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -60,7 +61,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/stage.js` | What scenes are built from: talking, chasing, racing, tailing, carrying, sneaking, passengers |
 | `src/barks.js`, `src/who.js` | What people say in passing, and who everybody is |
 | `src/voice.js`, `voice/` | Playing the voices and moving the mouths, and the recordings |
-| `src/friends.js`, `src/katya.js`, `src/sagas.js` | The other two stories, and what starts them |
+| `src/friends.js`, `src/katya.js`, `src/sagas.js` | The old friends and Katya: their chapters, and where they come in the story |
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
 | `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
 | `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |
@@ -82,6 +83,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
 | `src/autos.js`, `models/` | Bodywork, wheels, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
+| `src/drivers.js`, `src/faces.js` | The people in everybody else’s cars, and the photographs of your lads |
 | `src/drive.js` | How your car behaves: tyres, gears and springs |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
@@ -109,7 +111,8 @@ python tools/test-game.py 0        # a bot lives the whole story, liking the fir
 python tools/test-game.py sides 0  # a bot does all hundred favours
 python tools/test-steal.py         # picks locks, gets plates, and does a dozen cars to order
 python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
-python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both other stories
+python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both of the other threads
+python tools/test-lads.py          # do your lads keep up, get in and stay out of the way, and does the militsiya go home
 ```
 
 Work happens on `dev`, and `main` is what people play.

@@ -24,7 +24,7 @@ export const ACT2 = [
     await talk(o, `
       teacher: Please. Not the face, I’ve got lessons on Monday. | Прошу вас. Только не по лицу, у меня в понедельник уроки.
       me: Lessons? | Какие уроки?
-      teacher: I teach physics. Fourteen years. They haven’t paid us since May. | Я физику преподаю. Четырнадцать лет. Нам с мая не платят.
+      teacher: I teach physics. Fourteen years. They haven’t paid us for half a year. | Я физику преподаю. Четырнадцать лет. Нам полгода не платят.
       teacher: So I bought forty televisions. And when I opened the boxes, there were bricks in them. Forty boxes of bricks. | Вот я и купил сорок телевизоров. Открываю коробки, а там кирпичи. Сорок коробок кирпичей.
       teacher: I weighed one, you know. It weighed exactly right. I was quite impressed. | Я одну взвесил, знаете ли. Вес точно сошёлся. Меня это даже восхитило.`);
     const d = await choose([{ icon: 'car', title: 'Take his car', sub: 'It covers most of it. It’s all he’s got.', price: '$1,000' }, { icon: 'hand', title: 'Give him more time', sub: 'You’ll have to tell the exchange he’s paid, and pay it yourself.', price: '−$400', off: !can(400) }, { icon: 'fist', title: 'Frighten him properly', sub: 'He’ll find it. They always find it.', price: '$1,000' }]); o.pose = 'idle';

@@ -111,7 +111,7 @@ export const PLACES1 = [
     if (c === 0 && (yours('video') || (roof('video'), true)) && build('video')) { fit(G.look, G.city, 'video', built('video')); snd.play('cash'); await say('genka: Partner! I’ll get the one with the remote! | Компаньон! Возьму с пультом!'); S.soul += 1; } else await say('genka: They’ll stay green, then. The offer’s open. | Значит, будут зелёные. Предложение в силе.');
     G.hud.card('КОМПАНЬОН', 'You can put money into any place that’s yours. It makes more, and more of that is yours', 4.6); await wait(3.4);
     await talk(g, `
-      genka: That’s not why I rang, though. I got the camera in October, nineteen ninety. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил в октябре девяностого. И первым делом снял вид из своего окна.
+      genka: That’s not why I rang, though. I got the camera the autumn your dad died. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил той осенью, когда твой отец погиб. И первым делом снял вид из своего окна.
       genka: That’s the factory. It’s gone eleven at night. Watch the roof. | Это завод. Ночь, двенадцатый час. Смотри на крышу.
       me: There’s a light. | Там свет.
       genka: There’s a light that stays where it is, and two people who don’t. Now there’s one. And now there’s no light. | Свет стоит на месте, а двое ходят. Вот уже один. А вот и света нет.
@@ -191,9 +191,9 @@ export const PLACES1 = [
     st.walkOff(L, 0.6, 1, 1.8); const s2 = own('tyres', 'slava'); await go('Tell Slava.', s2, 3);
     await talk(s2, `
       slava: You know, I did the railings at the works. All the way round that roof. Bolts as thick as my thumb. | А знаешь, перила на заводе я ставил. По всей крыше. Болты вот, с большой палец.
-      slava: On the twelfth of October they rang me to come and take a length of it down. And on the form they’d already put the tenth. | Двенадцатого октября звонят: приезжай, сними пролёт. А в бумаге уже стоит десятое.
-      me: He fell on the eleventh. | Он упал одиннадцатого.
-      slava: There was a railing there when he fell, Kostya. I’ve felt sick about it for three years. | Были там перила, когда он упал, Кость. Меня три года от этого мутит.`);
+      slava: Then one morning they ring me. Come and take a length of it down. And on the form, it says I did it two days ago. | А тут утром звонят: приезжай, сними пролёт. А в бумаге стоит, что я его два дня назад снял.
+      me: Which morning? | Каким утром?
+      slava: The morning after he fell, Kostya. There was a railing there. I’ve felt sick about it for three years. | Наутро, как он упал, Кость. Были там перила. Меня три года от этого мутит.`);
     roof('tyres'); up(4); clue('railing'); } },
 
   { id: 'wreath', at: 26, where: 'flowers', hint: 'Sveta’s shut the <b>flower stall</b>, and she’s sitting inside with the light off.', title: 'ВЕНОК', sub: 'The order book', run: async () => {
@@ -214,13 +214,13 @@ export const PLACES1 = [
     const V2 = own('flowers', 'sveta'); mate('lyokha'); await go('Take the book back to Sveta.', V2, 3.2);
     await talk(V2, `
       me: There’s a chrysanthemum in it. | Тут хризантема внутри.
-      sveta: That’s my bookmark. Look. The eleventh of October. Every year. White ones, to Dyomin. | Это закладка. Смотри. Одиннадцатое октября. Каждый год. Белые, Дёмину.
-      me: Who orders them? | Кто заказывает?
+      sveta: That’s my bookmark. Look. Once a year, always the same day. White ones, to Dyomin. | Это закладка. Смотри. Раз в год, всегда в один день. Белые, Дёмину.
+      me: That’s the day he fell. Who orders them? | В этот день он упал. Кто заказывает?
       sveta: He never says. He’s got lovely manners, and he pays too much. He asked me once whether they mind the cold. | Не говорит. Вежливый такой, и всегда переплачивает. Спросил один раз, не мёрзнут ли они.
-      sveta: And there’s one for this November. A big one. It’s been paid for. They’ve left the name blank. | И вот ещё, на этот ноябрь. Большой. Уже оплачен. А имя пустое.
-      lyokha: Who orders a wreath in March for November? | Кто же в марте на ноябрь заказывает?
+      sveta: And there’s one here for later. A big one. It’s been paid for. They’ve left the name blank. | И вот ещё один, на потом. Большой. Уже оплачен. А имя пустое.
+      lyokha: Who orders a wreath before anybody’s died? | Кто же венок заранее заказывает?
       sveta: Not him. The other one. With the knuckles. | Это не он. Это другой. С кастетом.`);
-    const c = await choose([{ icon: 'paper', title: 'Tear out two pages, and give them the rest', sub: 'October, and November. They can have their Mondays back.' }, { icon: 'fist', title: 'Keep all of it', sub: 'They’ll come back for it. You’ll be here.' }]);
+    const c = await choose([{ icon: 'paper', title: 'Tear out two pages, and give them the rest', sub: 'Your dad’s, and the one with no name. They can have their Mondays back.' }, { icon: 'fist', title: 'Keep all of it', sub: 'They’ll come back for it. You’ll be here.' }]);
     if (c === 0) { await say(`
       me: Tell them it turned up. | Скажи, что нашлась.
       sveta: And if they count the pages? | А если они страницы посчитают?

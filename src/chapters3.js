@@ -106,7 +106,7 @@ export const ACT3 = [
       sveta: Alyosha. Of course he’s Alyosha. | Алёшка. Конечно, Алёшка.
       sveta: Will you be his godfather? | Крёстным ему будешь?
       me: Which sort? | В каком смысле?
-      sveta: The church sort, Kostya. | В церковном, Костя.`); S.flags.baby = true; S.soul += 1; up(1); G.hud.card('АЛЁШКА', '3 June 1995. He’s got Lyokha’s ears.', 4.5); } },
+      sveta: The church sort, Kostya. | В церковном, Костя.`); S.flags.baby = true; S.soul += 1; up(1); G.hud.card('АЛЁШКА', 'Three kilos four hundred. He’s got Lyokha’s ears.', 4.5); } },
 
   { id: 'offer', at: 44, where: 'militsiya', hint: 'The <b>militsiya</b> would like a word. A polite one.', title: 'ПРЕДЛОЖЕНИЕ', sub: 'The offer', run: async () => {
     const p = at('militsiya'), C = cast('captain', at('militsiya', 0.8, -1)); await go('The militsiya have asked to see you. Asked, not dragged.', p, 3);
@@ -115,10 +115,10 @@ export const ACT3 = [
       captain: I’ve got a file on you this thick. I’ve also got a new law. | У меня на тебя дело вот такой толщины. А ещё у меня закон новый.
       captain: A private security company. You get a licence, a stamp, and a uniform with a badge on it. You do exactly what you do now. | Частное охранное предприятие. Лицензия, печать, форма с нашивкой. Делаешь ровно то же, что и сейчас.
       me: And what do you get? | А тебе с этого что?
-      captain: I retire in March. You’ll want somebody who knows everybody. | Я в марте на пенсию. Тебе понадобится человек, который всех знает.
+      captain: I’m retiring soon. You’ll want somebody who knows everybody. | Я скоро на пенсию. Тебе понадобится человек, который всех знает.
       me: The guns that killed Lyokha came out of your stores. | Стволы, из которых Лёху убили, с твоего склада.
       captain: I know. I found out afterwards. I’ve found everything out afterwards, all my life. | Знаю. Потом узнал. Я всю жизнь всё узнаю потом.
-      captain: And there’s this one. Dyomin, Nikolai. October nineteen ninety. Accident. I was a lieutenant, and I signed what I was given. | И вот ещё одно дело. Дёмин Николай. Октябрь девяностого. Несчастный случай. Я лейтенантом был. Что дали, то и подписал.
+      captain: And there’s this one. Dyomin, Nikolai. The factory. An accident. I was a lieutenant, and I signed what I was given. | И вот ещё одно дело. Дёмин Николай. Завод. Несчастный случай. Я лейтенантом был. Что дали, то и подписал.
       me: Who gave it to you? | А кто дал?
       captain: Look at the cemetery, Kostya. The ones who didn’t change are all in there, holding their car keys. | Сходи на кладбище, Костя. Кто не перестроился, все там стоят. С ключами от машины.`);
     const c = await choose([{ icon: 'paper', title: 'Get the licence', sub: 'You go straight, more or less. Fewer fights, smaller envelopes. He gives you your dad’s file.', price: '$2,000', off: !can(2000) }, { icon: 'roof', title: 'Stay as you are', sub: 'It’s got you this far.' }, { icon: 'train', title: 'Think about the train', sub: 'There’s one every evening at ten past nine.' }]);
@@ -181,7 +181,7 @@ export const ACT3 = [
         me: He’s strong. | Он сильный.
         tolik: He didn’t hit you. | Он в тебя даже не попал.`); } else { S.flags.gym = 'saved'; S.soul += 1; await say(`
         tolik: You got up four times. The lads counted. | Ты четыре раза вставал. Пацаны считали.
-        tolik: I sold my medal. We’ve got the lease till January. | Я медаль продал. До января аренда есть.`); G.hud.card('ЗАЛ НАШ', 'It cost Tolik a medal', 4); } } },
+        tolik: I sold my medal. We’ve got the lease for another year. | Я медаль продал. Аренда ещё на год.`); G.hud.card('ЗАЛ НАШ', 'It cost Tolik a medal', 4); } } },
 
   { id: 'fire', at: 62, where: 'home', hint: 'Somebody’s shouting under your window at <b>home</b>.', title: 'ПОЖАР', sub: 'Fire', run: async () => {
     if (S.hour < 21 && S.hour > 4) await black(() => { S.hour = 22.5; }); const K = cast('klava', at('home', 1, 2)), z = Zina(), p = at('zina'); z.pose = z.idle = 'scared'; let burn = 1; st.each(() => { if (burn < 0.05) return; for (let i = 0; i < 2; i++) if (rnd() < G.dt * 34 * burn) G.look.burst(p.x + rnd(-1.6, 1.6), rnd(0.5, 2.9), p.z - 1.7 + rnd(-1, 0.9), { n: 1, col: rnd() < 0.6 ? '#FF8A2A' : '#FFC45A', v: 0.5, up: 2.6, g: -2, life: 0.75, size: 0.75, grow: 0.6 }); if (rnd() < G.dt * 12 * burn) G.look.burst(p.x + rnd(-1, 1), 3.2, p.z - 1.6, { n: 1, col: '#2E2A28', v: 0.7, up: 3, g: -1.4, life: 2.6, size: 1.4, a: 0.6, grow: 2.6 }); G.look.boom.position.set(p.x, 2.4, p.z + 0.6); G.look.boom.intensity = (90 + Math.sin(G.time * 17) * 26 + rnd(24)) * burn; });
@@ -221,7 +221,7 @@ export const ACT3 = [
     G.lawless = true; if (!done) { inside.push(...gang({ x: v.x + Math.cos(v.face) * 3, z: v.z - Math.sin(v.face) * 3, face: v.face + 1.57 }, 4, { gun: quiet ? 1 : 2, hp: 46, hit: 8 })); await beaten(inside, 'There are four of them.'); } await go('Get the bags out of the van.', { x: v.x - Math.sin(v.face) * 3, z: v.z - Math.cos(v.face) * 3 }, 2.6, { foot: true }); snd.play('door'); snd.play('cash'); G.lawless = false; G.crime(2.6, v.x, v.z, true); G.gain(6000, true); todo('Lose the militsiya.', null); mate('sanya'); await say('sanya: That’s our cue. Go, go, go! | Всё, нам пора. Ходу, ходу!'); await until(() => S.heat < 0.5); const q = at('gym', 0, 4); await go('Get to the gym, and see what’s in the book.', q, 6); if (G.car) leave(true);
     mate('tolik'); mate('sanya'); await say(`
       tolik: The mayor’s in here. The captain’s in here. The priest’s in here, for a bell. | Тут мэр. Тут капитан. Тут батюшка, за колокол.
-      sanya: Nineteen ninety. October. | Девяностый. Октябрь.
+      sanya: Nineteen ninety. Here it is. | Девяностый год. Вот.
       me: Dyomin, N. One stone. Black. Two thousand four hundred roubles. | Дёмин Н. Камень, один. Чёрный. Две тысячи четыреста рублей.
       me: He bought it. He killed him, and he bought him a stone. | Это он купил. Убил, и камень купил.`); S.flags.black = true; up(8); st.clue('black'); } },
 
@@ -238,7 +238,7 @@ export const ACT3 = [
       director: Then Viktor Palych took him by the sleeve. Like that. And your father pulled his arm back. | Тогда Виктор Палыч его за рукав взял. Вот так. А отец ваш руку выдернул.
       director: That’s all. That’s all it was. A sleeve. | И всё. И больше ничего не было. Рукав.`); D.face = 0.1; st.shot(R.x + 4.4, 18.4, R.z - 1.4, R.x - 0.4, 17.8, R.z + 4.4, 48); await wait(1.2); await say(`
       me: And you wrote that he was clearing snow. | А вы написали, что он снег чистил.
-      director: It was October. I know. I’ve thought about that every October. | Был октябрь. Я знаю. Я каждый октябрь об этом думаю.`);
+      director: There wasn’t any. I know. I think about it every year, when it starts to snow. | Снега не было. Я знаю. Каждый год, как снег пойдёт, я об этом думаю.`);
     if (S.flags.factory === 'workers') { S.flags.gusev = true; await say(`
         director: They let me in, you know. The workers. They gave me a saucepan. | А меня ведь пустили. Рабочие. Кастрюлю подарили.
         director: I’ve written it down. All of it. I’ve signed it. | Я всё записал. Всё как было. И подписал.`); } else { S.flags.gusev = can(1000) && (await choose([{ icon: 'paper', title: 'Pay him to write it down', sub: 'And sign it. He’s got nothing else left to sell.', price: '$1,000' }, { icon: 'no', title: 'Leave him up here', sub: 'You’ve heard it now. It’s enough.' }])) === 0; if (S.flags.gusev) { pay(1000); await say('director: I’d have done it for five hundred. | Я бы и за пятьсот написал.'); } else await say('director: Mind the third step. It’s loose. | На третьей ступеньке осторожно. Шатается.'); }
@@ -262,12 +262,12 @@ export const ACT3 = [
       me: Seen from the roof. | «Видел с крыши».`); S.flags.paper = 'out'; S.soul += 3; up(10); left(L);
     await black(() => { S.hour = 8; }); const spots = ['station', 'zina', 'town', 'exchange']; st.limit(260, 'Somebody bought up the whole lot before breakfast. It’ll have to be done again.'); for (const [i, k] of spots.entries()) await st.carry('bag', `Get the papers round town before he does. <b>${i + 1} of 4</b>`, at(k, 0, 2), { r: 5 }); st.noLimit(); G.arm(); G.hud.card('«ВИДЕЛ С КРЫШИ»', 'By ten o’clock you can’t buy a copy. By noon they’re lending them.', 5); } },
 
-  { id: 'august', at: LAST, where: 'exchange', hint: 'It’s on every radio. Go to the <b>exchange</b>.', title: 'АВГУСТ', sub: 'August 1998', run: async () => {
+  { id: 'august', at: LAST, where: 'exchange', hint: 'It’s on every radio. Go to the <b>exchange</b>.', title: 'ДЕФОЛТ', sub: 'The crash', run: async () => {
     chat('radio: The government of the Russian Federation has announced that it will not be paying its debts for ninety days. | Правительство Российской Федерации объявило о девяностодневном моратории на выплату долгов.'); await wait(3); const p = at('exchange'), crowd = ['babushka', 'woman', 'clerk', 'worker', 'zina', 'babushka', 'man', 'girl'].map((l, i) => cast(l, at('exchange', -4 + (i % 4) * 2.4, 0.5 + Math.floor(i / 4) * 1.6), i === 4 ? { code: 'zina' } : {})), A = crowd[4]; crowd.forEach((n) => { n.face = p.face + Math.PI; n.watch = false; }); const T1 = S.flags.teacher ? cast('teacher', at('exchange', 5.4, 1.2)) : null; void T1;
     await go('Half the town’s outside the exchange.', { x: p.x, z: p.z + 3 }, 5); if (G.car) leave(true); const w = worth(); await talk(A, `
       zina: It was six roubles to the dollar on Monday. It’s nine now, and they’ve shut the door. | В понедельник доллар шесть рублей был. Сейчас девять, и дверь закрыли.
       zina: I had the money for the winter stock in there. We all did. | У меня там на зимний товар лежало. У всех лежало.
-      ${T1 ? 'teacher: It’s me. Bricks. I’ve still got your four hundred. I was going to bring it, I promise. | Это я. Кирпичи. Ваши четыреста у меня целы. Я собирался вернуть, честное слово.' : 'babushka: I sold my husband’s coat in May. I put it in the bank to be safe. | Я в мае мужнино пальто продала. В банк положила, для сохранности.'}
+      ${T1 ? 'teacher: It’s me. Bricks. I’ve still got your four hundred. I was going to bring it, I promise. | Это я. Кирпичи. Ваши четыреста у меня целы. Я собирался вернуть, честное слово.' : 'babushka: I sold my husband’s coat. I put the money in the bank, to be safe. | Я мужнино пальто продала. В банк положила, для сохранности.'}
       zina: You always said you were a roof, Kostya. It’s raining. | Ты всё говорил, что ты крыша, Костя. Дождь пошёл.`);
     const under = Math.max(500, Math.round(w * 0.6 / 100) * 100), out = S.flags.paper === 'out', c = await choose([{ icon: 'roof', title: 'Open your own safe', sub: 'Change their roubles yourself, at Monday’s price.', price: dollars(under), off: !can(under) }, { icon: 'train', title: 'Take your dollars and go', sub: 'There’s a train at ten past nine.' }, ...(S.flags.legal ? [{ icon: 'paper', title: 'Buy the exchange', sub: 'It’ll never be this cheap again.', price: dollars(4000), off: !can(4000) }] : []), { icon: out ? 'eye' : 'gun', title: 'Go and find Viktor Palych', sub: out ? 'His men have gone. He’s at the cemetery, by himself.' : 'It’s his exchange. He’s got the money, and you’ve got a reason.' }]);
     if (c === 0) { pay(under); S.soul += 5; for (const n of crowd) n.play('give', 1.2); snd.play('cash'); await wait(1); await say(`

@@ -1,5 +1,5 @@
 // Other people's cars: picking the lock, who's looking for it afterwards, what Uncle Slava does so that nobody is, and the ones he's already got a buyer for.
-import { S, clamp, far, pick, dollars, save } from './state.js';
+import { S, beside, clamp, far, pick, dollars, save } from './state.js';
 import { value, tuned, better } from './goods.js';
 import { KINDS } from './cars.js';
 import { enter } from './player.js';
@@ -17,7 +17,7 @@ export const take = async (c) => {
   if (G.fiddling || !c) return; if (!locked(c)) return void enter(c); const y = G.you;
   if (c.jammed) { snd.play('glass'); y.play('jab', 0.4); G.look.burst(c.x + (y.x - c.x) * 0.5, 1.2, c.z + (y.z - c.z) * 0.5, { n: 16, col: '#CFE0EA', v: 2.2, size: 0.07 }); c.open = true; G.crime(0.55, c.x, c.z); return void enter(c); }
   const hp = S.hp; G.fiddling = c; y.speed = 0; y.hold(null); y.face = Math.atan2(c.x - y.x, c.z - y.z); y.play('give', 30); if (!S.flags.picked) { S.flags.picked = true; G.hud.page('Two bits of wire and some patience. Quiet, too: nobody rings the militsiya about a car that opens nicely.'); }
-  let r; try { r = await lock({ pins: PINS[c.kind] || 2, width: clamp(0.17 + (S.stats.picked || 0) * 0.004, 0.17, 0.25), speed: 0.62 + value(c.kind) / 60000 + S.drunk * 0.5, stop: () => c.gone || y.down || S.hp < hp - 0.5 || G.cutting }); } finally { G.fiddling = null; y.act = null; G.arm(); }
+  let r; try { r = await lock({ pins: PINS[c.kind] || 2, width: clamp(0.17 + (S.stats.picked || 0) * 0.004, 0.17, 0.25) + (beside('shurup') ? 0.07 : 0), speed: 0.62 + value(c.kind) / 60000 + S.drunk * 0.5, stop: () => c.gone || y.down || S.hp < hp - 0.5 || G.cutting }); } finally { G.fiddling = null; y.act = null; G.arm(); }
   if (r === 'open') { S.stats.picked = (S.stats.picked || 0) + 1; c.open = true; c.clean = true; snd.play('clank'); enter(c); } else if (r === 'jam') { c.jammed = true; snd.play('bad'); G.hud.page('That’s the wire snapped off in the lock. You could still break the window, but people hear that.'); }
 };
 // You've just taken one. The last one's yours to come back to until you take another.
@@ -60,7 +60,7 @@ const DONE = [
 ];
 const bay = (from, most = 330) => { const L = []; for (const b of G.city.blocks) if ('PHCQLBDT'.includes(b.kind)) for (const s of [-24, -9, 9, 24]) for (const [x, z, face] of [[b.x - 42.6, b.z + s, 0], [b.x + 42.6, b.z + s, Math.PI], [b.x + s, b.z - 42.6, -Math.PI / 2], [b.x + s, b.z + 42.6, Math.PI / 2]]) { const d = far(x, z, from.x, from.z); if (d > 110 && d < most && !G.garage.all.some((c) => far(c.x, c.z, x, z) < 6)) L.push({ x, z, face }); } return pick(L) || { x: from.x + 120, z: from.z, face: 0 }; };
 export const order = () => {
-  const w = wanted(), name = KINDS[w.kind].name, col = pick(KINDS[w.kind].cols), shade = COLOURS[col] || '', full = pays(w.kind), what = `the ${shade} ${name}`.replace('  ', ' ');
+  const w = wanted(), name = KINDS[w.kind].name, col = pick(KINDS[w.kind].cols), shade = COLOURS[col] || '', full = Math.round((pays(w.kind) * (beside('shurup') ? 7 / 6 : 1)) / 10) * 10, what = `the ${shade} ${name}`.replace('  ', ' ');
   G.story.play({ side: true, pack: 'orders', title: 'ЗАКАЗ', sub: `${name} to order`, run: async () => {
     const S0 = st.at('tyres', 0, 9), slava = st.who('slava'), said = w.kind === 'shestisoty' ? SAY.at(-1) : SAY[Math.min(w.n, 5 + (w.n % 2))]; if (slava && !G.car) await st.talk(slava, said); else await st.say(said); let c;
     if (w.how === 'road') {

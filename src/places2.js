@@ -17,7 +17,7 @@ export const PLACES2 = [
       lyokha: It’s only a room. With tables in it. For a lot of people. Don’t ask. | Просто зал. Со столами. На много человек. Не спрашивай.
       me: Have you asked her yet? | Ты её-то спросил?
       lyokha: I’m starting with the room. | Я начал с зала.
-      rimma: The nineteenth of November, for sixty? It’s free. It’s always free, love. Nobody comes. | Девятнадцатое ноября, на шестьдесят? Свободно. У нас всегда свободно, милый. Никто не ходит.
+      rimma: A Saturday, for sixty? It’s free. It’s always free, love. Nobody comes. | Суббота, на шестьдесят? Свободно. У нас всегда свободно, милый. Никто не ходит.
       rimma: They sit at table six. Four of them, all day, over one coffee. People look in, and they go home. | За шестым столиком сидят. Четверо, весь день, на один кофе. Люди заглянут и домой идут.
       me: And who’s your roof? | А крыша у вас кто?
       rimma: They are. That’s what I pay them for. | Так они и есть. За это и плачу.
@@ -106,7 +106,7 @@ export const PLACES2 = [
     st.walkOff(W, 0.6, 0.8, 1.7); const C2 = own('exchange', 'changer'); await go('Go back and tell the money changer.', C2, 3);
     await talk(C2, `
       changer: I’ve got something for you as well. I used to change money on the corner by the cinema, when they could shoot you for it. | У меня для тебя тоже кое-что есть. Я раньше у кинотеатра валюту менял, когда за это расстрелять могли.
-      changer: October, nineteen ninety. The factory never got its wages that month. They said the van had been robbed. | Октябрь девяностого. Завод в тот месяц зарплату не получил. Сказали, машину ограбили.
+      changer: That autumn, when your father died, the factory never got its wages. They said the van had been robbed. | Той осенью, когда твой отец погиб, завод зарплату не получил. Сказали, машину ограбили.
       changer: A week later a man comes up to me with a bag of new roubles, still in the factory’s paper bands. He wants to know what a gravestone costs. | Через неделю подходит ко мне человек с сумкой новых рублей, ещё в заводских лентах. И спрашивает, почём нынче памятник.
       me: He bought it out of their wages. | Он его на их зарплату купил.
       changer: You asked everybody who paid for it. Well. Everybody did. | Ты всё спрашивал, кто за него платил. Ну вот. Все и платили.`);

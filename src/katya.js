@@ -9,7 +9,7 @@ import * as halls from './halls.js';
 import * as radio from './radio.js';
 import * as st from './stage.js';
 import * as snd from './sound.js';
-import { now, at, wait, go, cast, gang, loose, beaten, say, chat, meet as talk, choose, black, evening, flop } from './stage.js';
+import { now, at, wait, go, cast, gang, loose, beaten, say, chat, meet as talk, choose, black, evening } from './stage.js';
 let G; export const init = (g) => (G = g); const out = () => { if (G.car) leave(true); }, ours = () => now.giver, late = () => S.hour >= 21 || S.hour < 5;
 // A telephone box, with a telephone in it
 const phonebox = (p) => { const m = new Mesher(), b = hex('#3E5A78'), d = [0.05, 0.05, 0.055]; for (const [x, z] of [[-0.45, -0.45], [0.45, -0.45], [-0.45, 0.45], [0.45, 0.45]]) m.box('paint', x, 0, z, 0.07, 2.2, 0.07, { col: b }); for (const y of [0.02, 0.75, 1.5, 2.12]) { m.box('paint', 0, y, -0.45, 0.9, 0.06, 0.05, { col: b, under: true }); for (const s of [-0.45, 0.45]) m.box('paint', s, y, 0, 0.05, 0.06, 0.9, { col: b, under: true }); } m.box('paint', 0, 2.2, 0, 1.04, 0.12, 1.04, { col: b, under: true }); m.box('steel', 0, 1.1, -0.38, 0.3, 0.46, 0.14, { col: hex('#5A6064') }); m.tube('steel', 0, 1.36, -0.31, 0.08, 0.08, 0.02, { axis: 'z', n: 18, col: d }); m.rod('dry', [[-0.2, 1.2, -0.28], [-0.2, 1.45, -0.28]], 0.026, { col: d }); m.rod('dry', [[-0.2, 1.2, -0.28], [-0.22, 0.95, -0.25], [-0.1, 0.9, -0.28], [0, 1.1, -0.32]], 0.008, { col: d }); m.box('lamp', 0, 2.1, 0, 0.3, 0.05, 0.3, { under: true }); const q = m.build(G.look.mats); q.position.set(p.x, G.city.height(p.x, p.z), p.z); q.rotation.y = p.face || 0; G.look.scene.add(q); now.bin.push({ remove: () => { q.removeFromParent(); q.traverse((o) => o.isMesh && o.geometry.dispose()); } }); };
@@ -21,7 +21,7 @@ const CHAT = ['katya: You’re early. Or I’m still on. | Ты рано. Или
 
 export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { katya: 'Katya', tamara: 'Tamara', mum: 'Mum', woman: 'the woman on the radio', girl: 'the girl with the headphones' }, home: { katya: 'studio.chair', tamara: 'bar.barmaid' },
   gone: (c) => c === 'katya' && (['moscow', 'gone'].includes(S.flags.katya) || !S.saga?.voice || (!!S.saga?.onair && !S.saga?.caller) || (!!S.saga?.caller && !S.saga?.moscow)), chat: (n) => { const [, s] = CHAT[(S.told ||= {}).kat = ((S.told.kat || 0) + 1) % CHAT.length].split('katya: '); G.hud.say(n, s, 0, 'katya'); }, jobs: [
-  { id: 'voice', title: 'ГОЛОС', sub: 'The voice', who: 'katya', at: ['bar.counter', -1.6, 0.05], face: Math.PI, hour: () => S.hour >= 20 || S.hour < 5, hint: 'There’s somebody in the <b>Ryumochnaya</b>, the bar down the steps, with a voice you know from somewhere. She only comes in after eight in the evening.', run: async () => {
+  { id: 'voice', title: 'ГОЛОС', sub: 'The voice', who: 'katya', at: ['bar.counter', -1.6, 0.05], face: Math.PI, hour: () => S.hour >= 20 || S.hour < 5, wait: [20.2, 'Wait till eight', 'She only comes in when it’s dark.'], hint: 'There’s somebody in the <b>Ryumochnaya</b>, the bar down the steps, with a voice you know from somewhere. She only comes in after eight in the evening.', run: async () => {
     const K = ours(); await talk(K, `
       katya: Tea, please. With lemon, if there is one. And without conversation, if there isn’t. | Чаю, пожалуйста. С лимоном, если есть. И без разговоров, если нет.
       me: Say that again. | Скажите ещё раз.
@@ -50,13 +50,13 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       katya: That’s the tape. I’m here, and I’m there as well. It’s the only trick I know. | Это запись. Я и здесь, и там. Единственный фокус, который умею.` }); out(); await talk(N, `
       katya: Midnight till five, under the mast. Don’t write, everybody writes. Come up. | С полуночи до пяти, под мачтой. Не пишите, все пишут. Поднимайтесь.`); st.walkOff(N, 0.1, -1, 1.5); } },
 
-  { id: 'roofer', title: 'ПРОТЕКАЕТ', sub: 'It leaks', who: 'katya', at: ['studio.chair', 0, 0], sit: 0.03, face: Math.PI, near: 2.2, hour: late, soul: 1, hint: 'Katya’s on the air at <b>Radio Volna</b>, under the tall mast in the Old Town, from nine in the evening. Something’s dripping on the records.', run: async () => {
+  { id: 'roofer', title: 'ПРОТЕКАЕТ', sub: 'It leaks', who: 'katya', at: ['studio.chair', 0, 0], sit: 0.03, face: Math.PI, near: 2.2, hour: late, wait: [21.2, 'Wait till she’s on the air', 'She starts at nine.'], soul: 1, hint: 'Katya’s on the air at <b>Radio Volna</b>, under the tall mast in the Old Town, from nine in the evening. Something’s dripping on the records.', run: async () => {
     const K = ours(); await say('katya: …and now, the longest song I’ve got. | …а теперь самая длинная песня, какая у меня есть.'); await talk(K, `
       katya: That gives us nine minutes. You did say roofs? | У нас девять минут. Вы же говорили, крыши?
       me: In a manner of speaking. | В каком-то смысле.
       katya: Then look up. | Тогда посмотрите наверх.
       me: It’s dripping. | Капает.
-      katya: It’s been dripping on side two since April. Nobody’s heard side two since April. | С апреля капает на вторую сторону. Вторую сторону с апреля никто не слышал.
+      katya: It’s been dripping on side two for half a year. Nobody’s heard side two for half a year. | Полгода капает на вторую сторону. Вторую сторону полгода никто не слышал.
       me: Nine minutes? | Девять минут?
       katya: Nine and a half, if I talk slowly. | Девять с половиной, если медленно говорить.`); const Sl = cast('slava', at('tyres', 1.6, 1.2)); st.limit(300, 'The song’s finished, and so is side two.'); await go('You need a bucket of bitumen. Uncle Slava’s got one, at the garage.', Sl, 3.4); out(); await talk(Sl, `
       me: I need a bucket of bitumen. | Мне ведро битума надо.
@@ -74,7 +74,7 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       me: That’s somebody listening to you. | Это вас кто-то слушает.
       katya: Call me Katya. We’re on the same roof. | Давай на «ты». Мы на одной крыше.`); await wait(1.4); G.you.pose = 'idle'; N.remove(); }); } },
 
-  { id: 'dance', title: 'БЕЛЫЙ ТАНЕЦ', sub: 'Ladies’ choice', who: 'tamara', at: ['bar.barmaid', 0, 0], near: 2.8, hour: () => S.hour >= 16 || S.hour < 4, hint: 'She’s said it on the air three times. Ask Tamara at the <b>Ryumochnaya</b>, any time after four.', soul: 0.5, run: async () => {
+  { id: 'dance', title: 'БЕЛЫЙ ТАНЕЦ', sub: 'Ladies’ choice', who: 'tamara', at: ['bar.barmaid', 0, 0], near: 2.8, hour: () => S.hour >= 16 || S.hour < 4, wait: [16.2, 'Wait till four', 'Tamara’s still washing up.'], hint: 'She’s said it on the air three times. Ask Tamara at the <b>Ryumochnaya</b>, any time after four.', soul: 0.5, run: async () => {
     const T = ours(); await talk(T, `
       tamara: She’s said it on the air three times now. “If a certain roofer’s listening: tonight, eight o’clock, the Ryumochnaya, and no bitumen.” | Она уже три раза в эфире сказала: «Если один кровельщик слушает: сегодня, восемь часов, рюмочная, и без битума».
       me: What time is it? | А сколько времени?
@@ -93,8 +93,8 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       me: In the army. There was one tape. | В армии. Кассета была одна.` : `
       katya: You’ve trodden on me four times. I’ve been counting. It was in time, though. | Ты мне четыре раза на ногу наступил. Я считала. Но в такт.`); const B = G.hall?.folk.find((q) => q.code === 'boris'); if (B) { await say('boris: Permission to speak. Kiss her, or I will. | Разрешите обратиться. Целуй её, или это сделаю я.'); } st.release(); G.cutting = true; G.hud.hide(true); const y = G.you; y.face = Math.atan2(K.x - y.x, K.z - y.z); K.face = y.face + Math.PI; K.watch = false; G.shot = { x: (y.x + K.x) / 2 + 0.2, y: halls.all.bar.y + 1.62, z: Math.min(3.9, (y.z + K.z) / 2 + 1.5), lx: (y.x + K.x) / 2, ly: halls.all.bar.y + 1.5, lz: (y.z + K.z) / 2, cut: true, fov: 38 }; await wait(1.2); await G.hud.fade(true, 1300); await wait(0.6); G.shot = null; G.cutting = false; G.hud.hide(false); K.remove(); S.hour = 0.5; await G.hud.fade(false, 900); G.hud.card('00:30', 'She’s got to be on the air. You walk her there, the long way', 3.6); } },
 
-  { id: 'lunch', title: 'ТРИ САЛАТА', sub: 'Three salads', who: 'mum', at: ['home', 1.2, 0.6], hour: () => S.hour >= 9 && S.hour < 20, hint: 'Mum knows. Nobody’s told her. Go <b>home</b> in the daytime. She’s made three salads.', soul: 0.5, run: async () => {
-    const M = ours(); await talk(M, `
+  { id: 'lunch', title: 'ТРИ САЛАТА', sub: 'Three salads', who: 'mum', at: ['home', 1.2, 0.6], hint: 'Mum knows. Nobody’s told her. Go <b>home</b>. She’s made three salads.', soul: 0.5, run: async () => {
+    const M = ours(); if (S.hour < 9 || S.hour >= 19) await black(() => { S.hour = 12.4; }); await talk(M, `
       mum: You’ve been seen. On a roof, with a girl and a bucket. Baba Vera’s told the whole yard. | Тебя видели. На крыше, с девушкой и ведром. Баба Вера всему двору рассказала.
       me: I was mending it. | Я её чинил.
       mum: Bring her. I’ve made three salads. | Веди. Я три салата сделала.`); const K = cast('katya', at('flat', 0.8, 1)); await st.ride([K], 'Back to your mum’s, before the salads get cold.', at('home', 0, 5), { r: 9, pickup: 'Fetch Katya. She lives over by the baths.', chat: `
@@ -118,7 +118,7 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       katya: Nobody did. | Никто не провожал.
       mum: Have some more salad. | Возьми ещё салата.`); mouth(); await G.hud.fade(true, 600); hideRoom(); G.cutting = false; G.hud.hide(false); G.arm(); await G.hud.fade(false, 600); } },
 
-  { id: 'onair', title: 'ПРЯМОЙ ЭФИР', sub: 'On the air', who: 'katya', at: ['studio.chair', 0, 0], sit: 0.03, face: Math.PI, near: 2.2, hour: late, hint: 'Two men have been to see Katya about a roof. The other sort. She’s at <b>Radio Volna</b> after nine in the evening.', name: 3, run: async () => {
+  { id: 'onair', title: 'ПРЯМОЙ ЭФИР', sub: 'On the air', who: 'katya', at: ['studio.chair', 0, 0], sit: 0.03, face: Math.PI, near: 2.2, hour: late, wait: [21.2, 'Wait till she’s on the air', 'She starts at nine.'], hint: 'Two men have been to see Katya about a roof. The other sort. She’s at <b>Radio Volna</b> after nine in the evening.', name: 3, run: async () => {
     const K = ours(); await talk(K, `
       katya: Two men came. They said a radio station ought to have a roof. I said it’s been mended. | Приходили двое. Сказали, радиостанции крыша нужна. Я сказала, уже починили.
       me: And what did they say? | А они что?
@@ -148,7 +148,9 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       man: Take it all. Take the scales. | Забирай всё. Весы забирай.
       me: How much have I had off you? | Сколько я с вас взял?
       woman: Two hundred and eleven dollars. I wrote it down. In case anybody ever asked. | Двести одиннадцать долларов. Я записывала. Вдруг спросят.
-      me: I’m asking. | Вот. Спрашиваю.`); const c = await choose([{ icon: 'cash', title: 'Give it back', sub: 'All of it. She’s got the list.', price: dollars(211), off: !can(211) }, { icon: 'no', title: 'Not today', sub: can(211) ? 'You’ve got it. You just can’t get your hand to do it.' : 'You haven’t got it on you.' }]); if (c) flop('They’ll be here tomorrow. He’ll be awake.'); pay(211); snd.play('cash'); H.pose = H.idle = 'idle'; await say(`
+      me: I’m asking. | Вот. Спрашиваю.`); const c = await choose([{ icon: 'cash', title: 'Give it back', sub: 'All of it. She’s got the list.', price: dollars(211), off: !can(211) }, { icon: 'no', title: 'Keep it', sub: 'Everybody pays somebody. It might as well be you.' }]); if (c) { S.flags.katKept = true; S.soul -= 1; await say(`
+      me: Carry on writing it down. | Записывайте дальше.
+      woman: There’s no room left on the page. | На странице места не осталось.`); H.pose = H.idle = 'idle'; await black(() => { S.hour = 23.2; }); await wait(1); await say('katya: No requests tonight. Only music. | Сегодня без заявок. Просто музыка.'); G.hud.card('БЕЗ ЗАЯВОК', 'She used to stop after that, for a second, in case you rang', 4.2); return; } pay(211); snd.play('cash'); H.pose = H.idle = 'idle'; await say(`
       man: And who’ll be our roof now? | А кто теперь нашей крышей будет?
       me: I will. Only it’s free. | Я. Только бесплатно.
       man: That’s the most frightening thing you’ve ever said. | Вот это страшнее всего.`); await evening(23); const p = at('square', -7, 6); p.face = 0; phonebox(p); await go('She’s on the air. There’s a telephone on Lenin Square that still works.', { x: p.x, z: p.z + 0.9 }, 1.8, { foot: true }); G.cutting = true; G.hud.hide(true); G.you.face = Math.PI; G.you.x = p.x; G.you.z = p.z + 0.25; G.shot = { x: p.x + 1.7, y: 1.75, z: p.z + 2.1, lx: p.x, ly: 1.5, lz: p.z, cut: true, fov: 42 }; now.bin.push({ remove: () => { if (G.shot) { G.shot = null; G.cutting = false; G.hud.hide(false); } } }); snd.play('pager'); await wait(1.6); await say(`
@@ -172,7 +174,7 @@ export const KATYA = { name: 'Katya', ru: 'КАТЯ', from: 'copper', who: { kat
       girl: That’s in twenty minutes. | Это через двадцать минут.`); S.hour = 20.8; st.limit(170, 'The ten past nine left at ten past nine. It’s never done that before.'); const p = at('platform', 0, 3), K = cast('katya', { ...p, face: Math.PI / 2 }); K.hold('case'); await go('Get to the platform!', K, 3.2); st.noLimit(); out(); await talk(K, `
       katya: I’m not running away. I’m going to work. | Я не убегаю. Я на работу.
       katya: They’ve got nine million people there who can’t sleep. | У них там девять миллионов человек не спят.
-      me: We’ve got two hundred thousand. But you know them all by name. | У нас двести тысяч. Зато ты всех по имени знаешь.`); const c = await choose([{ icon: 'radio', title: 'Give her the station', sub: 'You’ll buy it tonight. In her name, not yours.', price: dollars(3000), off: !can(3000) }, { icon: 'train', title: '“I’ll come after you.”', sub: 'When you’ve finished what you’ve got to finish.' }, { icon: 'hand', title: 'Carry her case', sub: 'To the carriage. Without saying anything clever.' }]); if (c === 0) { pay(3000); S.flags.katya = 'with'; S.soul += 2; await say(`
+      me: We’ve got two hundred thousand. But you know them all by name. | У нас двести тысяч. Зато ты всех по имени знаешь.`); const c = await choose([{ icon: 'radio', title: 'Give her the station', sub: S.flags.katKept ? 'She’d only ask whose money it was.' : 'You’ll buy it tonight. In her name, not yours.', price: dollars(3000), off: S.flags.katKept || !can(3000) }, { icon: 'train', title: '“I’ll come after you.”', sub: 'When you’ve finished what you’ve got to finish.' }, { icon: 'hand', title: 'Carry her case', sub: 'To the carriage. Without saying anything clever.' }]); if (c === 0) { pay(3000); S.flags.katya = 'with'; S.soul += 2; await say(`
       me: I’ve bought Radio Volna. It’s not in my name. | Я «Волну» купил. Не на своё имя.
       katya: Whose is it in, then? | А на чьё?
       me: Read it. | Читай.

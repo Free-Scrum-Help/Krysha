@@ -4,8 +4,8 @@ export const CLUES = {
   lorries: ['МЕДЬ', 'Copper, twenty-two tons a month. “No more clever people on the roof”'], phone: ['23:10', 'Somebody rang down from the roof: move the lorry. Nobody rang for a doctor till six'],
   book: ['ВИДЕЛ С КРЫШИ', 'Your father counted the lorries and wrote it down, and somebody noticed'], light: ['КТО ДЕРЖАЛ ФОНАРЬ?', 'There was somebody else up there, holding a light'],
   letters: ['В. П.', 'There’s a man in this town with those initials'], glass: ['ДВЕ РЮМКИ', 'Every Thursday Viktor Palych pours a glass for somebody called Kolya'],
-  railing: ['ПЕРИЛА', 'There was a railing when he fell. They took it down the day after, and changed the date'], wreath: ['ИМЯ НЕ УКАЗАНО', 'Somebody’s paid for a wreath, for November, and left the name blank'],
+  railing: ['ПЕРИЛА', 'There was a railing when he fell. They took it down the day after, and changed the date'], wreath: ['ИМЯ НЕ УКАЗАНО', 'Somebody’s paid for a wreath in advance, and left the name blank'],
   monday: ['В ПОНЕДЕЛЬНИК, В МОСКВУ', 'He was taking it all to Moscow on the Monday. He fell on the Thursday'], two: ['ДВОЕ ПОДНЯЛИСЬ', 'Two went up, and one came down'], stores: ['КЛЮЧ ОТ СКЛАДА', 'The guns that killed Lyokha came out of the militsiya stores'],
   file: ['ДЕЛО', 'Your father’s file. An accident, and there’s a page missing'], wages: ['ЗАПЛАТИЛИ ВСЕ', 'He bought the stone out of the factory’s wages. Nine thousand people paid for it'], thursdays: ['НЕ ДОМА', 'The grill on Thursdays, the baths on Thursdays. He doesn’t like to be at home'],
-  held: ['ЧТО ОН ДЕРЖАЛ?', 'The old director’s been holding something for Viktor Palych, for seven years'], black: ['ДЁМИН Н. — КАМЕНЬ', 'October 1990. 2,400 roubles, paid in full'], sleeve: ['РУКАВ', 'He took him by the sleeve, and your father pulled his arm back'],
+  held: ['ЧТО ОН ДЕРЖАЛ?', 'The old director’s been holding something for Viktor Palych, for seven years'], black: ['ДЁМИН Н. — КАМЕНЬ', '1990. 2,400 roubles, paid in full'], sleeve: ['РУКАВ', 'He took him by the sleeve, and your father pulled his arm back'],
 };

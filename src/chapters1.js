@@ -1,5 +1,5 @@
 // The main story, 1992 to 1994. Each line of script is 'who: English | Russian'.
-import { S, TRADE, mine, takeRoof, can, pay, rnd, pick, clamp, far, dollars } from './state.js';
+import { S, TRADE, backing, mine, takeRoof, can, pay, rnd, pick, clamp, far, dollars } from './state.js';
 import { ownerOf, up } from './trade.js';
 import { toasts, bench } from './games.js';
 import { cam, leave } from './player.js';
@@ -25,7 +25,7 @@ export const ACT1 = [
     const q = join('lyokha', L); if (q !== L) { q.x = L.x; q.z = L.z; q.face = L.face; L.remove(); }
     todo(`Get in the car. ${input.touch ? '' : '<b>F</b>'}`, G.garage.all.find((c) => c.yours)); await until(() => G.car?.yours);
     const news = chat(`
-      lyokha: They let go of the prices on the second of January. Everything, all in one day. | Второго января цены отпустили. Все сразу, в один день.
+      lyokha: They let go of the prices just after New Year. Everything, all in one day. | После Нового года цены отпустили. Все сразу, в один день.
       lyokha: Bread was sixty kopecks. Now it’s nearly four roubles. | Хлеб был шестьдесят копеек. Теперь почти четыре рубля.
       lyokha: The factory’s stopped paying people. They got their wages in saucepans. | На заводе денег не платят. Зарплату кастрюлями выдали.
       me: Did you go to Dad’s funeral? | А на похоронах отца ты был?
@@ -38,7 +38,7 @@ export const ACT1 = [
       mum: I had nine thousand roubles in the savings bank, for a flat for you. Yesterday I went to ask. It’d buy a pair of boots. | У меня на книжке девять тысяч лежало, тебе на квартиру. Вчера пошла, спросила. Сапоги на них купить можно.
       me: Mum. What was Dad doing on the factory roof? | Мам. А что отец на крыше делал?
       mum: Clearing the snow, they said. He slipped. | Снег чистил, сказали. Поскользнулся.
-      me: It was October. There wasn’t any snow. | Так ведь октябрь был. Какой снег?
+      me: What snow? It hadn’t snowed yet. | Какой снег? Снега ещё не было.
       mum: Your soup’s going cold, Kostya. | Борщ стынет, Костя.
       me: I’ll find a job. | Я работу найду.
       mum: Where, love? Go and see Zina at the kiosk. She might want some boxes lifting. | Где, сынок? Сходи к Зине в ларёк. Может, ей ящики таскать надо.`);
@@ -102,7 +102,7 @@ export const ACT1 = [
       me: Why would I be cross? | А чего мне ругаться?
       mum: Just don’t be. | Просто не ругайся.`);
     G.you.hold('roses'); free(M); G.after(20, () => M.remove()); const s = G.city.stones[5], men = [foe('worker', { x: s.x - 6, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 40 }), foe('lad', { x: s.x - 7.6, z: s.z + 2.4, face: Math.PI }, { code: 'lad', mode: 'stand', hp: 42 }), foe('worker', { x: s.x + 5, z: s.z + 2.6, face: Math.PI }, { mode: 'stand', hp: 44 })]; men[2].hold('bat'); men.forEach((m) => (m.watch = false));
-    let t = 0; st.each((dt) => { t -= dt; if (t < 0) { t = rnd(0.7, 1.6); const m = pick(men); if (!m.down && m.mode === 'stand') { m.play('jab', 0.5); snd.play('clank'); } } });
+    let t = 0; st.each((dt) => { t -= dt; if (t < 0) { t = rnd(0.7, 1.6); const m = pick(men); if (!m.down && m.mode === 'stand') { m.play('jab', 0.5); snd.play('thud', far(m.x, m.z, G.you.x, G.you.z) * 1.6); } } });
     await go('Take the flowers to your dad.', { x: s.x, z: s.z + 5 }, 7); if (G.car) leave(true);
     await say(`
       me: What are you doing? | Вы чего тут делаете?
@@ -124,7 +124,7 @@ export const ACT1 = [
   { id: 'strelka', at: 5, where: 'zina', hint: 'Zina sounds frightened. Go to the <b>kiosk</b>.', title: 'СТРЕЛКА', sub: 'The meeting', run: async () => {
     const z = Z(); await go('Zina needs to see you.', at('zina'), 3);
     await talk(z, `
-      zina: Three men came. In leather jackets, in June. | Трое приходили. В кожаных куртках, в июне.
+      zina: Three men came. In leather jackets, in this heat. | Трое приходили. В кожаных куртках, в такую жару.
       zina: They said this street belongs to the Centre. They said you’re to meet them tonight, on the wasteland. | Сказали, улица эта под Центром. И чтоб ты сегодня вечером на пустырь пришёл.
       zina: Don’t go, Kostya. | Не ходи, Костя.
       me: If I don’t go, they’ll be back here tomorrow. | Не пойду, так они завтра опять к вам придут.`);
@@ -135,7 +135,7 @@ export const ACT1 = [
       me: I thought you’d be more people. | А я думал, вас побольше будет.
       kastet: I’m Kastet. This town’s got a Centre, and the Centre’s got everything in it. That includes your auntie with the chewing gum. | Я Кастет. В этом городе есть Центр, и всё, что в городе, оно под Центром. И тётка твоя с жвачкой тоже.`);
     const c = await choose([{ icon: 'eye', title: 'Stare him down', sub: 'If it works, nobody gets hurt.' }, { icon: 'fist', title: 'Hit him first', sub: 'He’s in the middle of a sentence.' }]); K.safe = false; let won = false;
-    if (c === 0) { await say('me: She pays me. So you’d have to take it off me. | Она мне платит. Так что забирать придётся у меня.'); const r = await lean(K, { from: 0.6, width: 0.16 + S.crew.length * 0.02, shake: 0.7 });
+    if (c === 0) { await say('me: She pays me. So you’d have to take it off me. | Она мне платит. Так что забирать придётся у меня.'); const r = await lean(K, { from: 0.6, width: 0.16 + backing(), shake: 0.7 });
       if (r === 'ok') { won = true; S.nerve += 0.6; await say(`
         kastet: You’re not right in the head. | Больной ты какой-то.
         kastet: All right. That street’s yours. For now. | Ладно. Улица твоя. Пока.`); } else await say(r === 'weak' ? 'kastet: He’s shaking. Look at him, he’s shaking! | Да он трясётся! Гляньте, трясётся!' : 'kastet: Did you hear how he talked to me? Get him! | Слыхали, как он со мной базарит? Вали его!');

@@ -27,8 +27,8 @@ export const YARD = { code: 'vera', name: 'Baba Vera', spot: ['home', 6.4, 2.6],
   { id: 'sugar', at: 0, title: 'САХАР', sub: 'Sugar', pay: 3, soul: 0.5, open: `
       klava: A lorry’s gone over on Lenin Square, and there’s sugar all over the road! | На площади Ленина грузовик перевернулся, сахар по всей дороге!
       vera: It’s jam season. | А нам варенье варить.
-      klava: It’s January. | Январь на дворе.
-      vera: It will be jam season. | Так будет же лето.`, run: async () => { st.limit(110, 'The whole town got there before you. There isn’t a grain left.'); await st.gather(4, 'bag', at('square', 0, 6), 17, 'Pick up the sacks before everybody else does.'); st.noLimit(); await to('Take the sugar to Vera and Klava.', ours(), `
+      klava: You haven’t got any fruit. | У тебя и ягод-то нет.
+      vera: I will have. | Так будут же.`, run: async () => { st.limit(110, 'The whole town got there before you. There isn’t a grain left.'); await st.gather(4, 'bag', at('square', 0, 6), 17, 'Pick up the sacks before everybody else does.'); st.noLimit(); await to('Take the sugar to Vera and Klava.', ours(), `
       vera: Four sacks! That’s us till the year two thousand. | Четыре мешка! Это нам до двухтысячного года.
       klava: If they have a year two thousand. | Если он ещё будет, двухтысячный.`); } },
   { id: 'bench', at: 1, title: 'ЛАВОЧКА', sub: 'The bench', pay: 0, name: 2, open: `
@@ -173,7 +173,7 @@ export const WORKSHOP = { code: 'slava', name: 'Uncle Slava', owner: 'tyres', jo
       slava: He tipped me. Nobody’s ever tipped me. | Он мне на чай дал. Мне сроду никто на чай не давал.`); } },
   { id: 'motherinlaw', at: 19, title: 'ТЁЩА', sub: 'The mother-in-law', pay: 40, open: `
       slava: My mother-in-law’s train goes in two minutes. Two. | У тёщи поезд через две минуты. Через две.
-      slava: She’s been here since New Year. The first of January. Of last year. | Она у нас с Нового года. С прошлого.
+      slava: She’s been here since New Year. Not this one. The one before. | Она у нас с Нового года. С прошлого.
       slava: If she misses it, I’ll have to sell the house. | Если опоздает, мне дом продавать придётся.`, run: async () => { const t = P('babushka', 'gum', 5, 5); t.hold('bag'); await st.ride([t], 'Get her to the station, whatever happens!', at('station', 0, 5), { r: 14, secs: 75, late: 'She’s missed it. She says it’s fate. She’s staying till Easter.', pickup: 'She’s outside the department store. Pick her up.', chat: `
       babushka: He’s told you to hurry, hasn’t he? | Это он вам велел торопиться?
       me: He’ll miss you. | Он скучать будет.

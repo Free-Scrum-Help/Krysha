@@ -7,7 +7,7 @@ import * as st from './stage.js';
 import * as snd from './sound.js';
 import { now, at, wait, go, cast, foe, loose, beaten, say, talk, choose, evening, gather, flop } from './stage.js';
 let G; export const init = (g) => (G = g); const worthIt = (n) => Math.round((n * (1 + S.job / 10)) / 10) * 10, out = () => { if (G.car) leave(true); };
-const finish = (usd, text) => { G.gain(usd, true); G.hud.card('ЕСТЬ', `${dollars(usd)}. ${text}`, 3.2); S.tips.done = S.day; save(); };
+const finish = (usd, text) => { G.gain(usd, true); G.story.finished('Done', `${dollars(usd)}. ${text}`); S.tips.done = S.day; save(); };
 // A works safe, standing out in the yard where the scrap men gave up on it
 const strongbox = (p) => { const m = new Mesher(), g = hex('#3E4A44'), s = [0.45, 0.45, 0.47]; m.box('steel', 0, 0, 0, 0.95, 1.35, 0.8, { col: g }); m.box('steel', 0, 0.08, 0.41, 0.82, 1.18, 0.05, { col: hex('#4C5A52') }); m.tube('steel', 0, 0.78, 0.43, 0.12, 0.12, 0.05, { axis: 'z', n: 24, col: s }); m.rod('steel', [[0.2, 0.55, 0.47], [0.34, 0.55, 0.47]], 0.02, { col: s }); m.box('planks', -0.1, 0, 0.75, 1.6, 0.09, 0.2, { col: hex('#5A4632') }); const q = m.build(G.look.mats); q.position.set(p.x, G.city.height(p.x, p.z), p.z); q.rotation.y = p.face || 0; G.look.scene.add(q); const b = { x0: p.x - 0.5, x1: p.x + 0.5, z0: p.z - 0.5, z1: p.z + 0.5, h: 1.3 }; G.city.solids.push(b); now.bin.push({ remove: () => { q.removeFromParent(); q.traverse((o) => o.isMesh && o.geometry.dispose()); b.gone = true; } }); return q; };
 const TIPS = [
