@@ -5,7 +5,10 @@ const dot = (r, g, b, a) => { const t = new T.DataTexture(new Uint8Array([r, g, 
 // What the shaders are told. The same objects go to every material, so a change here reaches all of them.
 export const U = { kNight: { value: 0 }, kOpen: { value: dot(255, 255, 255, 255) }, kLampV: { value: dot(0, 0, 0, 0) }, kLampC: { value: dot(0, 0, 0, 0) }, kMap: { value: new T.Vector4(-340, -340, 1 / 680, 1 / 680) }, kBare: { value: 1 } };
 // Haze: thicker near the ground, brighter towards the sun. `near` is how thick, `far` is how much the sun shows in it.
+// Before the corners of each dot are averaged, everything's squeezed to between nothing and one, and `unsqueeze` lets it out again afterwards. Otherwise one corner full of sky drowns three of dark roof, and the edge comes out like a saw.
+export const SQUEEZE = 'gl_FragColor.rgb /= 1.0 + max(max(gl_FragColor.r, gl_FragColor.g), max(gl_FragColor.b, 0.0));', UNSQUEEZE = 'vec3 open_(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 0.045); }';
 Object.assign(T.ShaderChunk, {
+  premultiplied_alpha_fragment: `#ifdef PREMULTIPLIED_ALPHA\n gl_FragColor.rgb *= gl_FragColor.a;\n#endif\n#ifndef PLAIN_LIGHT\n ${SQUEEZE}\n#endif`,
   fog_pars_vertex: '#ifdef USE_FOG\n varying vec3 vFogV;\n#endif', fog_vertex: '#ifdef USE_FOG\n vFogV = mvPosition.xyz;\n#endif', fog_pars_fragment: '#ifdef USE_FOG\n uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; varying vec3 vFogV;\n#endif',
   fog_fragment: `#ifdef USE_FOG
     { float fl = max(length(vFogV), 0.001); vec3 fd = (vec4(vFogV, 0.0) * viewMatrix).xyz; float fh = exp(-max(0.0, cameraPosition.y + fd.y * 0.6) / 60.0), ff = 1.0 - exp(-fl * fogNear * (0.45 + 0.55 * fh)); vec3 fc = fogColor;
