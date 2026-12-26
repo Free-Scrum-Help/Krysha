@@ -81,7 +81,7 @@ export const YARD = { code: 'vera', name: 'Baba Vera', spot: ['home', 6.4, 2.6],
   { id: 'door', at: 30, title: 'ДВЕРЬ', sub: 'The door', pay: 0, soul: 1, name: 3, open: `
       vera: Every building’s got an iron door now. We’ve got a curtain. | У всех уже двери железные. А у нас занавеска.
       klava: We’ve collected the money. Eleven flats. It took a year. | Мы деньги собрали. Одиннадцать квартир. Год собирали.
-      vera: The door’s at the factory. It weighs more than the pair of us. | Дверь на заводе. Она тяжелей нас обеих.`, run: async () => { const t = st.parkAt('truck', at('works', 12, 5), 0, '#4B6E4F'); await st.fetch1(t, 'The door’s in the lorry at the factory gates.', at('home', 6, 9), 'Take it to Vera and Klava. Don’t drop it.', { r: 13, fit: 0.55, late: 'The door’s in the road, and it’s bent like a spoon.' }); await talk(ours(), `
+      vera: The door’s at the factory. It weighs more than the pair of us. | Дверь на заводе. Она тяжелей нас обеих.`, run: async () => { const t = st.parkAt('truck', at('works', 12, 5), 0, '#4B6E4F'); await st.fetch1(t, 'Get in the lorry at the factory gates. The door’s in the back.', at('home', 6, 9), 'Take it to Vera and Klava. Don’t drop it.', { r: 13, fit: 0.55, late: 'The door’s in the road, and it’s bent like a spoon.' }); await talk(ours(), `
       vera: Listen to that. | Послушай.
       klava: What? | Что?
       vera: Clang. | Бум.
@@ -149,7 +149,7 @@ export const KIOSK = { code: 'zina', name: 'Zina', owner: 'zina', jobs: [
 export const WORKSHOP = { code: 'slava', name: 'Uncle Slava', owner: 'tyres', jobs: [
   { id: 'myown', at: 2, title: 'КОПЕЙКА', sub: 'The mechanic’s own car', pay: 25, open: `
       slava: I mend cars for the whole town, and somebody’s pinched mine. | Я всему городу машины чиню, а мою угнали.
-      slava: A green Kopeyka. The second gear’s in the glove box. I saw it behind the bathhouse. | Зелёная копейка. Вторая передача в бардачке. У бани её видел.`, run: async () => { const c = st.parkAt('kopeyka', at('sauna', -10, 8), 1.57, '#4B6552'); await st.fetch1(c, 'Find the green Kopeyka.', at('tyres', 0, 6), 'Drive it back to Slava.', { r: 8, fit: 0.4 }); await say(`
+      slava: A green Kopeyka. The second gear’s in the glove box. I saw it behind the bathhouse. | Зелёная копейка. Вторая передача в бардачке. У бани её видел.`, run: async () => { const c = st.parkAt('kopeyka', at('sauna', -10, 8), 1.57, '#4B6552'); await st.fetch1(c, 'Get in the green Kopeyka.', at('tyres', 0, 6), 'Drive it back to Slava.', { r: 8, fit: 0.4 }); await say(`
       slava: They’ve cleaned it. Who steals a car and cleans it? | Помыли. Кто угоняет машину и моет?
       slava: I’m almost sorry you found it. | Я почти жалею, что ты её нашёл.`); } },
   { id: 'parts', at: 4, title: 'ЗАПЧАСТИ', sub: 'Spare parts', pay: 18, open: `
@@ -198,14 +198,14 @@ export const WORKSHOP = { code: 'slava', name: 'Uncle Slava', owner: 'tyres', jo
       slava: Do you think they’ll come back? I need a size nineteen. | Как думаешь, ещё придут? Мне бы на девятнадцать.`); } },
   { id: 'reunion', at: 46, title: 'ВСТРЕЧА ВЫПУСКНИКОВ', sub: 'The school reunion', pay: 0, soul: 1, name: 4, open: `
       slava: It’s thirty years since we left school. And Lena Sokolova’s coming. | Тридцать лет, как школу кончили. И Ленка Соколова придёт.
-      slava: There’s a Shestisoty in for a wash. Black. If I turned up in that. One hour, Kostya. One. | Там шестисотый на мойку пригнали. Чёрный. Вот если б я на нём приехал. На один час, Костя. На один.`, run: async () => { const c = st.parkAt('shestisoty', at('sauna', -10, 8), 1.57, '#0D0E10'), s = P('slava', 'tyres', 3, 6); await st.fetch1(c, 'The Shestisoty’s by the bathhouse. Borrow it.', at('tyres', 0, 6), 'Pick up Slava. If there’s a scratch on it, we’re both dead.', { r: 9, fit: 0.8, late: 'There’s a dent in it the size of Slava’s future.' }); await st.ride([s], 'Take him to the Café Swallow. Pull up slowly, so they can see.', at('cafe', 0, 7), { r: 11, pickup: 'Tell Slava to get in the back.', chat: `
+      slava: There’s a Shestisoty in for a wash. Black. If I turned up in that. One hour, Kostya. One. | Там шестисотый на мойку пригнали. Чёрный. Вот если б я на нём приехал. На один час, Костя. На один.`, run: async () => { const c = st.parkAt('shestisoty', at('sauna', -10, 8), 1.57, '#0D0E10'), s = P('slava', 'tyres', 3, 6); await st.fetch1(c, 'Get in the Shestisoty by the bathhouse. You’re borrowing it.', at('tyres', 0, 6), 'Pick up Slava. If there’s a scratch on it, we’re both dead.', { r: 9, fit: 0.8, late: 'There’s a dent in it the size of Slava’s future.' }); await st.ride([s], 'Take him to the Café Swallow. Pull up slowly, so they can see.', at('cafe', 0, 7), { r: 11, pickup: 'Tell Slava to get in the back.', chat: `
       slava: I’ve put my wedding suit on. It’s from the wedding. | Я костюм свадебный надел. Он со свадьбы.
       me: What’ll you tell her you do? | А что скажешь, кем работаешь?
       slava: Metal. I’ll say I’m in metal. | По металлу. Скажу, что по металлу.` }); const L = P('lyuda', 'cafe', 2, 5); await talk(L, `
       slava: Lena! | Ленка!
       lyuda: Slava! Your nails are black. Oh, thank God. I thought you’d be one of those. | Славка! Ногти чёрные. Слава богу. А я думала, ты из этих.
       slava: It isn’t my car. | Это не моя машина.
-      lyuda: I can see that. It’s clean. | Я вижу. Она чистая.`); await st.fetch1(c, 'Take the car back before anybody notices.', at('sauna', -10, 8), 'Back to the bathhouse. Gently.', { r: 8, fit: 0.7, late: 'He’s noticed.' }); G.hud.page('Slava: “We talked till six. She can weld.”'); } },
+      lyuda: I can see that. It’s clean. | Я вижу. Она чистая.`); await st.fetch1(c, 'Get back in the Shestisoty, before anybody notices it’s gone.', at('sauna', -10, 8), 'Back to the bathhouse. Gently.', { r: 8, fit: 0.7, late: 'He’s noticed.' }); G.hud.page('Slava: “We talked till six. She can weld.”'); } },
 ] };
 
 export const SCHOOL = { code: 'teacher', name: 'Arkady Lvovich', spot: ['flat', 7, 4], need: () => S.job > G.story.index('debtor'), jobs: [
@@ -271,9 +271,9 @@ export const SCHOOL = { code: 'teacher', name: 'Arkady Lvovich', spot: ['flat', 
 
 export const GYM = { code: 'vovka', name: 'Vovka', spot: ['gym', -5, 5], need: () => S.job > G.story.index('gym'), jobs: [
   { id: 'plates', at: 2, title: 'БЛИНЫ', sub: 'The weights', pay: 0, name: 1, open: `
-      vovka: They’ve nicked the weights! For scrap! A van, just now! Tolik’s going to cry! | Блины украли! На металлолом! Фургон, только что! Толик плакать будет!`, run: async () => { const c = st.drives('van', [[3, 1], [4, 1], [5, 1], [5, 2], [4, 2], [4, 3], [3, 3]], 11, '#7C8A76'); c.ai.plan = null; await st.ram(c, 'Stop the van.'); const n = cast('worker', { x: c.x + Math.cos(c.face) * 1.8, z: c.z - Math.sin(c.face) * 1.8 }); await to('Get the weights back.', n, `
+      vovka: They’ve nicked the weights! For scrap! A van, just now! Tolik’s going to cry! | Блины украли! На металлолом! Фургон, только что! Толик плакать будет!`, run: async () => { const c = st.drives('van', [[3, 1], [4, 1], [5, 1], [5, 2], [4, 2], [4, 3], [3, 3]], 11, '#7C8A76'); c.ai.plan = null; await st.ram(c, 'Stop the van with Tolik’s weights in it.', 'The van'); const n = cast('worker', { x: c.x + Math.cos(c.face) * 1.8, z: c.z - Math.sin(c.face) * 1.8 }); await to('Talk to the driver.', n, `
       worker: They told me it was scrap! It’s heavy, it’s round, it’s rusty! | Мне сказали, лом! Тяжёлое, круглое, ржавое!
-      me: That’s the national team. | Это сборная страны.`); free(n); await st.fetch1(c, 'Get in the van.', at('gym', 0, 7), 'Take the weights back to the gym.', { r: 10, fit: 0 }); await say(`
+      me: That’s the national team. | Это сборная страны.`); free(n); await st.fetch1(c, 'The weights are in the back. Get in the van.', at('gym', 0, 7), 'Take the weights back to the gym.', { r: 10, fit: 0 }); await say(`
       vovka: They’re all there! Even the wonky one! | Все на месте! Даже кривой!
       vovka: Tolik calls it Boris. | Толик его Борисом зовёт.`); } },
   { id: 'eggs', at: 4, title: 'ЯЙЦА', sub: 'Ninety eggs', pay: 5, open: `

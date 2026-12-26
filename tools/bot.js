@@ -12,6 +12,7 @@ if(W==='ram'&&T){T.hp=Math.min(T.hp,T.k.hp*.3);return} if(W==='wreck'&&T){T.hp=0
 if(W==='chase'&&T&&!c){y.x=T.x+1;y.z=T.z;return}
 if(/^Get in|Get in(to)? (a|the|something)|^Get the bus|^Pick up the voters|Stop the van|Come up behind/.test(J)&&!c){const q=m&&G.garage.all.filter(q=>far(q.x,q.z,m.x,m.z)<4&&q.hp>0&&!q.ai)[0]||own();return getIn(q)}
 if((W==='getin')&&!c&&T)return getIn(T);
+if(c&&/^Get in(to)? the/.test(J)&&m){const q=(W==='getin'&&T)||G.garage.all.find(q=>q.lent&&q.hp>0&&!q.ai&&far(q.x,q.z,m.x,m.z)<2);if(q&&q!==c){c.vx=c.vz=0;tap('car',10);return}} // that's the wrong one
 if(['drive','tail'].includes(W)&&!c&&N.job)return getIn(G.garage.all.find(q=>q.lent&&!q.ai&&!q.gone&&far(q.x,q.z,y.x,y.z)<12)||own());
 if(!m)return;
 if(W==='tail'&&T&&c){const a=T.ai?.a,bb=T.ai?.b;c.x=T.x-Math.sin(T.face)*32;c.z=T.z-Math.cos(T.face)*32;c.vx=T.vx;c.vz=T.vz;c.face=T.face;return}

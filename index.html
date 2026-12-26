@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.api.radio-browser.info; media-src 'self' blob: https:; base-uri 'none'; form-action 'none'">
 <title>Krysha: Russia, 1992</title>
 <meta name="description" content="An open-city game in a Russian factory town after the Soviet Union. You've come home from the army, the factory's shut, and every kiosk needs a roof.">
 <meta name="theme-color" content="#14110E">
@@ -25,7 +25,8 @@
   <div id="thumbs"></div>
   <div id="tags"><div id="usd"></div><div id="day" hidden></div><div id="when"></div><div id="coins" role="status"></div></div>
   <div id="heat" aria-label="How badly the militsiya want you"></div>
-  <div id="job" role="status"><small></small><p></p></div>
+  <div id="hot" role="status"></div>
+  <div id="job" role="status"><small></small><p></p><em></em><div class="gauge"><span></span><i></i></div></div>
   <div id="round"><canvas id="map" width="440" height="440"></canvas><div id="hp" aria-label="Health"></div></div>
   <div id="arms"></div>
   <div id="speed" hidden><b></b>km/h</div>

@@ -23,7 +23,7 @@ export const dollars = (n) => '$' + Math.floor(n).toLocaleString('en-GB');
 export const fresh = () => ({
   v: 1, m: 0, day: 0, hour: 9, usd: 23, muscle: 1, nerve: 1, name: 0, hp: 100, drunk: 0, sore: 0, heat: 0,
   weapon: 'fists', bat: false, gun: false, ammo: 0, vodka: 0, kefir: 0, pies: 0, jacket: 'coat', hat: 'army', gold: 'none', clothes: ['coat'], hats: ['none', 'army'], golds: ['none'], homes: ['mum'], home: 'mum', car: 'kopeyka', cars: ['kopeyka'], tune: {},
-  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, clues: [], plot: 3, x: 0, z: 0, secs: 0, paid: -999, fund: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
+  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, clues: [], plot: 3, x: 0, z: 0, secs: 0, paid: -999, fund: 0, ride: null, orders: 0, sold: null, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
 });
 
 export let S = fresh();

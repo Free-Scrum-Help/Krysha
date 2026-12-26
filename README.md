@@ -16,6 +16,8 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Or put your own money in. A colour television for the video salon, a stove for the bathhouse, a roof over the market. It pays better than frightening people, and you can see it in the street.
 - Pick up a crew of four, train in a basement gym, and give people lifts.
 - Spend it. Twelve outfits, hats and gold at the department store, tried on before you pay. Six cars at the showroom, in twelve colours. Engines, tyres and plating at Uncle Slava’s. Three homes to move into, from one room on the Estate to a brick cottage with a tower. Every one of them makes you tougher, quicker or better paid.
+- Take other people’s cars. Pick the lock quietly, break the window loudly, or stop somebody and pull him out. It stays yours to get back into, and Uncle Slava will put new plates on it so it’s yours for good, buy it for parts, or send you out for one he’s already got a buyer for.
+- Turn the radio on. Three stations play real records, or put your own music in, or find a real station off the internet from the menu.
 - Get mended with a pie, a bowl of soup, a steam, a bandage or a night’s sleep. The heart on the map in the menu takes you to the nearest.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
 - Follow a story of 37 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
@@ -58,7 +60,8 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/goods.js` | Everything you can buy, what it costs, and what it does for you |
 | `src/shop.js` | The shops you can see into: clothes, cars, what Slava does to them, and homes |
-| `src/menu.js` | The menu: map, you, property, story, settings |
+| `src/steal.js` | Other people’s cars: locks, who’s looking for them, new plates, and cars to order |
+| `src/menu.js` | The menu: map, you, property, story, radio, settings |
 | `src/state.js` | What's saved, and all the sums: money, mornings, and how far the story’s got |
 | `src/city.js` | The town, block by block |
 | `src/house.js` | How a building's put together: walls with holes in them, windows, balconies, front doors, roofs |
@@ -74,11 +77,12 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/drive.js` | How your car behaves: tyres, gears and springs |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
-| `src/games.js` | The pressure gauge, the bench press, the toasts |
+| `src/games.js` | The pressure gauge, the lock, the bench press, the toasts |
 | `src/look.js` | Sky, weather, seasons, reflections and the film look |
 | `src/paint.js`, `src/mesher.js` | Shop signs and graffiti, which are painted in code; and the shape collector |
 | `src/pace.js` | How finely the picture is drawn: coarser if the computer is struggling, and back again when it isn't |
-| `src/sound.js` | Every noise and all three radio stations, also made in code |
+| `src/sound.js`, `src/motor.js`, `sound/` | Noises, some made in code and some recorded; and engines, which are real ones |
+| `src/radio.js`, `music/` | The car radio, and what it plays |
 | `src/hud.js`, `style.css` | Money, health, the round map and the way there, speech, choices |
 
 ## The realistic street
@@ -95,9 +99,10 @@ Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не 
 node tools/test-rules.mjs          # the sums
 python tools/test-game.py 0        # a bot lives the whole story, liking the first choice best (needs Playwright and Chrome)
 python tools/test-game.py sides 0  # a bot does all hundred favours
+python tools/test-steal.py         # picks locks, gets plates, and does a dozen cars to order
 python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
 ```
 
 Work happens on `dev`, and `main` is what people play.
 
-Made with [three.js](https://threejs.org) (MIT). The people and their movements come from Microsoft Rocketbox and Carnegie Mellon. The cars, the bus and the lorry were modelled by Houdou, Arkady Gribachev, Broniev, maxdragonn, Myedsu, timmiethizz, zhe_kan, Alt and romunql (CC BY 4.0), and changed to fit. See `models/CREDITS.md`. Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.
+Made with [three.js](https://threejs.org) (MIT). The people and their movements come from Microsoft Rocketbox and Carnegie Mellon. The cars, the bus and the lorry were modelled by Houdou, Arkady Gribachev, Broniev, maxdragonn, Myedsu, timmiethizz, zhe_kan, Alt and romunql (CC BY 4.0), and changed to fit. See `models/CREDITS.md`. The engines are in `sound/CREDITS.md` and the records in `music/CREDITS.md`, all public domain. Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.

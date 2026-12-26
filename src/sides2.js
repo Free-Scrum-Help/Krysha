@@ -40,7 +40,7 @@ export const SOLDIERS = { code: 'pasha', name: 'Pasha', spot: ['square', 9, 2], 
       pasha: So the lads they were for are walking about in slippers. In February. | А то, что пацаны, которым их выдать должны, в тапочках ходят. В феврале.`, run: async () => { const n = P('clerk', 'market', -5, 4, { look: 'captain' }); await go('Find the man who’s selling army boots.', n, 3.6); out(); await say(`
       clerk: All sizes! Straight from the factory! | Все размеры! Прямо со склада!
       me: What are the soldiers wearing? | А солдаты в чём?
-      clerk: They’re wearing out. | Солдаты изнашиваются.`); const r = await lean(n, { from: 0.58, width: 0.18, shake: 0.7 }); if (r !== 'ok') { const l = gang(at('market', -5, 9), 3, { bat: 1, hp: 50 }); await say('clerk: Lads, we’ve got a pacifist! | Ребята, тут пацифист!'); await beaten(l, 'Discuss it with his helpers.'); } await say('clerk: Take them! Take the lot! Only don’t write to anybody! | Забирай! Всё забирай! Только не пиши никуда!'); const v = st.parkAt('van', at('market', -12, 14), 0, '#7C8A76'); await st.fetch1(v, 'The boots are in the van.', at('station', 0, 6), 'Get them to the station. There’s a troop train at the platform.', { r: 12, fit: 0.3 }); snd.play('train'); await say('pasha: Two hundred pairs. Somebody’s going to have warm feet, and never know why. | Двести пар. У кого-то ноги будут тёплые, и он не узнает почему.'); } },
+      clerk: They’re wearing out. | Солдаты изнашиваются.`); const r = await lean(n, { from: 0.58, width: 0.18, shake: 0.7 }); if (r !== 'ok') { const l = gang(at('market', -5, 9), 3, { bat: 1, hp: 50 }); await say('clerk: Lads, we’ve got a pacifist! | Ребята, тут пацифист!'); await beaten(l, 'Discuss it with his helpers.'); } await say('clerk: Take them! Take the lot! Only don’t write to anybody! | Забирай! Всё забирай! Только не пиши никуда!'); const v = st.parkAt('van', at('market', -12, 14), 0, '#7C8A76'); await st.fetch1(v, 'Get in the van. The boots are in the back.', at('station', 0, 6), 'Get them to the station. There’s a troop train at the platform.', { r: 12, fit: 0.3 }); snd.play('train'); await say('pasha: Two hundred pairs. Somebody’s going to have warm feet, and never know why. | Двести пар. У кого-то ноги будут тёплые, и он не узнает почему.'); } },
   { id: 'leg', at: 37, title: 'ПРОТЕЗ', sub: 'A leg for Lyosha', pay: 0, soul: 1.5, open: `
       pasha: One of ours has been waiting for a leg for a year and a half. A German one, with a knee. | Один наш полтора года ногу ждёт. Немецкую, с коленом.
       pasha: It came. Then it went. It’s in a crate at the railway yard, and it’s been sold to a hotel. | Пришла. Потом ушла. Лежит в ящике на станции, её в гостиницу продали.
@@ -71,7 +71,7 @@ export const SOLDIERS = { code: 'pasha', name: 'Pasha', spot: ['square', 9, 2], 
 export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
   { id: 'tulips', at: 2, title: 'ВОСЬМОЕ МАРТА', sub: 'The eighth of March', pay: 25, open: `
       sveta: It’s the eighth of March tomorrow, and I haven’t got one tulip. The van’s broken down behind the hospital. | Завтра восьмое марта, а у меня ни одного тюльпана. Фургон сломался за больницей.
-      sveta: Four thousand of them. If they freeze, every man in this town’s getting divorced. | Четыре тысячи штук. Если замёрзнут, весь город разведётся.`, run: async () => { const v = st.parkAt('van', at('hospital', 14, 12), 1.57, '#B9B4A2'); v.hp = 90; st.limit(190, 'They’ve frozen. You could cut glass with them.'); await st.fetch1(v, 'Get the van started. It’s by the hospital.', at('flowers', 0, 6), 'Get the tulips to Sveta before they freeze.', { r: 11, fit: 0.15 }); st.noLimit(); await say(`
+      sveta: Four thousand of them. If they freeze, every man in this town’s getting divorced. | Четыре тысячи штук. Если замёрзнут, весь город разведётся.`, run: async () => { const v = st.parkAt('van', at('hospital', 14, 12), 1.57, '#B9B4A2'); v.hp = 90; st.limit(190, 'They’ve frozen. You could cut glass with them.'); await st.fetch1(v, 'Get in the van. It’s broken down by the hospital.', at('flowers', 0, 6), 'Get the tulips to Sveta before they freeze.', { r: 11, fit: 0.15 }); st.noLimit(); await say(`
       sveta: They’re alive! Smell them! | Живые! Понюхай!
       me: They smell of diesel. | Соляркой пахнут.
       sveta: That’s how you know they’re from Holland. | Значит, точно из Голландии.`); } },
@@ -116,7 +116,7 @@ export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
       sveta: There’s a queue for the nursery. He’s number two hundred and eleven. He’ll be in the army by then. | В садик очередь. Он двести одиннадцатый. Он к тому времени в армии будет.
       sveta: The head says she might find a place, if somebody finds her a roof. | Заведующая сказала, место найдётся, если кто-нибудь ей крышу найдёт.
       me: I see. | Понятно.
-      sveta: No. A real one. It leaks. | Да нет. Настоящую. Течёт у неё.`, run: async () => { const t = st.parkAt('truck', at('works', 12, 5), 0, '#4B6E4F'), n = P('doctor', 'flat', 6, 4, { code: 'woman' }); await st.fetch1(t, 'Get a load of roofing from the factory.', at('flat', 8, 10), 'Take it to the nursery, in the east of Old Town.', { r: 13, fit: 0.3 }); await to('Tell the head she’s got a roof.', n, `
+      sveta: No. A real one. It leaks. | Да нет. Настоящую. Течёт у неё.`, run: async () => { const t = st.parkAt('truck', at('works', 12, 5), 0, '#4B6E4F'), n = P('doctor', 'flat', 6, 4, { code: 'woman' }); await st.fetch1(t, 'Get in the lorry at the factory. It’s loaded with roofing.', at('flat', 8, 10), 'Take it to the nursery, in the east of Old Town.', { r: 13, fit: 0.3 }); await to('Tell the head she’s got a roof.', n, `
       woman: You’re the one they call Krysha? | Это вас Крышей зовут?
       me: Yes. | Да.
       woman: I thought it was a nickname. | Я думала, это прозвище.
@@ -127,7 +127,7 @@ export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
 export const MASON = { code: 'mason', name: 'Savelich', spot: ['cemetery', 6, 5], need: () => S.job > G.story.index('stone'), jobs: [
   { id: 'granite', at: 4, title: 'ГРАНИТ', sub: 'Granite', pay: 30, open: `
       mason: There’s a slab of granite for me at the railway yard. Black, Karelian, two tons. | Мне на станцию плиту привезли. Чёрный гранит, карельский, две тонны.
-      mason: Drive like there’s somebody underneath it. There will be. | Вези так, будто под ней уже кто-то лежит. Потом ляжет.`, run: async () => { const t = st.parkAt('truck', at('depot', 6, 8), 0, '#C9702E'); await st.fetch1(t, 'The lorry’s at the railway yard.', at('cemetery', 0, -9), 'Take the granite to the cemetery. Don’t crack it.', { r: 14, fit: 0.6, late: 'It’s gravel now.' }); await talk(ours(), `
+      mason: Drive like there’s somebody underneath it. There will be. | Вези так, будто под ней уже кто-то лежит. Потом ляжет.`, run: async () => { const t = st.parkAt('truck', at('depot', 6, 8), 0, '#C9702E'); await st.fetch1(t, 'Get in the lorry at the railway yard.', at('cemetery', 0, -9), 'Take the granite to the cemetery. Don’t crack it.', { r: 14, fit: 0.6, late: 'It’s gravel now.' }); await talk(ours(), `
       mason: Beautiful. Who’s it for, do you think? | Красота. Как думаешь, для кого?
       me: You don’t know? | А вы не знаете?
       mason: He doesn’t know yet either. | Он пока тоже не знает.`); } },
@@ -184,7 +184,7 @@ export const LAW = { code: 'captain', name: 'Captain Ryabov', spot: ['militsiya'
       captain: I can’t report it. I’d have to report it to myself. And I know how long I take. | Заявить не могу. Себе же заявлять. А я знаю, как я работаю.`, run: async () => { const c = st.parkAt('volga', at('waste', 4, 0), 0.6, '#E8E6DE'), l = gang(at('waste', 0, 3), 3, { stand: true, looks: ['lad'], hp: 40 }); await go('Somebody’s seen a white Volga on the wasteland in the north.', l[0], 5); out(); await say(`
       lad: Whose is it, then? | А чья это?
       me: Captain Ryabov’s. | Капитана Рябова.
-      lad: Oh, no. Oh, no, no, no. We’ve sold the spare wheel. | Ой нет. Ой нет-нет-нет. Мы запаску продали.`); const r = await lean(l[0], { from: 0.38, width: 0.3 }); if (r !== 'ok') { loose(l); await beaten(l, 'They’ve panicked.'); } else l.forEach((n) => { n.team = 'civ'; }); await st.fetch1(c, 'Take the Volga.', at('militsiya', 0, 6), 'Drive it back to the captain.', { r: 9, fit: 0.4 }); await talk(ours(), `
+      lad: Oh, no. Oh, no, no, no. We’ve sold the spare wheel. | Ой нет. Ой нет-нет-нет. Мы запаску продали.`); const r = await lean(l[0], { from: 0.38, width: 0.3 }); if (r !== 'ok') { loose(l); await beaten(l, 'They’ve panicked.'); } else l.forEach((n) => { n.team = 'civ'; }); await st.fetch1(c, 'Get in the Volga.', at('militsiya', 0, 6), 'Drive it back to the captain.', { r: 9, fit: 0.4 }); await talk(ours(), `
       captain: Where’s the spare wheel? | А запаска где?
       me: Do you want to report it? | Заявление писать будете?
       captain: No. | Нет.`); } },
@@ -326,7 +326,7 @@ export const PAPER = { code: 'lena', name: 'Lena', spot: ['town', 8, 4], need: (
 export const GRILL = { code: 'gia', name: 'Gia', owner: 'shashlik', jobs: [
   { id: 'meat', at: 4, title: 'МЯСО', sub: 'The meat', pay: 20, open: `
       gia: Kostya, dear man! I have a problem, and the problem is forty kilos of lamb. | Костя, дорогой! У меня проблема, и эта проблема сорок кило баранины.
-      gia: It’s in a van at the garages, in the sun. In one hour it’s lamb. In two hours it’s an enemy. | В гаражах, в фургоне, на солнце. Через час это баранина. Через два это враг.`, run: async () => { const v = st.parkAt('van', at('garage', 8, 6), 0, '#B9B4A2'); st.limit(170, 'It’s walked home by itself.'); await st.fetch1(v, 'Get the van from the garages, up north.', at('shashlik', 0, 7), 'Get the meat to Gia before it turns.', { r: 11, fit: 0.2 }); st.noLimit(); await say(`
+      gia: It’s in a van at the garages, in the sun. In one hour it’s lamb. In two hours it’s an enemy. | В гаражах, в фургоне, на солнце. Через час это баранина. Через два это враг.`, run: async () => { const v = st.parkAt('van', at('garage', 8, 6), 0, '#B9B4A2'); st.limit(170, 'It’s walked home by itself.'); await st.fetch1(v, 'Get in the van at the garages, up north.', at('shashlik', 0, 7), 'Get the meat to Gia before it turns.', { r: 11, fit: 0.2 }); st.noLimit(); await say(`
       gia: Smell! No, don’t smell. Look! | Понюхай! Нет, не нюхай. Смотри!
       gia: Sit. Eat. Nobody has ever left here thin. | Садись. Кушай. От меня худым ещё никто не уходил.`); S.hp = Math.max(S.hp, 100); } },
   { id: 'wood', at: 9, title: 'ДРОВА', sub: 'Firewood', pay: 12, open: `

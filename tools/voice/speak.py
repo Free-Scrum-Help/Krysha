@@ -2,7 +2,8 @@
 came out right, and done again if they didn't. Only lines that are new or have changed get recorded.
    node tools/voice/lines.mjs lines.json
    python tools/voice/speak.py lines.json <supertonic folder> <gigaam folder> <somewhere to keep the takes>
-   python tools/voice/pack.py  lines.json <the takes>
+   python tools/voice/breathe.py lines.json <gigaam folder> <the takes> <the takes, with pauses>
+   python tools/voice/pack.py  lines.json <the takes, with pauses>
 """
 import hashlib, json, os, re, subprocess, sys, time
 import numpy as np, sherpa_onnx as so, soundfile as sf

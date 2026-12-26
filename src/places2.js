@@ -112,7 +112,7 @@ export const PLACES2 = [
       changer: You asked everybody who paid for it. Well. Everybody did. | Ты всё спрашивал, кто за него платил. Ну вот. Все и платили.`);
     roof('exchange'); up(6); clue('wages'); } },
 
-  { id: 'steam', at: 50, where: 'sauna', hint: 'There’s one rule at the <b>bathhouse</b>, and somebody’s going to break it on Thursday.', title: 'ЧЕТВЕРГ', sub: 'Thursday', run: async () => {
+  { id: 'steam', at: 50, where: 'sauna', hint: 'There’s one rule at the <b>bathhouse</b>, and somebody’s about to break it.', title: 'ЧЕТВЕРГ', sub: 'Thursday', run: async () => {
     const Y = own('sauna', 'semyonych'); if (crewed('sanya')) mate('sanya'); await go('Talk to Semyonych, at the bathhouse.', Y, 3);
     await talk(Y, `
       semyonych: There’s one rule in here. Everything stays outside. Guns, debts, boots. | Тут одно правило. Всё остаётся за дверью. Стволы, долги, сапоги.

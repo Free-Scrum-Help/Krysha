@@ -1,0 +1,30 @@
+"""Steals cars in a real browser: the lock, who notices, getting back into one, plates, selling, coming back to it after a reload, and a dozen to order.
+   pip install playwright, then:  python tools/test-steal.py
+"""
+import functools, http.server, json, os, pathlib, sys, threading
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent; BOT = (ROOT / 'tools/bot.js').read_text(); CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome'); bad = []
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+RUN = """async([n,js,un])=>{const G=__k,f=new Function('G','S','far',js),u=new Function('G','S','far','return '+un),far=(a,b,c,d)=>Math.hypot(a-c,b-d);let i=0;for(;i<n;i++){f(G,G.S(),far);G.tick(1/30);if(i%4==0)await new Promise(r=>setTimeout(r,0));if(u(G,G.S(),far))break}return i/30}"""
+SAVE = dict(v=1, m=30, day=9, job=12, plot=3, hour=13, usd=3000, hp=100, muscle=5, nerve=6, name=40, x=-49, z=-20, jacket='leather', clothes=['coat', 'leather'], flags=dict(asked=True, picked=True))
+def ok(what, yes, more=''): print('ok   ' if yes else 'WRONG', what, more, flush=True); yes or bad.append(f'{what} {more}')
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); c = b.new_context(viewport={'width': 640, 'height': 360}); c.add_init_script(f"localStorage.setItem('krysha.quality','0');if(!sessionStorage.did){{sessionStorage.did=1;localStorage.setItem('krysha.save',{json.dumps(json.dumps(SAVE))})}}"); p = c.new_page(); p.set_default_timeout(200000)
+    p.on('pageerror', lambda e: bad.append(str(e.stack or e))); p.on('console', lambda m: bad.append(m.text) if m.type == 'error' else None); E = p.evaluate; run = lambda n, js='', un='false': E(RUN, [n, js, un])
+    def begin(): p.goto(f'http://127.0.0.1:{srv.server_port}/?dev'); p.wait_for_function("()=>window.__k&&__k.begin&&document.querySelector('.menu .big')"); E("()=>{__k.raidless=true;__k.begin(true)}"); p.wait_for_timeout(1800); run(15)
+    begin(); W = "__k.mods.steal.word(__c)"; E("()=>{const G=__k;G.empty=true;for(const n of [...G.folk])n.remove();for(const q of [...G.garage.all])if(!q.yours)G.garage.remove(q);window.put=(k)=>{const y=G.you,c=G.garage.make(k,y.x+2,y.z,0);c.bay=true;return window.__c=c}}")
+    E("()=>{put('devyatka')}"); ok('a parked car has a lock', E(W) == 'Pick the lock', E(W)); E("()=>{__k.mods.input.press('car')}"); run(4); ok('picking it', E("!!__k.fiddling&&!!__k.game")); run(400, "if(!G.fiddling)return;if(G.time%0.4<.034)G.mods.input.press('use')", "!G.fiddling"); ok('it ends one way or the other', E("!__k.fiddling&&(!!__k.car||__c.jammed)"), E("__k.car?'open':'snapped'"))
+    if not E("!!__k.car"): ok('then there’s the window', E(W) == 'Break the window'); E("()=>{__k.mods.input.press('car')}"); run(4)
+    ok('in it', E("__k.car===__c&&__c.taken&&__k.ride===__c")); E("()=>{__k.S().heat=0;__k.leave(true)}"); run(6); n = E("__k.S().stats.nicked"); ok('it stays yours to get back into', E(W) == 'Get in', E(W)); E("()=>{const c=__c,y=__k.you;y.x=c.x+1.7;y.z=c.z;__k.mods.input.press('car')}"); run(5); ok('and nobody minds', E("__k.car===__c&&__k.S().heat===0") and E("__k.S().stats.nicked") == n)
+    E("()=>{const G=__k;G.mods.steal.keep();G.mods.state.save()}"); E("()=>__k.leave(true)"); begin(); ok('it’s still there after a reload', E("!!__k.ride&&__k.ride.kind==='devyatka'&&__k.mods.steal.word(__k.ride)==='Get in'"))
+    E("()=>{const G=__k,p=G.city.spots.tyres,c=window.__c=G.ride;c.x=p.x+Math.sin(p.face)*7;c.z=p.z+Math.cos(p.face)*7;G.you.x=c.x+2;G.you.z=c.z;G.S().usd=3000;G.S().hour=13;G.empty=true}"); run(8); E("()=>{const G=__k;G.mods.player.enter(__c)}"); run(5); E("()=>{__k.mods.trade.uses().find(u=>/repair/.test(u.label)).act()}"); run(5); T = E("[...document.querySelectorAll('#ask button b')].map(b=>b.textContent)"); ok('Slava can do the plates', 'New plates and papers' in T, ' / '.join(T)); E("()=>__k.answer(1)"); run(10); ok('and then it’s yours', E("__c.yours&&!__k.ride&&__k.S().cars.includes('devyatka')&&__k.S().usd<3000"), E("'$'+__k.S().usd"))
+    E("()=>{const G=__k;G.leave(true);window.__c=G.garage.make('volga',G.you.x+2,G.you.z,0);__c.ai={mood:8,wait:0,path:[{x:__c.x,z:__c.z+50}]};G.mods.player.enter(__c)}"); run(3); ok('dragging a man out makes it wanted', E("__c.hot>60&&__k.hot()>60")); run(30 * 130); ok('but not for ever', E("__c.hot===0&&__k.S().heat<0.5"))
+    E("()=>{const G=__k,p=G.city.spots.tyres;__c.x=p.x+Math.sin(p.face)*7;__c.z=p.z+Math.cos(p.face)*7;G.S().usd=100}"); run(5); E("()=>{__k.mods.trade.uses().find(u=>/repair/.test(u.label)).act()}"); run(5); E("()=>__k.answer(2)"); p.wait_for_timeout(1500); run(40); p.wait_for_timeout(700); run(10); ok('he buys the rest for parts', E("__k.S().usd>150&&__c.gone"), E("'$'+__k.S().usd"))
+    E("()=>{const G=__k;G.S().usd=0;G.hud.quiet();G.oops=''}")
+    for i in range(int(os.environ.get('N', 12))):
+        w = E("(()=>{const w=__k.mods.steal.wanted();return [w.kind,w.how]})()"); E("()=>{const G=__k,p=G.mods.stage.at('tyres',0,4);if(G.car)G.leave(true);G.you.x=p.x;G.you.z=p.z;G.bot=null;G.mods.steal.order()}"); t = run(30 * 240, "if(!G.bot)G.bot={t:0,log:[],last:'',stuck:0};" + BOT, f"S.orders>{i}||G.oops||(G.time>1&&G.bot.t>6&&!G.story.running())"); run(60); got = E("[__k.S().orders,__k.oops||'',__k.S().usd,document.querySelector('#pager p').textContent]"); ok(f'order {i + 1}: {w[0]}, {w[1]}', got[0] > i and not got[1], f'{t:.0f} s, ${got[2]} so far {"" if got[0] > i else got[3] + " " + got[1]}')
+        if got[0] <= i: print('\n'.join(E("__k.bot.log.slice(-9)"))); E("()=>{__k.S().orders++;__k.story.fail?.();__k.hud.fade(false,1)}"); run(40)
+    b.close()
+print('\n'.join(['WRONG ' + x[:500] for x in bad]) or 'No problems.'); sys.exit(bool(bad))

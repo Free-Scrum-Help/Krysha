@@ -1,0 +1,212 @@
+{
+ "shanson": [
+  {
+   "f": "shanson/talk1.mp3",
+   "t": "Radio Shanson. For everybody who’s been inside, is inside, or is only driving past.",
+   "s": 4.9,
+   "talk": 1
+  },
+  {
+   "f": "shanson/balkan-gypsy-party.mp3",
+   "t": "Balkan Gypsy Party",
+   "a": "John Bartmann",
+   "s": 176.44
+  },
+  {
+   "f": "shanson/another-grappa-monsieur.mp3",
+   "t": "Another Grappa, Monsieur?",
+   "a": "John Bartmann",
+   "s": 110.95
+  },
+  {
+   "f": "shanson/bouncy-gypsy-beats.mp3",
+   "t": "Bouncy Gypsy Beats",
+   "a": "John Bartmann",
+   "s": 256.21
+  },
+  {
+   "f": "shanson/talk2.mp3",
+   "t": "Hello to Seryoga in block three. Seryoga, your mum says everything’s fine. And send the bowl back.",
+   "s": 6.7,
+   "talk": 1
+  },
+  {
+   "f": "shanson/baltic-levity.mp3",
+   "t": "Baltic Levity",
+   "a": "Kevin MacLeod",
+   "s": 45.54
+  },
+  {
+   "f": "shanson/nova-serenade.mp3",
+   "t": "Nova Serenade",
+   "a": "John Bartmann",
+   "s": 139.14
+  },
+  {
+   "f": "shanson/night-in-venice.mp3",
+   "t": "Night in Venice",
+   "a": "Kevin MacLeod",
+   "s": 215.86
+  },
+  {
+   "f": "shanson/talk3.mp3",
+   "t": "The news. The market’s open. The factory’s shut. The weather’s the same.",
+   "s": 4.5,
+   "talk": 1
+  },
+  {
+   "f": "shanson/gypsy-doo-wop.mp3",
+   "t": "Gypsy Doo Wop",
+   "a": "John Bartmann",
+   "s": 111.31
+  },
+  {
+   "f": "shanson/picnic-on-the-seine.mp3",
+   "t": "Picnic on the Seine",
+   "a": "John Bartmann",
+   "s": 143.06
+  }
+ ],
+ "disco": [
+  {
+   "f": "disco/talk1.mp3",
+   "t": "Diskoteka 128! A hundred and twenty-eight beats a minute! Doctors don’t recommend it!",
+   "s": 8.28,
+   "talk": 1
+  },
+  {
+   "f": "disco/trance-city.mp3",
+   "t": "Trance City",
+   "a": "MintoDog",
+   "s": 118.22
+  },
+  {
+   "f": "disco/back-in-the-80s.mp3",
+   "t": "Back in the 80s",
+   "a": "HoliznaCC0",
+   "s": 239.29
+  },
+  {
+   "f": "disco/technomania-101.mp3",
+   "t": "Technomania 101",
+   "a": "Fupi",
+   "s": 128.23
+  },
+  {
+   "f": "disco/talk2.mp3",
+   "t": "Diskoteka 128! White socks, on the floor, now!",
+   "s": 5.15,
+   "talk": 1
+  },
+  {
+   "f": "disco/cant-stop-my-feet.mp3",
+   "t": "Can’t Stop My Feet!",
+   "a": "Loyalty Freak Music",
+   "s": 184.25
+  },
+  {
+   "f": "disco/trance-adventure.mp3",
+   "t": "Trance Adventure",
+   "a": "MintoDog",
+   "s": 137.2
+  },
+  {
+   "f": "disco/happy-dance.mp3",
+   "t": "Happy Dance",
+   "a": "HoliznaCC0",
+   "s": 152.03
+  },
+  {
+   "f": "disco/talk3.mp3",
+   "t": "The Wonder Fund! Yesterday you had a hundred dollars. Tomorrow you’ll have experience!",
+   "s": 5.04,
+   "talk": 1
+  },
+  {
+   "f": "disco/trance-battle.mp3",
+   "t": "Trance Battle",
+   "a": "MintoDog",
+   "s": 164.63
+  },
+  {
+   "f": "disco/funky-house.mp3",
+   "t": "Funky House",
+   "a": "Of Far Different Nature",
+   "s": 68.72
+  }
+ ],
+ "rock": [
+  {
+   "f": "rock/talk1.mp3",
+   "t": "Garage Rock. Garage one hundred and forty-four, second row. Knock louder.",
+   "s": 5.33,
+   "talk": 1
+  },
+  {
+   "f": "rock/maxi-metal.mp3",
+   "t": "Maxi Metal",
+   "a": "Loyalty Freak Music",
+   "s": 165.64
+  },
+  {
+   "f": "rock/secret-agent-rock.mp3",
+   "t": "Secret Agent Rock",
+   "a": "John Bartmann",
+   "s": 139.5
+  },
+  {
+   "f": "rock/extra-metal.mp3",
+   "t": "Extra Metal",
+   "a": "Loyalty Freak Music",
+   "s": 202.75
+  },
+  {
+   "f": "rock/talk2.mp3",
+   "t": "Somebody’s nicked our guitar, so this one’s on the other guitar. If you’ve got it, at least listen.",
+   "s": 5.72,
+   "talk": 1
+  },
+  {
+   "f": "rock/chick-with-weapon.mp3",
+   "t": "Chick with Weapon",
+   "a": "Ragnar Random",
+   "s": 69.37
+  },
+  {
+   "f": "rock/mega-metal.mp3",
+   "t": "Mega Metal",
+   "a": "Loyalty Freak Music",
+   "s": 188.1
+  },
+  {
+   "f": "rock/snowboard-rock.mp3",
+   "t": "Snowboard Rock",
+   "a": "Loyalty Freak Music",
+   "s": 101.7
+  },
+  {
+   "f": "rock/talk3.mp3",
+   "t": "Genka’s video salon! New films from America! One voice for everybody, but with feeling!",
+   "s": 6.44,
+   "talk": 1
+  },
+  {
+   "f": "rock/downtown-destruction.mp3",
+   "t": "Downtown Destruction",
+   "a": "Ragnar Random",
+   "s": 74.23
+  },
+  {
+   "f": "rock/ultra-metal.mp3",
+   "t": "Ultra Metal",
+   "a": "Loyalty Freak Music",
+   "s": 157.0
+  },
+  {
+   "f": "rock/super-metal.mp3",
+   "t": "Super Metal",
+   "a": "Loyalty Freak Music",
+   "s": 106.38
+  }
+ ]
+}

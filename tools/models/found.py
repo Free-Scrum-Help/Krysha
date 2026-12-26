@@ -80,8 +80,16 @@ class Found:
             X = np.array([np.nanmax(np.abs(s.side([(z, y + d) for z in Z], g=g, far=T)[:, 0]) * np.ones(n)[None], axis=0) if 0 else np.abs(s.side([(z, y + d) for z in Z], g=g, far=T)[:, 0]) for d in np.linspace(-h / 2, h / 2, 3)]); X = np.maximum.reduce([np.roll(X, q, 1) for q in range(-2, 3)]); X = np.maximum(X, np.median(X)); X = np.broadcast_to(X.max(0), X.shape); P = np.concatenate([np.column_stack([np.full(n, 0.) + g * (X[j] + off), np.full(n, y + (j - 1) * h / 2), Z]) for j in range(3)]); u = (Z - z0) / (z1 - z0); u = 1 - u if g > 0 else u; UV = np.concatenate([np.column_stack([u, np.full(n, 1 - j / 2)]) for j in range(3)]); t = np.array([[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, j * n + i, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(2) for i in range(n - 1)]).reshape(-1, 3); t = t[:, ::-1] if g > 0 else t; s.put(k, Mesh(P, np.tile([g, 0, 0], (len(P), 1)), UV, t))
     # Take one wheel off, and say where they all go
     def wheels(s, L, sort, tag='w0'):   # L: list of (piece, triangles that belong to this one wheel); sort(piece) -> part
-        M = join([p['m'].only(w) for p, w in L]); lo, hi = M.pos.min(0), M.pos.max(0); hub = np.array([0, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]); hub[0] = hi[0] - .02; r = (hi[1] - lo[1]) / 2
-        for p, w in L: m = p['m'].only(w); m.pos = m.pos - hub; sort(p, m, tag + '.')
+        L = [(p, p['m'].only(w)) for p, w in L]   # some were modelled leaning in, or with the steering on: stand them up straight, or they wobble when they turn
+        for _ in range(12):
+            P = np.concatenate([m.pos for _, m in L]); c = (P.min(0) + P.max(0)) / 2; Q = P - c; R_ = np.hypot(Q[:, 1], Q[:, 2]); T_ = Q[R_ > .86 * R_.max()]; ab = []
+            for side in (1, -1): cut = T_[:, 0] * side > 0; S_ = T_[cut]; ab.append(np.linalg.lstsq(np.c_[S_[:, 1], S_[:, 2], np.ones(len(S_))], S_[:, 0], rcond=None)[0][:2])
+            a, b = np.mean(ab, 0); 
+            if abs(a) + abs(b) < 2e-4: break
+            n = np.array([1, -a, -b]); n /= np.linalg.norm(n); v = np.cross(n, [1, 0, 0]); K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); Z = np.eye(3) + K + K @ K / (1 + n[0]); print('   straightening', tag, np.round(np.degrees([a, b]), 2))
+            for _, m in L: m.pos = (m.pos - c) @ Z.T + c; m.nor = m.nor @ Z.T
+        M = join([m for _, m in L]); lo, hi = M.pos.min(0), M.pos.max(0); hub = np.array([0, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]); hub[0] = hi[0] - .02; r = (hi[1] - lo[1]) / 2
+        for p, m in L: m.pos = m.pos - hub; sort(p, m, tag + '.')
         return dict(tag=tag, x=round(float(hub[0]), 3), y=round(float(hub[1]), 3), z=round(float(hub[2]), 3), r=round(float(r), 3))
     # ── Light and shade, thinning, and out ──
     def finish(s, out, near=.0025, far=.02, smooth=(), rays=40, uvw=3., cap={}, flip=(), hull=(), drop=(), **meta):

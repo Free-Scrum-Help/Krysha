@@ -1,0 +1,17 @@
+{
+ "shanson": [
+  ["kastet", "Radio Shanson. For everybody who’s been inside, is inside, or is only driving past.", "Радио Шансон. Для всех, кто сидел, сидит, или просто едет мимо."],
+  ["kastet", "Hello to Seryoga in block three. Seryoga, your mum says everything’s fine. And send the bowl back.", "Привет Серёге из третьего отряда. Серёга, мама пишет, что всё хорошо. И миску верни."],
+  ["kastet", "The news. The market’s open. The factory’s shut. The weather’s the same.", "Новости. Рынок открыт. Завод закрыт. Погода такая же."]
+ ],
+ "disco": [
+  ["lena", "Diskoteka 128! A hundred and twenty-eight beats a minute! Doctors don’t recommend it!", "Дискотека сто двадцать восемь! Сто двадцать восемь ударов в минуту! Врачи не рекомендуют!"],
+  ["lena", "Diskoteka 128! White socks, on the floor, now!", "Дискотека сто двадцать восемь! Белые носки, все на танцпол!"],
+  ["edik", "The Wonder Fund! Yesterday you had a hundred dollars. Tomorrow you’ll have experience!", "Фонд Чудо! Вчера у вас было сто долларов. Завтра у вас будет опыт!"]
+ ],
+ "rock": [
+  ["dima", "Garage Rock. Garage one hundred and forty-four, second row. Knock louder.", "Рок из гаража. Гараж сто сорок четыре, второй ряд. Стучите громче."],
+  ["dima", "Somebody’s nicked our guitar, so this one’s on the other guitar. If you’ve got it, at least listen.", "У нас украли гитару, так что играем на другой. Кто украл, тот хоть послушай."],
+  ["genka", "Genka’s video salon! New films from America! One voice for everybody, but with feeling!", "Видеосалон у Генки! Новинки из Америки! Один голос за всех, зато с душой!"]
+ ]
+}

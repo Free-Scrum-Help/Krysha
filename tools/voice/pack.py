@@ -8,11 +8,11 @@ def key(who, ru):
     s = ''
     while h: s = d[h % 36] + s; h //= 36
     return s or '0'
-packs, seen, total = {}, {}, 0
+RATE = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]; packs, seen, total = {}, {}, 0
 for l in lines:
     f = f"{keep}/{name(l['who'], l['ru'])}.mp3"
     if not os.path.exists(f): print('Not recorded:', l['who'], l['ru']); continue
-    k = key(l['who'], l['ru']); assert seen.setdefault(k, l['who'] + l['ru']) == l['who'] + l['ru'], 'two lines with one name'; b = open(f, 'rb').read(); secs = len(b) * 8 / 40000; packs.setdefault(l['pack'], []).append((k, b, secs)); total += secs
+    k = key(l['who'], l['ru']); assert seen.setdefault(k, l['who'] + l['ru']) == l['who'] + l['ru'], 'two lines with one name'; b = open(f, 'rb').read(); secs = len(b) * 8 / (RATE[b[2] >> 4] * 1000); packs.setdefault(l['pack'], []).append((k, b, secs)); total += secs
 for f in OUT.glob('*.bin'): f.unlink()
 index = {'packs': []}
 for p, L in packs.items():
