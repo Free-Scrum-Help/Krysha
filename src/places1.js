@@ -15,7 +15,7 @@ export const own = (k, code) => { const n = ownerOf(k) || cast(code, at(k, 0.5, 
 // A long way round the town from somewhere, for a car that doesn't want to be caught
 export const roam = (p, legs = 3) => { let a = st.node(p); const L = [a]; for (let i = 0; i < legs; i++) { const b = [a[0] < N / 2 ? N - 1 : 1, (i % 2 ? a[1] >= N / 2 : a[1] < N / 2) ? N - 1 : 1]; if (b[0] === a[0] && b[1] === a[1]) b[0] = a[0] === 1 ? N - 1 : 1; L.push(...st.way(a, b)); a = b; } return L; };
 // Men who turn up with something to say
-export const lads = (p, n, o = {}) => { const l = gang(p, n, { stand: true, ...o }); know('rival', l[0]); if (l[1]) know('lad', l[1]); return l; };
+export const lads = (p, n, o = {}) => { const l = gang(p, n, { stand: true, ...o }); l.forEach((m) => { m.team = 'civ'; m.safe = true; }); /* nobody starts till the talking's done */ know('rival', l[0]); if (l[1]) know('lad', l[1]); return l; };
 const out = () => { if (G.car) leave(true); };
 
 export const PLACES1 = [
@@ -30,13 +30,13 @@ export const PLACES1 = [
       lyuda: Since when does anybody want me to have more people? | А с каких это пор кто-то о моей выручке печётся?
       lyuda: They’re coming tonight. With a lorry and a chain. | Сегодня ночью приедут. С грузовиком и цепью.
       me: Then tonight I’ll have my tea here. | Значит, чай сегодня пью у вас.`);
-    await evening(22); st.shove(at('station', 0, 6), 7); const t = st.parkAt('truck', at('station', -7, 9), at('station').face + 1.57, '#4B6E4F'), m = lads({ ...at('station', 0, 3.4), face: at('station').face + Math.PI }, 3, { bat: 1, hp: 40 }), D = cast('worker', at('station', -8, 5.4), { code: 'worker' }); m.forEach((n) => (n.watch = false));
+    await evening(22); st.shove(at('station', 0, 6), 7); const t = st.parkAt('truck', at('station', -7, 9), at('station').face + 1.57, '#4B6E4F'), m = lads({ ...at('station', 0, 3.4), face: at('station').face + Math.PI }, 3, { bat: 1, hp: 40 }), D = cast('worker', at('station', -3.2, 3.6), { code: 'worker' }); m.forEach((n) => (n.watch = false));
     await go('They’re here. Get back to the kiosk.', at('station', 0, 7), 4.5); out();
     await say(`
       rival: Round the corner posts. Gently, there’s hot fat in there. | За угловые стойки цепляй. Аккуратно, там масло горячее.
       me: She’s shut. | Закрыто.
       lad: She’s moving. | Переезжает.`);
-    st.limit(80, 'They’ve towed the whole kiosk away, and the pies with it.'); loose(m); await beaten(m, 'Stop them before the chain’s on.'); st.noLimit(); await wait(0.8); D.pose = D.idle = 'scared'; await go('The driver’s still here.', D, 3);
+    st.limit(80, 'They’ve towed the whole kiosk away, and the pies with it.'); loose(m); await beaten(m, 'Stop them before the chain’s on.'); st.noLimit(); await wait(0.8); await go('The driver’s still here.', D, 3);
     await talk(D, `
       worker: I only drive! I only drive the thing! | Я только водитель! Я баранку кручу!
       me: Who wants a pie stall that badly? | Кому так сдался ларёк с пирожками?

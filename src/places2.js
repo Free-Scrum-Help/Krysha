@@ -159,7 +159,7 @@ export const PLACES2 = [
       me: Who is he? | Кто он?
       edik: He used to run the factory. | Директором завода был.
       edik: The Centre says not to ring anybody. They’re coming to deal with it themselves. And there are nineteen people in there. | Центр сказал никому не звонить. Сами едут разбираться. А там девятнадцать человек.`);
-    await go('He’s come out on the steps. Talk to him. Slowly.', D, 3.6); D.hold('bottle');
+    await go('He’s come out on the steps. Talk to him. Slowly.', D, 3.6); D.hold('grenade');
     await talk(D, `
       director: Nobody comes any nearer! I’m the director! | Никому не подходить! Я директор!
       me: You were. | Были.

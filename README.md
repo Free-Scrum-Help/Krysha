@@ -12,10 +12,11 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 
 - Walk, run and drive round a 3D city of 36 blocks, with traffic, passers-by, weather, day and night, and all four seasons.
 - Become the roof for twelve businesses, from Zina's kiosk to the casino. Offer a fair fifth, or lean on people for a third and be hated for it.
-- Defend them when somebody else turns up, or arrange a *strelka* and take a place off the Centre.
+- Defend them when somebody turns up, and find out why they have: a rival's bill, a thief with the till, men with petrol, or a man with a clipboard. Or arrange a *strelka* and take a place off the Centre.
+- Or put your own money in. A colour television for the video salon, a stove for the bathhouse, a roof over the market. It pays better than frightening people, and you can see it in the street.
 - Pick up a crew of four, train in a basement gym, buy a crimson jacket, change roubles into dollars before they melt, and give people lifts.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
-- Follow a story of 26 chapters through the decade, from the platform in 1992 to the crash of 1998, to one of six endings. Your father fell off the factory roof while he was clearing the snow, they say. It was October.
+- Follow a story of 37 chapters through the decade, from the platform in 1992 to the crash of 1998, to one of six endings. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -42,7 +43,11 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 
 | File | What's in it |
 | --- | --- |
-| `src/chapters1.js` to `chapters3.js` | The story: 26 chapters, and everything people say in them, in English and Russian |
+| `src/chapters1.js` to `chapters3.js` | The story, and everything people say in it, in English and Russian |
+| `src/places1.js`, `src/places2.js` | The chapters that belong to the places you look after |
+| `src/clues.js` | What you find out about your father, for the notebook in the pause menu |
+| `src/raids.js` | Why somebody's attacking one of your places this time |
+| `src/fitout.js` | What a place looks like once you've put money into it |
 | `src/sides1.js`, `src/sides2.js` | The hundred favours |
 | `src/story.js`, `src/sides.js` | What starts and finishes a chapter or a favour, who's waiting for you, and the endings |
 | `src/stage.js` | What scenes are built from: talking, chasing, racing, tailing, carrying, sneaking, passengers |
@@ -61,6 +66,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
 | `src/autos.js`, `models/` | Bodywork, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
+| `src/drive.js` | How your car behaves: tyres, gears and springs |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
 | `src/games.js` | The pressure gauge, the bench press, the toasts |
