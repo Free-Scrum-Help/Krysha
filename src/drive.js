@@ -3,7 +3,7 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t)
 const G = 9.81, GEARS = [0.27, 0.48, 0.74, 1.04];
 // Which wheels push, how well the tyres hold, how soft the springs are, and how much of the weight is over the front
 const FEEL = {
-  kopeyka: { rear: 1, grip: 1.05, soft: 1.25, front: 0.54 }, devyatka: { rear: 0, grip: 1.16, soft: 0.9, front: 0.6 }, volga: { rear: 1, grip: 1.0, soft: 1.6, front: 0.53 }, bumer: { rear: 1, grip: 1.3, soft: 0.75, front: 0.51 }, shestisoty: { rear: 1, grip: 1.24, soft: 1.05, front: 0.53 },
+  kopeyka: { rear: 1, grip: 1.05, soft: 1.25, front: 0.54 }, semyorka: { rear: 1, grip: 1.08, soft: 1.15, front: 0.54 }, devyatka: { rear: 0, grip: 1.16, soft: 0.9, front: 0.6 }, volga: { rear: 1, grip: 1.0, soft: 1.6, front: 0.53 }, bumer: { rear: 1, grip: 1.3, soft: 0.75, front: 0.51 }, shestisoty: { rear: 1, grip: 1.24, soft: 1.05, front: 0.53 },
   bobik: { rear: 0.5, grip: 1.0, soft: 1.5, front: 0.52 }, van: { rear: 0.5, grip: 0.95, soft: 1.5, front: 0.55 }, bus: { rear: 1, grip: 0.9, soft: 1.5, front: 0.45 }, truck: { rear: 1, grip: 0.9, soft: 1.3, front: 0.45 },
 };
 // How hard a tyre pushes sideways when it's pointing `a` away from where it's going: more and more, then a little less as it lets go
