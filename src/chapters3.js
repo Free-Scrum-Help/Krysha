@@ -27,7 +27,7 @@ export const ACT3 = [
         me: Did he say who? | Не сказал, кто?
         doctor: He said you’d know the initials. | Сказал, инициалы вы знаете.`); mate('sanya'); await say(`
         me: Do you feel better? | Легче стало?
-        sanya: No. | Нет.`); S.flags.vp = true; return; }
+        sanya: No. | Нет.`); S.flags.vp = true; st.clue('two'); return; }
     K.safe = true; loose(men); await beaten(men, 'Get them away from Kastet.'); await wait(1); await say(`
       sanya: He shot Lyokha, Kostya. | Он Лёху убил, Костя.
       me: I know what he did. | Я знаю, что он сделал.
@@ -42,7 +42,7 @@ export const ACT3 = [
     await say(`
       kastet: There’s a stove in there, and a bed? | Печка там есть? И койка?
       me: There’s a lock on it as well. | Там и замок есть.
-      kastet: Fair enough. | Справедливо.`); left(K, 8); S.flags.witness = 'kept'; S.flags.vp = true; S.soul += 2; up(3); G.hud.card('ДВОЕ ПОДНЯЛИСЬ', 'Two went up, and one came down', 4); } },
+      kastet: Fair enough. | Справедливо.`); left(K, 8); S.flags.witness = 'kept'; S.flags.vp = true; S.soul += 2; up(3); st.clue('two'); } },
 
   { id: 'callup', at: 39, where: 'zina', hint: 'Zina’s shut the <b>kiosk</b> in the middle of the day. Go and see her.', title: 'ПОВЕСТКА', sub: 'The call-up', run: async () => {
     const z = Zina(), d = cast('dima', at('zina', -1.2, 0.8)); d.pose = d.idle = 'arms'; await go('Zina’s sitting on a box outside.', z, 3.2);
@@ -116,6 +116,8 @@ export const ACT3 = [
       captain: A private security company. You get a licence, a stamp, and a uniform with a badge on it. You do exactly what you do now. | Частное охранное предприятие. Лицензия, печать, форма с нашивкой. Делаешь ровно то же, что и сейчас.
       me: And what do you get? | А тебе с этого что?
       captain: I retire in March. You’ll want somebody who knows everybody. | Я в марте на пенсию. Тебе понадобится человек, который всех знает.
+      me: The guns that killed Lyokha came out of your stores. | Стволы, из которых Лёху убили, с твоего склада.
+      captain: I know. I found out afterwards. I’ve found everything out afterwards, all my life. | Знаю. Потом узнал. Я всю жизнь всё узнаю потом.
       captain: And there’s this one. Dyomin, Nikolai. October nineteen ninety. Accident. I was a lieutenant, and I signed what I was given. | И вот ещё одно дело. Дёмин Николай. Октябрь девяностого. Несчастный случай. Я лейтенантом был. Что дали, то и подписал.
       me: Who gave it to you? | А кто дал?
       captain: Look at the cemetery, Kostya. The ones who didn’t change are all in there, holding their car keys. | Сходи на кладбище, Костя. Кто не перестроился, все там стоят. С ключами от машины.`);
@@ -221,7 +223,7 @@ export const ACT3 = [
       tolik: The mayor’s in here. The captain’s in here. The priest’s in here, for a bell. | Тут мэр. Тут капитан. Тут батюшка, за колокол.
       sanya: Nineteen ninety. October. | Девяностый. Октябрь.
       me: Dyomin, N. One stone. Black. Two thousand four hundred roubles. | Дёмин Н. Камень, один. Чёрный. Две тысячи четыреста рублей.
-      me: He bought it. He killed him, and he bought him a stone. | Это он купил. Убил, и камень купил.`); S.flags.black = true; up(8); G.hud.card('ДЁМИН Н. — КАМЕНЬ', 'October 1990. 2,400 roubles, paid in full.', 5); } },
+      me: He bought it. He killed him, and he bought him a stone. | Это он купил. Убил, и камень купил.`); S.flags.black = true; up(8); st.clue('black'); } },
 
   { id: 'truth', at: 72, where: 'works', hint: 'Stepanych is at the <b>factory gates</b>. There’s somebody up on the roof, asking for you.', title: 'НА КРЫШЕ', sub: 'On the roof', run: async () => {
     await evening(20); const F = cast('foreman', at('works', 2, 0)); await go('Find Stepanych.', F, 3.2); await talk(F, `
@@ -240,10 +242,11 @@ export const ACT3 = [
     if (S.flags.factory === 'workers') { S.flags.gusev = true; await say(`
         director: They let me in, you know. The workers. They gave me a saucepan. | А меня ведь пустили. Рабочие. Кастрюлю подарили.
         director: I’ve written it down. All of it. I’ve signed it. | Я всё записал. Всё как было. И подписал.`); } else { S.flags.gusev = can(1000) && (await choose([{ icon: 'paper', title: 'Pay him to write it down', sub: 'And sign it. He’s got nothing else left to sell.', price: '$1,000' }, { icon: 'no', title: 'Leave him up here', sub: 'You’ve heard it now. It’s enough.' }])) === 0; if (S.flags.gusev) { pay(1000); await say('director: I’d have done it for five hundred. | Я бы и за пятьсот написал.'); } else await say('director: Mind the third step. It’s loose. | На третьей ступеньке осторожно. Шатается.'); }
-    await st.move(() => { G.shot = null; const p = at('works', 0, 2); y.x = p.x; y.z = p.z; y.y = G.city.height(p.x, p.z); G.cutting = false; G.hud.hide(false); G.arm(); }); D.remove(); S.flags.vp = true; S.nerve += 0.3; G.hud.card('РУКАВ', 'Eight years, for a sleeve', 4); } },
+    await st.move(() => { G.shot = null; const p = at('works', 0, 2); y.x = p.x; y.z = p.z; y.y = G.city.height(p.x, p.z); G.cutting = false; G.hud.hide(false); G.arm(); }); D.remove(); S.flags.vp = true; S.nerve += 0.3; st.clue('sleeve'); } },
 
   { id: 'paper', at: 76, where: 'depot', hint: 'Lena’s at the printing works, by the <b>station yard</b>. She wants to see the book.', title: 'ГАЗЕТА', sub: 'The paper', run: async () => {
     const L = cast('lena', at('depot', 0.5, -1)); await go('Go and see Lena at the printing works.', L, 3.2); await talk(L, `
+      lena: The switchboard log. Four seconds of film. The man who took the railing down. The slips for the suppers. | Журнал телефонистки. Четыре секунды плёнки. Человек, который снял перила. Талоны на ужин.
       lena: A notebook, a black book, and a man who held the torch. I’ve waited my whole life for this, and I’m thirty. | Тетрадь, чёрная книжка и человек, который держал фонарь. Я этого всю жизнь ждала, а мне тридцать.
       lena: We print at midnight. Two thousand copies. Once it’s out, he can’t put it back. | В полночь печатаем. Две тысячи экземпляров. Когда выйдет, назад уже не засунешь.
       lena: They’ve cut the phone. | Телефон отрезали.`);
@@ -278,6 +281,7 @@ export const ACT3 = [
         palych: I read your paper. The bit about the sleeve’s true. | Читал я твою газету. Про рукав правда.
         palych: I’ve asked myself for eight years. Was I pushing him, or was I holding him? You’d think a man would know. | Восемь лет себя спрашиваю. Толкал я его или держал? Казалось бы, сам-то должен знать.
         me: Which is it? | И что же?
+        ${S.flags.owed ? 'palych: You stood at that door for me, at the baths. I’ve never worked out why. | Ты тогда в бане за меня встал. Я так и не понял зачем.' : 'palych: Fifty-two Thursdays a year. I’ve counted. | Пятьдесят два четверга в году. Я считал.'}
         palych: I bought one stone in my life, Kostya. You work it out. | Я за всю жизнь один камень купил, Костя. Вот и считай.`);
       const d = await choose([{ icon: 'paper', title: 'Take him to the captain', sub: 'He goes to court, and so do you. You’re on page nine.' }, { icon: 'gun', title: 'Finish it here', sub: 'There’s nobody about. There’s only your father.' }, { icon: 'no', title: 'Leave him there', sub: 'Let him come on Sundays.' }]);
       if (d === 0) { S.soul += 4; await say(`

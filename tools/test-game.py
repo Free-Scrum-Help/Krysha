@@ -13,8 +13,8 @@ bad = []
 def story(p):
     jobs = p.evaluate('__k.story.list.map(j=>j.id)'); ended = None; first = int(os.environ.get('FROM', 0)); p.evaluate(f"__k.S().job={first};__k.S().m=__k.story.list[{first}].at") if first else None
     for i in range(first, len(jobs)):
-        t = p.evaluate(RUN, [30 * 700, f'if(!G.bot)G.bot={{t:0,log:[],last:"",stuck:0}};G.bot.choose={PREFER};if(S.usd<4000)S.usd=4000;' + BOT, f"S.job>{i}||S.flags.end||G.oops"]); at = p.evaluate('[__k.S().job,__k.S().flags.end||"",__k.oops||""]'); done = at[0] > i or at[1]; print('ok   ' if done and not at[2] else 'WRONG', f'{i + 1} of {len(jobs)}, {jobs[i]}, {t:.0f} seconds', at[1], flush=True)
-        if not done or at[2]: bad.append(f'{jobs[i]} never finished {at[2]}'); print('\n'.join(p.evaluate('__k.bot.log.slice(-14)'))); break
+        t = p.evaluate(RUN, [30 * int(os.environ.get('SECS', 700)), f'if(!G.bot)G.bot={{t:0,log:[],last:"",stuck:0}};G.bot.choose={PREFER};if(S.usd<4000)S.usd=4000;' + BOT, f"S.job>{i}||S.flags.end||G.oops"]); at = p.evaluate('[__k.S().job,__k.S().flags.end||"",__k.oops||""]'); done = at[0] > i or at[1]; print('ok   ' if done and not at[2] else 'WRONG', f'{i + 1} of {len(jobs)}, {jobs[i]}, {t:.0f} seconds', at[1], flush=True)
+        if not done or at[2]: bad.append(f'{jobs[i]} never finished {at[2]}'); print('\n'.join(p.evaluate('__k.bot.log.slice(-14)'))); print(p.evaluate('(()=>{const G=__k,n=G.mods.stage.now;return JSON.stringify({mode:G.mode,cutting:G.cutting,asking:G.asking,game:!!G.game,doing:n.doing,stop:n.stop,text:n.text,slow:G.slow,waits:G.waits.length,timers:G.timers.length,time:G.time,fade:document.querySelector("#fade").className,hold:G.bot.pressure})})()')); break
         if at[1]: ended = at[1]; break
     if not ended: bad.append('it never ended')
     print('Ending:', ended, p.evaluate('JSON.stringify(__k.S().flags)'))

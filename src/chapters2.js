@@ -32,7 +32,7 @@ export const ACT2 = [
         me: I got a two in physics. I’d like to sort it out. | У меня по физике двойка была. Хочу исправить.
         me: And I’ve got a notebook full of numbers. | И тетрадка у меня есть. Одни цифры.
         teacher: Four hundred tons of copper in two years. And letters in the margin. V, P. Does that mean anything to you? | Четыреста тонн меди за два года. И буквы на полях. Вэ, Пэ. Вам это что-нибудь говорит?
-        me: Yes. | Да.`); S.flags.vp = true; G.hud.card('В. П.', 'There’s a man in this town with those initials', 4); }
+        me: Yes. | Да.`); S.flags.vp = true; st.clue('letters'); }
     else { G.you.play('shout', 1.2); o.pose = 'scared'; G.gain(1000, true); S.soul -= 2; up(6); await say('teacher: I’ll sell the flat. I’ll sell it tomorrow. Please. | Я квартиру продам. Завтра же продам. Пожалуйста.'); } free(o); o.mode = 'flee'; o.from = G.you; o.fright = 8; } },
 
   { id: 'roses', at: 17, where: 'flowers', hint: 'Lyokha’s hiding behind a tree near the <b>flower stall</b>.', title: 'СТО ОДНА РОЗА', sub: 'A hundred and one roses', run: async () => {

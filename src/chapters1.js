@@ -90,7 +90,7 @@ export const ACT1 = [
     const all = ['station', 'estate', 'flowers', 'video'], need = Math.min(2, 4 - all.filter((k) => S.roofs[k]?.by === 'you').length); let got = 0, was = -1; const off = G.on('roof', () => got++);
     try { const next = () => all.filter((k) => S.roofs[k]?.by !== 'you').map((k) => G.city.spots[k]).sort((a, b) => far(a.x, a.z, G.you.x, G.you.z) - far(b.x, b.z, G.you.x, G.you.z))[0]; await until(() => { if (got !== was) { was = got; G.hud.job(`Become the roof for two businesses. <b>${got} of ${need}</b>`); } const n = next(); if (n && !G.mark?.fare) aim(n); return got >= need; }); } finally { off(); }
     await wait(4); mate('lyokha'); mate('tolik'); await say(`
-      lyokha: Go round once a month and pick up the envelopes. They light up on your map. | Раз в месяц обходишь и забираешь конверты. На карте загорятся.
+      lyokha: They’ll send the envelopes round at the end of the month. Or go yourself. People like to see a face. | В конце месяца конверты сами принесут. А можешь и зайти. Людям приятно видеть лицо.
       tolik: I just stood there. | Я просто стоял.
       lyokha: You stood there beautifully. | Ты прекрасно стоял.`); } },
 
@@ -119,7 +119,7 @@ export const ACT1 = [
       mason: I’ve got a bad memory. It’s why I’m still here and they’re under there. | У меня память плохая. Потому я тут, а они там.`);
     G.you.hold(null); mate('lyokha'); await say(`
       lyokha: Nobody buys a stranger a stone like that. | Чужому человеку такой камень не ставят.
-      me: No. Only if you owe him one. | Нет. Только если должен.`); S.soul += 1; up(1); G.hud.card('КТО ЗАПЛАТИЛ?', 'Somebody bought your father’s gravestone', 4); } },
+      me: No. Only if you owe him one. | Нет. Только если должен.`); S.soul += 1; up(1); st.clue('stone'); } },
 
   { id: 'strelka', at: 5, where: 'zina', hint: 'Zina sounds frightened. Go to the <b>kiosk</b>.', title: 'СТРЕЛКА', sub: 'The meeting', run: async () => {
     const z = Z(); await go('Zina needs to see you.', at('zina'), 3);
@@ -186,7 +186,7 @@ export const ACT1 = [
         foreman: He’d have been proud of you. And then he’d have told you off for the gearbox. | Он бы тобой гордился. А потом бы за коробку передач отругал.`); }
     } else { men.forEach((m) => { m.team = 'civ'; free(m); }); S.flags.copper = 'seen'; S.nerve += 0.4; await say(`
         me: He went up there to count the lorries. | Он туда машины считать лазил.
-        lyokha: You can see both gates from up there. | Оттуда оба выезда видать.`); } } },
+        lyokha: You can see both gates from up there. | Оттуда оба выезда видать.`); } st.clue('lorries'); } },
 
   { id: 'load', at: 9, where: 'depot', hint: 'Somebody at the <b>station yard</b> is asking for you.', title: 'ГРУЗ', sub: 'The load', run: async () => {
     const p = at('depot'), s = cast('sanya', { x: p.x, z: p.z, face: 1.57 }); await go('There’s a driver at the station yard who needs somebody with him.', p, 4);
@@ -227,7 +227,7 @@ export const ACT1 = [
       lyokha: What does it say? | Чего там написано?
       me: Dates. Lorries. Tons. And the same thing after every line. | Даты. Машины. Тонны. И в конце каждой строчки одно и то же.
       me: Seen from the roof. | «Видел с крыши».
-      lyokha: So he wasn’t clearing any snow. | Значит, не снег он чистил.`); G.arm(); S.flags.book = true; up(2); G.hud.card('ВИДЕЛ С КРЫШИ', 'Your father counted the lorries, and somebody noticed', 4); } },
+      lyokha: So he wasn’t clearing any snow. | Значит, не снег он чистил.`); G.arm(); S.flags.book = true; up(2); st.clue('book'); } },
 ];
 // Cars that come after another car, and won't leave it alone
 export const hunted = (t, gunner, n = 2, { kind = 'devyatka', hp = 70, v = 21 } = {}) => {

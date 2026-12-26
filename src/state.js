@@ -24,7 +24,7 @@ export const dollars = (n) => '$' + Math.floor(n).toLocaleString('en-GB');
 export const fresh = () => ({
   v: 1, m: 0, hour: 9, rub: 2500, usd: 0, muscle: 1, nerve: 1, name: 0, hp: 100, drunk: 0, sore: 0, heat: 0,
   weapon: 'fists', bat: false, gun: false, ammo: 0, vodka: 0, kefir: 0, jacket: 'coat', car: 'kopeyka', cars: ['kopeyka'],
-  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, plot: 2, x: 0, z: 0, secs: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
+  crew: [], lost: [], roofs: {}, built: {}, mood: {}, job: 0, stage: 0, deaths: 0, trained: -1, toasted: -1, owed: 0, pyramid: 0, vouchers: 0, soul: 0, flags: {}, sides: {}, clues: [], plot: 3, x: 0, z: 0, secs: 0, stats: { fights: 0, envelopes: 0, bottles: 0, wrecks: 0, nicked: 0 },
 });
 
 export let S = fresh();
@@ -33,7 +33,9 @@ export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); 
 export const saved = () => { try { const t = JSON.parse(localStorage.getItem(KEY)); return t && t.v === 1 ? t : null; } catch { return null; } };
 // The story used to have twelve jobs in it. This is where each of those is now, for games saved before it grew.
 const WAS = [0, 1, 2, 3, 5, 7, 9, 11, 12, 14, 18, 25, 26];
-export const load = (from) => { S = { ...fresh(), ...from }; if (from && !from.plot) S.job = WAS[S.job] ?? 0; S.stats = { ...fresh().stats, ...from?.stats }; return S; };
+// And then it had twenty-six, before every place got a story of its own
+const THEN = [0, 1, 2, 3, 4, 6, 7, 8, 10, 12, 14, 15, 18, 19, 21, 22, 24, 25, 26, 29, 30, 31, 33, 34, 35, 36, 37];
+export const load = (from) => { S = { ...fresh(), ...from }; if (from && !from.plot) S.job = WAS[S.job] ?? 0; if (from && (from.plot || 1) < 3) S.job = THEN[S.job] ?? 0; S.plot = 3; S.stats = { ...fresh().stats, ...from?.stats }; return S; };
 export const wipe = () => { S = fresh(); try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ } return S; };
 export const options = { get: (k, d) => { try { const v = localStorage.getItem('krysha.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('krysha.' + k, JSON.stringify(v)); } catch { /* same */ } } };
 
