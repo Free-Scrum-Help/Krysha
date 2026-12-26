@@ -4,7 +4,7 @@ import { S, can, pay, rnd, pick, far } from './state.js';
 import { up } from './trade.js';
 import { toasts, bench } from './games.js';
 import { leave } from './player.js';
-import { hunted } from './chapters1.js';
+import { hunted } from './road.js';
 import * as st from './stage.js';
 import * as snd from './sound.js';
 import { now, at, until, wait, go, todo, aim, cast, foe, free, gang, loose, beaten, say, chat, talk, choose, black, evening, morning, mate, lean, flop } from './stage.js';
@@ -259,7 +259,7 @@ export const SCHOOL = { code: 'teacher', name: 'Arkady Lvovich', spot: ['flat', 
       drunk: I’m a stoker. I’ve got a diploma in philosophy, but I’m a stoker. | Я кочегар. У меня диплом философа, но я кочегар.`); } },
   { id: 'dawn', at: 53, title: 'ВЫПУСКНОЙ', sub: 'School’s out', pay: 0, soul: 2, name: 1, open: `
       teacher: It’s their last night. They always go to see the sun come up. We’ve always walked. | У них последний вечер. Всегда ходят встречать рассвет. Всегда пешком ходили.
-      teacher: But there’s a girl in the class who can’t walk. I thought you might know somebody with a bus. | Но в классе есть девочка, которая не ходит. Я подумал, вдруг у вас есть знакомый с автобусом.`, run: async () => { await black(() => { S.hour = 3.6; }); const b = st.parkAt('bus', at('flat', 14, 17), 1.57, '#DAD3BD'), q = ['girl', 'lad', 'girl', 'lad', 'girl'].map((k, i) => P(k, 'flat', 1 + i * 1.5, 7 + (i % 2), { code: null })); todo('Get the bus.', b); await until(() => { aim(b); return G.car === b; }); const p = at('flat', 4, 12); todo('Pull up outside the school.', p); await until(() => { aim(p); return G.car === b && st.near(p, 17) && Math.hypot(b.vx, b.vz) < 1.5; }); for (const n of q) { n.remove(); snd.play('step'); await wait(0.15); } const w = at('cafe', -30, -20); todo('Drive them to the pond in the park, before the sun’s up.', w); G.after(3, () => now.job && chat(`
+      teacher: But there’s a girl in the class who can’t walk. I thought you might know somebody with a bus. | Но в классе есть девочка, которая не ходит. Я подумал, вдруг у вас есть знакомый с автобусом.`, run: async () => { await black(() => { S.hour = 3.6; }); const b = st.parkAt('bus', at('flat', 14, 17), 1.57, '#DAD3BD'), q = ['girl', 'lad', 'girl', 'lad', 'girl'].map((k, i) => P(k, 'flat', 1 + i * 1.5, 7 + (i % 2), { code: null })); todo('Get the bus.', b); await until(() => { aim(b); return G.car === b; }); const p = at('flat', 4, 12); todo('Pull up outside the school.', p); await until(() => { aim(p); return G.car === b && st.near(p, 17) && Math.hypot(b.vx, b.vz) < 1.5; }); for (const n of q) { n.remove(); snd.play('step'); await wait(0.15); } const w = at('cafe', -30, -20); todo('Drive them to the pond in the park, before the sun’s up.', w); st.soon(3, () => chat(`
       girl: Can you put the radio on? | А радио можно?
       lad: Can you drive in a circle? | А кругами можно?
       me: No. Yes. Hold on. | Нет. Да. Держитесь.`)); await until(() => { aim(w); if (b.hp <= 0) flop('The bus is on its side, and the sun came up without anybody.'); return G.car === b && st.near(w, 26) && Math.hypot(b.vx, b.vz) < 1.5; }); out(); S.hour = 4.9; const L = ['teacher', 'girl', 'lad', 'girl', 'lad'].map((k, i) => cast(k, { x: G.you.x + 2 + i * 1.3, z: G.you.z + 2 + (i % 2), face: 1.2 }, { code: i > 2 ? null : k })); L.forEach((n) => (n.watch = false)); await wait(1); await say(`

@@ -5,6 +5,7 @@ import { toasts, bench } from './games.js';
 import { cam, leave } from './player.js';
 import { Person } from './people.js';
 import * as st from './stage.js';
+import { hunted, roam, stow, run as drive } from './road.js';
 import * as input from './input.js';
 import * as snd from './sound.js';
 import { now, at, until, wait, go, todo, aim, cast, foe, free, gang, loose, beaten, say, chat, talk, choose, black, evening, join, mate, crewed, lean, faceOff, near, you, flop, Fail, heard } from './stage.js';
@@ -51,7 +52,7 @@ export const ACT1 = [
       zina: I’ve told you, you’ve had four bottles, and you’ve paid for none! | Я вам русским языком говорю: четыре бутылки взяли, ни за одну не заплатили!
       lad: So this makes five. What are you going to do about it? | Ну, значит, пятая будет. И чего ты сделаешь?
       drunk: And who’s this in the coat? A tank driver? | А это кто в шинели? Танкист, что ли?`);
-    a.mode = b.mode = 'fight'; G.hud.page(input.touch ? 'The fist hits. Hold the shield to block. The arrow dodges.' : 'Left click to hit. Hold right click to block. Space to dodge.');
+    a.mode = b.mode = 'fight'; G.hud.page(input.touch ? 'The fist hits. Hold the shield to block. The arrow dodges.' : 'Left click to hit. Hold right click to block. Space to dodge. A yellow ! means he’s about to swing.');
     await beaten([a, b], 'See them off.'); await wait(1.2); await go('Talk to Zina.', z, 3);
     await talk(z, `
       zina: Every night they come. Every single night. | Каждую ночь приходят. Каждую божью ночь.
@@ -117,7 +118,14 @@ export const ACT1 = [
       mason: The factory hasn’t paid for a nail since eighty-nine. A man came. Good coat. New notes. He wanted it done by Friday, and he didn’t want a receipt. | Завод с восемьдесят девятого гвоздя не купил. Человек приходил. Хорошее пальто, новые бумажки. Просил к пятнице и без квитанции.
       me: Who? | Кто?
       mason: I’ve got a bad memory. It’s why I’m still here and they’re under there. | У меня память плохая. Потому я тут, а они там.`);
-    G.you.hold(null); mate('lyokha'); await say(`
+    G.you.hold(null); let V = st.drives('van', roam(at('cemetery'), 3), 13, '#8C8F92'); await say('mason: Hey! There goes their van! It’s got eleven names in it! | Эй! Фургон их уходит! Там одиннадцать фамилий!'); await st.leg(async (n) => { if (n) V = st.drives('van', roam(at('cemetery'), 3), 13, '#8C8F92'); await st.ram(V, 'The letters are in the van. Get a car and stop it.', 'The van'); }); const W = cast('worker', { x: V.x + Math.cos(V.face) * 1.8, z: V.z - Math.sin(V.face) * 1.8 }, { code: 'worker' }); W.pose = W.idle = 'scared'; await go('Get the letters off him.', W, 3.2);
+    await talk(W, `
+      worker: It’s twelve roubles a kilo! Everybody’s doing it! | Двенадцать рублей кило! Все так делают!
+      me: Then everybody can put them back. | Вот все и вернут.`); st.walkOff(W, 1, 0.5, 3); snd.play('clank'); await st.carry('bag', 'Take the letters back to the mason.', { x: s.x + 9, z: s.z + 6 }, { r: 5 }); const m2 = st.who('mason') || m; await talk(m2, `
+      mason: That’s an I. That’s Petrov’s O. That one’s upside down, it’s an M. | Это «И». Это «О» петровская. А эта вверх ногами, это «М».
+      me: How do you know whose is whose? | А как вы знаете, где чьё?
+      mason: These I know. It’s the living ones I get mixed up. | Этих я знаю. Это живых я путаю.`); S.soul += 1;
+    mate('lyokha'); await say(`
       lyokha: Nobody buys a stranger a stone like that. | Чужому человеку такой камень не ставят.
       me: No. Only if you owe him one. | Нет. Только если должен.`); S.soul += 1; up(1); st.clue('stone'); } },
 
@@ -150,7 +158,25 @@ export const ACT1 = [
       palych: Work with me. Keep what you’ve got. A fifth of it goes in the pot, for the lads in prison and their mothers. And nobody from the Centre touches you. | Иди ко мне. Что твоё, то твоё. Пятую часть в общий котёл, пацанам на зону и матерям ихним. И никто из Центра тебя не тронет.
       palych: Or don’t. It’s a free country now, they tell me. | А хочешь, не иди. Страна теперь, говорят, свободная.`);
     const d = await choose([{ icon: 'hand', title: 'Shake his hand', sub: 'You pay in, and the Centre leaves your places alone.' }, { icon: 'no', title: 'Say no', sub: 'You keep it all. They’ll come for it, and people will talk about you.' }]);
-    if (d === 0) { G.you.play('shake', 1.6); P.play('shake', 1.6); S.flags.under = true; await say('palych: Good lad. Buy yourself a jacket. | Молодец. Куртку себе купи.'); up(3); } else { S.flags.war = true; S.nerve += 0.5; await say('palych: Pity. I’ll send flowers. | Жаль. Цветы пришлю.'); up(7); } free(P); G.after(15, () => P.remove()); } },
+    if (d === 0) { G.you.play('shake', 1.6); P.play('shake', 1.6); S.flags.under = true; await say(`
+        palych: Good lad. Buy yourself a jacket. | Молодец. Куртку себе купи.
+        palych: And seeing as you’re one of us: there’s a bag on that seat. That’s the pot. The mothers are waiting for it at the station yard. | И раз уж ты с нами: вон на сиденье сумка. Это общак. Матери его ждут, у станции.
+        kastet: I’d take it, only I’ve had my licence taken off me. | Я б сам отвёз, да у меня права отобрали.`); up(3); free(P); G.after(15, () => P.remove()); st.soon(12, () => { G.crime(1.7, you().x, you().z, true); chat(`
+        lyokha: Kostya, there’s a patrol behind us. Why’s there a patrol? | Костян, сзади патруль. Откуда патруль?
+        me: Because there’s a bag. | Оттуда, что сумка.
+        lyokha: Not to the mothers! Lose them first! | Только не к матерям! Сначала оторвись!`); }); const D = at('depot', 0, 2), Q = ['woman', 'babushka', 'babushka', 'woman'].map((l, i) => cast(l, at('depot', -2.4 + i * 1.5, -1.6 + (i % 2) * 0.7), { code: i === 1 ? 'babushka' : i ? null : 'woman' })); await st.carry('bag', 'Take the bag to the mothers, at the station yard. It’s the other end of town.', D, { r: 5 });
+      if (S.heat > 0.5) { todo('Not with them behind you. Lose the militsiya first.', null); await until(() => S.heat < 0.5); await st.carry('bag', 'Now take it to the mothers.', D, { r: 5 }); } await talk(Q[1], `
+        woman: Is that from Viktor Palych? He never forgets us. | Это от Виктора Палыча? Он нас не забывает.
+        babushka: He put my Seryozha away as well. It was his lorry Seryozha was driving. | Он и Серёжку моего посадил. Серёжка-то на его машине ехал.
+        me: And you still take it? | И вы всё равно берёте?
+        babushka: Soap costs money, love. | Мыло денег стоит, сынок.`); S.soul += 0.5; }
+    else { S.flags.war = true; S.nerve += 0.5; await say('palych: Pity. I’ll send flowers. | Жаль. Цветы пришлю.'); up(7); free(P); G.after(15, () => P.remove()); await wait(1.6); mate('lyokha'); await say(`
+        lyokha: What did he mean, flowers? | Какие ещё цветы?
+        me: Zina. | Зина.`); await st.leg(async () => { const men = gang({ ...at('zina', 0, 2.6), face: at('zina').face + Math.PI }, 3, { stand: true, hp: 44, bat: 2 }); men.forEach((n) => { n.watch = false; n.safe = true; }); let k = 0; const off = st.each((dt) => { if ((k -= dt) > 0) return; k = rnd(0.9, 1.7); const n = pick(men); n.play('swing', 0.8); if (near(n, 60)) snd.play(rnd() < 0.5 ? 'glass' : 'clank', far(n.x, n.z, you().x, you().z)); });
+      st.limit(100, 'There’s no kiosk any more. There’s a lot of glass, and Zina sitting on a box.'); const tails = hunted(() => G.car, null, 1, { kind: 'bumer', v: 20, pin: true }); await go('They’re at the kiosk. Get back to Zina!', at('zina', 0, 3), 9); off(); tails(); st.noLimit(); if (G.car) leave(true); men.forEach((n) => (n.safe = false)); loose(men); await beaten(men, 'Get them away from the kiosk.'); }); await wait(1); const z2 = Z(); await go('See if Zina’s all right.', z2, 3); await talk(z2, `
+        zina: They broke the ice cream sign, and the window, and one of them bought some gum. | Вывеску с мороженым разбили, окно разбили, а один жвачку купил.
+        me: He paid for it? | Заплатил?
+        zina: With a hundred. I haven’t got change. | Сотней. А у меня сдачи нет.`); } } },
 
   { id: 'copper', at: 7, where: 'works', hint: 'An old friend of your dad’s wants a word, at the <b>factory gates</b>.', title: 'МЕДЬ', sub: 'Copper', run: async () => {
     const F = cast('foreman', at('works', 2, 0)); await go('Find Stepanych at the factory gates.', F, 3.2);
@@ -161,13 +187,13 @@ export const ACT1 = [
       foreman: Your dad asked that. Out loud. | Твой отец тоже спросил. Вслух.
       foreman: I’ve got a wife and a bad heart. You’ve got a car. | У меня жена и сердце. А у тебя машина.`);
     if (S.hour < 21 && S.hour > 4) await black(() => { S.hour = 22; }); F.mode = 'script'; F.script = (dt) => st.step(F, -1, -0.4, 1.4, dt);
-    todo('Get in a car, and wait near the gates. The lorry’s about to leave.'); await until(() => { aim(G.car ? at('works', 0, 6) : G.garage.all.find((c) => c.yours) || at('works')); return G.car && near(at('works'), 45); }); const t = st.drives('truck', [[1, 2], [2, 2], [3, 2], [3, 3], [2, 3], [2, 4], [1, 4], [1, 3]], 9.5, '#4B6E4F'); await wait(0.8); mate('lyokha');
-    G.after(4, () => now.job && chat(`
+    let t; await st.leg(async () => { todo('Get in a car, and wait near the gates. The lorry’s about to leave.'); await until(() => { aim(G.car ? at('works', 0, 6) : G.garage.all.find((c) => c.yours) || at('works')); return G.car && near(at('works'), 45); }); t = st.drives('truck', [[1, 2], [2, 2], [3, 2], [3, 3], [2, 3], [2, 4], [1, 4], [1, 3]], 9.5, '#4B6E4F'); await wait(0.8); mate('lyokha');
+    st.soon(4, () => chat(`
       lyokha: Not so close. He’ll see us. | Не жмись так. Заметит.
       lyokha: And not so far, or we won’t see him. | И не отставай, а то потеряем.
       me: Do you want to drive? | Может, ты поведёшь?
       lyokha: God, no. | Боже упаси.`, 2));
-    await st.tail(t, 'Follow the lorry, and don’t let him see you.'); t.ai = null; t.held = false; t.vx = t.vz = 0; const d = at('depot', 0, 3), D = cast('director', { x: d.x + 1, z: d.z - 1.2, face: 0 }), K = cast('kastet', { x: d.x + 1, z: d.z + 1, face: Math.PI }); D.watch = K.watch = false; const men = gang({ x: d.x + 4, z: d.z + 5, face: 1.57 }, 3, { stand: true, hp: 44 }); men.forEach((n) => (n.watch = false));
+    await st.tail(t, 'Follow the lorry, and don’t let him see you.'); }); t.ai = null; t.held = false; t.vx = t.vz = 0; const d = at('depot', 0, 3), D = cast('director', { x: d.x + 1, z: d.z - 1.2, face: 0 }), K = cast('kastet', { x: d.x + 1, z: d.z + 1, face: Math.PI }); D.watch = K.watch = false; const men = gang({ x: d.x + 4, z: d.z + 5, face: 1.57 }, 3, { stand: true, hp: 44 }); men.forEach((n) => (n.watch = false));
     await go('He’s stopped by the railway yard. Get out, and go and listen.', { x: d.x + 7, z: d.z - 6 }, 5, { foot: true });
     await say(`
       director: Twenty-two tons. The same as last month. | Двадцать две тонны. Как в прошлом месяце.
@@ -192,16 +218,31 @@ export const ACT1 = [
     const p = at('depot'), s = cast('sanya', { x: p.x, z: p.z, face: 1.57 }); await go('There’s a driver at the station yard who needs somebody with him.', p, 4);
     await talk(s, `
       sanya: Are you Kostya? I’m Sanya. I was in Afghanistan, so I don’t need the speech. | Костя? Я Саня. Я в Афгане был, так что речей не надо.
-      sanya: That’s four hundred boxes of spirit from Holland. It says it’s for cleaning windows. People drink it. | Четыреста ящиков спирта. Голландский. Написано: для мытья окон. Народ пьёт.
-      sanya: The last two drivers got stopped on the way to the market. One of them’s still in hospital. | Двух водил уже тормознули по дороге на рынок. Один до сих пор в больнице.
+      sanya: Four hundred boxes of spirit from Holland. It says it’s for cleaning windows. People drink it. | Четыреста ящиков спирта. Голландский. Написано: для мытья окон. Народ пьёт.
+      me: So where’s the lorry? | А машина где?
+      sanya: On the ring road, by the café. That’s where the last driver got out of it. He’s in hospital now. So’s the one before. | На кольце, у кафе. Там последний водила из неё вышел. Теперь в больнице. И предпоследний тоже.
       me: So who’s driving? | А кто за рулём?
       sanya: You are. I’ll be busy. | Ты. Я занят буду.`);
-    const t = G.garage.make('truck', -192.5, 57, Math.PI, '#4B6E4F'); t.lent = true; t.hp = 520; now.bin.push({ remove: () => { if (!t.gone && G.car !== t) G.garage.remove(t); } }); todo('Get in the truck.', t); await until(() => G.car === t); const q = join('sanya', s); q.x = s.x; q.z = s.z; q.gun = true; s.remove(); await until(() => { aim(t); return q.inCar === t || (q.wait > 3 && ((q.inCar = t), t.seats.push(q), true)); });
-    const M = { x: -150, z: 3 }, off = hunted(t, q, 2); try { todo('Drive the truck to the market. Don’t let them stop you.', M); await until(() => { aim(M); if (t.hp <= 0 || t.gone) flop('The truck’s finished, and so is the spirit.'); return G.car === t && far(t.x, t.z, M.x, M.z) < 16; }); } finally { off(); }
-    await until(() => Math.hypot(t.vx, t.vz) < 2.5 || ((G.car && (G.car.hand = 1)), G.car && (G.car.vx *= 0.95), G.car && (G.car.vz *= 0.95), false)); leave(true); G.gain(450, true); up(5); S.nerve += 0.3; mate('sanya'); await wait(0.6);
-    await say(`
-      sanya: That’s the first time I’ve been driven by somebody worse than the army. | Первый раз меня везёт кто-то хуже, чем в армии.
-      sanya: I’ll stay, if you’ll have me. It’s quiet at home. | Я останусь, если возьмёшь. Дома тихо очень.`); G.hud.card('Sanya', 'He’s with you now, and he’s brought something wrapped in a blanket', 4); } },
+    const F = at('cafe', -9, 14); let t = st.parkAt('truck', F, F.face + 1.57, '#4B6E4F'), boxes = stow(t); t.hp = 640; now.bin.push({ remove: () => { if (!t.gone && G.car !== t) G.garage.remove(t); } }); const q = join('sanya', s); q.x = s.x; q.z = s.z; q.gun = true; s.remove();
+    const men = gang({ x: F.x + 4, z: F.z + 1, face: 1.57 }, 3, { stand: true, hp: 42, bat: 1 }); men.forEach((n) => { n.watch = false; n.safe = true; }); st.soon(7, () => chat(`
+      sanya: On a mountain road, the first lorry gets blown up. The second one gets shot at. The third one gets home. | На горной дороге первую машину подрывают. По второй стреляют. Третья доезжает.
+      me: Which one are we? | А мы которая?
+      sanya: The third. That’s why I waited. | Третья. Я потому и ждал.`, 1));
+    await go('The lorry’s at the café on the ring road, right across town. Sanya’s coming with you.', F, 15); if (G.car) leave(true); await say(`
+      lad: Easy, it’s glass! Leave some for the next lot! | Аккуратней, стекло! Другим оставь!
+      sanya: There isn’t a next lot. | Других не будет.`);
+    loose(men); men.forEach((n) => (n.safe = false)); await beaten(men, 'Get them away from the lorry.'); await wait(0.6);
+    const left = await st.leg(async (n) => { if (n) { if (!t.gone) G.garage.remove(t); t = st.parkAt('truck', F, F.face + 1.57, '#4B6E4F'); boxes = stow(t); t.hp = 640; }
+    todo('Get in the lorry.', t); st.doing('getin', t); await until(() => { aim(t); return G.car === t; }); q.wait = 9; await until(() => { aim(t); return q.inCar === t || q.gone || q.down; });
+    st.soon(1.2, () => chat('sanya: Every hole in the road is a box. Mind the holes, and mind the Devyatkas. | Каждая яма это ящик. Объезжай ямы. И девятки.')); let said = 0;
+    return drive(t, 'Get the lorry to the market. Don’t shake it about, and don’t let them stop you.', { x: -150, z: 3 }, { r: 17, waves: [{ at: 60, n: 1 }, { at: 230, n: 2, gap: 7 }], block: 330, gunner: q, cargo: { name: 'Boxes', n: 400, least: 120, per: 70, why: 'There’s more glass on the road than there is in the lorry.' }, finished: 'The lorry’s finished, and so is the spirit.', told: {
+      lost: (n) => { boxes(n / 400); if (n < 300 && !said) { said = 1; if (!now.chat) chat('sanya: You can smell it from here. The street’s going to be very clean. | Отсюда пахнет. Улица чистая будет.'); } }, block: () => chat('sanya: They’ve put two Volgas across the road. Round, or through? | Две «Волги» поперёк поставили. В объезд или насквозь?') } }); });
+    leave(true); const usd = Math.round(left * 1.6 / 10) * 10; G.gain(usd, true); up(5); S.nerve += 0.3; S.stats.boxes = left; mate('sanya'); await wait(0.6);
+    await say((left > 330 ? `
+      sanya: You didn’t spill anything. Have you done this before? | Почти ничего не разбил. Ты уже возил, что ли?
+      me: Only eggs. | Только яйца.` : `
+      sanya: That’s the first time I’ve been driven by somebody worse than the army. | Первый раз меня везёт кто-то хуже, чем в армии.`) + `
+      sanya: I’ll stay, if you’ll have me. It’s quiet at home. | Я останусь, если возьмёшь. Дома тихо очень.`); G.hud.card('Sanya', `He’s with you now. ${left} boxes out of 400 got there`, 4); } },
 
   { id: 'notebook', at: 11, where: 'home', hint: 'Mum’s rung. Something about your dad’s <b>garage</b>. Go home first.', title: 'ТЕТРАДЬ', sub: 'The notebook', run: async () => {
     const M = cast('mum', at('home', 0, 0.4)); await go('Ask Mum what’s happened.', M, 3);
@@ -212,7 +253,13 @@ export const ACT1 = [
     free(M); G.after(20, () => M.remove()); const g = at('garage2'), t = cast('shurup', { x: g.x, z: g.z, face: 0 }); t.watch = false; t.hold('case'); await go('Get to the garages. Somebody’s in your dad’s.', g, 13); if (G.car) leave(true);
     await say(`
       me: Hey! | Эй!
-      shurup: Oh, hell. | Ой, ёлки.`); await st.chase(t, 'After him! He’s got the notebook.', { v: 5.7 });
+      shurup: Oh, hell. | Ой, ёлки.`); let C = st.drives('kopeyka', roam(g, 4), 14, '#B08A3E'); const route = C.ai; C.ai = null; C.vx = C.vz = 0; C.held = true; t.mode = 'script'; t.safe = true; t.script = (dt) => st.step(t, C.x - t.x, C.z - t.z, 6.4, dt); st.doing('foot', t); todo('After him! He’s got the notebook.', t); let ran = 0;
+    await until(() => { aim(t); ran += G.dt; return far(t.x, t.z, C.x, C.z) < 2.6 || ran > 14 || (!G.car && far(t.x, t.z, G.you.x, G.you.z) < 1.3); });
+    if (far(t.x, t.z, C.x, C.z) > 2.6 && ran <= 14) { st.knock(t, 0, 0); snd.play('fall'); await wait(1); t.down = false; } else { t.x = C.x; t.z = C.z; t.inCar = C; C.driver = t; snd.play('door'); C.ai = route; await wait(0.7);
+      mate('lyokha'); chat(`
+      lyokha: He’s started it with a spoon! Did you see? With a spoon! | Он её ложкой завёл! Видал? Ложкой!
+      me: Get in! | Садись давай!`); await st.leg(async (n) => { if (n) { if (!C.gone) G.garage.remove(C); C = st.drives('kopeyka', roam(g, 4), 14, '#B08A3E'); t.keep = true; t.inCar = C; C.driver = t; } await st.ram(C, 'He’s off in somebody’s Kopeyka. Get a car and stop him.', 'The Kopeyka'); }); C.driver = null; t.inCar = null; t.x = C.x + Math.cos(C.face) * 1.8; t.z = C.z - Math.sin(C.face) * 1.8; G.city.push(t, 0.4); t.speed = 0; }
+    t.mode = 'stand'; t.keep = true; t.safe = true; t.script = null; t.pose = t.idle = 'scared'; await go('Get the notebook off him.', t, 3.2);
     await talk(t, `
       shurup: Not the hands! Not the hands, I work with them! | Только не по рукам! Не по рукам, я ими работаю!
       me: That’s my father’s. | Это моего отца.
@@ -229,10 +276,3 @@ export const ACT1 = [
       me: Seen from the roof. | «Видел с крыши».
       lyokha: So he wasn’t clearing any snow. | Значит, не снег он чистил.`); G.arm(); S.flags.book = true; up(2); st.clue('book'); } },
 ];
-// Cars that come after another car, and won't leave it alone
-export const hunted = (t, gunner, n = 2, { kind = 'devyatka', hp = 70, v = 21 } = {}) => {
-  const chasers = []; const send = () => { const c = G.garage.cruise(t, kind); if (!c) return void G.after(1, () => now.job && !now.stop && chasers.length < n && send()); c.ai = null; c.hunter = true; c.crewIn = 1; c.hp = hp; chasers.push(c); }; for (let i = 0; i < n; i++) G.after(i * 13 + 0.1, () => now.job && !now.stop && send()); let told = 0;
-  const off = G.each((dt) => { for (const c of chasers) { if (c.gone || c.hp <= 0) { c.held = false; continue; } c.held = true; const d = far(c.x, c.z, t.x, t.z); if (d < 40 && !told) { told = 1; if (gunner) G.bark(gunner, 'herethey'); } const l = G.city.ray(c.x, 1, c.z, t.x, 1, t.z) > 0.95; if (l) G.garage.steerTo(c, t.x + t.vx * 0.5, t.z + t.vz * 0.5, v); else { c.path2 = (c.path2 || 0) - dt; if (c.path2 <= 0 || far(c.x, c.z, c.tx, c.tz) < 9) { c.path2 = 6; const a = st.node(c), g = st.node(t), sx = Math.sign(g[0] - a[0]), sz = Math.sign(g[1] - a[1]), w = Math.abs(g[0] - a[0]) >= Math.abs(g[1] - a[1]), s = st.spotOf([a[0] + (w ? sx : 0), a[1] + (w ? 0 : sz)]); c.tx = s.x; c.tz = s.z; } G.garage.steerTo(c, c.tx, c.tz, v - 3); }
-    if (gunner?.inCar && d < 20 && rnd() < dt * 0.55) { snd.play('shot', 5); G.look.burst(c.x, 1, c.z, { n: 9, col: '#FFD88A', v: 2 }); c.hp -= 24; if (c.hp <= 0) G.bark(gunner, 'oneless'); } } });
-  const stop = () => { off(); chasers.forEach((c) => { c.held = false; c.hunter = false; }); }; now.bin.push({ remove: stop }); return stop;
-};

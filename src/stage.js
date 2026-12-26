@@ -1,6 +1,6 @@
 // What a scene's made of: people, lines, places to get to, and the things you can be asked to do there.
 import { Npc, callCrew, crewNpc, step, faceTo, hurt, knock, shoot, room as makeRoom, alight } from './crowd.js';
-import { S, CREW, enlist, can, pay, rnd, pick, clamp, far, angle } from './state.js';
+import { S, CREW, enlist, can, pay, rnd, pick, clamp, far, angle, cap } from './state.js';
 import { faceOff, ownerOf } from './trade.js';
 import { pressure } from './games.js';
 import { N, line as road, HALF, PITCH } from './city.js';
@@ -57,6 +57,7 @@ const one = async (l, held, stale, rest = 0.5) => {
   await until(() => !G.hud.carded()); await Promise.race([voice.load(l.who, l.ru), G.wait(1.4)]); if (now.stop) throw new Fail(); if (stale?.()) return; /* somebody else has started talking in the meantime */ const n = who(l.who), s = G.hud.tell(n, l); let t = 0;
   await until(() => { if (!held) G.talking = G.time + 0.7; t += G.dt; return t > s + rest || stale?.() || (t > 0.5 && (input.eat('use') || (!held && (input.eat('hit') || input.eat('space'))))); });
 };
+export const speaking = () => busyTalking > 0 || !!now.chat || now.clock > 0;
 let turn = 0; export const say = async (s) => { turn++; now.chat = false; busyTalking++; try { const L = read(s); for (const [i, l] of L.entries()) await one(l, false, null, i < L.length - 1 ? beat(l, L[i + 1]) : 0.35); G.hud.untell(); } finally { busyTalking--; idle = 0; } };
 // Like `talk`, but the camera stays with the two of you for as long as somebody's still got something to say
 let face = null, busyTalking = 0, idle = 0; export const release = () => { if (!face) return; const n = face; face = null; faceOff(n, false); G.arm(); };
@@ -68,6 +69,19 @@ export const talk = async (n, s) => {
 };
 export const choose = async (list) => { busyTalking++; let i; try { i = await G.hud.ask(list, { cancel: false }); } finally { busyTalking--; idle = 0; } if (now.stop) throw new Fail(); return i; };
 export const black = async (fn, ms = 500) => { release(); await G.hud.fade(true, ms); await fn?.(); await G.hud.fade(false, ms); };
+// In so many seconds, if you're still on the same job by then
+export const soon = (secs, fn) => { const j = now.job, l = legs; G.after(secs, () => { if (j && now.job === j && l === legs && !now.stop) fn(); }); };
+// ── A part of a job that can go wrong by itself ── If it does, you go back to where this part started, not to the very beginning. `fn` is told which go it is, and has to set out everything it needs each time.
+let legs = 0, inLeg = false; export const again = (why) => { if (!inLeg || !now.job || now.stop) return false; flop(why); return true; };
+export const leg = async (fn) => {
+  const y = G.you, had = new Set(now.bin), from = { x: y.x, z: y.z, face: y.face, hour: S.hour }; for (let go = 0; ; go++) {
+    inLeg = true; try { const r = await fn(go); inLeg = false; return r; } catch (e) { inLeg = false; if (!(e instanceof Fail) || !now.why.trim() || G.dying) throw e; }
+    const why = now.why; G.cutting = true; release(); G.hud.hide(true); G.hud.quiet(); snd.play('bad'); if (y.down) await G.wait(0.7); await G.hud.fade(true, 600); if (G.dying || !now.job) throw new Fail();
+    for (const n of [...now.bin]) if (!had.has(n) && n.remove && !n.gone && !n.crew) n.remove(); now.bin = now.bin.filter((n) => had.has(n)); for (const n of [...G.folk]) if ((n.team === 'them' || n.team === 'thug') && !had.has(n)) n.remove(); G.mods.law.clearAll(); S.heat = 0; if (G.car) leave(true); for (const c of [...G.garage.all]) if (c.hunter) G.garage.remove(c);
+    Object.assign(y, { down: false, lie: 0, downT: 0, vx: 0, vz: 0, act: null, air: null, pose: 'idle', stun: 0, speed: 0, x: from.x, z: from.z, face: from.face }); G.city.push(y, 0.36); y.y = G.city.height(y.x, y.z); S.hp = Math.max(S.hp, cap() * 0.8); S.hour = from.hour; for (const n of G.folk) if (n.crew) { if (n.inCar) outOf(n); Object.assign(n, { down: false, lie: 0, hp: n.max, mode: 'follow', x: y.x + rnd(-2, 2), z: y.z + rnd(-2, 2) }); G.city.push(n, 0.4); }
+    legs++; turn++; G.slow = 1; now.clock = 0; now.chat = false; now.stop = false; now.why = ''; G.mycar(); G.arm(); G.cutting = false; G.hud.hide(false); await G.hud.fade(false, 500); G.hud.card('ЕЩЁ РАЗ', why, 3.4, true); await wait(0.4);
+  }
+};
 export const heard = (ev, ok = () => true) => { let done = false; const off = G.on(ev, (v) => { if (ok(v)) done = true; }); return until(() => done).finally(off); };
 export const evening = async (h = 21) => { if (S.hour < h - 1 && S.hour > 4) await black(() => { S.hour = h; }); }, morning = async (h = 9) => { if (S.hour < h - 1 || S.hour > 19) await black(() => { S.hour = h; }); };
 export const each = (fn) => { const off = G.each((dt) => { if (now.job && !now.stop) fn(dt); }); now.bin.push({ remove: off }); return off; };

@@ -2,7 +2,9 @@
 
 All of it is public domain (CC0): the people who made it gave it away. The game says what's playing and who made it anyway.
 
-**Radio Shanson**: Balkan Gypsy Party, Another Grappa Monsieur?, Bouncy Gypsy Beats, Nova Serenade, Gypsy Doo Wop and Picnic on the Seine by John Bartmann; Baltic Levity and Night in Venice by Kevin MacLeod.
+**Radio Volna**: 1, 2, 3 and 4 (jazz) by HoliznaCC0; Night in Venice by Kevin MacLeod; Guitare 1 and Guitare 2 by Monplaisir; Nova Serenade by John Bartmann; Storyteller Waltz by Samuel Segal.
+
+**Radio Shanson**: Balkan Gypsy Party, Another Grappa Monsieur?, Bouncy Gypsy Beats, Robot Gypsy Jazz, Gypsy Doo Wop and Picnic on the Seine by John Bartmann; Baltic Levity by Kevin MacLeod.
 
 **Diskoteka 128**: Trance City, Trance Adventure and Trance Battle by MintoDog; Back in the 80s and Happy Dance by HoliznaCC0; Technomania 101 by Fupi; Can't Stop My Feet! by Loyalty Freak Music; Funky House by Of Far Different Nature.
 

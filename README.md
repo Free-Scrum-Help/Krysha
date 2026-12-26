@@ -18,7 +18,9 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Spend it. Twelve outfits, hats and gold at the department store, tried on before you pay. Six cars at the showroom, in twelve colours. Engines, tyres and plating at Uncle Slava’s. Three homes to move into, from one room on the Estate to a brick cottage with a tower. Every one of them makes you tougher, quicker or better paid.
 - Find your own car waiting outside whenever you’ve finished a job, or have it brought round from the menu.
 - Take other people’s cars. Pick the lock quietly, break the window loudly, or stop somebody and pull him out. It stays yours to get back into, and Uncle Slava will put new plates on it so it’s yours for good, buy it for parts, or send you out for one he’s already got a buyer for.
-- Turn the radio on. Three stations play real records, or put your own music in, or find a real station off the internet from the menu.
+- Turn the radio on. Four stations play real records, and each has somebody who talks over them: a man who’s been inside, a girl with headphones, a lad in a garage, and on Radio Volna an announcer who reads the news, which is mostly about you. After nine at night it’s Katya. Or put your own music in, or find a real station off the internet from the menu.
+- Fight people you can see. A yellow **!** over somebody’s head means he’s about to swing: block, dodge, or block just as it lands and he’s wide open.
+- Get it wrong and have another go. The hard part of a job starts again from that part, not from the beginning.
 - Get mended with a pie, a bowl of soup, a steam, a bandage or a night’s sleep. The heart on the map in the menu takes you to the nearest.
 - Go inside. There’s a vodka bar at the end of your building, with a regular who’s been to sea, a man who’ll arm wrestle you for money, and a barmaid who’s heard everything. You can queue at the bank, walk round the department store, play roulette, twenty-one and the fruit machines at the casino, and sit in at a radio station at night.
 - Listen to what people say in the bar. Five of the rumours are true, and they pay.
@@ -65,7 +67,8 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
 | `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
 | `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |
-| `src/air.js` | What she says on the radio at night |
+| `src/air.js` | Everybody on the radio: the presenters, the town news, and Katya at night |
+| `src/road.js` | Trouble on the road: cars that come after you, road-blocks, and boxes that break |
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
 | `src/goods.js` | Everything you can buy, what it costs, and what it does for you |
 | `src/shop.js` | The shops you can see into: clothes, cars, what Slava does to them, and homes |

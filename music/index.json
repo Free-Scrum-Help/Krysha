@@ -1,11 +1,61 @@
 {
- "shanson": [
+ "volna": [
   {
-   "f": "shanson/talk1.mp3",
-   "t": "Radio Shanson. For everybody who’s been inside, is inside, or is only driving past.",
-   "s": 4.9,
-   "talk": 1
+   "f": "volna/1-jazz.mp3",
+   "t": "1 (jazz)",
+   "a": "HoliznaCC0",
+   "s": 122.22
   },
+  {
+   "f": "volna/night-in-venice.mp3",
+   "t": "Night in Venice",
+   "a": "Kevin MacLeod",
+   "s": 215.86
+  },
+  {
+   "f": "volna/guitare-1.mp3",
+   "t": "Guitare 1",
+   "a": "Monplaisir",
+   "s": 118.69
+  },
+  {
+   "f": "volna/3-jazz.mp3",
+   "t": "3 (jazz)",
+   "a": "HoliznaCC0",
+   "s": 161.32
+  },
+  {
+   "f": "volna/storyteller-waltz.mp3",
+   "t": "Storyteller Waltz",
+   "a": "Samuel Segal",
+   "s": 139.25
+  },
+  {
+   "f": "volna/nova-serenade.mp3",
+   "t": "Nova Serenade",
+   "a": "John Bartmann",
+   "s": 139.14
+  },
+  {
+   "f": "volna/2-jazz.mp3",
+   "t": "2 (jazz)",
+   "a": "HoliznaCC0",
+   "s": 160.96
+  },
+  {
+   "f": "volna/guitare-2.mp3",
+   "t": "Guitare 2",
+   "a": "Monplaisir",
+   "s": 90.76
+  },
+  {
+   "f": "volna/4-jazz.mp3",
+   "t": "4 (jazz)",
+   "a": "HoliznaCC0",
+   "s": 256.0
+  }
+ ],
+ "shanson": [
   {
    "f": "shanson/balkan-gypsy-party.mp3",
    "t": "Balkan Gypsy Party",
@@ -25,34 +75,16 @@
    "s": 256.21
   },
   {
-   "f": "shanson/talk2.mp3",
-   "t": "Hello to Seryoga in block three. Seryoga, your mum says everything’s fine. And send the bowl back.",
-   "s": 6.7,
-   "talk": 1
-  },
-  {
    "f": "shanson/baltic-levity.mp3",
    "t": "Baltic Levity",
    "a": "Kevin MacLeod",
    "s": 45.54
   },
   {
-   "f": "shanson/nova-serenade.mp3",
-   "t": "Nova Serenade",
+   "f": "shanson/robot-gypsy-jazz.mp3",
+   "t": "Robot Gypsy Jazz",
    "a": "John Bartmann",
-   "s": 139.14
-  },
-  {
-   "f": "shanson/night-in-venice.mp3",
-   "t": "Night in Venice",
-   "a": "Kevin MacLeod",
-   "s": 215.86
-  },
-  {
-   "f": "shanson/talk3.mp3",
-   "t": "The news. The market’s open. The factory’s shut. The weather’s the same.",
-   "s": 4.5,
-   "talk": 1
+   "s": 62.68
   },
   {
    "f": "shanson/gypsy-doo-wop.mp3",
@@ -68,12 +100,6 @@
   }
  ],
  "disco": [
-  {
-   "f": "disco/talk1.mp3",
-   "t": "Diskoteka 128! A hundred and twenty-eight beats a minute! Doctors don’t recommend it!",
-   "s": 8.28,
-   "talk": 1
-  },
   {
    "f": "disco/trance-city.mp3",
    "t": "Trance City",
@@ -91,12 +117,6 @@
    "t": "Technomania 101",
    "a": "Fupi",
    "s": 128.23
-  },
-  {
-   "f": "disco/talk2.mp3",
-   "t": "Diskoteka 128! White socks, on the floor, now!",
-   "s": 5.15,
-   "talk": 1
   },
   {
    "f": "disco/cant-stop-my-feet.mp3",
@@ -117,12 +137,6 @@
    "s": 152.03
   },
   {
-   "f": "disco/talk3.mp3",
-   "t": "The Wonder Fund! Yesterday you had a hundred dollars. Tomorrow you’ll have experience!",
-   "s": 5.04,
-   "talk": 1
-  },
-  {
    "f": "disco/trance-battle.mp3",
    "t": "Trance Battle",
    "a": "MintoDog",
@@ -136,12 +150,6 @@
   }
  ],
  "rock": [
-  {
-   "f": "rock/talk1.mp3",
-   "t": "Garage Rock. Garage one hundred and forty-four, second row. Knock louder.",
-   "s": 5.33,
-   "talk": 1
-  },
   {
    "f": "rock/maxi-metal.mp3",
    "t": "Maxi Metal",
@@ -161,12 +169,6 @@
    "s": 202.75
   },
   {
-   "f": "rock/talk2.mp3",
-   "t": "Somebody’s nicked our guitar, so this one’s on the other guitar. If you’ve got it, at least listen.",
-   "s": 5.72,
-   "talk": 1
-  },
-  {
    "f": "rock/chick-with-weapon.mp3",
    "t": "Chick with Weapon",
    "a": "Ragnar Random",
@@ -183,12 +185,6 @@
    "t": "Snowboard Rock",
    "a": "Loyalty Freak Music",
    "s": 101.7
-  },
-  {
-   "f": "rock/talk3.mp3",
-   "t": "Genka’s video salon! New films from America! One voice for everybody, but with feeling!",
-   "s": 6.44,
-   "talk": 1
   },
   {
    "f": "rock/downtown-destruction.mp3",

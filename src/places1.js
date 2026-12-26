@@ -7,13 +7,11 @@ import * as st from './stage.js';
 import * as input from './input.js';
 import * as snd from './sound.js';
 import { now, at, until, wait, go, todo, aim, cast, foe, free, gang, loose, beaten, say, talk, choose, black, evening, morning, mate, lean, near, know, clue } from './stage.js';
-import { N } from './city.js';
 import { fit } from './fitout.js';
+import { roam } from './road.js'; export { roam };
 let G; export const init = (g) => (G = g);
 // Whoever runs the place, at their own counter, and whether they're paying you yet
 export const own = (k, code) => { const n = ownerOf(k) || cast(code, at(k, 0.5, 1.5)); n.watch = undefined; return n; }, yours = (k) => S.roofs[k]?.by === 'you', roof = (k, share, mood = 90) => { if (!yours(k)) { takeRoof(k, 'fair'); if (share) S.roofs[k].share = share; } S.roofs[k].mood = Math.max(S.roofs[k].mood, mood); G.emit('roof', k); };
-// A long way round the town from somewhere, for a car that doesn't want to be caught
-export const roam = (p, legs = 3) => { let a = st.node(p); const L = [a]; for (let i = 0; i < legs; i++) { const b = [a[0] < N / 2 ? N - 1 : 1, (i % 2 ? a[1] >= N / 2 : a[1] < N / 2) ? N - 1 : 1]; if (b[0] === a[0] && b[1] === a[1]) b[0] = a[0] === 1 ? N - 1 : 1; L.push(...st.way(a, b)); a = b; } return L; };
 // Men who turn up with something to say
 export const lads = (p, n, o = {}) => { const l = gang(p, n, { stand: true, ...o }); l.forEach((m) => { m.team = 'civ'; m.safe = true; }); /* nobody starts till the talking's done */ know('rival', l[0]); if (l[1]) know('lad', l[1]); return l; };
 const out = () => { if (G.car) leave(true); };

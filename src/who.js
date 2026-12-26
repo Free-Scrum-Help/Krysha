@@ -8,6 +8,7 @@ export const WHO = {
   mason: P('Savelich', 'Савелич'), lena: P('Lena', 'Лена', 'f'), gia: P('Gia', 'Гия'), genka: P('Genka', 'Генка'), misha: P('Misha', 'Миша'), vovka: P('Vovka', 'Вовка'), slava: P('Uncle Slava', 'Дядя Слава'), pasha: P('Pasha', 'Паша'), tyoma: P('Tyoma', 'Тёма'),
   vera: P('Baba Vera', 'Баба Вера', 'f'), klava: P('Baba Klava', 'Баба Клава', 'f'), lyuda: P('Lyuda', 'Люда', 'f'), doctor: P('The doctor', 'Доктор', 'f'), changer: P('The money changer', 'Меняла'), nina: P('Nina Petrovna', 'Нина Петровна', 'f'), rimma: P('Rimma Markovna', 'Римма Марковна', 'f'), raisa: P('Raisa', 'Раиса', 'f'), semyonych: P('Semyonych', 'Семёныч'), edik: P('Edik', 'Эдик'),
   tamara: P('Tamara', 'Тамара', 'f'), boris: P('Boris', 'Борис'), zhora: P('Zhora', 'Жора'), ryzhy: P('Ryzhy', 'Рыжий'), marat: P('Marat', 'Марат'), inga: P('Inga', 'Инга', 'f'), katya: P('Katya', 'Катя', 'f'), valentin: P('Valentin Sergeyevich', 'Валентин Сергеевич'), guard: P('', ''), radio: P('Radio', 'Радио', 'f'),
+  vova: P('Uncle Vova', 'Дядя Вова'), kristina: P('Kristina', 'Кристина', 'f'), gosha: P('Gosha', 'Гоша'), diktor: P('The announcer', 'Диктор'),
   man: P('', ''), worker: P('', ''), clerk: P('', ''), lad: P('', ''), rival: P('', ''), drunk: P('', ''), militsiya: P('', ''), woman: P('', '', 'f'), girl: P('', '', 'f'), babushka: P('', '', 'f'),
 };
 // Whose voice a face has, when nobody's said

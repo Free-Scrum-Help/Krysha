@@ -3,7 +3,7 @@ import { S, can, pay, rnd, far, dollars } from './state.js';
 import { up } from './trade.js';
 import { toasts } from './games.js';
 import { leave } from './player.js';
-import { hunted } from './chapters1.js';
+import { hunted } from './road.js';
 import * as st from './stage.js';
 import * as snd from './sound.js';
 import { now, at, until, wait, go, todo, aim, cast, foe, free, gang, loose, beaten, say, chat, choose, talk, black, evening, morning, mate, lean, flop } from './stage.js';
@@ -370,7 +370,7 @@ export const MUM = { code: 'mum', name: 'Mum', spot: ['home', -4.4, 3], need: ()
       woman: It’s jam. | Варенье.`); } },
   { id: 'choir', at: 13, title: 'ХОР', sub: 'The choir', pay: 0, soul: 1, open: `
       mum: We’re singing at the hospital today, for the patients. The bus never came. | Мы сегодня в больнице поём, для больных. А автобус не пришёл.
-      mum: There are nine of us, and an accordion. | Нас девять. И баян.`, run: async () => { const b = st.parkAt('bus', at('home', 14, 17), 1.57, '#DAD3BD'), q = [0, 1, 2, 3, 4].map((i) => P(i % 2 ? 'babushka' : 'woman', 'home', -2 + i * 1.4, 7 + (i % 2), { code: null })); todo('Get in the bus.', b); await until(() => { aim(b); return G.car === b; }); for (const n of q) { n.remove(); snd.play('step'); await wait(0.15); } ours().body.visible = true; const p = at('hospital', 0, 7); todo('Take the choir to the hospital.', p); G.after(2, () => now.job && chat(`
+      mum: There are nine of us, and an accordion. | Нас девять. И баян.`, run: async () => { const b = st.parkAt('bus', at('home', 14, 17), 1.57, '#DAD3BD'), q = [0, 1, 2, 3, 4].map((i) => P(i % 2 ? 'babushka' : 'woman', 'home', -2 + i * 1.4, 7 + (i % 2), { code: null })); todo('Get in the bus.', b); await until(() => { aim(b); return G.car === b; }); for (const n of q) { n.remove(); snd.play('step'); await wait(0.15); } ours().body.visible = true; const p = at('hospital', 0, 7); todo('Take the choir to the hospital.', p); st.soon(2, () => chat(`
       klava: Not that one, Nina, it’s too sad. | Не эту, Нин, она грустная.
       mum: They’re all sad. | Они все грустные.
       klava: Then the quick sad one. | Тогда грустную, но быструю.`)); await until(() => { aim(p); if (b.hp <= 0) flop('The bus is on its side, and the accordion’s still playing.'); return G.car === b && st.near(p, 17) && Math.hypot(b.vx, b.vz) < 1.6; }); out(); await black(() => { S.hour = Math.min(21, S.hour + 1.5); }); const d = P('doctor', 'hospital', 1.4, 0); await to('See how it went.', d, `
