@@ -328,13 +328,13 @@ export const GRILL = { code: 'gia', name: 'Gia', owner: 'shashlik', jobs: [
       gia: Kostya, dear man! I have a problem, and the problem is forty kilos of lamb. | Костя, дорогой! У меня проблема, и эта проблема сорок кило баранины.
       gia: It’s in a van at the garages, in the sun. In one hour it’s lamb. In two hours it’s an enemy. | В гаражах, в фургоне, на солнце. Через час это баранина. Через два это враг.`, run: async () => { const v = st.parkAt('van', at('garage', 8, 6), 0, '#B9B4A2'); st.limit(170, 'It’s walked home by itself.'); await st.fetch1(v, 'Get the van from the garages, up north.', at('shashlik', 0, 7), 'Get the meat to Gia before it turns.', { r: 11, fit: 0.2 }); st.noLimit(); await say(`
       gia: Smell! No, don’t smell. Look! | Понюхай! Нет, не нюхай. Смотри!
-      gia: Sit. Eat. Nobody has ever left here thin. | Садись. Кушай. От меня худым ещё никто не уходил.`); S.hp = 100; } },
+      gia: Sit. Eat. Nobody has ever left here thin. | Садись. Кушай. От меня худым ещё никто не уходил.`); S.hp = Math.max(S.hp, 100); } },
   { id: 'wood', at: 9, title: 'ДРОВА', sub: 'Firewood', pay: 12, open: `
       gia: For shashlik you need vine. We have no vine. We have the station. | Для шашлыка лоза нужна. Лозы нет. Есть вокзал.
       gia: They throw out fruit crates. Apricot! From home! You burn it, and I close my eyes, and I’m on my grandmother’s balcony. | Там ящики из-под фруктов выбрасывают. Абрикос! Из дома! Горит, я глаза закрываю, и я у бабушки на балконе.`, run: async () => { await st.gather(5, 'case', at('station', -4, 10), 18, 'Collect the fruit crates by the station.'); await go('Take them to Gia.', at('shashlik'), 4); await say(`
       gia: One minute. Don’t talk to me. | Минуту. Не говори со мной.
       gia: She’s shouting at my grandfather. He’s in the fig tree. | Она на деда кричит. Он на инжире сидит.
-      gia: All right. How many skewers? | Ладно. Сколько палочек?`); S.hp = 100; } },
+      gia: All right. How many skewers? | Ладно. Сколько палочек?`); S.hp = Math.max(S.hp, 100); } },
   { id: 'newcomers', at: 14, title: 'НЕ НАШИ', sub: 'Not from here', pay: 0, soul: 1.5, name: 2, open: `
       gia: There are some young men. Every night they ask me where I’m from. | Тут молодые люди ходят. Каждый вечер спрашивают, откуда я.
       gia: I tell them, from Lenin Street. Twenty-two years. I’ve buried a wife here. They say, no, but where are you from? | Говорю: с улицы Ленина. Двадцать два года. Я тут жену похоронил. А они: нет, а откуда ты?

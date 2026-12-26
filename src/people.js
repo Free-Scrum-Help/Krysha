@@ -4,7 +4,7 @@ import { lit } from './light.js';
 import { shape, picture, load } from './assets.js';
 import { LOOKS, SUMMER, read } from './cast.js';
 import { clamp, lerp, rnd } from './state.js';
-import { hatOn, collarOn } from './hats.js';
+import { hatOn, collarOn, chainOn } from './hats.js';
 import { prop, GRIP } from './props.js';
 export { LOOKS };
 
@@ -36,7 +36,7 @@ const dress = (o) => (made[o.key] ||= (async () => {
   parts.push({ k: 'body', g: (b.geo[o.wide] ||= geometry(b.d, 'body', o.wide)), m: wrap(new T.MeshStandardMaterial({ map: wear, normalMap: b.n, normalScale: two, roughnessMap: b.r, roughness: 1, metalness: 0 }), { cloth: 1, tone }) }); for (const [k, t] of b.kit) parts.push({ k, g: (b.geo[k] ||= geometry(b.d, k)), m: wrap(new T.MeshStandardMaterial({ map: t, roughness: 0.55, metalness: 0 })) });
   const sk = h.d.skull, fit = (k) => { const id = k + (o.hat ? 1 : 0); return (h.geo[id] ||= (() => { const g = geometry(h.d, k); if (o.hat) tuck(g, sk, h.d.parts.hair && k === 'hair'); return g; })()); };
   parts.push({ k: 'head', g: fit('head'), m: wrap(new T.MeshStandardMaterial({ map: skin, normalMap: h.n, normalScale: two, roughnessMap: h.r, roughness: 1, metalness: 0 }), { skin: 1 }) }); if (h.hair) parts.push({ k: 'hair', g: fit('hair'), m: wrap(new T.MeshStandardMaterial({ map: h.hair, color: '#A89F98', roughness: 0.62, metalness: 0, alphaTest: 0.35, alphaToCoverage: true, side: T.DoubleSide })) }); if (h.glasses) parts.push({ k: 'glasses', g: fit('glasses'), m: wrap(new T.MeshStandardMaterial({ map: h.glasses, roughness: 0.15, metalness: 0, transparent: true, depthWrite: false })) });
-  return { o, rig: b.rig, parts, hat: o.hat && hatOn(o, sk), collar: o.collar && collarOn(o.collar, b.rig.female) };
+  return { o, rig: b.rig, parts, hat: o.hat && hatOn(o, sk), collar: o.collar && collarOn(o.collar, b.rig.female), chain: o.chain && chainOn(b.geo[o.wide], o.chain) };
 })());
 // Hair has to go somewhere when there's a hat on
 const tuck = (g, s, hair) => { const p = g.attributes.position, d = Math.min(s.f - s.b, s.w * 2.3), z = s.f - d / 2, y0 = s.e + 0.05; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = clamp((y - y0) / 0.02 + (hair ? 0.6 : 0)); if (k <= 0) continue; const x = p.getX(i) / (s.w * 0.965), q = (p.getZ(i) - z) / (d * 0.49), r = Math.hypot(x, q); if (r > 1) { const f = lerp(1, 1 / r, k); p.setX(i, x * f * s.w * 0.965); p.setZ(i, z + q * f * d * 0.49); } if (y > s.t - 0.004) p.setY(i, lerp(y, s.t - 0.004, k)); } };
@@ -47,6 +47,8 @@ const timing = (r) => {
   const gap = (id, u) => { const c = moves.clips[id], a = Math.round(u * (c.n - 1)) * nb, q = moves.a[id + '.q']; const [l, g] = feet.map((L) => { const at = new T.Vector3(), turn = new T.Quaternion(); for (const i of L) { if (r.bones[i].p >= 0) at.add(V.copy(part[i].p).applyQuaternion(turn)); const k = of[i]; turn.multiply(k === undefined ? part[i].q : Q.set(q[a + k * 4], q[a + k * 4 + 1], q[a + k * 4 + 2], q[a + k * 4 + 3]).normalize()); } return at.z; }); return l - g; };
   for (const id in moves.clips) { const c = moves.clips[id]; if (c.speed) { let x = 0, y = 0; for (let i = 0; i < 32; i++) { const u = i / 32, d = gap(id, u); x += d * Math.cos(u * 2 * PI); y += d * Math.sin(u * 2 * PI); } c.first = (Math.atan2(y, x) / (2 * PI) + 1) % 1; } if (c.air) c.lead = gap(id, c.air[1]) > 0 ? 0.06 : 0.56; }
 };
+// Something made to measure: a look that isn't in the cast list, ready to wear once this comes back
+export const tailor = async (id, spec) => { if (!ready[id]) ready[id] = [await dress(read(spec))]; return id; };
 export const prepare = async () => { moves = await shape('moves'); await Promise.all(Object.entries(everyLook).map(async ([k, l]) => { ready[k] = await Promise.all(l.map(dress)); if (SUMMER[k]) ready[k + '_'] = await Promise.all(SUMMER[k].map((s) => dress(read(s)))); })); timing(rigs.M); };
 
 let shadowGeo, shadowMat; const getShadow = () => { if (shadowGeo) return [shadowGeo, shadowMat]; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), q = g.createRadialGradient(32, 32, 4, 32, 32, 30); q.addColorStop(0, 'rgba(0,0,0,0.5)'); q.addColorStop(0.5, 'rgba(0,0,0,0.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); shadowGeo = new T.PlaneGeometry(0.85, 0.85).rotateX(-PI / 2); shadowMat = new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false }); return [shadowGeo, shadowMat]; };
@@ -64,9 +66,9 @@ export class Person {
     this.now = null; this.was = null; this.mix = 1; this.go(this.base()); this.body.rotation.y = 0;
   }
   wear(look) {
-    const all = (world.warm && ready[look + '_']) || ready[look], v = all[Math.floor(rnd(all.length))]; for (const m of this.meshes || []) m.removeFromParent(); this.root?.removeFromParent(); this.skeleton?.dispose(); this.look = look; this.made = v; const r = (this.rig = v.rig); this.o = { female: r.female, big: v.o.big, wide: 1 + v.o.wide * 0.05, old: look === 'babushka' }; this.tall = v.o.big;
+    const all = (world.warm && ready[look + '_']) || ready[look] || ready.leather, v = all[Math.floor(rnd(all.length))]; for (const m of this.meshes || []) m.removeFromParent(); this.root?.removeFromParent(); this.skeleton?.dispose(); this.look = look; this.made = v; const r = (this.rig = v.rig); this.o = { female: r.female, big: v.o.big, wide: 1 + v.o.wide * 0.05, old: look === 'babushka' }; this.tall = v.o.big;
     this.bones = r.loc.map((l, i) => { const b = new T.Bone(); l.decompose(b.position, b.quaternion, b.scale); b.userData.rest = b.quaternion.clone(); b.userData.bind = new T.Quaternion().setFromRotationMatrix(r.world[i]); b.matrixAutoUpdate = false; b.updateMatrix(); return b; }); r.bones.forEach((b, i) => b.p >= 0 && this.bones[b.p].add(this.bones[i])); this.root = this.bones[0]; this.fig.add(this.root); this.skeleton = new T.Skeleton(this.bones, r.bind);
-    this.meshes = v.parts.map(({ k, g, m }) => { const s = new T.SkinnedMesh(g, m); s.bind(this.skeleton, new T.Matrix4()); s.castShadow = k !== 'glasses'; s.receiveShadow = true; s.frustumCulled = false; s.name = k; this.fig.add(s); return s; }); const on = (list, bone) => { for (const { g, m } of list) { const h = new T.Mesh(g, m), i = r.at[bone]; h.matrixAutoUpdate = false; h.matrix.copy(r.bind[i]); h.castShadow = true; h.receiveShadow = true; h.frustumCulled = false; this.bones[i].add(h); } }; if (v.hat) on(v.hat, 'Head'); if (v.collar) on(v.collar, 'Spine2');
+    this.meshes = v.parts.map(({ k, g, m }) => { const s = new T.SkinnedMesh(g, m); s.bind(this.skeleton, new T.Matrix4()); s.castShadow = k !== 'glasses'; s.receiveShadow = true; s.frustumCulled = false; s.name = k; this.fig.add(s); return s; }); const on = (list, bone) => { for (const { g, m } of list) { const h = new T.Mesh(g, m), i = r.at[bone]; h.matrixAutoUpdate = false; h.matrix.copy(r.bind[i]); h.castShadow = true; h.receiveShadow = true; h.frustumCulled = false; this.bones[i].add(h); } }; if (v.hat) on(v.hat, 'Head'); if (v.collar) on(v.collar, 'Spine2'); if (v.chain) on(v.chain, 'Spine2');
     this.fig.scale.setScalar(this.tall); this.sole = new T.Box3(); const w = this.held; this.held = null; this.prop = null; if (w) this.hold(w); if (this.now) { const n = this.now.name; this.now = this.was = null; this.go(n, 0); }
   }
   bone(n) { return this.bones[this.rig.at[n]]; }

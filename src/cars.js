@@ -35,7 +35,7 @@ export class Garage {
   }
   make(kind, x, z, face = 0, col) {
     const k = KINDS[kind], paint = col || pick(k.cols), M = models[kind], g = new T.Group(), s = { w: k.W / 2, r: M.r, wz: M.wx, out: M.axles ? M.axles[1][1] : M.half - 0.095 * (M.r / 0.285) }, { inner, on } = bodywork(kind, paint, false), c = new T.Mesh(this.coneGeo, this.cone); g.add(inner, c); this.look.scene.add(g); s.axles = M.axles?.map(([z, x, y, w], i) => ({ z, x, y, set: this.wheels[kind + w], size: 1, steer: i === 0 })) || M.wx.map((z, i) => ({ z, x: M.own ? M.half : s.out, y: M.r, set: this.wheels[M.own || 'std'], size: M.r / (M.own ? models[M.own.slice(0, -1)].r : 0.285), steer: i === 0 })); if (on.beacon) g.userData.beacon = on.beacon;
-    const car = { kind, k, s, on, col: paint, g, inner, cone: c, x, z, y: 0, face, vx: 0, vz: 0, spin: 0, steer: 0, gas: 0, brake: 0, hand: 0, hp: k.hp, roll: 0, pitch: 0, turn: 0, wheel: 0, driver: null, seats: [], ai: null, still: 0, id: Math.random() }; this.all.push(car); return car;
+    const car = { kind, k, s, on, col: paint, g, inner, cone: c, x, z, y: this.city.height(x, z), face, vx: 0, vz: 0, spin: 0, steer: 0, gas: 0, brake: 0, hand: 0, hp: k.hp, roll: 0, pitch: 0, turn: 0, wheel: 0, driver: null, seats: [], ai: null, still: 0, id: Math.random() }; this.all.push(car); return car;
   }
   // Left standing in the snow
   park(car) { if (car.snowed) return; car.snowed = true; const b = bodywork(car.kind, car.col, true); for (const n in b.on) if (n !== 'beacon' && car.on[n] && !car.burnt) car.on[n].material = b.on[n].material; car.lit = null; }

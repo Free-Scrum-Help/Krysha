@@ -2,7 +2,7 @@
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const G = 9.81, GEARS = [0.27, 0.48, 0.74, 1.04];
 // Which wheels push, how well the tyres hold, how soft the springs are, and how much of the weight is over the front
-const FEEL = {
+export const FEEL = {
   kopeyka: { rear: 1, grip: 1.05, soft: 1.25, front: 0.54 }, semyorka: { rear: 1, grip: 1.08, soft: 1.15, front: 0.54 }, devyatka: { rear: 0, grip: 1.16, soft: 0.9, front: 0.6 }, volga: { rear: 1, grip: 1.0, soft: 1.6, front: 0.53 }, bumer: { rear: 1, grip: 1.3, soft: 0.75, front: 0.51 }, shestisoty: { rear: 1, grip: 1.24, soft: 1.05, front: 0.53 },
   bobik: { rear: 0.5, grip: 1.0, soft: 1.5, front: 0.52 }, van: { rear: 0.5, grip: 0.95, soft: 1.5, front: 0.55 }, bus: { rear: 1, grip: 0.9, soft: 1.5, front: 0.45 }, truck: { rear: 1, grip: 0.9, soft: 1.3, front: 0.45 },
 };
@@ -10,7 +10,7 @@ const FEEL = {
 const bite = (a, b) => Math.sin(1.55 * Math.atan(b * a));
 // `slip`: 0 on a dry road, 1 on packed snow. `ground(x, z)`: how high the road is there.
 export const ride = (c, dt, slip = 0, ground = null) => {
-  const F = FEEL[c.kind] || FEEL.kopeyka, k = c.k, W = k.L * 0.6, a = W * (1 - F.front), b = W * F.front, mu = F.grip * lerp(1.75, 0.78, clamp(slip)), alive = c.hp > 0, dead = !c.driver && !c.held; let left = Math.min(dt, 0.1); let sideways = 0, spinning = 0; const f0 = c.vx * Math.sin(c.face) + c.vz * Math.cos(c.face);
+  const F = FEEL[c.kind] || FEEL.kopeyka, k = c.k, W = k.L * 0.6, a = W * (1 - F.front), b = W * F.front, mu = F.grip * (k.grip || 1) * lerp(1.75, 0.78, clamp(slip)), alive = c.hp > 0, dead = !c.driver && !c.held; let left = Math.min(dt, 0.1); let sideways = 0, spinning = 0; const f0 = c.vx * Math.sin(c.face) + c.vz * Math.cos(c.face);
   while (left > 1e-6) {
     const h = Math.min(left, 1 / 120); left -= h; const sn = Math.sin(c.face), cs = Math.cos(c.face); let f = c.vx * sn + c.vz * cs, s = c.vx * cs - c.vz * sn, r = c.spin; const v = Math.abs(f), way = f < 0 ? -1 : 1, gas = alive && !dead ? c.gas : 0, brake = dead ? 0.35 : c.nobrakes ? 0 : c.brake, hand = c.hand && !c.nobrakes ? 1 : 0;
     // Steering: as much as the tyres can use at this speed and a little more, and always enough to catch a slide

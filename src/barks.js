@@ -170,12 +170,12 @@ const B = {
     semyonych: I’ve steamed bigger ones than you. | Я и не таких парил.`,
   allright: `
     lyuda: All right, all right. How much? | Ладно, ладно. Сколько?
-    woman: Every month, then. But if my windows go, I’m ringing you. | Ладно, раз в месяц. Но если окна побьют, я тебе звоню.
+    woman: Every morning, then. But if my windows go, I’m ringing you. | Ладно, каждое утро. Но если окна побьют, я тебе звоню.
     sveta: All right. But you carry the buckets. | Ладно. Но вёдра носишь ты.
     clerk: Everybody pays somebody. Better you than them. | Все кому-то платят. Лучше вам, чем им.
     genka: Deal! Can I say I know you? | Идёт! А можно говорить, что я тебя знаю?
     slava: Fine. Just keep the others off me. | Ладно. Только остальных убери.
-    worker: Fine. Once a month. | Ладно. Раз в месяц.
+    worker: Fine. Every morning. | Ладно. Каждое утро.
     man: You talk well. All right. | Складно говоришь. Ладно.
     changer: It’ll go down as cleaning. | Проведём как уборку.
     gia: All right, my friend. But you eat here. | Хорошо, дорогой. Но кушаешь у меня.
@@ -209,26 +209,26 @@ const B = {
     semyonych: Lads! Buckets! | Мужики! Вёдра!`,
   // ── The rounds ──
   paidup: `
-    zina: Nothing till next month. You know that. | До первого ничего. Сам знаешь.
-    lyuda: I’ve paid you this month. | Я в этом месяце платила.
+    zina: Nothing till the morning. You know that. | До утра ничего. Сам знаешь.
+    lyuda: I’ve paid you today. | Я сегодня уже платила.
     woman: I’ve paid. | Я уже платила.
     sveta: You’ve had it. Have a carnation. | Уже отдала. Возьми гвоздику.
-    clerk: We’re settled for this month. | В этом месяце мы в расчёте.
+    clerk: We’re settled for today. | На сегодня мы в расчёте.
     genka: You’ve had it! I wrote it down! | Уже отдал! Я записал!
     slava: All quiet. Cup of tea? | Всё тихо. Чайку?
     worker: I’ve paid. | Платил уже.
-    man: Next month. | В следующем месяце.
+    man: Tomorrow. | Завтра.
     changer: Nothing outstanding. | Задолженности нет.
     gia: I paid, my friend. Now you eat. | Я заплатил, дорогой. Теперь ты кушай.
     nina: You’ve had it. It’s written down. | Уже отдала. У меня записано.
     rimma: I’ve paid, love. Have some soup. | Я платила, милый. Супчику поешь.
-    raisa: We’re square till next month. | До следующего месяца в расчёте.
+    raisa: We’re square till tomorrow. | До завтра в расчёте.
     semyonych: We’re quits. Have a kvass. | В расчёте. Кваску выпей.
     edik: The house has already paid. That’s rare. | Заведение уже заплатило. Редкий случай.`,
   glad: `
     zina: There you are, love. Mind how you go. | Вот, держи, родной. Осторожней там.
     lyuda: All there. Thanks for keeping an eye out. | Всё тут. Спасибо, что приглядываешь.
-    woman: Quiet month. Thank God. | Тихий месяц. Слава богу.
+    woman: Quiet night. Thank God. | Тихая ночь. Слава богу.
     sveta: Here. And say hello to your mum. | Вот. И маме привет.
     clerk: It’s all there. Thank you, really. | Всё на месте. Спасибо, правда.
     genka: Here! Come on Friday, there’s a new one! | Держи! В пятницу приходи, новинка будет!
@@ -243,9 +243,9 @@ const B = {
     semyonych: Here. And come on Friday, your back’s like a plank. | Держи. И в пятницу приходи, спина как доска.
     edik: With the compliments of the house. | От заведения, с уважением.`,
   grudge: `
-    zina: Here. It’s been a thin month. | Вот. Худой месяц был.
+    zina: Here. It’s been a thin day. | Вот. Худой день был.
     lyuda: It’s all there. Count it. | Всё тут. Считай.
-    woman: Same again next month, I suppose. | И через месяц опять, да?
+    woman: Same again tomorrow, I suppose. | И завтра опять, да?
     sveta: Here. | Вот.
     clerk: Here. | Вот.
     genka: That’s the popcorn money. | Это на попкорн было.
@@ -268,13 +268,23 @@ const B = {
     slava: I hope your brakes go. | Чтоб у тебя тормоза отказали.
     worker: One day somebody’ll come for you. | И за тобой однажды придут.
     man: Enjoy it while you can. | Радуйся, пока можешь.
-    changer: Every month I like you less. | С каждым месяцем вы мне нравитесь меньше.
+    changer: Every day I like you less. | С каждым днём вы мне нравитесь меньше.
     gia: Take it. I’ve got no skewer for you today. | Бери. Палочки для тебя сегодня нет.
     nina: I had you down for a different sort of book. | Я думала, вы из другой книги.
     rimma: Your father would’ve paid for his own lunch. | Твой отец за обед сам платил.
     raisa: Take it. All forty of us are looking at you. | Бери. Все сорок на тебя смотрят.
     semyonych: Take it. You won’t wash that off here. | Бери. Такое у меня не отмоешь.
     edik: The house always wins. Until you come in. | Заведение всегда выигрывает. Пока вы не зайдёте.`,
+  // After the bench press
+  lifted: `
+    tolik: That’ll do. Put it back. | Хватит. Ставь на место.
+    tolik: Good. Tomorrow you won’t be able to lift your arms. | Хорошо. Завтра рук не поднимешь.`,
+  liftedsome: `
+    tolik: It’s a start. Eat more. | Для начала сойдёт. Ешь больше.
+    tolik: Not bad. Now do it without the face. | Неплохо. Теперь то же самое, но без лица.`,
+  liftedair: `
+    tolik: The bar weighs more than that on its own. | Гриф сам по себе тяжелее.
+    tolik: We’ll call it a warm-up. | Будем считать, что размялся.`,
   bought: `
     zina: Next! | Следующий!
     zina: No change. Take a chewing gum. | Сдачи нет. Возьми жвачку.

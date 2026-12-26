@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Krysha: Russia, 1992</title>
-<meta name="description" content="An open-city game in a Russian factory town after the Soviet Union. January 1992: you've come home from the army, the factory's shut, and every kiosk needs a roof.">
+<meta name="description" content="An open-city game in a Russian factory town after the Soviet Union. You've come home from the army, the factory's shut, and every kiosk needs a roof.">
 <meta name="theme-color" content="#14110E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Krysha: Russia, 1992">
@@ -23,12 +23,12 @@
 <canvas id="view" aria-label="The city of Zavodogorsk"></canvas>
 <div id="ui">
   <div id="thumbs"></div>
-  <div id="tags"><div id="rub"></div><div id="usd"></div></div>
-  <div id="when"><b></b><span></span></div>
+  <div id="tags"><div id="usd"></div><div id="day" hidden></div><div id="when"></div><div id="coins" role="status"></div></div>
   <div id="heat" aria-label="How badly the militsiya want you"></div>
-  <div id="job" role="status"></div>
-  <div id="round"><canvas id="map" width="440" height="440"></canvas></div>
+  <div id="job" role="status"><small></small><p></p></div>
+  <div id="round"><canvas id="map" width="440" height="440"></canvas><div id="hp" aria-label="Health"></div></div>
   <div id="arms"></div>
+  <div id="speed" hidden><b></b>km/h</div>
   <div id="bubbles"></div>
   <div id="subs"></div>
   <div id="prompt"></div>
@@ -39,9 +39,11 @@
   <canvas id="dial" width="720" height="560"></canvas>
   <div id="stick"><i></i></div>
   <div id="pad" aria-label="Touch controls">
-    <button data-key="hit" class="b1" aria-label="Hit, or shoot"></button><button data-key="use" class="b2" aria-label="Use"></button><button data-key="run" class="b3" aria-label="Run"></button><button data-key="car" class="b4" aria-label="Get in or out of a car"></button><button data-key="block" class="b5" aria-label="Block, or aim"></button><button data-key="swap" class="b6" aria-label="Change weapon"></button><button data-key="drink" class="b7" aria-label="Drink vodka"></button><button data-key="pause" class="b8" aria-label="Pause and map"></button><button data-key="space" class="b9" aria-label="Handbrake, or dodge"></button>
+    <button data-key="hit" class="b1" aria-label="Hit, or shoot"></button><button data-key="use" class="b2" aria-label="Use"></button><button data-key="run" class="b3" aria-label="Run"></button><button data-key="car" class="b4" aria-label="Get in or out of a car"></button><button data-key="block" class="b5" aria-label="Block, or aim"></button><button data-key="swap" class="b6" aria-label="Change weapon"></button><button data-key="drink" class="b7" aria-label="Drink vodka"></button><button data-key="pause" class="b8" aria-label="Pause and map"></button><button data-key="space" class="b9" aria-label="Jump, dodge, or handbrake"></button><button data-key="eat" class="b10 off" aria-label="Eat a pie"></button>
   </div>
+  <aside id="shop" aria-label="Shop"></aside>
   <div id="fade"></div>
+  <div id="chapter" role="status"></div>
   <section id="screen"></section>
 </div>
 <noscript><p style="color:#fff;padding:2em;font:18px sans-serif">This game needs JavaScript.</p></noscript>

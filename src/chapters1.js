@@ -42,7 +42,7 @@ export const ACT1 = [
       mum: Your soup’s going cold, Kostya. | Борщ стынет, Костя.
       me: I’ll find a job. | Я работу найду.
       mum: Where, love? Go and see Zina at the kiosk. She might want some boxes lifting. | Где, сынок? Сходи к Зине в ларёк. Может, ей ящики таскать надо.`);
-    S.hp = 100; free(M); G.after(20, () => M.remove()); } },
+    S.hp = Math.max(S.hp, 100); free(M); G.after(20, () => M.remove()); } },
 
   { id: 'kiosk', at: 0, where: 'zina', hint: 'Go and see Zina at the <b>kiosk</b>.', title: 'ЛАРЁК', sub: 'The kiosk', run: async () => {
     const z = Z(), p = at('zina'), a = foe('drunk', at('zina', -1.2, 0.3), { code: 'drunk', mode: 'stand', hp: 30, hit: 5, slow: 1.4, sway: 0.7 }), b = foe('lad', at('zina', 0.4, 0.8), { code: 'lad', mode: 'stand', hp: 34, hit: 5, slow: 1.3 }); a.face = b.face = p.face + Math.PI; a.watch = b.watch = false;
@@ -57,13 +57,13 @@ export const ACT1 = [
       zina: Every night they come. Every single night. | Каждую ночь приходят. Каждую божью ночь.
       zina: The militsiya said to ring them when somebody gets killed. | В милиции сказали: убьют, тогда и звоните.
       zina: Here. It’s what I’d have lost anyway. And a bottle, it’s good for bruises. | Держи. Всё равно бы отняли. И бутылку возьми, к синякам прикладывать.
-      zina: Would you come by every month? I’d pay you. I’d sooner pay you than them. | Ты бы заходил раз в месяц, а? Я бы платила. Лучше тебе, чем этим.`);
+      zina: Would you come by every day? I’d pay you. I’d sooner pay you than them. | Ты бы заходил каждый день, а? Я бы платила. Лучше тебе, чем этим.`);
     G.you.play('give', 1); z.play('give', 1); G.gain(44); S.vodka += 1; takeRoof('zina', 'fair'); S.roofs.zina.mood = 85; S.flags.paidFirst = true; up(3); await wait(1); mate('lyokha');
     await say(`
       lyokha: You know what that’s called, don’t you? | Ты хоть знаешь, как это называется?
       me: Helping Zina. | Зине помочь.
       lyokha: It’s called a roof. A krysha. And there are a lot of kiosks in this town. | Это называется крыша. А ларьков в городе много.`);
-    G.hud.card('КРЫША', 'Zina pays you a fifth of what she makes, every month', 4); await wait(3); if (!input.touch) G.hud.page('V to drink. It dulls the pain, and then it dulls you.'); } },
+    G.hud.card('КРЫША', 'Zina pays you a fifth of what she makes, every day', 4); await wait(3); if (!input.touch) G.hud.page('V to drink. It dulls the pain, and then it dulls you.'); } },
 
   { id: 'gym', at: 1, where: 'gym', hint: 'Lyokha’s waiting at the <b>gym</b>, on the Estate.', title: 'КАЧАЛКА', sub: 'The gym', run: async () => {
     const t = cast('tolik', at('gym', 1.6, 0.2)); mate('lyokha'); await go('Lyokha knows a gym in a basement on the Estate.', at('gym'), 3.2);
@@ -90,7 +90,7 @@ export const ACT1 = [
     const all = ['station', 'estate', 'flowers', 'video'], need = Math.min(2, 4 - all.filter((k) => S.roofs[k]?.by === 'you').length); let got = 0, was = -1; const off = G.on('roof', () => got++);
     try { const next = () => all.filter((k) => S.roofs[k]?.by !== 'you').map((k) => G.city.spots[k]).sort((a, b) => far(a.x, a.z, G.you.x, G.you.z) - far(b.x, b.z, G.you.x, G.you.z))[0]; await until(() => { if (got !== was) { was = got; G.hud.job(`Become the roof for two businesses. <b>${got} of ${need}</b>`); } const n = next(); if (n && !G.mark?.fare) aim(n); return got >= need; }); } finally { off(); }
     await wait(4); mate('lyokha'); mate('tolik'); await say(`
-      lyokha: They’ll send the envelopes round at the end of the month. Or go yourself. People like to see a face. | В конце месяца конверты сами принесут. А можешь и зайти. Людям приятно видеть лицо.
+      lyokha: They’ll send the envelopes round in the mornings. Or go yourself. People like to see a face. | По утрам конверты сами принесут. А можешь и зайти. Людям приятно видеть лицо.
       tolik: I just stood there. | Я просто стоял.
       lyokha: You stood there beautifully. | Ты прекрасно стоял.`); } },
 
@@ -149,7 +149,7 @@ export const ACT1 = [
       palych: Yes. Well. | Да. Ну что ж.
       palych: Work with me. Keep what you’ve got. A fifth of it goes in the pot, for the lads in prison and their mothers. And nobody from the Centre touches you. | Иди ко мне. Что твоё, то твоё. Пятую часть в общий котёл, пацанам на зону и матерям ихним. И никто из Центра тебя не тронет.
       palych: Or don’t. It’s a free country now, they tell me. | А хочешь, не иди. Страна теперь, говорят, свободная.`);
-    const d = await choose([{ icon: 'hand', title: 'Shake his hand', sub: 'You pay in every month, and the Centre leaves your places alone.' }, { icon: 'no', title: 'Say no', sub: 'You keep it all. They’ll come for it, and people will talk about you.' }]);
+    const d = await choose([{ icon: 'hand', title: 'Shake his hand', sub: 'You pay in, and the Centre leaves your places alone.' }, { icon: 'no', title: 'Say no', sub: 'You keep it all. They’ll come for it, and people will talk about you.' }]);
     if (d === 0) { G.you.play('shake', 1.6); P.play('shake', 1.6); S.flags.under = true; await say('palych: Good lad. Buy yourself a jacket. | Молодец. Куртку себе купи.'); up(3); } else { S.flags.war = true; S.nerve += 0.5; await say('palych: Pity. I’ll send flowers. | Жаль. Цветы пришлю.'); up(7); } free(P); G.after(15, () => P.remove()); } },
 
   { id: 'copper', at: 7, where: 'works', hint: 'An old friend of your dad’s wants a word, at the <b>factory gates</b>.', title: 'МЕДЬ', sub: 'Copper', run: async () => {
@@ -218,7 +218,7 @@ export const ACT1 = [
       me: That’s my father’s. | Это моего отца.
       shurup: I didn’t know it was anybody’s! I just open things! Kastet gave me fifty dollars, for a school exercise book. | Да я не знал, что чьё-то! Я просто открываю! Мне Кастет полста баксов дал. За школьную тетрадку!
       shurup: He had a lovely set of spanners, your dad. I put them back in order of size. | Ключи у него, кстати, загляденье. Я их обратно по размеру разложил.`);
-    t.hold(null); G.you.hold('case'); const c = await choose([{ icon: 'hand', title: 'Take him on', sub: 'He can start anything with a spoon.', price: '$50 a month' }, { icon: 'run', title: 'Let him go', sub: 'He’ll tell Kastet he found nothing.' }]);
+    t.hold(null); G.you.hold('case'); const c = await choose([{ icon: 'hand', title: 'Take him on', sub: 'He can start anything with a spoon.', price: '$15 a day' }, { icon: 'run', title: 'Let him go', sub: 'He’ll tell Kastet he found nothing.' }]);
     if (c === 0) { await say(`
         me: What do they call you? | Звать-то тебя как?
         shurup: Shurup. It means a screw. I hold things together. | Шуруп. Я всё скрепляю.
