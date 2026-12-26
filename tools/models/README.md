@@ -4,6 +4,9 @@ These build everything in `models/`. You only need them to change how somebody l
 
 - `cast.py <models> [names]`: bodies, outfits and heads. `M15` does one body, `hM08` one head.
 - `moves.py <models>`: every movement, fitted to these skeletons.
-- `autos.py <models> [names]`: the cars, bus and lorry.
+- `autos.py <models>`: the van.
+- `found.py <opened> <models> [names]`: every other car, the bus and the lorry. Other people modelled them (see `models/CREDITS.md`). Fetch each one from the project named there, open it with `node open.mjs <file.gltf or .glb> <opened>/<name>`, then run this. It turns them round, takes the wheels off, sorts them into our parts, adds what's missing and thins them out (`thin.mjs`). It needs `embreex`, `trimesh` and `opencv-python` for Python, and `@gltf-transform/core`, `@gltf-transform/extensions`, `meshoptimizer` and `draco3dgltf` for Node, in `/tmp/k/gt`.
+
+Where people sit, how high the floor is and where the steering wheel goes are in `SEAT` in `src/cars.js`.
 
 Who wears what is in `src/cast.js`.

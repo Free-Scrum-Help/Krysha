@@ -1,6 +1,6 @@
 # What the people, the cars and the town are made from
 
-Everything here can be used and shared freely, including for money, as long as this file stays with it.
+Everything here can be used and shared freely, including for money, as long as this file stays with it. (The cars were made by nine people who asked to be named, so please keep their table.)
 
 | What | Where it comes from | Licence |
 | --- | --- | --- |
@@ -8,7 +8,34 @@ Everything here can be used and shared freely, including for money, as long as t
 | Punches, kicks, bat swings, falling down and getting up | [Carnegie Mellon University motion capture database](http://mocap.cs.cmu.edu), in [this BVH copy](https://github.com/una-dinosauria/cmu-mocap). It was created with funding from NSF EIA-0196217. | Free to copy, change and share |
 | Concrete, brick, plaster, tarmac, snow, wood and the other surfaces (`s-*`) | [ambientCG](https://ambientcg.com), in [OSM2World's default style](https://github.com/tordanik/OSM2World-default-style) | CC0 |
 
-The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags, cars, bus and lorry were made for this project. The vehicles are typical of the time and place, not copies of real makers' models.
+The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags and the van were made for this project.
+
+## The cars, the bus and the lorry
+
+These were modelled by other people, who gave them away under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/): use them for anything, but say who made them. If you copy a car out of here, take its line with it. None of these people has anything to do with this game.
+
+| In the game | The model it's based on | Made by | Found in |
+| --- | --- | --- | --- |
+| Kopeyka | [VAZ-2101](https://sketchfab.com/3d-models/vaz-2101-31200fbcff0c4f2d80c24f81a786b594) | [Houdou](https://sketchfab.com/houdou) | [vltansky/zp](https://github.com/vltansky/zp) |
+| Semyorka | [Old Car - VAZ 2107](https://sketchfab.com/3d-models/old-car-vaz-2107-91270dab9d1a47c7ba7ffaaf8c8b0beb) | [Arkady Gribachev](https://sketchfab.com/prephonat) | [dabek782/City-in-three.js](https://github.com/dabek782/City-in-three.js) |
+| Devyatka | [Lada Samara](https://sketchfab.com/3d-models/lada-samara-618faa96c84b41ccab437ae32e78e327) | [Broniev](https://sketchfab.com/Broniev.Maxim) | [vltansky/zp](https://github.com/vltansky/zp) |
+| Volga | [GAZ 24 Volga](https://sketchfab.com/3d-models/gaz-24-volga-19074d0e6287462ea5e2be3e0a115665) | [maxdragonn](https://sketchfab.com/maxdragon) | [nikolajevs/DPILS](https://github.com/nikolajevs/DPILS) |
+| Bumer | [BMW E34 [stance style]](https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46) | [Myedsu](https://sketchfab.com/myedsu) | [ViktorVelizarov/Custom-Cars-3D](https://github.com/ViktorVelizarov/Custom-Cars-3D) |
+| Shestisoty | [Mercedes w124 300ce](https://sketchfab.com/3d-models/mercedes-w124-300ce-54a881bc475f4aa089974a22e018c1d8) | [timmiethizz](https://sketchfab.com/timmiethizz) | [krisAndreev/MyMiniCar](https://github.com/krisAndreev/MyMiniCar) |
+| Bobik, and the van's wheels | [UAZ 469 1973 (Classic)](https://sketchfab.com/3d-models/uaz-469-1973-classic-027fa204ce25452fac61a93ccfb8f1f8) | [zhe_kan](https://sketchfab.com/zhe_kan) | [kaytestudio/ekron-realms](https://github.com/kaytestudio/ekron-realms) |
+| Bus | [Laz 695](https://sketchfab.com/3d-models/laz-695-ddfd0b9846c24a058874521e9d170bcb) | [Alt](https://sketchfab.com/whisper.alt) | [Graphic-task-22/220812032-](https://github.com/Graphic-task-22/220812032-) |
+| Lorry | [KAMAZ (body) / Lowpoly](https://sketchfab.com/3d-models/kamaz-body-lowpoly-805cad8006624ec78ebac14aca4460e9) | romunql | [sahurhub/sahurhub.github.io](https://github.com/sahurhub/sahurhub.github.io) |
+
+What was changed, on all of them: turned, scaled, thinned out, sorted into fewer parts, given a simpler version for the distance, shaded again, made to take any colour, and given this town's number plates. Makers' badges that came as separate pieces were left off. And one by one:
+
+- Kopeyka: door lines, handles, chrome strips, mirrors, side lights and a cabin added; the Semyorka's wheels.
+- Semyorka: a steering wheel and dashboard added, and its lamps filled in.
+- Devyatka: door lines, mirrors, grille, lamps and a cabin added.
+- Bumer: new tyres, front seats, dashboard and steering wheel; the brakes left out.
+- Shestisoty: stretched from the smaller coupé to the size of the big saloon, with back doors, a new grille and headlamps, and a cabin.
+- Bobik: painted for the militsiya, with a blue light, and simpler tyres.
+- Bus: a route board.
+- Lorry: the wooden sides made lighter.
 
 ## Microsoft Rocketbox
 

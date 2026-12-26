@@ -65,7 +65,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/cast.js` | Who everybody is: a body, an outfit, a head and a hat |
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
-| `src/autos.js`, `models/` | Bodywork, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
+| `src/autos.js`, `models/` | Bodywork, wheels, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
 | `src/drive.js` | How your car behaves: tyres, gears and springs |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
 | `src/player.js`, `src/input.js` | You, the camera, and the controls |
@@ -94,4 +94,4 @@ python tools/test-game.py sides 0  # a bot does all hundred favours
 
 Work happens on `dev`, and `main` is what people play.
 
-Made with [three.js](https://threejs.org) (MIT). The people and their movements come from Microsoft Rocketbox and Carnegie Mellon; see `models/CREDITS.md`. Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.
+Made with [three.js](https://threejs.org) (MIT). The people and their movements come from Microsoft Rocketbox and Carnegie Mellon. The cars, the bus and the lorry were modelled by Houdou, Arkady Gribachev, Broniev, maxdragonn, Myedsu, timmiethizz, zhe_kan, Alt and romunql (CC BY 4.0), and changed to fit. See `models/CREDITS.md`. Fonts: Oswald, Neucha and Pixelify Sans (SIL Open Font Licence). Licences are in `vendor/` and `fonts/`.

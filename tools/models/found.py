@@ -70,6 +70,7 @@ class Found:
     def seat(s, x, y, z, col, w=.50, back=True): s.bx('inside', (x, y, z), (w, .14, .50), col); back and (s.bx('inside', (x, y + .30, z - .26), (w - .03, .56, .12), col, tilt=np.array([[.97, 0, -.24], [0, 1, 0], [.24, 0, .97]])), None)
     def cabin(s, x, y, z, W, col, back=-.95, floor=None, dash=.62):   # x, y, z: the driver's hips
         fl = floor if floor is not None else y - .26; s.bx('inside', (0, fl - .03, (z + .85 + back - .35) / 2), (W, .04, z + 1.2 - back), DK); s.bx('inside', (0, y + .20, z + dash + .16), (W, .26, .30), DK); s.bx('inside', (x, y + .33, z + dash + .06), (.36, .10, .16), DK); s.bx('inside', (0, fl + .10, (z + back) / 2 + .2), (.16, .22, 1.3), DK)
+        s.bx('gap', (0, (fl + y + .45) / 2, z + dash + .32), (W + .10, y + .45 - fl, .03), GAP)   # between the engine and your knees
         for g in (1, -1): s.seat(g * x, y - .13, z + .04, col)
         s.bx('inside', (0, y - .13, back + .06), (W - .10, .16, .48), col); s.bx('inside', (0, y + .16, back - .22), (W - .10, .48, .13), col, tilt=np.array([[.95, 0, -.30], [0, 1, 0], [.30, 0, .95]])); s.wheel(x, y + .34, z + .40)
     def wheel(s, x, y, z, r=.19, tilt=.42): c = np.array([z, x, y]); u, v = np.array([0, 1, 0]), np.array([-tilt, 0, np.sqrt(1 - tilt ** 2)]); s.extra.tube('inside', [c + r * (np.cos(t) * u + np.sin(t) * v) for t in np.linspace(0, 2 * np.pi, 24)], .013, DK, 7); [s.extra.tube('inside', [c - r * (np.cos(t) * u + np.sin(t) * v), c + r * (np.cos(t) * u + np.sin(t) * v)], .010, DK, 5) for t in (.15, np.pi - .15)]
@@ -106,7 +107,8 @@ class Found:
         for k, m in P.items():
             if k in ('plate', 'inside', 'lens', 'sign', 'route', 'beacon', *drop): continue
             add(k + '~', m, far * (.5 if not body(k) else 1), cap.get(k + '~', 400 if not body(k) else 2400 if k in ('body', 'skin') else 700))
-        add('shade', join([m for k, m in P.items() if k in ('body', 'skin', 'black', 'tarp')]), .03, cap.get('shade', 1500), plain=True)
+        m = join([m for k, m in P.items() if k in ('body', 'skin', 'black', 'tarp')]); _, f, i = np.unique(np.round(m.pos * 500).astype(np.int64), axis=0, return_index=True, return_inverse=True); i = i.ravel(); N = np.zeros((len(f), 3)); np.add.at(N, i, m.nor); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-6   # what casts the shadow sits a little inside, so the car doesn't shade itself
+        add('shade', Mesh(m.pos[f] - N * .04, N, np.zeros((len(f), 2)), i[m.tri]), .02, cap.get('shade', 1500), plain=True)
         with tempfile.TemporaryDirectory() as D: json.dump(jobs, open(D + '/j.json', 'w')); open(D + '/j.bin', 'wb').write(blob); subprocess.run(['node', HERE + '/thin.mjs', D + '/j'], check=True); res, rb = json.load(open(D + '/j.out.json')), open(D + '/j.out.bin', 'rb').read()
         lo, hi = s.box(); arr, head, tot = {}, dict(parts={}, kind=s.kind, L=round(float(hi[2] - lo[2]), 2), W=round(float(hi[0] - lo[0]), 2), H=round(float(hi[1]), 2), mapped=sorted(s.mapped), **meta), {}
         for (k, m), r in zip(order, res):
@@ -154,7 +156,7 @@ def semyorka(raw, out):
     # the lamps: pieces of my own just behind his glass
     for g in (1, -1): f.bx('lampF', (g * .565, .700, 1.965), (.25, .125, .03), WHITE); f.bx('lampR', (g * .50, .655, -1.985), (.33, .12, .02), hx('#8E1510')); f.bx('trimc', (g * .43, .625, -1.990), (.12, .04, .02), hx('#C9CAC6'))
     f.plate(2.075, .455); f.plate(-2.045, .66, rear=True); f.wheel(.34, .87, .52); f.bx('inside', (0, .80, .80), (1.24, .22, .26), DK); f.bx('inside', (.34, .92, .72), (.34, .09, .14), DK)
-    f.sheet(out, lambda k, c: repaint(c, 172, 8, .28, .060) if k == 'CarBody' else None)
+    f.sheet(out, lambda k, c: repaint(c, 172, 8, .28, .060) if k == 'CarBody' else None, half=(1, 2))
     return f, dict(axles=[[1.44, w['x'], w['y'], 0], [-.95, w['x'], w['y'], 0]], r=w['r'], wx=[1.44, -.95], wheels=['w0'], half=w['x'])
 
 def tidy(rules, m):   # name -> (part, colour)
@@ -193,9 +195,9 @@ def devyatka(raw, out):
     G([(.72, y) for y in np.linspace(lo, .87, 14)]); G([(-.27, y) for y in np.linspace(lo, .88, 14)]); G([(-1.02 + .13 * np.sin((y - lo) * 2.2), y) for y in np.linspace(.50, .88, 12)]); G([(z, lo) for z in np.linspace(-.80, .72, 30)])
     T = f.solid(('body', 'black'))
     for g in (1, -1): f.line('gap', [(g * .62 - g * .10 * t, 0, 0) for t in (0, 1)], .001, GAP) if 0 else None; f.bx('black', (g * .845, .955, .63), (.17, .11, .055), BK, turn=g * .15); f.bx('chrome', (g * .845, .955, .600), (.145, .085, .004), [.6, .63, .66], turn=g * .15); f.bx('black', (g * .755, .925, .65), (.06, .03, .05), BK)
-    for g in (1, -1): f.bx('lampF', (g * .565, .640, 1.955), (.27, .115, .03), WHITE); f.bx('gap', (g * .565, .640, 1.925), (.34, .16, .02), GAP)
+    for g in (1, -1): f.bx('lampF', (g * .565, .634, 1.955), (.27, .108, .03), WHITE); f.bx('gap', (g * .565, .632, 1.925), (.33, .13, .02), GAP)
     for g in (1, -1): f.bx('lampR', (g * .535, .665, -1.948), (.27, .17, .02), hx('#A01812')); f.bx('trimc', (g * .515, .615, -1.952), (.20, .045, .02), hx('#CFCFCB'))
-    [f.bx('black', (0, .60 + i * .034, 1.93), (.74, .012, .03), BK) for i in range(4)]; f.bx('gap', (0, .65, 1.90), (.80, .17, .02), GAP); f.bx('gap', (0, .66, -1.93), (1.40, .24, .02), GAP); f.plate(2.085, .42); f.plate(-1.985, .635, rear=True); f.cabin(.34, .45, -.08, 1.26, hx('#33323A'), back=-.90, floor=.24)
+    [f.bx('black', (0, .60 + i * .034, 1.93), (.74, .012, .03), BK) for i in range(3)]; f.bx('gap', (0, .63, 1.90), (.80, .14, .02), GAP); f.bx('gap', (0, .66, -1.93), (1.40, .24, .02), GAP); f.plate(2.085, .42); f.plate(-1.985, .635, rear=True); f.cabin(.34, .41, -.10, 1.26, hx('#33323A'), back=-.90, floor=.22)
     return f, dict(axles=[[1.33, w['x'], w['y'], 0], [-1.33, w['x'], w['y'], 0]], r=w['r'], wx=[1.33, -1.33], wheels=['w0'], half=w['x'], both=1)
 
 # ── The kopeyka: nine years on the waiting list ──
@@ -213,7 +215,7 @@ def kopeyka(raw, out):
     for z in (.02, -.68):
         for g in (1, -1): q = f.side([(z, .755)], g=g, far=T)[0]; f.bx('chrome', (q[0] + g * .016, .755, z), (.018, .020, .13), CH); f.bx('gap', (q[0] + g * .002, .752, z), (.006, .036, .15), GAP)
     for g in (1, -1): q = f.side([(.60, .93)], g=g, far=T)[0]; f.bx('chrome', (q[0] + g * .075, .975, .60), (.12, .085, .035), CH, turn=g * .2); f.line('chrome', [(q[0] - g * .01, .90, .62), (q[0] + g * .05, .95, .61)], .009, CH); f.bx('trimc', (g * .795, .56, 1.90), (.02, .035, .07), hx('#C8661A'))
-    f.parts['lampF'] = [m for m in f.parts['lampF']]
+    f.parts['lampF'] = [m.only(m.mid()[:, 2] > 1.90) for m in f.parts['lampF']]   # only the front of the glass
     for g in (1, -1): f.line('chrome', [(g * .628 + .112 * np.cos(a), .66 + .112 * np.sin(a), 1.945) for a in np.linspace(0, 2 * np.pi, 25)], .014, CH, 7)
     for m in f.parts['lampF']: m.pos[:, 2] = np.where(m.pos[:, 2] > 1.93, 1.93 + (m.pos[:, 2] - 1.93) * .55, m.pos[:, 2])
     f.plate(2.045, .40); f.plate(-2.03, .55, rear=True); f.cabin(.34, .47, -.12, 1.28, hx('#3A2A22'), floor=.24)
@@ -242,7 +244,7 @@ def shestisoty(raw, out):
     for g in (1, -1): f.line('black', f.side([(.02 - .02 * t, .90 + t * .42) for t in np.linspace(0, 1, 10)], .004, g=g, far=GT), .030, BK, 6); c = f.side([(-.70, .80)], g=g, far=T)[0]; f.bx('chrome', (c[0] + g * .018, .80, -.72), (.022, .028, .17), CH); f.bx('gap', (c[0] + g * .002, .797, -.72), (.006, .045, .19), GAP)
     gz, gy, gw, gh = 2.505, .700, .58, .25; f.bx('gap', (0, gy, gz - .03), (gw + .06, gh + .04, .05), GAP); fr = [(-gw / 2, gy - gh / 2), (gw / 2, gy - gh / 2), (gw / 2 + .02, gy + gh * .30), (gw / 2 - .05, gy + gh / 2), (-gw / 2 + .05, gy + gh / 2), (-gw / 2 - .02, gy + gh * .30), (-gw / 2, gy - gh / 2)]; f.line('chrome', [(x, y, gz + .012 - (y - gy) * .18) for x, y in fr], .017, CH, 8); f.bx('chrome', (0, gy, gz + .008), (.016, gh, .02), CH)
     for i in range(6): f.bx('chrome', (0, gy - gh / 2 + (i + .7) * gh / 6.4, gz + .002 - i * .006), (gw - .02, .010, .018), hx('#8A8F93'))
-    for g in (1, -1): f.bx('lampF', (g * .54, .685, 2.445), (.42, .175, .03), hx('#D8DCDE'), turn=-g * .16); f.bx('gap', (g * .54, .685, 2.428), (.50, .215, .03), GAP, turn=-g * .16); f.bx('chrome', (g * .54, .780, 2.452), (.44, .010, .03), CH, turn=-g * .16); f.bx('gap', (g * .595, .685, 2.453), (.012, .175, .012), hx('#55595C'), turn=-g * .16)
+    for g in (1, -1): f.bx('lampF', (g * .54, .663, 2.445), (.42, .150, .03), hx('#D8DCDE'), turn=-g * .16); f.bx('gap', (g * .54, .660, 2.428), (.50, .166, .03), GAP, turn=-g * .16); f.bx('chrome', (g * .54, .744, 2.450), (.43, .008, .03), CH, turn=-g * .16); f.bx('gap', (g * .595, .663, 2.453), (.012, .150, .012), hx('#55595C'), turn=-g * .16)
     f.put('w0.rim', Mesh([(.028 if j else .012, r * np.cos(a), r * np.sin(a)) for j, r in ((0, .062), (1, .050), (1, .0001)) for a in np.linspace(0, 2 * np.pi, 17)[:-1]], [(1, 0, 0)] * 48, [(0, 0)] * 48, [(j * 16 + i, j * 16 + (i + 1) % 16, (j + 1) * 16 + (i + 1) % 16) for j in (0, 1) for i in range(16)] + [(j * 16 + i, (j + 1) * 16 + (i + 1) % 16, (j + 1) * 16 + i) for j in (0, 1) for i in range(16)], hx('#C2C6C9')))
     f.bx('black', (0, .80, -2.475), (1.10, .24, .03), hx('#202226')); f.plate(2.62, .42); f.plate(-2.515, .80, rear=True); f.cabin(.42, .50, -.10, 1.42, hx('#4A4038'), back=-.95, floor=.26)
     return f, dict(axles=[[front, w['x'], w['y'], 0], [back, w['x'], w['y'], 0]], r=w['r'], wx=[front, back], wheels=['w0'], half=w['x'], both=1)
@@ -301,7 +303,7 @@ def bus(raw, out):
     a, b = common(f, h, 0, 'w0', lambda p, m, t: f.skin(t + 'skin', p, m), ['08']), common(f, h, 1, 'w1', lambda p, m, t: f.skin(t + 'skin', p, m), ['08'])
     for g in (1, -1): f.bx('lampF', (g * .70, .845, 4.175), (.11, .11, .02), WHITE); f.bx('lampR', (g * .63, .955, -4.235), (.085, .095, .03), hx('#A01812'))
     f.bx('black', (-.44, 2.30, 4.02), (.80, .24, .03), BK); f.extra.quad('route', (4.045, -.82, 2.20), (4.045, -.06, 2.20), (4.035, -.06, 2.40), (4.035, -.82, 2.40), WHITE, uv=[(0, 1), (1, 1), (1, 0), (0, 0)]); f.plate(4.345, .52, w=.62, h=.135); f.plate(-4.375, .835, w=.64, h=.14, rear=True)
-    f.sheet(out, lambda k, c: repaint(c, 170, 8, .45, .10) if k == '03_-_Default' else None)
+    f.sheet(out, lambda k, c: repaint(c, 170, 8, .45, .10) if k == '03_-_Default' else None, half=(2, 2))
     return f, dict(axles=[[2.36, a['x'], a['r'], 0], [-1.57, b['x'], b['r'], 1]], r=a['r'], wx=[2.36, -1.57], wheels=['w0', 'w1'], half=a['x'])
 
 # ── The lorry ──
@@ -322,7 +324,7 @@ def truck(raw, out):
         w = f.wheels([(p, A(p['m'].tri)) for p in W[k]], lambda p, m, t: f.skin(t + 'skin', p, m) if i < 2 else None, f'w{min(i, 1)}'); ax.append([w['z'], w['x'], w['y'], min(i, 1)])
     for g in (1, -1): f.bx('lampF', (g * .925, 1.235, 3.445), (.10, .10, .02), WHITE); f.bx('lampR', (g * .92, .935, -3.375), (.20, .07, .03), hx('#A01812'))
     f.plate(3.64, .90, w=.52, h=.115); f.plate(-3.40, .82, w=.52, h=.115, rear=True)
-    f.sheet(out, lambda k, c: repaint(c, 3, 16, .38, .16) if k == 'KAM_Cabin' else (np.zeros(c.shape[:2]), np.clip(c * 1.45 + 8, 0, 255)) if k == 'KAM_Back' else None)
+    f.sheet(out, lambda k, c: repaint(c, 3, 16, .38, .16) if k == 'KAM_Cabin' else (np.zeros(c.shape[:2]), np.clip(c * 1.45 + 8, 0, 255)) if k == 'KAM_Back' else None, half=(2, 2))
     return f, dict(axles=ax, r=ax[0][2], wx=[ax[0][0], ax[-1][0]], wheels=['w0', 'w1'], half=ax[0][1])
 
 ALL = dict(kopeyka=(kopeyka, dict(smooth=('body', 'chrome'))), semyorka=(semyorka, {}), volga=(volga, dict(flip=('body', 'chrome', 'trimc'), cap={'chrome': 5000, 'black': 3000, 'gap': 700})), devyatka=(devyatka, dict(smooth=('body', 'black', 'chrome', 'rim', 'tyre'), flip=('body', 'black', 'inside', 'trimc'))), bumer=(bumer, dict(cap={'w0.tyre': 1100, 'w0.rim': 3000, 'gap': 1000, 'inside': 900})), shestisoty=(shestisoty, dict(smooth=('rim', 'tyre'), hull=('body', 'black', 'trimc', 'lampR', 'chrome', 'glass'), cap={'w0.rim': 2600})), bobik=(bobik, dict(cap={'black': 9000, 'trimc': 3000, 'w0.tyre': 2200, 'w0.rim': 1200})), bus=(bus, dict(near=.004, far=.03, cap={'skin': 26000, 'skin~': 5000, 'shade': 2500})), truck=(truck, dict(near=.004, far=.03, cap={'skin': 24000, 'skin~': 6000, 'shade': 3500})))

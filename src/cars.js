@@ -20,9 +20,9 @@ export const KINDS = {
 };
 // Where people sit, measured from the ground under the middle of the car: x to the left, y the height of the hips, z forward. Then the back seat (y, z), the floor, how far the pedals are, and the steering wheel (x, y, z, size)
 const SEAT = {
-  kopeyka: { x: 0.33, y: 0.49, z: -0.12, back: [0.47, -0.90], floor: 0.24, wheel: [0.34, 0.81, 0.28, 0.19] }, semyorka: { x: 0.34, y: 0.52, z: 0.10, back: [0.52, -0.52], floor: 0.29, wheel: [0.34, 0.87, 0.52, 0.19] },
-  devyatka: { x: 0.34, y: 0.45, z: -0.08, back: [0.43, -0.86], floor: 0.24, wheel: [0.34, 0.79, 0.32, 0.18] }, volga: { x: 0.40, y: 0.56, z: 0.12, back: [0.54, -0.60], floor: 0.36, wheel: [0.42, 0.96, 0.40, 0.21] },
-  bumer: { x: 0.37, y: 0.49, z: 0.02, back: [0.48, -0.82], floor: 0.22, wheel: [0.37, 0.85, 0.44, 0.19] }, shestisoty: { x: 0.42, y: 0.52, z: -0.10, back: [0.51, -0.92], floor: 0.25, wheel: [0.42, 0.84, 0.30, 0.20] },
+  kopeyka: { x: 0.33, y: 0.47, z: -0.12, back: [0.41, -0.80], floor: 0.24, wheel: [0.34, 0.81, 0.28, 0.19] }, semyorka: { x: 0.34, y: 0.52, z: 0.10, back: [0.52, -0.52], floor: 0.29, wheel: [0.34, 0.87, 0.52, 0.19] },
+  devyatka: { x: 0.34, y: 0.395, z: -0.14, back: [0.395, -0.84], floor: 0.22, wheel: [0.34, 0.75, 0.30, 0.18] }, volga: { x: 0.40, y: 0.56, z: 0.12, back: [0.54, -0.60], floor: 0.36, wheel: [0.42, 0.96, 0.40, 0.21] },
+  bumer: { x: 0.37, y: 0.455, z: 0.0, back: [0.46, -0.82], floor: 0.22, wheel: [0.37, 0.85, 0.44, 0.19] }, shestisoty: { x: 0.42, y: 0.52, z: -0.10, back: [0.51, -0.92], floor: 0.25, wheel: [0.42, 0.84, 0.30, 0.20] },
   bobik: { x: 0.40, y: 0.93, z: 0.08, back: [0.96, -0.74], floor: 0.60, wheel: [0.40, 1.27, 0.44, 0.21] }, van: { x: 0.44, y: 0.84, z: 0.92, back: [0.84, -0.23], floor: 0.50, wheel: [0.44, 1.14, 1.34, 0.20] },
   bus: { x: 0.60, y: 1.36, z: 3.10, back: [1.36, 0.6], floor: 0.98, wheel: [0.60, 1.56, 3.62, 0.24] }, truck: { x: 0.70, y: 1.76, z: 2.42, back: [1.76, 2.42], floor: 1.26, wheel: [0.70, 1.96, 2.90, 0.23] },
 };
