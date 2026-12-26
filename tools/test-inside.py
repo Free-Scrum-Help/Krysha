@@ -14,6 +14,7 @@ SETBOT = f'if(!G.bot)G.bot={{t:0,log:[],last:"",stuck:0}};G.bot.choose={PREFER};
 def places(p):
     for id, door in [q for q in p.evaluate("Object.values(__k.halls.all).map(h=>[h.id,h.where])") if len(A) < 3 or q[0] in A[2:]]:
         for hour in (12, 22):
+            p.evaluate("()=>{__k.S().drunk=0}"); run(p, 3); run(p, 30, '', '!G.dying&&!G.cutting')  # if that last one was one too many, wake up first
             p.evaluate("([d,h])=>{const G=__k,q=G.city.spots[d],y=G.you;G.S().hour=h;G.S().drunk=0;G.S().hp=100;G.S().saga={voice:1,roofer:1};y.x=q.x;y.z=q.z;y.y=0;G.bot=null}", [door, hour]); run(p, 0.6); label = p.evaluate("[...document.querySelectorAll('#prompt span')].map(e=>e.textContent).join()"); t = run(p, 45 if not (id in ('bank', 'store') and hour == 22) else 3, "if(!G.cutting&&Math.floor(G.time*30)%20===0)G.mods.input.press('use');else G.mods.input.lift('use');if(G.asking&&!G.shopping&&document.querySelector('#ask button'))G.answer?.(Math.max(0,[...document.querySelectorAll('#ask b')].findIndex(e=>/^Go in/.test(e.textContent))))", 'G.hall&&!G.cutting'); run(p, 0.8); got = p.evaluate("[__k.hall?.id||'',__k.hall?.folk.length||0,document.querySelector('#pager p').textContent]"); say('ok   ' if got[0] == id else 'shut ', id, f'{hour}:00', label, got[1:]);
             if got[0] != id:
                 if not (id in ('bank', 'store') and hour == 22): bad.append(f'could not get into {id} at {hour}: ' + str(p.evaluate("(()=>{const G=__k;return [G.hall?.id,G.you.x,G.you.z,G.cutting,!!G.shopping,!!G.asking,G.moving]})()")))

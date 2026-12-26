@@ -116,6 +116,7 @@ python tools/test-game.py sides 0  # a bot does all hundred favours
 python tools/test-steal.py         # picks locks, gets plates, and does a dozen cars to order
 python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
 python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both of the other threads
+python tools/test-aim.py           # does the pistol hit what the dot’s on, and nothing else
 python tools/test-lads.py          # do your lads keep up, get in and stay out of the way, and does the militsiya go home
 ```
 
