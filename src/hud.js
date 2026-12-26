@@ -24,7 +24,7 @@ export const coin = (n, why = '') => { const l = $('#coins'), e = make('div', { 
 export const chapter = (d) => { const c = $('#chapter'); if (!d) { c.className = ''; return; } c.replaceChildren(make('p', { textContent: `Chapter ${d.n} of ${d.of} done` }), make('h2', { textContent: d.title }), make('p', { textContent: d.sub }), make('div', { className: 'bar' }, Object.assign(make('i'), { style: `width:${(d.n / d.of) * 100}%` })), ...(d.more > 0 ? [make('small', { textContent: d.more === 1 ? 'Somebody else in town could do with a hand.' : `${d.more} more people in town could do with a hand.` })] : [])); c.className = 'on'; };
 export const card = (big, small = '', secs = 3.6, bad) => { const c = $('#card'); c.children[0].textContent = big; c.children[1].textContent = small; c.className = 'on' + (bad ? ' bad' : ''); cardT = secs; };
 export const page = (text) => { pages.push(text); };
-// The squared-paper book: what the month brought in, what went out, and what's left
+// Mum's squared-paper book, for when you wake up: what came in, what went out, and what that makes
 let ledT = 0; export const ledger = (title, rows, sum, note) => { const b = $('#ledger'), li = ([l, v]) => { const r = make('li'); r.append(make('span', { textContent: l }), make('b', { textContent: v, className: v[0] === '−' ? 'out' : '' })); return r; }; b.replaceChildren(make('h3', { textContent: title }), make('ul')); b.children[1].append(...rows.map(li)); b.append(make('p', { textContent: sum })); if (note) b.append(make('small', { textContent: note })); b.classList.add('on'); snd.play('tick'); ledT = note ? 15 : 9; };
 // ── Speech ──
 const V = new T.Vector3();

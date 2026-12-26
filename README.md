@@ -1,6 +1,6 @@
 # Krysha (Крыша)
 
-An open-city game set in Zavodogorsk, a made-up Russian factory town, between January 1992 and August 1998.
+An open-city game set in Zavodogorsk, a made-up Russian factory town, after the Soviet Union ended.
 
 You're twenty and you've just come home from the army. The country you served has gone, your mum's savings will buy a pair of boots, and the factory pays its workers in saucepans. But every kiosk in town needs a *krysha*: a roof, somebody to keep the others off.
 
@@ -10,13 +10,15 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 
 ## What you can do
 
-- Walk, run and drive round a 3D city of 36 blocks, with traffic, passers-by, weather, day and night, and all four seasons.
+- Walk, run, jump and drive round a 3D city of 36 blocks, with traffic, passers-by, weather, day and night, and all four seasons.
 - Become the roof for twelve businesses, from Zina's kiosk to the casino. Offer a fair fifth, or lean on people for a third and be hated for it.
 - Defend them when somebody turns up, and find out why they have: a rival's bill, a thief with the till, men with petrol, or a man with a clipboard. Or arrange a *strelka* and take a place off the Centre.
 - Or put your own money in. A colour television for the video salon, a stove for the bathhouse, a roof over the market. It pays better than frightening people, and you can see it in the street.
-- Pick up a crew of four, train in a basement gym, buy a crimson jacket, change roubles into dollars before they melt, and give people lifts.
+- Pick up a crew of four, train in a basement gym, and give people lifts.
+- Spend it. Twelve outfits, hats and gold at the department store, tried on before you pay. Six cars at the showroom, in twelve colours. Engines, tyres and plating at Uncle Slava’s. Three homes to move into, from one room on the Estate to a brick cottage with a tower. Every one of them makes you tougher, quicker or better paid.
+- Get mended with a pie, a bowl of soup, a steam, a bandage or a night’s sleep. The heart on the map in the menu takes you to the nearest.
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
-- Follow a story of 37 chapters through the decade, from the platform in 1992 to the crash of 1998, to one of six endings. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
+- Follow a story of 37 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It was October. Every place you look after knows a piece of what really happened.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -54,14 +56,17 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/barks.js`, `src/who.js` | What people say in passing, and who everybody is |
 | `src/voice.js`, `voice/` | Playing the voices and moving the mouths, and the recordings |
 | `src/trade.js` | Businesses, shops, raids, giving lifts |
-| `src/state.js` | What's saved, and all the sums: money, the dollar, months |
+| `src/goods.js` | Everything you can buy, what it costs, and what it does for you |
+| `src/shop.js` | The shops you can see into: clothes, cars, what Slava does to them, and homes |
+| `src/menu.js` | The menu: map, you, property, story, settings |
+| `src/state.js` | What's saved, and all the sums: money, mornings, and how far the story’s got |
 | `src/city.js` | The town, block by block |
 | `src/house.js` | How a building's put together: walls with holes in them, windows, balconies, front doors, roofs |
 | `src/street.js`, `src/plants.js` | Lamps, kiosks, stalls, garages, fences; birches, spruces and grass |
 | `src/ground.js` | Roads, pavements and yards: tarmac, slush, puddles, snow, mud, grass |
 | `src/surface.js` | What everything's made of, and how it wears, rusts, gets wet and gets snowed on |
 | `src/light.js` | The light everything shares: haze, street lamps, and how much sky each spot can see |
-| `src/rooms.js` | The gym, and the table with food on it |
+| `src/rooms.js`, `src/homes.js` | The gym, the table with food on it, the four homes and the fitting room |
 | `src/cast.js` | Who everybody is: a body, an outfit, a head and a hat |
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
@@ -74,7 +79,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/paint.js`, `src/mesher.js` | Shop signs and graffiti, which are painted in code; and the shape collector |
 | `src/pace.js` | How finely the picture is drawn: coarser if the computer is struggling, and back again when it isn't |
 | `src/sound.js` | Every noise and all three radio stations, also made in code |
-| `src/hud.js`, `style.css` | Money, map, pager, menus |
+| `src/hud.js`, `style.css` | Money, health, the round map and the way there, speech, choices |
 
 ## The realistic street
 
@@ -90,6 +95,7 @@ Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не 
 node tools/test-rules.mjs          # the sums
 python tools/test-game.py 0        # a bot lives the whole story, liking the first choice best (needs Playwright and Chrome)
 python tools/test-game.py sides 0  # a bot does all hundred favours
+python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
 ```
 
 Work happens on `dev`, and `main` is what people play.

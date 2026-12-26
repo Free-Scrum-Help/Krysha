@@ -1,6 +1,6 @@
 // The bot that the tests play with. It runs once before every tick: finds out what it's been asked to do, and does it badly but quickly.
 const I=G.mods.input,P=G.mods.player,y=G.you,N=G.mods.stage.now,b=(G.bot=G.bot||{t:0,log:[],last:'',stuck:0}),dt=G.dt||.033; b.t+=dt; S.hp=100; if(G.car&&N.doing!=='wreck')G.car.hp=Math.max(G.car.hp,G.car.k.hp); S.heat=0; S.drunk=Math.min(S.drunk,.2);
-const J=document.querySelector('#job').textContent.replace(/\s*\d:\d\d$/,''),every=(n)=>Math.floor(b.t*30)%n===0,tap=(k,n=10)=>every(n)?I.press(k):I.lift(k); if(J!==b.last){b.last=J;b.stuck=0;if(J)b.log.push(Math.round(b.t)+' JOB '+J)}
+const J=document.querySelector('#job p').textContent.replace(/\s*\d:\d\d$/,''),every=(n)=>Math.floor(b.t*30)%n===0,tap=(k,n=10)=>every(n)?I.press(k):I.lift(k); if(J!==b.last){b.last=J;b.stuck=0;if(J)b.log.push(Math.round(b.t)+' JOB '+J)}
 for(const e of document.querySelectorAll('.bub,#subs.on')){const t=e.textContent;if(e.seen!==t&&t){e.seen=t;b.log.push(Math.round(b.t)+' SAY '+t)}} if(/Buy a crimson/.test(J))S.jacket='crimson';
 if(G.asking){b.a=(b.a||0)+1;if(b.a>8){b.a=0;const bs=[...document.querySelectorAll('#ask button')],T=bs.map(q=>q.querySelector('b').textContent),k=/^(Offer them|Ask who|I’ll do it)/.test(T[0])||(b.first&&!b.began)?0:b.choose??0,i=bs[k]&&!bs[k].disabled?k:bs.findIndex(q=>!q.disabled);if(b.first)b.began=true;b.log.push(Math.round(b.t)+' ASK '+T.join(' | ')+' -> '+i);G.answer(i)}return}
 if(G.talking>G.time||N.chat||(/Become the roof/.test(J)&&!G.cutting))tap('use',14);else I.lift('use');
