@@ -76,3 +76,5 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- Original Krysha procedural geometry, CC0; overlay Julmin 18 April 2007 CC BY-SA 1.0. (`tools/models/buildings/arsenalnaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/arsenalnaya-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Uglovaya_Arsenalnaya_tower.JPG
