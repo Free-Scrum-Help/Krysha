@@ -92,3 +92,5 @@ SOFTWARE.
 - https://commons.wikimedia.org/wiki/File:Nikolskaya_Tower,_Moscow_Kremlin,_2009-06-19.jpg
 - Original Krysha procedural geometry, CC0; overlay Rakoon 2007 CC0. (`tools/models/buildings/senatskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/senatskaya-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg
+- Original Krysha procedural geometry, CC0; overlay Julmin 18 April 2007 CC BY-SA 1.0. (`tools/models/buildings/arsenalnaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/arsenalnaya-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Uglovaya_Arsenalnaya_tower.JPG
