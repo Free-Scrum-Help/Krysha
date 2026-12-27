@@ -98,7 +98,7 @@ export const streetUnderpass = {
       b(m, 'concrete', x, 0.14, 0.52, 0.48, h - 0.14, 2.45, K.concrete);
       b(m, 'granite', x, 0.14, 0.52, 0.58, 0.22, 2.55, K.dark);
     }
-    b(m, 'dry', 0, 0.14, 1.56, 2.95, 1.98, 0.08, [0.018, 0.02, 0.02]);
+    b(m, 'dry', 0, 0.14, -0.88, 2.95, 1.98, 0.08, [0.018, 0.02, 0.02]);
     // Visible descending steps are shallow and remain above the ground plane.
     for (let i = 0; i < 4; i++) {
       const y = 0.14 + (3 - i) * 0.12, z = 1.12 - i * 0.48;
