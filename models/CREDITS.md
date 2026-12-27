@@ -86,3 +86,5 @@ SOFTWARE.
 - GUM review overlay: [Photo: Marcin Konsek / Wikimedia Commons, 30 June 2010](https://commons.wikimedia.org/wiki/File:GUM_w_Moskwie.JPG), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cyan model contour and labels added; no photo in GLB.
 - State Historical Museum (`tools/models/buildings/history.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/history-review/README.md).
 - Museum review overlay: [Markus Bernet, 22 March 2008](https://commons.wikimedia.org/wiki/File:Moscow_State_Historical_Museum_Red_Square.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), cyan model contours and labels added.
+- Lenin's Mausoleum (`tools/models/buildings/tomb.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/tomb-review/README.md).
+- Mausoleum review overlay: [Rakoon, 2007](https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg), CC0; cyan model contours added.
