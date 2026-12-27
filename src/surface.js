@@ -4,7 +4,7 @@ import { image, picture, load } from './assets.js';
 import { lit, U as LIGHT } from './light.js';
 export const LAYER = ['concrete', 'plaster', 'metal', 'wood', 'planks', 'tile', 'snow', 'asphalt', 'tar', 'earth', 'grass', 'gravel', 'cobble', 'leaves', 'brick', 'slab'], SIZE = [3, 3, 1.7, 1.3, 2.2, 1.25, 2.3, 2.7, 3.3, 3, 2.6, 1.7, 2.4, 2.4, 1.2, 2];
 const L = Object.fromEntries(LAYER.map((n, i) => [n, i]));
-export const W = { uSnow: { value: 0 }, uWet: { value: 0 }, uMelt: { value: 0 }, uGrow: { value: 0 }, uFall: { value: 0 }, uTime: { value: 0 }, uLit: { value: 0 }, uGlow: { value: 0 }, uRich: { value: 1 }, tC: { value: null }, tN: { value: null }, tZ: { value: null }, tMask: { value: null }, uKinds: { value: new Float32Array(36) }, uR: { value: null }, uRM: { value: new T.Matrix4() }, uROn: { value: 0 } };
+export const W = { tMsk: { value: null }, uSnow: { value: 0 }, uWet: { value: 0 }, uMelt: { value: 0 }, uGrow: { value: 0 }, uFall: { value: 0 }, uTime: { value: 0 }, uLit: { value: 0 }, uGlow: { value: 0 }, uRich: { value: 1 }, tC: { value: null }, tN: { value: null }, tZ: { value: null }, tMask: { value: null }, uKinds: { value: new Float32Array(36) }, uR: { value: null }, uRM: { value: new T.Matrix4() }, uROn: { value: 0 } };
 const U = { ...W, ...LIGHT };
 
 // Cloudy noise that repeats without a join, four different ones in one picture

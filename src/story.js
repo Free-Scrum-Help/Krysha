@@ -2,7 +2,7 @@
 import * as T from '../vendor/three.js';
 import { step, Npc } from './crowd.js';
 import { Person } from './people.js';
-import { S, TRADE, backing, mine, takeRoof, worth, dollars, rnd, clamp, far, save, dateOf } from './state.js';
+import { S, TRADE, backing, mine, takeRoof, worth, dollars, rnd, clamp, far, save, dateOf, MSK, toMoscow } from './state.js';
 import { dressed } from './goods.js';
 import { up, stopRaid, trouble } from './trade.js';
 import { leave } from './player.js';
@@ -13,16 +13,17 @@ import * as two from './chapters2.js';
 import * as three from './chapters3.js';
 import * as four from './places1.js';
 import * as five from './places2.js';
+import * as msk from './moscow1.js';
 import * as road from './road.js';
 import * as input from './input.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 import * as voice from './voice.js';
 import { canvas } from './paint.js';
-let G, meet = null, soon = null, soonT = 0, ended = null; const JOBS = [...one.ACT1, ...two.ACT2, ...three.ACT3, ...four.PLACES1, ...five.PLACES2].sort((a, b) => a.at - b.at);
-export const init = (g) => { G = g; for (const m of [one, two, three, four, five, road]) m.init(g); }, running = () => !!now.job, speaking = () => st.speaking(), fail = () => { if (now.job) { now.stop = true; now.why = ''; } }, jobs = JOBS.length, index = (id) => JOBS.findIndex((j) => j.id === id), past = (id) => S.job > index(id), list = JOBS;
+let G, meet = null, soon = null, soonT = 0, ended = null; const JOBS = MSK ? msk.MOSCOW1 : [...one.ACT1, ...two.ACT2, ...three.ACT3, ...four.PLACES1, ...five.PLACES2].sort((a, b) => a.at - b.at);
+export const init = (g) => { G = g; for (const m of [one, two, three, four, five, road, msk]) m.init(g); }, running = () => !!now.job, speaking = () => st.speaking(), fail = () => { if (now.job) { now.stop = true; now.why = ''; } }, jobs = JOBS.length, index = (id) => JOBS.findIndex((j) => j.id === id), past = (id) => S.job > index(id), list = JOBS;
 // Everything there is to do in the main story, in the order it's best told: his father, his friends and Katya, a chapter of one and then a chapter of another
-export const line = () => { const L = G.sagas.LINE; return JOBS.flatMap((j) => [...L.filter((q) => q.before === j.id), j]); }, told = (j) => (j.saga ? !!S.saga?.[j.id] : JOBS.indexOf(j) < S.job || (!!S.flags.end && j === JOBS.at(-1))), count = () => line().filter(told).length;
+export const line = () => { if (MSK) return JOBS; const L = G.sagas.LINE; return JOBS.flatMap((j) => [...L.filter((q) => q.before === j.id), j]); }, told = (j) => (j.saga ? !!S.saga?.[j.id] : JOBS.indexOf(j) < S.job || (!!S.flags.end && j === JOBS.at(-1))), count = () => line().filter(told).length;
 export const marking = () => now.mark; export const drop = () => { now.mark = null; };
 
 // ── How it ends ──
@@ -35,7 +36,18 @@ export const finale = async (id) => {
   if (id === 'truth') { S.hour = 11.5; S.m = Math.max(S.m, 78); const s = G.city.stones[5]; y.x = s.x + 0.5; y.z = s.z + 2.6; y.face = Math.PI; const M = cast('mum', { x: s.x - 0.8, z: s.z + 2.5, face: Math.PI }), V = cast('sveta', { x: s.x + 2, z: s.z + 3.1, face: Math.PI }); M.watch = V.watch = false; st.shot(s.x + 3.4, 1.9, s.z + 6.4, s.x + 0.3, 1.5, s.z, 42); big = ['Правда', 'The Truth']; lines = ['The trial takes eleven months. A telephonist, a cook, a mechanic and a man with a video camera all say the same thing, one after the other. Viktor Palych gets nine years. He thanks the judge, and asks if there’s an accountant where he’s going.', 'You give evidence for two days, and because you told the truth about him, you have to tell it about yourself. They give you four. You do three.', f.witness === 'kept' ? 'Kastet stood up and said it out loud. Two went up, and one came down. Then he asked if he could sit by the stove.' : 'They read out what the director wrote. The bit about the sleeve took a long time, because the girl who was typing had to stop.', f.deputy === 'teacher' ? 'There’s a street by the factory called Dyomin Street now. The physics teacher got it through the council by eleven votes.' : 'Somebody’s painted your father’s name on the factory wall, in letters two metres high. Nobody’s painted over it.', 'When you come out there’s a boy at the gate with Sveta. He’s got Lyokha’s ears. He says: are you the roof?']; snd.play('bell'); }
   if (id === 'granite') { S.hour = 16; G.stone(3, { name: 'КОНСТАНТИН', nick: '«Крыша»', years: `1971 – ${year}`, look: S.jacket === 'coat' ? 'leather' : y.look }); const s = G.city.stones[3]; y.x = s.x + 45; y.z = s.z; G.shot = { x: s.x + 1.8, y: 1.7, z: s.z + 4.4, lx: s.x, ly: 1.85, lz: s.z, cut: true, fov: 42 }; const mason = cast('mason', { x: s.x + 2.9, z: s.z + 1.5, face: -2.1 }); mason.watch = false; big = ['Гранит', 'Granite']; lines = ['You win. You walk out of the casino, and you light a cigarette, and there’s a boy across the road that you’ve never seen before. He’s about twenty. He’s wearing a coat that’s too big for him.', 'They give you the best plot, next to the path. The stone’s two and a half metres high. The mason’s done the car keys beautifully.', 'Your mum comes on Sundays. She brings a cloth, and she does your face first.']; snd.play('bell'); }
   lines.push(aside(id, f, year)); if (f.sea) lines.push(id === 'granite' ? 'In a café in Sochi, Marat turned one of the five chairs round, so that it faces the sea.' : 'There’s a café on the front in Sochi with five chairs in it. Two of them are always taken, whoever asks.');
-  S.flags.end = id; save(); await G.wait(0.3); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); G.hud.ending(...big, lines.filter(Boolean), stats, () => G.restart(), ['train', 'granite', 'truth'].includes(id) ? null : () => G.carryOn()); await new Promise(() => { });
+  lines.push(`That’s how they tell it in Zavodogorsk, anyway. ${id === 'granite' ? 'Savelich never told a soul that there’s nobody under that stone. ' : id === 'truth' ? 'They let you out early. ' : ''}In the autumn of 2000, somebody pushed a sheet of paper under your door. It was the page that was missing from your father’s file.`);
+  S.flags.end = id; save(); await G.wait(0.3); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); G.hud.ending(...big, lines.filter(Boolean), stats, () => G.restart(), ['train', 'granite', 'truth'].includes(id) ? null : () => G.carryOn(), () => leaving(true)); await new Promise(() => { });
+};
+// Whatever happened, it ends at the station. The ten past nine to Moscow
+export const leaving = async (ended = false) => {
+  if (G.leaving) return; G.leaving = true; if (G.car) leave(true); G.cutting = true; G.lawless = true; G.hud.close(); G.hud.busy(false); await G.hud.fade(true, ended ? 200 : 900); G.hud.hide(true); G.hud.quiet(); G.mode = 'play'; S.hour = 21.1; S.drunk = 0; const p = G.city.spots.platform, y = G.you; for (const n of [...G.folk]) if (n !== y) n.remove(); y.down = false; y.lie = 0; y.pose = 'idle'; y.act = null; y.x = p.x; y.z = p.z + 2; y.face = -Math.PI / 2; y.y = G.city.height(y.x, y.z); y.hold('case'); if (!S.flags.stones?.[2] || true) { const M = new Npc('mum', p.x + 1.9, p.z + 2.6, { mode: 'stand', keep: true, safe: true }); M.face = -Math.PI / 2 - 0.4; M.watch = false; st.know('mum', M); }
+  G.shot = { x: p.x + 6.5, y: 2.6, z: p.z + 7, lx: p.x - 2, ly: 1.9, lz: p.z, cut: true, fov: 42 }; await G.wait(0.4); await G.hud.fade(false, 900); await st.say(`
+    mum: You’ve got the page? | Лист взял?
+    me: I’ve got the page. | Взял.
+    mum: He was going to wear his good tie. I’ve put it in your bag. | Он хотел хороший галстук надеть. Я тебе его в сумку положила.
+    me: I’ll be back on Friday, Mum. | Я в пятницу вернусь, мам.
+    mum: That’s what he said. | Он тоже так говорил.`); snd.play('hero'); G.hud.card('МОСКВА', 'Part two', 4); await G.wait(2.2); await G.hud.fade(true, 1800); save(); toMoscow(true); location.reload(); await new Promise(() => { });
 };
 // What became of her, and you
 const aside = (id, f, year) => f.katya === 'with' ? { train: 'Katya came with you. There’s a Russian hour on the local station now, from midnight. The Germans listen to it for the voice.', roof: 'At midnight Katya reads out the rate, and then she reads out something better.', firm: 'Katya’s still on at midnight. You’ve offered to buy her a bigger mast four times.', authority: 'Katya’s still on at midnight. She hasn’t played anything for you since that winter.', truth: 'Every night for three years, at midnight, there was a song for block three. They let the whole corridor listen.', granite: 'There wasn’t any music on Radio Volna that night. There were eleven seconds of nothing, and then she read the weather.' }[id]
@@ -44,7 +56,7 @@ const aside = (id, f, year) => f.katya === 'with' ? { train: 'Katya came with yo
 // The world's always got as far as the story has: the next chapter's ready as soon as the last one's done
 export const catchUp = () => { const j = JOBS[S.job]; if (j && j.at > S.m) S.m = j.at; };
 // Somebody with an older game has already gone past some of these. They get one of them, then one of what they were doing, turn and turn about, so that neither gets lost
-export const next = () => { const main = JOBS[S.job] || null, over = !!S.flags.end, due = G.sagas.LINE.find((q) => !S.saga?.[q.id] && (over || index(q.before) <= S.job)); if (over || !main) return due || null; return !due || (index(due.before) < S.job && S.flags.turn && S.job < JOBS.length - 1) ? main : due; };
+export const next = () => { if (MSK) return JOBS[S.job] || null; const main = JOBS[S.job] || null, over = !!S.flags.end, due = G.sagas.LINE.find((q) => !S.saga?.[q.id] && (over || index(q.before) <= S.job)); if (over || !main) return due || null; return !due || (index(due.before) < S.job && S.flags.turn && S.job < JOBS.length - 1) ? main : due; };
 // What you've just finished, in small letters, where the next thing's about to be
 export const finished = (label, text = '') => { ended = { label, text, t: 4.2 }; };
 export const start = async (job) => {
@@ -55,7 +67,7 @@ export const start = async (job) => {
   } finally { st.release(); for (const n of now.bin) if (n.remove && !n.gone) { if (n.crew) continue; if (n instanceof Npc) { n.use = null; n.keep = false; n.safe = false; if (now.stop) n.remove(); else if (n.mode === 'script') n.mode = 'stand'; if (n.held && !n.down) n.hold(null); } else n.remove(); } now.bin = []; for (const c of now.away) if (S.crew.some((q) => q.id === c && !q.out)) st.mate(c); now.away = new Set(); now.doing = ''; now.chat = false; now.target = null; now.job = null; now.stop = false; now.clock = 0; now.text = ''; now.giver = null; G.bout = null; aim(null); G.lawless = false; G.look.boom.intensity = 0; job.after?.(good); if (!G.dying) { G.muster(); G.mycar(); } }
 };
 export const update = () => {
-  if (now.job || G.cutting || G.mode !== 'play' || G.dying) return; if (meet) { const j = meet; meet = null; start(j); return; } if (ended && !G.mark?.raid) { aim(null); G.hud.job(ended.text); if ((ended.t -= G.dt) <= 0) ended = null; return; } const j = next(); if (!j) { G.hud.job(G.mark?.raid ? trouble() : ''); if (!G.mark?.raid && !G.mark?.fare) aim(null); return; }
+  if (now.job || G.cutting || G.mode !== 'play' || G.dying) return; if (meet) { const j = meet; meet = null; start(j); return; } if (ended && !G.mark?.raid) { aim(null); G.hud.job(ended.text); if ((ended.t -= G.dt) <= 0) ended = null; return; } const j = next(); if (!j) { const p = !MSK && S.flags.end && G.city.spots.platform; G.hud.job(G.mark?.raid ? trouble() : MSK ? msk.rest : p ? 'That’s this town done. The train to <b>Moscow</b> goes from the station.' : ''); if (!G.mark?.raid && !G.mark?.fare) { aim(p || null); if (p && !G.hall && far(G.you.x, G.you.z, p.x, p.z) < 3.2 && !G.car) void leaving(); } return; }
   if (j !== soon) { soon = j; voice.ready(j.pack || j.id); } if (S.job === 0) return start(j); if (j.saga) { if (!G.mark?.raid && !G.mark?.fare) aim(at(...j.at)); G.hud.job(G.mark?.raid ? trouble() : j.hint); return; } /* whoever it is, they’re waiting there: see sagas.js */
   const p = at(j.where); if (!G.mark?.raid && !G.mark?.fare) aim(p); G.hud.job(G.mark?.raid ? trouble() : j.hint); const y = G.car || G.you, d = far(y.x, y.z, p.x, p.z); if (soonT > 0) { soonT = d > 12 ? 0 : soonT - G.dt; return; } /* you've only just finished the last one: walk away first, or wait a moment */ if (!G.fare?.in && d < (G.car ? 13 : 5.5) && (!G.car || Math.hypot(G.car.vx, G.car.vz) < 3)) start(j);
 };

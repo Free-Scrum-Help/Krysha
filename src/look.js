@@ -40,7 +40,7 @@ export class Look {
   }
   // Works out how the lamps and the sky light the town, once everything's been built
   addLamps(list, city) {
-    this.lamps = list; openness(city.solids); lampLight(list, (ax, az, bx, bz) => city.ray(ax, 3.2, az, bx, 3.2, bz)); const tall = list.filter((l) => l[1] > 5); this.posts = list.filter((l) => l[1] > 5 || l[4]);
+    this.lamps = list; openness(city.solids, city.half); lampLight(list, (ax, az, bx, bz) => city.ray(ax, 3.2, az, bx, 3.2, bz), city.half); const tall = list.filter((l) => l[1] > 5); this.posts = list.filter((l) => l[1] > 5 || l[4]);
     const p = new T.BufferGeometry(); p.setAttribute('position', new T.Float32BufferAttribute(tall.flatMap((l) => l.slice(0, 3)), 3)); this.halos = new T.Points(p, new T.PointsMaterial({ map: glow(), color: '#FFB765', size: 7, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0, fog: false })); this.halos.frustumCulled = false; this.scene.add(this.halos);
   }
   addSmoke(list) {

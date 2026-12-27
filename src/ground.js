@@ -3,19 +3,20 @@ import * as T from '../vendor/three.js';
 import { make, W } from './surface.js';
 import { U as LIGHT, UNSQUEEZE } from './light.js';
 export const KINDS = { P: 0, H: 0, D: 0, L: 1, M: 1, C: 1, Q: 1, B: 1, W: 2, K: 2, Z: 2, S: 5, T: 3, Y: 4 };
-export const SHARED = `uniform float uKinds[36]; uniform vec4 kMap;
+const TOWN = `uniform float uKinds[36]; uniform vec4 kMap;
   float kindAt(vec2 p){ vec2 b = floor((p + 300.0) / 100.0); return b.x < 0.0 || b.y < 0.0 || b.x > 5.0 || b.y > 5.0 ? 9.0 : uKinds[int(b.y) * 6 + int(b.x)]; }
   vec2 fromRoad(vec2 p){ return abs(mod(p + 350.0, 100.0) - 50.0); }
   float edgeOf(vec2 p){ vec2 a = abs(p); if (max(a.x, a.y) > 308.0) return max(a.x, a.y) - 308.0; vec2 q = fromRoad(p); return min(q.x, q.y) - 8.0; }
   // how deep the snow lies, 0 to 1: banked by the kerb, trodden on the pavement, deep in the yards
   float deep(vec2 p, float e, vec4 K, float kd, vec4 zb, vec4 zc){ float n = (zc.r - 0.5), bank = exp(-pow((e - 0.80 + n * 0.35) / 0.42, 2.0)) * (0.30 + 1.0 * zb.r), walk = smoothstep(0.9, 1.5, e + n * 0.6) * smoothstep(3.9, 3.1, e + n * 0.8), yard = smoothstep(3.0, 4.3, e + n * 1.2) * (0.42 + 0.5 * (zb.g - 0.3)) * (kd == 1.0 ? 0.30 : 1.0); float d = max(bank, yard) + K.b * 0.55 * (0.4 + zb.r); d *= (1.0 - 0.90 * walk * step(e, 3.9)) * (1.0 - 0.94 * smoothstep(0.25, 0.7, K.r + n * 0.35)) * (1.0 - 0.82 * smoothstep(0.25, 0.7, K.g + n * 0.35)); return clamp(d + (zc.g - 0.5) * 0.10 * step(0.12, d), 0.0, 1.2) * uSnow; }
 `;
+export const SHARED = TOWN;
 const MIRROR = `if (uROn > 0.5 && gWet > 0.05) { vec4 rp = uRM * vec4(vAt.x, 0.012, vAt.z, 1.0); float far_ = length(vAt - cameraPosition); vec2 ru = rp.xy / rp.w + vec2(bN.x, bN.z * 0.6) * (0.12 / (1.0 + far_ * 0.12)) * (1.0 - gPud * 0.6); float lod = clamp(R * 7.5 - 0.35, 0.0, 5.0); vec3 pl = open_(textureLod(uR, ru, lod).rgb); if (gPud < 0.9) pl = (pl * 2.0 + open_(textureLod(uR, ru + vec2(0.0, 0.022), lod + 0.6).rgb) + open_(textureLod(uR, ru - vec2(0.0, 0.022), lod + 0.6).rgb)) * 0.25; radiance = mix(radiance, pl, smoothstep(0.78, 0.45, R) * step(0.0, rp.w)); }`;
-export const groundMaterial = () => make('ground', {
+export const groundMaterial = (SHARED = TOWN, change = (c) => c, name = 'ground') => make(name, {
   attrs: 'float rise', send: SHARED.replace('uniform vec4 kMap;', 'uniform vec4 kMap; uniform sampler2D tMask, tZ; uniform float uSnow;') + 'varying vec3 vSlope; float hill(vec2 p){ float e = edgeOf(p); return deep(p, e, texture2D(tMask, (p - kMap.xy) * kMap.zw), kindAt(p), texture2D(tZ, p * 0.067), texture2D(tZ, p * 0.41)) * 0.30; }',
   bend: 'vSlope = vec3(0.0, 1.0, 0.0); if (rise > 0.5) { vec2 p_ = (modelMatrix * vec4(position, 1.0)).xz; float h0 = hill(p_); transformed.y += h0; vSlope = normalize(vec3((h0 - hill(p_ + vec2(0.3, 0.0))) / 0.3, 1.0, (h0 - hill(p_ + vec2(0.0, 0.3))) / 0.3)); }',
   extra: SHARED.replace('uniform vec4 kMap;', '') + 'varying vec3 vSlope; uniform sampler2D uR; uniform mat4 uRM; uniform float uROn, uRich; float gWet, gPud; ' + UNSQUEEZE,
-  code: `vec2 p = vAt.xz; wN = normalize(vSlope); vec4 za = texture2D(tZ, p * 0.0117), zb = texture2D(tZ, p * 0.067), zc = texture2D(tZ, p * 0.41), zd = texture2D(tZ, p * 1.9), K = texture2D(tMask, (p - kMap.xy) * kMap.zw); float kd = kindAt(p), e = edgeOf(p), dist = length(vAt - cameraPosition), snow = 0.0, dirt = 0.0, tracks = 0.0; vec2 q = fromRoad(p); vec3 g, n; float r, pudk = 0.0, soak = 1.0; float bare = 1.0;
+  code: change(`vec2 p = vAt.xz; wN = normalize(vSlope); vec4 za = texture2D(tZ, p * 0.0117), zb = texture2D(tZ, p * 0.067), zc = texture2D(tZ, p * 0.41), zd = texture2D(tZ, p * 1.9), K = texture2D(tMask, (p - kMap.xy) * kMap.zw); float kd = kindAt(p), e = edgeOf(p), dist = length(vAt - cameraPosition), snow = 0.0, dirt = 0.0, tracks = 0.0; vec2 q = fromRoad(p); vec3 g, n; float r, pudk = 0.0, soak = 1.0; float bare = 1.0;
     float rough = 0.0; vec3 as = see(7, p), an = feel(7, p);
     if (e < 0.0) { // the road
       bool nx = q.x < 8.0, nz = q.y < 8.0, cross_ = nx && nz; float d = cross_ ? min(q.x, q.y) : nx ? q.x : q.y, along = nx && !cross_ ? p.y : p.x, sideQ = nx ? q.y : q.x; vec4 t4 = exp(-pow((vec4(q.x, q.x, q.y, q.y) - vec4(2.92, 4.48, 2.92, 4.48)) / 0.42, vec4(2.0))); float tx = max(t4.x, t4.y), tz = max(t4.z, t4.w); tracks = cross_ ? max(max(tx, tz) * 0.9, 0.35) : nx ? tx : tz;
@@ -37,7 +38,7 @@ export const groundMaterial = () => make('ground', {
     n.xy = (n.xy - 0.5) * 1.35; if (snow > 0.003) { vec3 sc = see(6, p), sb = feel(6, p), s2 = feel(6, p * 3.7); vec3 dc = mix(vec3(0.235, 0.215, 0.195), vec3(0.115, 0.098, 0.082), smoothstep(0.35, 0.7, zc.g)); sc = mix(sc * (0.90 + 0.20 * zb.r), dc * (0.6 + sc), clamp(dirt * (0.30 + 0.9 * zc.b + 0.4 * (1.0 - snow)), 0.0, 0.92)); float grit = see(9, p * 1.7).g; sc = mix(sc, vec3(0.06, 0.05, 0.04), smoothstep(0.030, 0.012, grit) * clamp(dirt * 1.2, 0.0, 0.8)); g = mix(g, sc, snow); n.xy = mix(n.xy, (sb.xy - 0.5) * 2.2 + (s2.xy - 0.5) * 1.1, snow); r = mix(r, 0.60 + 0.25 * sb.z, snow); }
     float W_ = max(uWet, uMelt * soak), micro = (as.g - 0.13) * 1.6 + (zc.a - 0.5) * 0.45; gPud = smoothstep(0.0, 0.075, W_ * 0.62 + pudk + zb.a * 0.42 + za.b * 0.22 - 0.985 - micro * 0.22) * (1.0 - snow) * step(0.05, W_); gWet = clamp(max(gPud, smoothstep(0.30, 0.95, W_ * (0.75 + zb.r * 0.7))), 0.0, 1.0); g *= mix(1.0, 0.52, gWet * (1.0 - snow * 0.8)); g = mix(g, vec3(0.018, 0.016, 0.012) + g * 0.35, gPud * 0.8); r = mix(r, 0.27 + 0.16 * zc.b + 0.10 * smoothstep(3.0, 18.0, dist), gWet * (1.0 - snow * 0.88)); r = mix(r, 0.045, gPud); n.xy *= mix(1.0, 0.42, gWet * (1.0 - snow)) * (1.0 - gPud * 0.985) * mix(1.0, 0.40, smoothstep(5.0, 45.0, dist));
     if (gPud > 0.1 && uWet > 0.3) { vec2 w = p * 3.0; n.xy += vec2(sin(w.x * 1.7 + uTime * 2.1 + w.y), cos(w.y * 1.9 - uTime * 1.9 + w.x * 0.7)) * 0.006 * gPud * uWet; }
-    C = g; R = r; bN = normalize(vec3(wN.x + n.x, wN.y, wN.z - n.y)); gWet *= 1.0 - snow * 0.9;`,
+    C = g; R = r; bN = normalize(vec3(wN.x + n.x, wN.y, wN.z - n.y)); gWet *= 1.0 - snow * 0.9;`),
   after: (f) => f.replace('irradiance += C_ * l_ * 0.30; } } }', 'irradiance += C_ * l_ * 0.30; } } }\n' + MIRROR),
 });
 

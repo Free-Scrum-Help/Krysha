@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { ride } from './drive.js';
 import { models, bodywork, wheelSets, far, light, lit } from './autos.js';
 import { rnd, pick, clamp, lerp, angle } from './state.js';
-import { N, PITCH, line, EDGE } from './city.js';
+import { N, PITCH, line } from './city.js';
 
 // Length, width, height, how fast (metres a second), how strong, how heavy. Nicknames only: the badges are left off.
 export const KINDS = {
@@ -70,8 +70,8 @@ export class Garage {
   steerTo(c, x, z, fast) { const want = Math.atan2(x - c.x, z - c.z), off = angle(want - c.face), f = this.speed(c); c.steer = clamp(off * 2.1, -1, 1); const v = fast * (1 - clamp(Math.abs(off) * 0.75, 0, 0.72)); c.brake = f > v + 2 ? clamp((f - v) / 7) : 0; c.gas = f < v ? clamp((v - f) / 3) : 0; c.hand = 0; return off; }
   follow(c, dt, blocks) {
     const ai = c.ai; if (!ai.path?.length) this.next(c); let p = ai.path[0]; if (Math.hypot(p.x - c.x, p.z - c.z) < 5.2) { ai.path.shift(); if (!ai.path.length) this.next(c); p = ai.path[0]; } const f = this.speed(c), fx = Math.sin(c.face), fz = Math.cos(c.face), look = 5 + f * 1.15 + c.k.L / 2; let stop = false; if (ai.wait < 5) for (const b of blocks) { if (b === c) continue; const dx = b.x - c.x, dz = b.z - c.z, ahead = dx * fx + dz * fz, side = Math.abs(dx * fz - dz * fx); if (ahead > 0.5 && ahead < look && side < (b.k ? 1.75 : 1.4)) { stop = true; break; } }
-    const last = ai.path.length === 1 && Math.hypot(p.x - c.x, p.z - c.z) < 16; this.steerTo(c, p.x, p.z, stop ? 0 : last || ai.path.length === 3 ? 5.5 : ai.mood); if (stop) { c.brake = 1; c.gas = 0; ai.wait += dt; if (ai.wait > 1.6 && !ai.beeped) { ai.beeped = true; ai.beep = true; } } else { ai.wait = Math.max(0, ai.wait - dt * (ai.wait > 5 ? 0.6 : 3)); if (ai.wait <= 0) ai.beeped = false; }
-    if (Math.abs(f) < 0.4 && !stop) { c.still += dt; if (c.still > 2.5) { ai.back = 1.3; c.still = 0; } } else c.still = 0; if (ai.back > 0) { ai.back -= dt; c.gas = -0.8; c.brake = 0; c.steer = -c.steer; } if (Math.abs(c.x) > EDGE - 2 || Math.abs(c.z) > EDGE - 2) this.next(c);
+    const last = ai.path.length === 1 && Math.hypot(p.x - c.x, p.z - c.z) < 16; this.steerTo(c, p.x, p.z, stop ? 0 : last || (ai.path.length === 3 && !ai.e) ? 5.5 : ai.mood); if (stop) { c.brake = 1; c.gas = 0; ai.wait += dt; if (ai.wait > 1.6 && !ai.beeped) { ai.beeped = true; ai.beep = true; } } else { ai.wait = Math.max(0, ai.wait - dt * (ai.wait > 5 ? 0.6 : 3)); if (ai.wait <= 0) ai.beeped = false; }
+    if (Math.abs(f) < 0.4 && !stop) { c.still += dt; if (c.still > 2.5) { ai.back = 1.3; c.still = 0; } } else c.still = 0; if (ai.back > 0) { ai.back -= dt; c.gas = -0.8; c.brake = 0; c.steer = -c.steer; } if (Math.abs(c.x) > this.city.edge - 2 || Math.abs(c.z) > this.city.edge - 2) this.next(c);
   }
   draw(dt, night, eye, blue) {
     const on = night > 0.25; for (const k in this.wheels) for (const w of this.wheels[k]) w.n = 0; light.snow.value = this.look.snow; light.night.value = night; this.cone.opacity = on ? 0.26 * night : 0; for (const c of this.all) { const d = Math.hypot(c.x - eye.x, c.z - eye.z); c.g.visible = d < 230; if (d >= 230) continue; far(c, d > (c.far ? 38 : 42)); c.g.position.set(c.x, c.y, c.z); c.g.rotation.y = c.face; c.inner.rotation.set(c.pitch, 0, c.roll); const run = (!!c.driver || !!c.held) && c.hp > 0; lit(c, run, night, run && (c.brake > 0.1 || c.hand > 0)); this.staff?.(c, d, run); if (run) this.clear(c); else if (c.bay && Math.abs(c.vx) + Math.abs(c.vz) < 0.1) this.park(c); c.cone.visible = on && (!!c.driver || !!c.held) && c.hp > 0; const b = c.g.userData.beacon; if (b) { const q = c.siren && Math.sin(blue * 14) > 0; b.material.color.set(q ? '#5B8CFF' : '#1E3F9A').multiplyScalar(q ? 5 : 1); }

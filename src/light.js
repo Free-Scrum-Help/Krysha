@@ -38,7 +38,7 @@ T.MeshStandardMaterial.prototype.onBeforeCompile = function (s) { lit(s); }; T.M
 // How much of the sky you can see from each spot on the ground, worked out from the heights of the buildings
 export const openness = (solids, half = 340, n = 512) => {
   const step = (half * 2) / n, H = new Float32Array(n * n), at = (v) => clamp(Math.floor((v + half) / step), 0, n - 1);
-  for (const b of solids) { if (b.h < 2.4 || b.x1 - b.x0 < 1 || b.z1 - b.z0 < 1) continue; for (let j = at(b.z0); j <= at(b.z1); j++) for (let i = at(b.x0); i <= at(b.x1); i++) if (H[j * n + i] < b.h) H[j * n + i] = b.h; }
+  for (const b of solids) { if (b.h < 2.4 || b.x1 - b.x0 < 1 || b.z1 - b.z0 < 1) continue; for (let j = at(b.z0); j <= at(b.z1); j++) for (let i = at(b.x0); i <= at(b.x1); i++) { if (b.s) { const X = (i + 0.5) * step - half - b.x, Z = (j + 0.5) * step - half - b.z; if (Math.abs(X * b.c - Z * b.s) > b.hw || Math.abs(X * b.s + Z * b.c) > b.hd) continue; } if (H[j * n + i] < b.h) H[j * n + i] = b.h; } }
   const out = new Uint8Array(n * n), dirs = Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)]), R = [1, 2, 3, 4, 6, 8, 11, 15, 20, 27, 36];
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let s = 0; for (const [dx, dz] of dirs) { let t = 0; for (const r of R) { const x = Math.round(i + dx * r), z = Math.round(j + dz * r); if (x < 0 || z < 0 || x >= n || z >= n) break; const k = H[z * n + x] / (r * step); if (k > t) t = k; } s += 1 / (1 + t * t); } out[j * n + i] = 255 * clamp(0.24 + 0.76 * (s / 12)); }
   // walls take their light from the open ground beside them, so spread it under the buildings

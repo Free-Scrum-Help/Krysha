@@ -27,6 +27,7 @@ const LIST = [
 const G = hex;
 
 export class City {
+  get edge() { return EDGE; }
   constructor(scene, look) {
     Object.assign(this, { look, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [], trees: [], spruce: [], outer: [], parks: [], glass: {}, blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt }); again(); tex.signs = signs(LIST); tex.stencils = stencils(); tex.boards = boards(); look.materials(); front.paints(look.mats, loading.small); this.ground = groundMaterial(); this.group = new T.Group(); scene.add(this.group);
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { W.uKinds.value[r * N + c] = KINDS[PLAN[r][c]]; this.block(PLAN[r][c], c, r); } this.roads(); this.outskirts(); this.newcomers(); paintMask(this); this.group.traverse((q) => (q.renderOrder ||= -0.5)); this.plants = new Plants(look, this.trees, this.spruce, this.outer); this.grass = new Grass(look, SHARED.replace('uniform vec4 kMap;', 'uniform vec4 kMap; uniform sampler2D tMask, tZ; uniform float uSnow;')); for (const l of this.hot) this.lamps.push(l); look.addLamps(this.lamps, this); look.addSmoke(this.smoke);

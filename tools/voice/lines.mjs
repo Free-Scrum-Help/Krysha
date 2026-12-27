@@ -4,7 +4,7 @@ const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../src')
 const RX = /(?:^|['`]|\\n|\n)[ \t]*([a-z]+): ([^|\n'`]+?) \| ((?:(?!\\n)[^\n'`])+)/g;
 const bits = (file, start) => { const s = fs.readFileSync(path.join(src, file), 'utf8'), at = [...s.matchAll(start)]; return at.map((m, i) => [m[1], s.slice(m.index, at[i + 1]?.index ?? s.length)]); };
 const lines = (pack, s) => { for (const m of s.matchAll(RX)) add(pack, m[1], m[2], m[3]); };
-for (const f of ['chapters1.js', 'chapters2.js', 'chapters3.js', 'places1.js', 'places2.js']) for (const [id, s] of bits(f, /\n  \{ id: '(\w+)'/g)) lines(id, s);
+for (const f of ['chapters1.js', 'chapters2.js', 'chapters3.js', 'places1.js', 'places2.js', 'moscow1.js']) for (const [id, s] of bits(f, /\n  \{ id: '([\w-]+)'/g)) lines(id, s);
 for (const f of ['sides1.js', 'sides2.js']) for (const [id, s] of bits(f, /\n  \{ id: '(\w+)'/g)) lines(`s-${id}`, s);
 const { BARKS } = await import(path.join(src, 'barks.js')); let trade = false; for (const k in BARKS) { if (k === 'taken') trade = true; if (k === 'fast' || k === 'paperwork') trade = false; for (const l of BARKS[k]) add(trade ? 'trade' : 'street', l.who, l.en, l.ru); }
 for (const f of ['story.js', 'raids.js']) lines('trade', fs.readFileSync(path.join(src, f), 'utf8')); lines('street', fs.readFileSync(path.join(src, 'sides.js'), 'utf8')); lines('orders', fs.readFileSync(path.join(src, 'steal.js'), 'utf8'));

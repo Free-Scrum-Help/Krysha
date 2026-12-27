@@ -30,12 +30,21 @@ export let S = fresh();
 const KEY = 'krysha.save';
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private window: the game still works, it just isn't kept */ } };
 export const saved = () => { try { const t = JSON.parse(localStorage.getItem(KEY)); return t && t.v === 1 ? t : null; } catch { return null; } };
+// Which town you're in. Going from one to the other starts the page again
+export const TOWN = saved()?.town === 'moscow' ? 'moscow' : 'home', MSK = TOWN === 'moscow';
 // The story used to have twelve jobs in it. This is where each of those is now, for games saved before it grew.
 const WAS = [0, 1, 2, 3, 5, 7, 9, 11, 12, 14, 18, 25, 26];
 // And then it had twenty-six, before every place got a story of its own
 const THEN = [0, 1, 2, 3, 4, 6, 7, 8, 10, 12, 14, 15, 18, 19, 21, 22, 24, 25, 26, 29, 30, 31, 33, 34, 35, 36, 37];
 export const load = (from) => { S = { ...fresh(), ...from }; if (from && !from.plot) S.job = WAS[S.job] ?? 0; if (from && (from.plot || 1) < 3) S.job = THEN[S.job] ?? 0; S.plot = 3; if (from && from.day === undefined) { /* saved when there were roubles and a calendar */ S.usd = (from.usd || 0) + (from.rub || 0) / rate(S.m); S.trained = S.toasted = -1; for (const k in S.flags) if (k.startsWith('broke_')) delete S.flags[k]; if (!S.clothes.includes(S.jacket)) S.clothes = [...S.clothes, S.jacket]; S.hat = S.jacket === 'coat' ? 'army' : 'none'; } delete S.rub; S.stats = { ...fresh().stats, ...from?.stats }; return S; };
-export const wipe = () => { S = fresh(); try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ } return S; };
+export const wipe = () => { S = fresh(); if (MSK) { put('krysha.part2', null); return toMoscow(true), (S = saved() || S); } try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ } return S; };
+// Off to Moscow, or home again. Each town keeps its own place in the story; what's in your pockets goes with you the first time.
+const put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); return true; } catch { return false; } }, got = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+export const toMoscow = (afresh = false) => {
+  const now = saved(), here = now?.town === 'moscow', was = (here ? JSON.parse(got('krysha.part1') || 'null') : now) || fresh(), kept = !afresh && got('krysha.part2'); if (!here) put('krysha.part1', now ? JSON.stringify(now) : null); if (kept) return put(KEY, kept); const n = fresh(); for (const k of ['muscle', 'nerve', 'name', 'weapon', 'bat', 'gun', 'ammo', 'jacket', 'hat', 'gold', 'clothes', 'hats', 'golds', 'soul', 'stats']) if (was[k] !== undefined) n[k] = was[k];
+  Object.assign(n, { town: 'moscow', m: 105, day: was.day || 0, hour: 10.7, usd: Math.max(300, was.usd || 0), flags: { end: '', was: was.flags?.end || '', katya: was.flags?.katya || '' } }); return put(KEY, JSON.stringify(n));
+};
+export const toHome = () => { const p = got('krysha.part1'); put('krysha.part2', got(KEY)); if (p) put(KEY, p); else put(KEY, null); };
 export const options = { get: (k, d) => { try { const v = localStorage.getItem('krysha.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('krysha.' + k, JSON.stringify(v)); } catch { /* same */ } } };
 
 // ── Money. It's all dollars: roubles melt, so everybody keeps dollars, in a tin. ──
