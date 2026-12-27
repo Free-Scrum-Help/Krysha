@@ -1,6 +1,6 @@
 # Krysha native architecture prefabs
 
-This folder contains **30 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
+This folder contains **37 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
 
 ## Visual inspection
 
@@ -60,6 +60,14 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 | `moscow-security-checkpoint` | Guard booth and vehicle barrier | 8 × 3 × 4 m |
 | `telephone-booth` | Period public telephone booth | 1.5 × 2.5 × 0.2 m |
 | `market-stall` | Modular covered street market stall | 3.5 × 2.7 × 2.7 m |
+
+| `moscow-yaroslavsky-station` | Yaroslavsky-style station with central tower and flanking turrets | 38 × 26 × 14 m |
+| `moscow-leningradsky-station` | Yellow neoclassical rail-station frontage | 35 × 13 × 16 m |
+| `moscow-gum` | Historic department-store frontage with repeated glazed bays | 47 × 16 × 19 m |
+| `moscow-bolshoi-theatre` | Classical theatre with projecting columned portico | 39 × 14 × 30 m |
+| `moscow-stalinist-skyscraper` | Stepped Stalinist high-rise with central crown and spire | 29 × 75 × 23 m |
+| `moscow-market-square-stall` | Open-air stall with coloured canopy, hanging cloth, produce and crates | 4 × 2.7 × 3.2 m |
+| `market-crate` | Reusable timber produce/storage crate | 0.8 × 0.5 × 0.55 m |
 
 ## Material slots
 
