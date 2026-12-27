@@ -6,150 +6,90 @@ const C = {
   stone: hex('#BEB6A5'), pale: hex('#D4CCBB'), dark: hex('#77766F'),
   roof: hex('#565B5A'), red: hex('#9D2928'), metal: hex('#424B4B'),
   warm: hex('#B28D55'), glass: hex('#263C43'),
+  timber: hex('#6E4B2E'), alloy: hex('#A3A9A6'),
+  lit: [0.9, 0.03, 0.02], // for `neon`, so the M is still red at night
 };
 const b = (m, key, x, y, z, w, h, d, col, under = false) =>
   m.box(key, x, y, z, w, h, d, { col, under });
 
-// Pre-war rotunda. A broad stone drum and domed crown, not a small street shelter.
+// The red M stands on the front edge of the roof and lights up at night. `x`, `y`, `z` is the middle of its feet.
+const letterM = (m, y, z, h) => { const w = h * 0.52; m.rod('neon', [[-w, y, z], [-w * 0.62, y + h, z], [0, y + h * 0.3, z], [w * 0.62, y + h, z], [w, y, z]], h * 0.075, { col: C.lit, n: 6 }); };
+// A pair of shut doors with their backs to a wall at `z`, a frame round them and a light over the top
+const doors = (m, fine, y, z, w, h, key = 'wood', col = C.timber) => {
+  for (const s of [-1, 1]) {
+    b(m, 'window', s * w * 0.25, y, z + 0.05, w * 0.5 - 0.05, h, 0.06, C.glass); b(m, 'paint', s * (w / 2 + 0.06), y, z + 0.06, 0.16, h + 0.16, 0.14, C.metal);
+    fine.box(key, s * 0.06, y, z + 0.085, 0.09, h, 0.05, { col }); fine.box(key, s * (w / 2 - 0.05), y, z + 0.085, 0.09, h, 0.05, { col }); fine.box(key, s * w * 0.25, y, z + 0.085, w * 0.5 - 0.05, 0.6, 0.045, { col }); fine.box('gold', s * 0.17, y + 0.95, z + 0.1, 0.17, 0.05, 0.07, { under: true });
+  }
+  b(m, 'paint', 0, y + h, z + 0.06, w + 0.1, 0.16, 0.14, C.metal, true); b(m, 'lamp', 0, y + h + 0.18, z + 0.05, w * 0.7, 0.1, 0.1, C.pale, true);
+};
+
+// Pre-war rotunda: a round stone drum with tall windows, a round cornice and a low dome. The doors are shut, so it's solid.
 export const metroRound = {
-  id: 'metro-round-prewar',
-  towns: [2],
-  size: [12, 7.3, 12],
-  budget: [1500, 6000],
+  id: 'metro-round-prewar', towns: [2], size: [12, 6.96, 12], budget: [1500, 6000],
   build(m, fine, solid) {
-    const r = 4.85, wallH = 5.0;
-    b(m, 'granite', 0, 0, 0, 12, 0.2, 12, C.dark);
-    // Faceted circular wall. Leave a 2.6 m clear entrance facing +Z.
-    for (let i = 0; i < 20; i++) {
-      const a = (i / 20) * Math.PI * 2;
-      if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.42) continue;
-      const x = Math.sin(a) * r, z = Math.cos(a) * r;
-      m.frame(x, z, a, () => b(m, 'plaster', 0, 0.2, 0, 1.58, wallH, 0.62, C.stone));
+    const r = 4.85, H = 5.0;
+    m.lathe('granite', 0, 0, 0, [[0, 6], [0.2, 6], [0.201, 5.98], [0.201, 0.05]], { n: 28, col: C.dark });
+    for (let i = 1; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r, side = i > 1 && i < 19;
+      m.frame(x, z, a, () => {
+        b(m, 'plaster', 0, 0.2, 0, 1.66, H, 0.62, C.stone);
+        if (side && i % 2 === 0) { b(m, 'window', 0, 1.35, 0.32, 0.8, 2.7, 0.03, C.glass); b(m, 'plaster', 0, 1.17, 0.36, 1.1, 0.18, 0.16, C.pale, true); }
+      });
+      if (side && i % 2 === 0) for (const [dx, w, y, h] of [[-0.46, 0.12, 1.35, 2.7], [0.46, 0.12, 1.35, 2.7], [0, 1.04, 4.05, 0.14], [0, 0.05, 1.35, 2.7]]) { const c = Math.cos(a), k = Math.sin(a), o = 0.36; fine.box('plaster', x + dx * c + o * k, y, z - dx * k + o * c, w, h, 0.09, { col: C.pale, turn: a, under: true }); }
     }
-    // Entrance piers and lintel. The opening remains wide enough to walk through.
-    for (const x of [-1.62, 1.62]) {
-      b(m, 'plaster', x, 0.2, 4.85, 0.62, 5.0, 0.62, C.pale);
-      b(m, 'granite', x, 0.2, 4.85, 0.82, 0.22, 0.82, C.dark);
-      fine.box('plaster', x, 4.95, 5.18, 0.78, 0.12, 0.12, { col: C.warm, under: true });
-    }
-    b(m, 'plaster', 0, 4.9, 4.85, 3.55, 0.6, 0.62, C.pale, true);
-    // Continuous cornice and shallow dome.
-    b(m, 'granite', 0, 5.2, 0, 10.2, 0.28, 10.2, C.pale, true);
-    m.lathe('roof', 0, 5.42, 0,
-      [[0, 4.8], [0.2, 4.65], [0.55, 4.2], [0.9, 3.4], [1.25, 2.45], [1.55, 1.25], [1.8, 0.1]],
-      { n: 24, col: C.roof });
-    // Metro M sits on the front fascia, with no floating cap or loose bars.
-    m.rod('paint', [[-0.52, 5.05, 5.22], [-0.34, 5.68, 5.22], [0, 5.22, 5.22],
-                    [0.34, 5.68, 5.22], [0.52, 5.05, 5.22]], 0.075, { col: C.red, n: 6 });
-    fine.box('plaster', 0, 4.98, 5.24, 1.55, 0.055, 0.035, { col: C.pale });
-    // Glazed double doors are set behind the entrance line; no waist-height bars.
-    for (const x of [-0.56, 0.56]) {
-      fine.quad('clear', [x - 0.52, 0.28, 4.45], [x + 0.52, 0.28, 4.45],
-        [x + 0.52, 2.82, 4.45], [x - 0.52, 2.82, 4.45]);
-      fine.box('steel', x + 0.38, 0.3, 4.48, 0.035, 2.5, 0.04, { col: C.warm });
-      fine.box('steel', x + 0.28, 1.45, 4.5, 0.035, 0.16, 0.04, { col: C.warm });
-    }
-    for (const y of [1.15, 2.2, 3.25]) {
-      fine.box('plaster', 0, y, 5.18, 2.55, 0.035, 0.025, { col: C.pale });
-    }
-    // Collision: side/rear wall runs and front piers, with the entrance left open.
-    solid(0, -4.85, 9.8, 0.65, 5.3);
-    solid(-4.85, 0, 0.65, 9.7, 5.3);
-    solid(4.85, 0, 0.65, 9.7, 5.3);
-    solid(-2.0, 4.85, 1.0, 0.65, 5.3);
-    solid(2.0, 4.85, 1.0, 0.65, 5.3);
+    // The way in: a square porch pushed a little way out of the drum
+    b(m, 'plaster', 0, 0.2, 4.75, 3.9, H, 0.8, C.stone); for (const x of [-1.72, 1.72]) { b(m, 'plaster', x, 0.2, 5.2, 0.5, H - 0.3, 0.3, C.pale); b(m, 'granite', x, 0.2, 5.2, 0.66, 0.3, 0.46, C.dark); }
+    b(m, 'plaster', 0, 4.55, 5.2, 4.1, 0.45, 0.42, C.pale, true); doors(m, fine, 0.2, 5.15, 2.3, 2.7);
+    b(m, 'window', 0, 3.35, 5.17, 2.3, 0.95, 0.04, C.glass); for (const x of [-0.58, 0, 0.58]) fine.box('steel', x, 3.35, 5.2, 0.05, 0.95, 0.05, { col: C.warm });
+    // Cornice and dome
+    m.lathe('granite', 0, 5.2, 0, [[-0.02, 0.05], [-0.02, 5.6], [0, 5.62], [0.26, 5.62], [0.3, 5.55], [0.3, 5.2]], { n: 28, col: C.pale });
+    m.lathe('roof', 0, 5.48, 0, [[0, 5.3], [0.2, 5.2], [0.5, 4.75], [0.85, 3.95], [1.15, 2.9], [1.38, 1.6], [1.48, 0.1]], { n: 28, col: C.roof });
+    letterM(m, 5.48, 5.4, 1.2);
+    // Five boxes across each other come close to a circle, and there's one more for the porch
+    for (const t of [15, 30, 45, 60, 75]) solid(0, 0, 11 * Math.cos((t * Math.PI) / 180), 11 * Math.sin((t * Math.PI) / 180), 5.4); solid(0, 4.95, 4, 1, 5.2);
   },
 };
 
-// Stalin-era portico. Six columns, a deep entrance and a visible glazed door set.
+// Stalin-era pavilion: six columns in front of a tall stone hall, with doors in the middle and windows all round.
 export const metroStalin = {
-  id: 'metro-stalin-portico',
-  towns: [2],
-  size: [16, 8.6, 10.8],
-  budget: [1500, 6000],
+  id: 'metro-stalin-portico', towns: [2], size: [16, 8.28, 10.6], budget: [1500, 6000],
   build(m, fine, solid) {
-    const h = 7.1;
+    const top = 7.0, front = 0.9;
     b(m, 'granite', 0, 0, 0, 16, 0.22, 10.6, C.dark);
-    // Rear enclosure and short side returns.
-    b(m, 'plaster', 0, 0.22, -4.75, 14.7, h - 0.22, 0.42, C.stone);
-    for (const x of [-7.2, 7.2]) b(m, 'plaster', x, 0.22, -1.95, 0.42, h - 0.22, 5.6, C.stone);
-    // Six substantial columns; central clear passage is 2.7 m wide.
-    const xs = [-6.1, -3.75, -1.6, 1.6, 3.75, 6.1];
-    for (const x of xs) {
-      m.tube('plaster', x, 0.22, 3.45, 0.31, 0.28, 6.75, { n: 12, col: C.pale });
-      b(m, 'granite', x, 0.22, 3.45, 0.82, 0.24, 0.82, C.pale);
-      b(m, 'plaster', x, 6.75, 3.45, 0.82, 0.34, 0.82, C.pale, true);
-      fine.tube('gold', x, 0.48, 3.45, 0.37, 0.37, 0.12, { n: 12, col: C.warm });
-      fine.tube('gold', x, 6.72, 3.45, 0.37, 0.37, 0.12, { n: 12, col: C.warm });
+    b(m, 'plaster', 0, 0.22, -2.05, 14.8, top, 5.9, C.stone); b(m, 'granite', 0, 0.22, -2.05, 15, 0.7, 6.1, C.dark);
+    // Tall windows, each on a sill: beside the doors, down the sides and along the back
+    const tall = (x, z, turn) => m.frame(x, z, turn, () => { b(m, 'window', 0, 1.6, 0.02, 1.2, 3.6, 0.04, C.glass); b(m, 'plaster', 0, 1.4, 0.08, 1.6, 0.2, 0.22, C.pale, true); b(m, 'plaster', 0, 5.2, 0.06, 1.6, 0.24, 0.16, C.pale, true); });
+    const bars = (x, z, turn) => { const c = Math.cos(turn), k = Math.sin(turn); for (const [dx, w, y, h] of [[-0.68, 0.16, 1.6, 3.6], [0.68, 0.16, 1.6, 3.6], [0, 0.06, 1.6, 3.6], [0, 1.2, 2.75, 0.06], [0, 1.2, 3.95, 0.06]]) fine.box('plaster', x + dx * c + 0.05 * k, y, z - dx * k + 0.05 * c, w, h, 0.1, { col: C.pale, turn, under: true }); };
+    for (const [x, z, t] of [[-5.1, front, 0], [-2.7, front, 0], [2.7, front, 0], [5.1, front, 0], [-5.6, -5, Math.PI], [-2.8, -5, Math.PI], [0, -5, Math.PI], [2.8, -5, Math.PI], [5.6, -5, Math.PI], [7.4, -0.6, Math.PI / 2], [7.4, -3.4, Math.PI / 2], [-7.4, -0.6, -Math.PI / 2], [-7.4, -3.4, -Math.PI / 2]]) { tall(x, z, t); bars(x, z, t); }
+    doors(m, fine, 0.22, front, 2.4, 3.0);
+    // Six columns, with the middle pair further apart
+    for (const x of [-6.1, -3.75, -1.6, 1.6, 3.75, 6.1]) {
+      m.tube('plaster', x, 0.22, 3.2, 0.33, 0.28, 6.55, { n: 14, col: C.pale }); b(m, 'granite', x, 0.22, 3.2, 0.82, 0.24, 0.82, C.pale); b(m, 'plaster', x, 6.72, 3.2, 0.82, 0.3, 0.82, C.pale, true);
+      for (const y of [0.46, 6.6]) fine.tube('gold', x, y, 3.2, 0.37, 0.37, 0.12, { n: 14 });
     }
-    b(m, 'plaster', 0, 7.0, 2.05, 15.6, 0.58, 3.25, C.pale, true);
-    b(m, 'granite', 0, 7.58, 2.05, 15.8, 0.2, 3.35, C.stone, true);
-    b(m, 'roof', 0, 7.78, 0, 16, 0.82, 10.8, C.roof, true);
-    // Raised M emblem is fixed to the fascia.
-    m.rod('paint', [[-0.58, 7.35, 3.72], [-0.38, 8.0, 3.72], [0, 7.54, 3.72],
-                    [0.38, 8.0, 3.72], [0.58, 7.35, 3.72]], 0.075, { col: C.red, n: 6 });
-    // Double glass doors behind the columns. No collision across the entrance.
-    for (const x of [-0.55, 0.55]) {
-      fine.quad('clear', [x - 0.52, 0.28, 2.15], [x + 0.52, 0.28, 2.15],
-        [x + 0.52, 2.9, 2.15], [x - 0.52, 2.9, 2.15]);
-      fine.box('steel', x + 0.38, 0.3, 2.18, 0.035, 2.55, 0.04, { col: C.warm });
-      fine.box('steel', x + 0.28, 1.55, 2.2, 0.035, 0.16, 0.04, { col: C.warm });
-    }
-    // Cornice bands and restrained stone joints.
-    for (const y of [0.9, 1.8, 2.7, 3.6, 4.5, 5.4]) {
-      fine.box('plaster', 0, y, -4.5, 13.6, 0.035, 0.025, { col: C.pale });
-    }
-    // Collision on the rear, returns and columns only; keep a 2.7 m route open.
-    solid(0, -4.75, 14.7, 0.42, h);
-    solid(-7.2, -1.95, 0.42, 5.6, h);
-    solid(7.2, -1.95, 0.42, 5.6, h);
-    for (const x of xs) solid(x, 3.45, 0.55, 0.55, h, 'post');
+    // One deep band all round, then the roof
+    b(m, 'plaster', 0, top, -0.68, 15.4, 0.62, 8.74, C.pale, true); b(m, 'granite', 0, 7.62, -0.68, 15.9, 0.2, 9.24, C.stone, true); b(m, 'roof', 0, 7.82, -0.68, 15.3, 0.46, 8.6, C.roof);
+    for (let x = -7.3; x <= 7.3; x += 0.73) fine.box('plaster', x, 7.48, 3.75, 0.3, 0.14, 0.12, { col: C.pale, under: true });
+    m.rod('neon', [[-0.6, 6.98, 3.78], [-0.38, 7.95, 3.98], [0, 7.32, 3.88], [0.38, 7.95, 3.98], [0.6, 6.98, 3.78]], 0.08, { col: C.lit, n: 6 });
+    solid(0, -2.05, 15, 6.1, 7.6); for (const x of [-6.1, -3.75, -1.6, 1.6, 3.75, 6.1]) solid(x, 3.2, 0.8, 0.8, 7, 'post');
   },
 };
 
-// 1970s glass pavilion. Glazing is the wall; steel is only a narrow supporting frame.
+// 1970s glass pavilion: glass on all four sides in a steel grid, under a flat roof. The grid's drawn from far off too, or it's only a dark block.
 export const metroGlass = {
-  id: 'metro-glass-1970s',
-  towns: [2],
-  size: [12, 6.13, 9],
-  budget: [1500, 6000],
+  id: 'metro-glass-1970s', towns: [2], size: [12, 7.17, 9.05], budget: [1500, 6000],
   build(m, fine, solid) {
-    const w = 11.4, d = 8.4, h = 5.75, t = 0.1;
+    const w = 11.4, d = 8.4, h = 5.6, y0 = 0.18, H = h - y0, post = (x, z) => b(m, 'plain', x, y0, z, 0.14, H, 0.14, C.alloy);
     b(m, 'granite', 0, 0, 0, 12, 0.18, 9, C.dark);
-    // Rear and side glazing, with steel mullions rather than opaque metal sheets.
-    b(m, 'window', 0, 0.18, -d / 2, w, h - 0.18, t, C.glass);
-    for (const x of [-w / 2, w / 2]) {
-      b(m, 'window', x, 0.18, 0, t, h - 0.18, d, C.glass);
-      for (const z of [-3.0, -1.0, 1.0, 3.0]) {
-        fine.box('steel', x, 0.2, z, 0.08, h - 0.22, 0.08, { col: C.metal });
-      }
-    }
-    for (const x of [-4.5, -2.25, 0, 2.25, 4.5]) {
-      fine.box('steel', x, 0.2, -4.12, 0.08, h - 0.22, 0.08, { col: C.metal });
-    }
-    // Short front returns frame a 2.4 m entrance.
-    for (const x of [-5.45, 5.45]) {
-      b(m, 'window', x, 0.18, 3.8, t, h - 0.18, 0.8, C.glass);
-      b(m, 'steel', x, 0.18, 4.0, 0.12, h - 0.18, 0.12, C.metal);
-    }
-    // Roof canopy and its underside.
-    b(m, 'steel', 0, h, 0, 12, 0.38, 9, C.roof, true);
-    b(m, 'steel', 0, h - 0.28, 4.35, 11.8, 0.24, 0.12, C.metal, true);
-    // Transparent double doors, set behind the front opening.
-    for (const x of [-0.62, 0.62]) {
-      fine.quad('clear', [x - 0.58, 0.25, 3.75], [x + 0.58, 0.25, 3.75],
-        [x + 0.58, 2.75, 3.75], [x - 0.58, 2.75, 3.75]);
-      fine.box('steel', x + 0.48, 0.28, 3.78, 0.035, 2.42, 0.04, { col: C.warm });
-    }
-    for (const y of [1.4, 2.7, 4.0]) {
-      fine.box('steel', 0, y, -4.08, 10.9, 0.045, 0.04, { col: C.pale });
-    }
-    // Collision follows the glass walls and leaves the entrance open.
-    solid(0, -4.2, 11.4, 0.12, h);
-    solid(-5.7, 0, 0.12, 8.4, h);
-    solid(5.7, 0, 0.12, 8.4, h);
-    solid(-5.45, 3.8, 0.12, 0.8, h);
-    solid(5.45, 3.8, 0.12, 0.8, h);
+    b(m, 'window', 0, y0, 0, w, H, d, C.glass);
+    for (const x of [-5.7, -4.25, -2.8, -1.35, 1.35, 2.8, 4.25, 5.7]) for (const z of [-d / 2, d / 2]) post(x, z); post(0, -d / 2); for (const z of [-2.1, 0, 2.1]) for (const x of [-w / 2, w / 2]) post(x, z);
+    for (const y of [0.95, 3.15]) { b(m, 'steel', 0, y, -d / 2, w, 0.1, 0.12, C.alloy, true); for (const x of [-w / 2, w / 2]) b(m, 'steel', x, y, 0, 0.12, 0.1, d, C.alloy, true); for (const s of [-1, 1]) b(m, 'steel', s * 3.525, y, d / 2, 4.35, 0.1, 0.12, C.alloy, true); }
+    doors(m, fine, y0, d / 2, 2.5, 2.6, 'plain', C.alloy); b(m, 'steel', 0, 3.15, d / 2, 2.7, 0.1, 0.12, C.alloy, true);
+    b(m, 'concrete', 0, h, 0, 12, 0.42, 9, C.dark, true); fine.box('steel', 0, h + 0.1, 4.52, 11.9, 0.08, 0.05, { col: C.pale, under: true });
+    // A rail along the bottom of the glass, either side of the doors. You can't see in: `window` is dark by day and lit at night
+    for (const x of [-4.98, -3.53, -2.08, 2.08, 3.53, 4.98]) fine.box('plain', x, 0.5, d / 2 + 0.03, 1.3, 0.04, 0.05, { col: C.pale, under: true });
+    letterM(m, 6.0, 4.35, 1.1);
+    solid(0, 0, w + 0.15, d + 0.15, h + 0.4);
   },
 };
 
