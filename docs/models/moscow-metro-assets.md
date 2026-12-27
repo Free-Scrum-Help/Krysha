@@ -31,6 +31,21 @@ All three are Moscow-only (`towns: [2]`). Each has an always-drawn silhouette, c
 
 The bus shelter, phone box, traffic light, advertising board, flower stall and road sign support both towns. The underpass and 2000s kiosk are Moscow-only. The sign and advertising faces are deliberately blank: lettering/artwork needs an approved shared-sheet UV slot. The underpass is a raised portal with visible shallow steps because the terrain cannot be cut below ground level.
 
+## Zavodogorsk courtyard and utility assets
+
+`src/lib-zavodogorsk.js` adds six missing assets for the first town:
+
+| Export | Asset id | Intended use | Footprint |
+|---|---|---|---:|
+| `yardWaterPump` | `yard-water-pump` | Hand-operated yard pump | 1.35 × 1.65 × 1.35 m |
+| `yardDovecote` | `yard-dovecote` | Raised courtyard dovecote | 1.45 × 3.2 × 1.45 m |
+| `yardTransformerHut` | `yard-transformer-hut` | Brick electrical hut | 3.2 × 2.9 × 3.0 m |
+| `yardBoilerHouse` | `yard-boiler-house` | Boiler house and chimney | 4.6 × 8.6 × 4.2 m |
+| `yardCourtyardTable` | `yard-courtyard-table` | Shared table and benches | 2.8 × 1.05 × 2.1 m |
+| `yardWashingLine` | `yard-washing-line` | Domestic washing lines | 5.4 × 2.75 × 1.1 m |
+
+All six are Zavodogorsk-only (`towns: [1]`). They fill gaps called out in the developer guide and avoid recreating existing garages, fences, lamps, benches and market stalls.
+
 ## Integration required
 
 These files deliberately do not change `src/moscow.js`, `src/landmarks.js`, the map data, or any existing branch. The current game does not auto-discover assets from `src/lib-*.js`.
