@@ -44,6 +44,8 @@ export const toMoscow = (afresh = false) => {
   const now = saved(), here = now?.town === 'moscow', was = (here ? JSON.parse(got('krysha.part1') || 'null') : now) || fresh(), kept = !afresh && got('krysha.part2'); if (!here) put('krysha.part1', now ? JSON.stringify(now) : null); if (kept) return put(KEY, kept); const n = fresh(); for (const k of ['muscle', 'nerve', 'name', 'weapon', 'bat', 'gun', 'ammo', 'jacket', 'hat', 'gold', 'clothes', 'hats', 'golds', 'soul', 'stats']) if (was[k] !== undefined) n[k] = was[k];
   if (n.jacket === 'coat') { n.jacket = 'leather'; n.clothes = [...new Set([...n.clothes, 'leather'])]; } if (n.hat === 'army') n.hat = 'none'; Object.assign(n, { town: 'moscow', m: 105, day: was.day || 0, hour: 10.7, usd: Math.max(300, was.usd || 0), flags: { end: '', was: was.flags?.end || '', katya: was.flags?.katya || '' } }); return put(KEY, JSON.stringify(n));
 };
+// Nobody’s told there’s a second part until they’ve got there by themselves. After that they can go back and forth from the title
+export const been = () => MSK || !!got('krysha.part2');
 export const toHome = () => { const p = got('krysha.part1'); put('krysha.part2', got(KEY)); if (p) put(KEY, p); else put(KEY, null); };
 export const options = { get: (k, d) => { try { const v = localStorage.getItem('krysha.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('krysha.' + k, JSON.stringify(v)); } catch { /* same */ } } };
 
