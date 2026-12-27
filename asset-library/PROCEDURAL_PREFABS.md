@@ -1,6 +1,6 @@
 # Krysha native architecture prefabs
 
-This folder contains **25 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
+This folder contains **30 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
 
 ## Visual inspection
 
@@ -54,6 +54,12 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 | `moscow-tower-block` | Tall Soviet residential tower with stacked balcony bays | 18 × 48 × 1.5 m |
 | `moscow-hotel` | Monumental late-Soviet hotel with raised tower and spire | 42 × 55 × 18 m |
 | `moscow-market-hall` | Covered market hall with glazed frontage and pitched roof | 28 × 9 × 18 m |
+
+| `moscow-embassy-block` | Formal diplomatic building with symmetrical facade and columns | 30 × 20 × 16 m |
+| `moscow-courtyard-gate` | Masonry courtyard gateway with iron double gates | 10 × 5 × 1.4 m |
+| `moscow-security-checkpoint` | Guard booth and vehicle barrier | 8 × 3 × 4 m |
+| `telephone-booth` | Period public telephone booth | 1.5 × 2.5 × 0.2 m |
+| `market-stall` | Modular covered street market stall | 3.5 × 2.7 × 2.7 m |
 
 ## Material slots
 
