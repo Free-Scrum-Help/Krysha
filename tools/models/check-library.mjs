@@ -40,6 +40,14 @@ for (const asset of MODEL_LIBRARY) {
     }
   }
   assert(solids.length > 0, `${asset.id}: no collision volumes registered`);
+  const bounds = [asset.size[0] / 2 + 0.1, asset.size[1] + 0.1, asset.size[2] / 2 + 0.1];
+  for (const mesh of [m, fine]) for (const [key, part] of Object.entries(mesh.parts)) {
+    for (let i = 0; i < part.p.length; i += 3) {
+      assert(Math.abs(part.p[i]) <= bounds[0], `${asset.id}/${key}: x exceeds declared size`);
+      assert(part.p[i + 1] >= -0.1 && part.p[i + 1] <= bounds[1], `${asset.id}/${key}: y exceeds declared size`);
+      assert(Math.abs(part.p[i + 2]) <= bounds[2], `${asset.id}/${key}: z exceeds declared size`);
+    }
+  }
   const near = triangles(m), close = triangles(fine), budget = budgets[asset.id];
   if (budget) {
     assert(near <= budget[0], `${asset.id}: always geometry ${near} tris exceeds ${budget[0]}`);
