@@ -13,7 +13,7 @@ const box = (m, key, x, y, z, w, h, d, col, under = false) =>
 
 // Hand-operated yard water pump on a concrete plinth.
 export const yardWaterPump = {
-  id: 'yard-water-pump', towns: [1], size: [1.43, 1.455, 1.25],
+  id: 'yard-water-pump', towns: [1], size: [1.325, 1.455, 1.185],
   build(m, fine, solid) {
     box(m, 'concrete', 0, 0, 0, 1.12, 0.12, 1.12, Z.concrete);
     m.tube('steel', 0, 0.12, 0, 0.15, 0.13, 0.82, { n: 8, col: Z.paint });
