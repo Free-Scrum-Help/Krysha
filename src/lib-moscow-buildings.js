@@ -13,18 +13,18 @@ const b = (m, key, x, y, z, w, h, d, col, under = false) =>
   m.box(key, x, y, z, w, h, d, { col, under });
 
 // A pane is one glass surface and four narrow frame strips, never a steel plate.
-function pane(fine, face, x, y, z, w, h, col = M.glass) {
+function pane(m, fine, face, x, y, z, w, h, col = M.glass) {
   const t = 0.045, f = 0.045;
   if (face === '+z' || face === '-z') {
     const s = face === '+z' ? 1 : -1, zz = z + s * 0.025;
-    fine.box('window', x, y, zz, w, h, t, { col });
+    m.box('window', x, y, zz, w, h, t, { col });
     fine.box('steel', x, y, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
     fine.box('steel', x, y + h - f, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
     fine.box('steel', x - w / 2, y, zz + s * 0.035, f, h, 0.06, { col: M.pale });
     fine.box('steel', x + w / 2, y, zz + s * 0.035, f, h, 0.06, { col: M.pale });
   } else {
     const s = face === '+x' ? 1 : -1, xx = x + s * 0.025;
-    fine.box('window', xx, y, z, t, h, w, { col });
+    m.box('window', xx, y, z, t, h, w, { col });
     fine.box('steel', xx + s * 0.035, y, z, 0.06, f, w + 0.08, { col: M.pale });
     fine.box('steel', xx + s * 0.035, y + h - f, z, 0.06, f, w + 0.08, { col: M.pale });
     fine.box('steel', xx + s * 0.035, y, z - w / 2, 0.06, h, f, { col: M.pale });
@@ -41,7 +41,7 @@ function door(fine, z, width = 2.0, height = 2.25) {
 function windowsOnLongSides(fine, z, y0, floors, bays, width, height, spacing) {
   for (let floor = 0; floor < floors; floor++) for (let i = 0; i < bays; i++) {
     const x = (i - (bays - 1) / 2) * spacing;
-    pane(fine, z > 0 ? '+z' : '-z', x, y0 + floor * 3.0, z, width, height);
+    pane(m, fine, z > 0 ? '+z' : '-z', x, y0 + floor * 3.0, z, width, height);
   }
 }
 function windowsOnEndSides(fine, x, y0, floors, bays, depth, height, spacing) {
@@ -125,62 +125,52 @@ export const moscowCinema = {
   },
 };
 
-// Mid-rise hotel with windows and balcony rhythm on all elevations.
-export const moscowHotel = {
-  id: 'moscow-hotel-2000s', towns: [2], size: [23, 23.7, 21.6], budget: [4000, 30000],
+// Entrance canopy to pair with the native C.house() hotel shell.
+// The building itself is deliberately not duplicated here.
+export const moscowHotelEntrance = {
+  id: 'moscow-hotel-entrance-canopy', towns: [2], size: [6, 3.48, 2.5], budget: [500, 2500],
   build(m, fine, solid) {
-    b(m, 'concrete', 0, 0, 0, 23, 0.18, 21.6, M.concrete);
-    b(m, 'plaster', 0, 0.18, 0, 20.5, 23.1, 18.5, M.pale);
-    b(m, 'roof', 0, 23.28, 0, 21.2, 0.42, 19.2, M.roof, true);
-    for (const z of [-9.28, 9.28]) windowsOnLongSides(fine, z, 2.2, 7, 6, 1.45, 1.55, 3.1);
-    for (const x of [-10.28, 10.28]) windowsOnEndSides(fine, x, 2.2, 7, 5, 1.45, 1.55, 3.4);
-    // Street balconies: each slab is joined to the façade; four thin rail members.
-    for (let floor = 0; floor < 6; floor++) for (let i = 0; i < 4; i++) {
-      const x = -6.0 + i * 4.0, y = 3.0 + floor * 3.0;
-      b(fine, 'concrete', x, y - 0.12, 9.62, 2.0, 0.12, 0.72, M.concrete, true);
-      fine.box('steel', x, y + 0.45, 9.95, 1.9, 0.045, 0.045, { col: M.steel });
-      for (const dx of [-0.9, 0, 0.9]) fine.box('steel', x + dx, y + 0.22, 9.95, 0.04, 0.48, 0.04, { col: M.steel });
+    for (const x of [-2.45, 2.45]) {
+      m.tube('steel', x, 0, 0.82, 0.13, 0.13, 3.18, { n: 8, col: M.steel });
+      b(m, 'concrete', x, 0, 0.82, 0.38, 0.16, 0.38, M.concrete);
+      fine.box('steel', x, 2.9, 0.82, 0.22, 0.08, 0.22, { col: M.warm });
+      solid(x, 0.82, 0.28, 0.28, 3.2, 'post');
     }
-    door(fine, 9.38, 2.0, 2.5);
-    b(fine, 'steel', 0, 3.05, 9.75, 5.2, 0.18, 1.5, M.steel, true);
-    solid(0, 0, 20.5, 18.5, 24);
+    b(m, 'steel', 0, 3.18, 0, 6, 0.3, 2.5, M.steel, true);
+    b(m, 'concrete', 0, 3.0, 1.08, 6.0, 0.18, 0.34, M.concrete, true);
+    fine.box('clear', 0, 0.18, 1.22, 2.0, 2.4, 0.05, { col: M.glass });
+    for (const x of [-1.0, 0, 1.0]) fine.box('steel', x, 0.18, 1.26, 0.045, 2.4, 0.05, { col: M.warm });
+    solid(0, 1.22, 2.0, 0.1, 2.5);
   },
 };
 
-// Diplomatic compound: enclosed main building, perimeter walls, closed gate and guard hut.
-// The main building uses a complete collision volume; no invisible route through its shell.
+// Gated diplomatic compound: perimeter walls, closed vehicle gate and guard hut.
+// The main building is intentionally omitted; place a native C.house() inside the compound.
 export const moscowEmbassy = {
-  id: 'moscow-embassy-compound', towns: [2], size: [26, 9.26, 24.2], budget: [4000, 30000],
+  id: 'moscow-embassy-compound', towns: [2], size: [26, 3.36, 24.2], budget: [1500, 6000],
   build(m, fine, solid) {
-    // Compound base and main building, set back behind the front wall.
     b(m, 'concrete', 0, 0, -2.8, 26, 0.18, 24.2, M.concrete);
-    b(m, 'plaster', 0, 0.18, -5.8, 18.0, 8.8, 13.0, M.pale);
-    b(m, 'roof', 0, 8.98, -5.8, 18.6, 0.28, 13.6, M.roof, true);
-    for (const z of [-12.3, 0.7]) for (let i = 0; i < 5; i++) {
-      pane(fine, z > 0 ? '+z' : '-z', -6.8 + i * 3.4, 1.8, z, 1.3, 1.55);
-      pane(fine, z > 0 ? '+z' : '-z', -6.8 + i * 3.4, 4.5, z, 1.3, 1.55);
-    }
-    for (const x of [-9.0, 9.0]) for (let i = 0; i < 4; i++) {
-      pane(fine, x > 0 ? '+x' : '-x', x, 1.8 + (i % 2) * 2.7, -9.5 + i * 3.0, 1.6, 1.55);
-    }
-    // Side and rear compound walls; front has a closed sliding gate.
+    // Side and rear perimeter walls; the front opening is closed by the gate.
     b(m, 'concrete', -12.1, 0.18, 0, 0.5, 2.55, 22.5, M.stone);
     b(m, 'concrete', 12.1, 0.18, 0, 0.5, 2.55, 22.5, M.stone);
     b(m, 'concrete', 0, 0.18, -11.25, 24.7, 2.55, 0.5, M.stone);
     b(m, 'concrete', -8.0, 0.18, 11.0, 8.5, 2.55, 0.5, M.stone);
     b(m, 'concrete', 8.0, 0.18, 11.0, 8.5, 2.55, 0.5, M.stone);
+    // Gate piers and caps meet the ground and front wall.
     for (const x of [-3.8, 3.8]) {
       b(m, 'brick', x, 0.18, 11.0, 0.7, 3.0, 0.7, M.brick);
       b(m, 'concrete', x, 3.18, 11.0, 0.95, 0.18, 0.95, M.pale, true);
     }
     b(m, 'steel', 0, 0.18, 11.0, 7.0, 2.25, 0.12, M.steel);
-    for (let x = -3.3; x <= 3.3; x += 0.3) fine.box('steel', x, 0.18, 11.08, 0.045, 2.25, 0.05, { col: M.pale });
-    // Guard hut, attached to the right-hand wall.
+    for (let x = -3.3; x <= 3.3; x += 0.3) {
+      fine.box('steel', x, 0.18, 11.08, 0.045, 2.25, 0.05, { col: M.pale });
+    }
+    // Guard hut inside the right-hand entrance; window and door sit on its front face.
     b(m, 'plaster', 8.2, 0.18, 7.3, 3.0, 2.65, 2.8, M.stone);
     b(m, 'roof', 8.2, 2.83, 7.3, 3.25, 0.18, 3.05, M.roof, true);
-    pane(fine, '+z', 8.2, 1.55, 8.72, 1.55, 1.15);
-    door(fine, 8.78, 0.85, 2.1);
-    solid(0, -5.8, 18.0, 13.0, 9.5);
+    pane(m, fine, '+z', 8.2, 1.55, 8.72, 1.55, 1.15);
+    fine.box('clear', 8.2, 0.18, 8.78, 0.82, 2.1, 0.05, { col: M.glass });
+    fine.box('steel', 8.2, 0.18, 8.82, 0.045, 2.1, 0.05, { col: M.warm });
     solid(-12.1, 0, 0.5, 22.5, 2.8);
     solid(12.1, 0, 0.5, 22.5, 2.8);
     solid(0, -11.25, 24.7, 0.5, 2.8);
@@ -228,5 +218,5 @@ export const moscowSmallChurch = {
 
 export const moscowBuildingAssets = [
   moscowOfficeBlock, moscowShoppingCentre, moscowCinema,
-  moscowHotel, moscowEmbassy, moscowSmallChurch,
+  moscowHotelEntrance, moscowEmbassy, moscowSmallChurch,
 ];
