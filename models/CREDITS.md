@@ -94,3 +94,5 @@ SOFTWARE.
 - https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg
 - Original Krysha procedural geometry, CC0; overlay Julmin 18 April 2007 CC BY-SA 1.0. (`tools/models/buildings/arsenalnaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/arsenalnaya-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Uglovaya_Arsenalnaya_tower.JPG
+- Original geometry CC0; overlay Alex Zelenko, 25 Sep 2005, CC BY-SA 4.0; derivative same licence. (`tools/models/buildings/iverskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/iverskaya-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Russia-Moscow-Resurrection_Gate.jpg
