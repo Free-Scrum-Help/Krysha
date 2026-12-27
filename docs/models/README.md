@@ -9,6 +9,7 @@ For whoever is making the shared model library. Every number here was measured i
 - In `m.box(key, x, y, z, w, h, d)`, **`y` is the bottom of the box**, and there's **no underside unless you pass `under: true`**.
 - Every asset has two parts, one that's always drawn and one that's only drawn close by, and brings its own collision boxes.
 - [`example-bus-stop.js`](example-bus-stop.js) follows every rule here and has been run in the game. Copy it.
+- **`node tools/test-models.mjs src/lib-street.js` checks a file of models against this page in a few seconds.** It needs Node and nothing else: no browser, no install. Get it to “No problems” before opening a pull request.
 
 ![The example bus stop in the game](example-bus-stop.jpg)
 
@@ -37,18 +38,21 @@ What it can load:
 2. Export an object like this:
 
    ```js
-   { id: 'bus-stop', towns: [1, 2], size: [4.4, 2.75, 1.7], build(m, fine, solid, o) { … } }
+   { id: 'bus-stop', towns: [1, 2], size: [4.4, 2.64, 1.7], build(m, fine, solid, o) { … } }
    ```
 
-   `size` is width, height, depth in metres. `m` is always drawn, `fine` only from close by, `solid` registers collision.
+   `size` is the real width, height and depth in metres, not a rounded-up one. `m` is always drawn, `fine` only from close by, `solid` registers collision. The game doesn't read `towns` or `size` yet, but the checker does, and whoever places the model will.
 3. The game places it like this, so you never deal with world positions:
 
    ```js
    C.m.frame(x, z, turn, () => asset.build(C.m, C.fine, C.solid.bind(C), options), 0.14);
    ```
 
-4. Look at it in the game itself, by day, at night and in snow, from 2 m, 30 m and 100 m. A `?prefabtest` yard like the one on the experiment branch is a good way to do it. Run `python3 -m http.server` in the repo and open `localhost:8000`.
-5. Open a pull request into `dev`, one group at a time, with a picture from the game for each asset.
+   The `0.14` lifts it onto the pavement, so **the model itself starts at y = 0**. Start it at 0.14 and it floats.
+
+4. Run `node tools/test-models.mjs` on your file. `!` has to be fixed, `?` is worth a look.
+5. Look at it in the game itself, by day, at night and in snow, from 2 m, 30 m and 100 m. A `?prefabtest` yard like the one on the experiment branch is a good way to do it. Run `python3 -m http.server` in the repo and open `localhost:8000`.
+6. Open a pull request into `dev`, one group at a time, with a picture from the game for each asset.
 
 **Route B, packed.** Use it for vehicles, people, trees and anything curved or organic.
 
@@ -74,8 +78,9 @@ What it can load:
 | Metal | `paint` (painted) `steel` (bare, worn) `plain` (clean) `gold` `rusty` |
 | Wood and ground | `wood` `planks` `gravel` `earth` `roof` |
 | Under cover, so no snow settles | `dry` `dryconc` `frame` |
-| Glass | `window` for a dark pane that glows at night. `clear` for glass you see through |
-| Light | `lamp` `tube` `neon` `bulb` |
+| Glass | `window` for a dark pane that glows at night. You can't see through it. `clear` for glass you do see through. Use one or the other, never both in the same place, and don't put a solid wall behind either |
+| White light | `lamp` lights up at night, `bulb` is always on. **Both ignore the colour you give them** |
+| Coloured light | `neon` `tube`. Traffic lights and signs need `neon`, with strong colours like `[0.9, 0.04, 0.02]`, because the glow washes pale ones out |
 | Indoors only | `in` `inwood` `inbrick` `inconc` `inplank` `iniron` `inleather` `inlinen` `china` `silver` `tile` |
 
 These place themselves by world position, so **they need no UVs**. The rest read a shared picture or extra data:
@@ -94,7 +99,8 @@ Triangles:
 | Landmark, always drawn | 130 to 17,900 | 15,000 |
 | Landmark, close by | 0 to 5,800 | 10,000 |
 | Lamp, bench, bin, sign, bollard (hundreds of them) | lamp 212, bench 100 | 250 in total |
-| Bus stop, phone box, metro pavilion | none yet | 500 always, 2,500 close by |
+| Bus stop, phone box, kiosk-sized things | none yet | 500 always, 2,500 close by |
+| Metro pavilion | none yet | 1,500 always, 6,000 close by. Add `budget: [1500, 6000]` to the model so the checker knows |
 | Kiosk, market stall | 11,600 and 7,500, close by only | 8,000 close by, plus **a 100-triangle block that's always drawn** |
 | Car, near, with its wheels | 5,100 to 40,500 | 20,000 |
 | Car, far, with its wheels | 2,000 to 8,000 | 2,500 |
@@ -116,7 +122,7 @@ When things switch, for Low, Medium and High:
 | Trees turn into flat pictures | 34 m | 34 m | 62 m |
 | Cars go simple | about 40 m | the same | the same |
 
-So there are two levels, not a chain of four. The `m` part has to look right alone at 100 m.
+So there are two levels, not a chain of four. The `m` part has to look right alone at 100 m. **`fine` adds to `m` and never covers it.** A frame is four thin strips, not a plate laid over the picture, or the thing changes colour as you walk up.
 
 Pictures, in pixels: surfaces 1024 × 1024, cars 1024 (three use 2048), bodies and heads 1024 for colour and bumps (a few are 2048), 512 for shine. The whole `models` folder is 49 MB, so a new asset shouldn't bring its own picture unless it can't do without one, and then 1024 at most.
 
@@ -127,7 +133,8 @@ It's separate from the model, and nothing is worked out from the mesh. **An asse
 - `solid(x, z, w, d, h, tag)` is an upright box standing on the ground: middle, width, depth, height. Call it inside `build`, and it moves and turns with the asset.
 - In Moscow boxes can sit at any angle. In Zavodogorsk they only line up with the grid, so turn things by quarter turns there.
 - A box always starts at the ground, so **it can't float**. For an arch, a gate or a shelter, give each leg or wall its own box and leave the middle open.
-- Use as few as you can: one for a house, one a side for a gate, none for anything under about 0.3 m.
+- Everything you can see between knee and shoulder needs a box behind it: columns, counters, benches, panels, glass. A doorway needs a clear 0.75 m, both in the boxes and in what you see.
+- Use as few as you can: one for a house or a closed kiosk, one a side for a gate, none for anything under about 0.3 m.
 - Tags: `tree` for a trunk, `step` for a platform edge that people walk onto but cars can't, `post` for a thin upright. Leave it off for everything else.
 - Something you can stand on also has to go into `decks`. Say so in the pull request and we'll wire it.
 
@@ -159,7 +166,7 @@ It's separate from the model, and nothing is worked out from the mesh. **An asse
 
 **Missing, in the order we'd like them**
 
-1. **Moscow metro pavilions.** All ten are shop fronts with an М on them. Two or three kinds: a round pre-war one, a Stalin one with columns, a glass 1970s one.
+1. **Moscow metro pavilions.** All ten are shop fronts with an М on them. Two or three kinds: a round pre-war one, a Stalin one with columns, a glass 1970s one. **They're buildings, not shelters: 10 to 20 m across and 6 to 10 m high**, with doors you can see. There's clear ground 20 m square or more near nine of the ten, and 10 m near Komsomolskaya.
 2. **Moscow street furniture:** bus and trolleybus stops, phone boxes, benches, litter bins, bollards, railings, traffic lights, road signs, advertising hoardings, underpass entrances, flower stalls, 2000s kiosks.
 3. **Vehicles for 2000 to 2012:** a foreign saloon, a black four-by-four, a hatchback, a Gazelle minibus, a trolleybus, a tram, a police car, an ambulance.
 4. **Clothes for 2000 to 2012:** suits, down jackets, jeans, an office look, riot police, Moscow militsiya.
@@ -216,6 +223,7 @@ We ran all 37 prefabs from `experiment/moscow-prefab-integration` in the game. T
 
 ## Before you open a pull request
 
+- [ ] `node tools/test-models.mjs` says “No problems”
 - [ ] Stands on y = 0, faces +Z, right size next to a person
 - [ ] Nothing floats, and overhangs have an underside
 - [ ] Looks right from 100 m with `fine` switched off

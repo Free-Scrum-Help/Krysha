@@ -5,7 +5,7 @@ import { hex } from '../../src/mesher.js';
 const FRAME = hex('#3E5A54'), ROOF = hex('#6E7470'), SEAT = hex('#8A6A44'), BASE = hex('#8F8D86');
 
 export const busStop = {
-  id: 'bus-stop', towns: [1, 2], size: [4.4, 2.75, 1.7],
+  id: 'bus-stop', towns: [1, 2], size: [4.4, 2.64, 1.7],
   build(m, fine, solid, o = {}) {
     const w = o.width || 4.2, d = 1.5, h = 2.5, col = o.colour ? hex(o.colour) : FRAME;
     // The shape you'd know it by across the street
