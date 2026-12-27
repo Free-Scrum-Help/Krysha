@@ -25,7 +25,7 @@ This is how some of them look today:
 | File | Building | Room: across × front to back | What makes it itself |
 | --- | --- | --- | --- |
 | ~~`belorussky.glb`~~ done | Belorussky station | 34 × 22 m | Two wings meeting at a wide angle round the square, a big entrance arch, turrets. Pale green and white |
-| `kazansky.glb` (second version) | Kazansky station | 90 × 34 m | Red brick with white stone carving, the stepped tower at one end, the clock tower |
+| `kazansky.glb` (second version) | Kazansky station | 90 × 34 m | Cream walls with white stone carving, a stepped red and white tower at one end, the clock turret |
 | `yaroslavsky.glb` (second version) | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
 | `history.glb` | Historical Museum | 28 × 30 m | Dark red brick, a pair of tall pointed towers with small ones round them, rows of little arches, silver roofs |
 | `bolshoi.glb` | Bolshoi theatre | 24 × 36 m | Eight columns, the chariot over the porch, a second gable behind it |
@@ -141,7 +141,7 @@ They're far better than what was there, and the overall shapes are right. But th
 3. **The middle has a gable**: a wide, low triangle of wall, with a row of small windows under it and three wide arches at street level.
 4. The square block on the left has a steeper, taller pyramid roof, and a row of small stone points along the top of its wall.
 5. The clock has a pale blue face you can read, with hands and marks, in its own little turret.
-6. The walls are warm cream, lighter than yours.
+6. The walls are warm cream, lighter than yours. Our list used to say red brick, which was our mistake: only the tower's red.
 7. The sign runs straight across four windows. It should be white letters standing on the edge of the base, clear of any glass.
 
 ## 7. How the checker sees the rest
