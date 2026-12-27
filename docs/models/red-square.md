@@ -127,7 +127,7 @@ None of them needs a second version. If you've time to polish, this is what we'd
 | --- | --- |
 | Historical Museum | The four bottom floors are the same window over and over. Give the ground floor its own bigger arches, and bring the two small pointed roofs down to either side of the door |
 | GUM | A band of stone runs straight across the glass over the main door. Stop it either side of the arch. The real sign's much bigger, and stands on the roof between the two spires |
-| Mausoleum | The steps up to the stand are inside solid boxes, so nobody can climb them. That's fine, because it's shut, but leave the `step.` boxes out |
+| Mausoleum | Nothing. We kept your first version: the stair blocks you added later cover its front corners. That was our checker's fault, and it's put right. The stand can stay shut |
 | Resurrection Gate | The arches are a bit tall and wide next to the photo |
 | Kazan Cathedral | The gallery's windows are glazed. On the real one they're open arches |
 | Wall | The teeth are sharp Ms. The real ones curve, like a swallow's tail |
