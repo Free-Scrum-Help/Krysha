@@ -33,8 +33,11 @@ export const yardDovecote = {
     m.tube('wood', 0, 0, 0, 0.10, 0.085, 2.15, { n: 7, col: Z.wood });
     box(m, 'planks', 0, 2.0, 0, 1.08, 0.82, 1.08, Z.wood, true);
     // Four roof planes make a pitched cap without a large hidden block.
-    m.quad('roof', [-0.66, 2.82, 0.66], [0.66, 2.82, 0.66], [0, 3.18, 0], [-0.66, 2.82, -0.66], undefined, Z.roof);
-    m.quad('roof', [0.66, 2.82, 0.66], [0.66, 2.82, -0.66], [0, 3.18, 0], [0, 3.18, 0], undefined, Z.roof);
+    const peak = [0, 3.18, 0];
+    m.quad('roof', [-0.66, 2.82, 0.66], [0.66, 2.82, 0.66], peak, peak, undefined, Z.roof);
+    m.quad('roof', [0.66, 2.82, -0.66], [-0.66, 2.82, -0.66], peak, peak, undefined, Z.roof);
+    m.quad('roof', [0.66, 2.82, 0.66], [0.66, 2.82, -0.66], peak, peak, undefined, Z.roof);
+    m.quad('roof', [-0.66, 2.82, -0.66], [-0.66, 2.82, 0.66], peak, peak, undefined, Z.roof);
     box(m, 'dry', 0, 2.28, 0.55, 0.22, 0.22, 0.035, [0.025, 0.025, 0.024]);
     fine.tube('wood', 0, 1.94, 0, 0.62, 0.62, 0.08, { n: 4, col: Z.wood });
     fine.box('planks', 0, 2.88, 0.02, 1.35, 0.045, 1.35, { col: Z.warm, under: true });
