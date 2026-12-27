@@ -26,8 +26,19 @@ This is an additive source library. It does not import itself into the running g
 
 The following native content is deliberately not duplicated: ordinary house families, existing Moscow landmarks, existing 1990s vehicles and people, native lamps/benches/bins/fences/garages/stalls, and existing trees. Improvements to existing landmarks belong in `src/landmarks.js`; changes to packed cars, people and trees belong in the packed-model pipeline.
 
+## Source smoke test
+
+A Node smoke test is included at `tools/models/check-library.mjs`. From the repository root, run:
+
+```sh
+node tools/models/check-library.mjs
+```
+
+It instantiates all 17 assets, checks IDs/dimensions/town declarations, verifies material keys against the current `NAMES` registry, checks generated vertex/index data and collision registration, and enforces the published triangle budgets for the asset types with explicit limits. It does not render the models or replace the in-game visual review.
+
 ## Required developer review before integration
 
+- [ ] Run `node tools/models/check-library.mjs` and attach the output to review.
 - [ ] Import each file and confirm the ES module path and named exports.
 - [ ] Instantiate all 17 assets through the documented `C.m.frame(...)` path.
 - [ ] Confirm dimensions, orientation (+Z), pivot and ground contact.
