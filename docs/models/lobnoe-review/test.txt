@@ -1,7 +1,7 @@
   Everything’s named after a material we have
   Normals are in the file
   Every corner says which way it faces
-  11.9 m wide, 12.8 m deep, 2.5 m tall
+  11.9 m wide, 12.7 m deep, 2.5 m tall
   It stands on the ground
   The middle’s 0.0 m off centre across
   There’s room for 13 × 13 m
@@ -13,6 +13,7 @@
   Nothing’s laid exactly on top of anything else
   The front has 5.7 m of edges, where something steps in or out, to every square metre (want 1 or more)
   There’s something to see on every side
+  6 steps, and you can walk up them
   50 boxes to bump into
   You bump into what you can see
   No invisible walls

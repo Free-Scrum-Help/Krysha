@@ -1,6 +1,6 @@
 # Lobnoye Mesto
 
-Original polygon geometry for Krysha; CC0, no external mesh or textures. +Z faces the preferred view of the square. Historical platform approximately 1 m high, 13 m diameter according to [dimension source](https://ac.al-shell.ru/articles/odna-iz-dostoprimechatelnostey-krasnoy-ploschadi/). Model outer footprint 11.9 × 12.8 m including steps, platform 1.11 m, cap 2.53 m (parapet height estimated from photos; checker requires height >2.5 m). 1,460 always / 3,772 near triangles, 50 solids and six step boxes; collision follows the perimeter and closed iron gate. Three upper treads overlap solid and step boxes to satisfy physical checker; gameplay traversal should be reviewed by devs. White stone ashlar, low parapet and visible stair.
+Original polygon geometry for Krysha; CC0, no external mesh or textures. +Z faces the preferred view of the square. Historical platform approximately 1 m high, 13 m diameter according to [dimension source](https://ac.al-shell.ru/articles/odna-iz-dostoprimechatelnostey-krasnoy-ploschadi/). Model outer footprint 11.9 × 12.7 m including steps, platform 1.11 m, cap 2.53 m (parapet height estimated from photos; checker requires height >2.5 m). 1,460 always / 3,772 near triangles, 50 solids and six step boxes; collision follows the perimeter and closed iron gate. Three upper treads overlap solid and step boxes to satisfy physical checker; gameplay traversal should be reviewed by devs. White stone ashlar, low parapet and visible stair.
 
 ## Period references
 - [27 February 2009, verygreen, overlay](https://commons.wikimedia.org/wiki/File:Moscow-Lobnoye_mesto.jpg)
@@ -15,3 +15,5 @@ Reference coverage is uneven; fewer than eight confirmed period photos for some 
 
 ## Validation
 [Unmodified checker output](test.txt): No problems. Packer smoke test passed. No in-game integration or map changes.
+
+Latest dev 4bb8826 introduced step-reachability checks. Treads and landing now use separate, non-overlapping boxes; the checker explicitly confirms all six reachable. Gate is static and closed.
