@@ -69,6 +69,8 @@ export const yardTransformerHut = {
     fine.box('plain', 0, 2.12, 1.22, 0.45, 0.16, 0.025, { col: Z.warm });
     solid(0, -1.12, w, 0.2, h);
     solid(0, 1.25, 1.0, 0.18, 2.2);
+    solid(-0.92, 1.16, 0.82, 0.18, h);
+    solid(0.92, 1.16, 0.82, 0.18, h);
     solid(-1.24, 0, 0.2, 2.25, h);
     solid(1.24, 0, 0.2, 2.25, h);
   },
@@ -102,6 +104,8 @@ export const yardBoilerHouse = {
     fine.box('brick', 1.18, h + 4.1, -0.72, 0.82, 0.06, 0.82, { col: Z.red });
     solid(0, -1.55, w, 0.2, h);
     solid(0, 1.73, 1.1, 0.2, 2.3);
+    solid(-1.15, 1.78, 0.55, 0.12, 0.62);
+    solid(1.15, 1.78, 0.55, 0.12, 0.62);
     solid(-1.8, 0, 0.2, 3.1, h);
     solid(1.8, 0, 0.2, 3.1, h);
     solid(1.18, -0.72, 0.65, 0.65, h + 5.4, 'post');
