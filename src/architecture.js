@@ -276,6 +276,63 @@ function marketHall(m,o={}) {
   box(m,'paint',0,h+2.6,0,w+.3,.18,.18,C.roof);
 }
 
+
+function embassyBlock(m,o={}) {
+  const w=o.width||30,d=o.depth||16,floors=o.floors||5,h=floors*3.2;
+  box(m,'plaster',0,0,0,w,h,d,hex('#C7B99D'));
+  box(m,'concrete',0,0,0,w+1,.65,d+1,C.concrete);
+  for(let x=-w/2+2.5;x<=w/2-2;x+=3.5) {
+    win(m,x,2.2,d/2+.1,1.15,1.8,C.white);
+    win(m,x,5.4,d/2+.1,1.15,1.8,C.white);
+    if(floors>2) win(m,x,8.6,d/2+.1,1.15,1.8,C.white);
+  }
+  for(let x=-w*.34;x<=w*.34;x+=w*.17) {
+    m.tube('plaster',x,0,d/2-.2,.28,.25,h,{n:10,col:C.white});
+    box(m,'plaster',x,0,d/2-.2,.72,.24,.72,C.white);
+    box(m,'plaster',x,h-.24,d/2-.2,.72,.24,.72,C.white);
+  }
+  box(m,'plaster',0,h,0,w+1,.55,d+1,C.white);
+  box(m,'paint',0,h+.55,0,w*.35,2.5,d*.65,C.roof);
+  m.rod('gold',[[0,h+3.05,0],[0,h+4.4,0]],.045,{col:C.yellow,n:6});
+}
+function courtyardGate(m,o={}) {
+  const w=o.width||9,h=o.height||4.5;
+  for(let x of [-w/2,w/2]) {
+    box(m,'plaster',x,0,0,.8,h+.5,1.1,C.cream);
+    box(m,'plaster',x,h+.5,0,1.2,.35,1.4,C.white);
+  }
+  box(m,'plaster',0,h,0,w+.8,.55,1.1,C.cream);
+  box(m,'steel',0,0,0,w-.9,.18,.12,C.steel);
+  box(m,'steel',0,h-.2,0,w-.9,.18,.12,C.steel);
+  for(let x=-w/2+.6;x<w/2-.4;x+=.32) box(m,'steel',x,0,0,.045,h-.2,.07,C.steel);
+  for(let x of [-.18,.18]) m.rod('steel',[[x,0,.08],[x,1.4,.08],[x,2.8,.08],[x,3.8,.08]],.035,{col:C.yellow,n:5});
+}
+function securityCheckpoint(m) {
+  box(m,'concrete',0,0,0,4.2,2.7,3.2,C.concrete);
+  box(m,'plaster',0,0,0,3.8,2.55,2.8,hex('#BDB7A9'));
+  box(m,'glass',0,1.35,1.48,2.4,.95,.1,C.glass);
+  box(m,'steel',0,1.35,1.56,2.55,1.08,.08,C.steel);
+  m.tube('steel',-3.8,0,0,.09,.09,1.05,{n:8,col:C.steel});
+  m.rod('steel',[[-3.8,1.05,0],[-.3,1.05,0]],.07,{col:C.red,n:6});
+  box(m,'paint',0,2.8,0,4.5,.18,3.5,C.roof);
+}
+function telephoneBooth(m) {
+  box(m,'steel',0,0,0,1.35,2.45,.12,C.red);
+  box(m,'glass',0,.12,.08,1.12,2.05,.08,C.glass);
+  for(let x of [-.52,.52]) box(m,'steel',x,.12,.15,.07,2.05,.12,C.steel);
+  box(m,'steel',0,2.25,.15,1.25,.12,.12,C.steel);
+  box(m,'paint',0,1.35,.2,.35,.65,.08,C.yellow);
+  box(m,'paint',0,2.5,0,1.5,.12,.2,C.red);
+}
+function marketStall(m,o={}) {
+  const w=o.width||3.2,d=o.depth||2.4;
+  for(let x of [-w/2,w/2]) for(let z of [-d/2,d/2]) m.tube('steel',x,0,z,.045,.045,2.3,{n:6,col:C.steel});
+  for(let x of [-w/2,w/2]) m.rod('steel',[[x,2.3,-d/2],[x,2.55,0],[x,2.3,d/2]],.045,{col:C.steel,n:6});
+  box(m,'wood',0,.95,d/2,w, .12,.55,C.wood);
+  box(m,'paint',0,2.45,0,w+.3,.18,d+.3,o.canopy||C.red);
+  box(m,'wood',0,.45,0,w,.9,d*.55,C.wood);
+}
+
 const FACTORIES = {
   'moscow-panelka':panelka,'moscow-brick-block':brickBlock,'moscow-stalin-block':stalinBlock,
   'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
@@ -283,7 +340,7 @@ const FACTORIES = {
   'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,
   'moscow-orthodox-church':orthodoxChurch,
   'moscow-khrushchyovka':hrushchyovka,'moscow-nine-storey-panel':nineStoreyPanel,
-  'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,
+  'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,\n  'moscow-embassy-block':embassyBlock,'moscow-courtyard-gate':courtyardGate,\n  'moscow-security-checkpoint':securityCheckpoint,'telephone-booth':telephoneBooth,'market-stall':marketStall,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
