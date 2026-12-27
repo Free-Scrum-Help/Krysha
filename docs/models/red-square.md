@@ -12,11 +12,11 @@ Everything in [the buildings brief](buildings.md) still goes: how to build one, 
 
 ![Plan of Red Square](red-square-plan.png)
 
-Please send them in this order. The first four change the square the most.
+**St Basil's is done, and Spasskaya's next.** Here's the rest, with the ones that change the square the most first. Send each one as soon as it's ready. Read [what St Basil's taught us](#5-what-st-basils-taught-us) first.
 
 | | File | What | Room: across × front to back | Real height | Triangles: always / close by |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `basil.glb` | St Basil's Cathedral | 32 × 34 m | [47.5 m](https://structurae.net/en/structures/saint-basil-s-cathedral) | 20,000 / 60,000 |
+| 1 | ~~`basil.glb`~~ done | St Basil's Cathedral | 32 × 34 m | [47.5 m](https://structurae.net/en/structures/saint-basil-s-cathedral) | 20,000 / 60,000 |
 | 2 | `spasskaya.glb` | Spasskaya tower | 16 × 16 m | [71 m with the star](https://en.wikipedia.org/wiki/Spasskaya_Tower) | 9,000 / 30,000 |
 | 3 | `wall.glb` | One 6 m length of the Kremlin wall | exactly 6 × 2.4 m | 12 m, see below | 150 / 800 |
 | 4 | `gum.glb` | GUM | 54 × 22 m | look it up | 15,000 / 45,000 |
@@ -101,11 +101,28 @@ The game runs from October 2000 to January 2012.
 - Roof tiles are dark green, `tilework`. Brick is `brick`, the same red on every tower and on the wall: `#8E3B2C`.
 - One `solid.` box is enough for each.
 
-## 5. And then the rest
+## 5. What St Basil's taught us
 
-After Red Square, in this order:
+![St Basil's in the game](basil.jpg)
 
-1. The [second version of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) stations.
-2. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
-3. Leningradsky station, which finishes the square with three stations on it.
-4. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
+It's the best thing in the city. No second version needed. What we did on the way in, and what to do on the next ones:
+
+| On St Basil's | Next time |
+| --- | --- |
+| The landing on each porch lay over the top four steps, so you climbed six and met a metre-high wall. We cut it back | Start the landing where the last step ends. The checker tries the steps now |
+| The big towers have thin white lines that cross like loose string | Fewer, thicker pieces. On the real ones they're tall pointed gables, one inside the other |
+| The four big domes stand about 3 m too high, so the tent looks short | Check heights against the overlay, not just the plan |
+| The bottom's a closed brick box | The real gallery is a row of open white arches, much paler. Look for what's open and what's shut |
+| The gold dome went black at night | Nothing to do. Floodlights catch `gold` now |
+
+If you ever come back to it, the gallery and those white lines are what to change.
+
+## 6. And then the rest
+
+The [second versions of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) don't have to wait for Red Square. Send them whenever they're ready.
+
+After that, in this order:
+
+1. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
+2. Leningradsky station, which finishes the square with three stations on it.
+3. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
