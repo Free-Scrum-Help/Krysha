@@ -248,6 +248,62 @@
       "description": "Modular covered street market stall with counter.",
       "source": "original-project-procedural",
       "licence": "project-authored"
+    },
+    {
+      "id": "moscow-yaroslavsky-station",
+      "category": "Rail landmark",
+      "parts": "Part 2",
+      "description": "Cream station frontage with central pyramidal tower, flanking conical turrets and green horizontal bands.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-leningradsky-station",
+      "category": "Rail landmark",
+      "parts": "Part 2",
+      "description": "Symmetrical yellow neoclassical station facade with central entrance pavilion and pilasters.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-gum",
+      "category": "Retail landmark",
+      "parts": "Part 2",
+      "description": "Large multi-bay historic department-store facade with repeated tall glazed windows and roof pavilions.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-bolshoi-theatre",
+      "category": "Cultural landmark",
+      "parts": "Part 2",
+      "description": "Classical theatre frontage with projecting columned portico and pediment.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-stalinist-skyscraper",
+      "category": "Landmark skyline",
+      "parts": "Part 2",
+      "description": "Stepped Stalinist high-rise with central tower, setbacks and pyramidal crown.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-market-square-stall",
+      "category": "Market furniture",
+      "parts": "Part 1 and Part 2",
+      "description": "Detailed open-air market stall with coloured fabric canopy, hanging side cloth, counter, produce and storage crates.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "market-crate",
+      "category": "Market prop",
+      "parts": "Part 1 and Part 2",
+      "description": "Reusable timber produce and storage crate.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
     }
   ],
   "preview_page": "tools/models/architecture-preview.html"
