@@ -5,7 +5,7 @@ This is the working index for the new shared model-library contribution. It foll
 ## Current contribution
 
 Branch: `feature/model-library-moscow-metro`  
-Pull request: [#3 – Moscow metro and street furniture model assets](https://github.com/Free-Scrum-Help/Krysha/pull/3)  
+Pull request: [#3 – Shared model library: Moscow, street and Zavodogorsk assets](https://github.com/Free-Scrum-Help/Krysha/pull/3)  
 Base: `dev` at the commit measured by the developer guide (`440c686`).
 
 ### New Route A assets in this branch
@@ -27,6 +27,10 @@ This is an additive source library. It does not import itself into the running g
 
 The following native content is deliberately not duplicated: ordinary house families, existing Moscow landmarks, existing 1990s vehicles and people, native lamps/benches/bins/fences/garages/stalls, and existing trees. Improvements to existing landmarks belong in `src/landmarks.js`; changes to packed cars, people and trees belong in the packed-model pipeline.
 
+## Renderer material note
+
+The developer guide documents dedicated `window`, `clear`, `lamp` and `gold` material keys, but the current `src/surface.js` `NAMES` registry on the `dev` base does not define those keys. To avoid emitting geometry that the current mesher cannot resolve, the new prefabs currently use supported `plain`/`steel` keys for dark glazing and small light/metal accents. The panes therefore read as dark opaque glazing until the renderer material registry is reconciled by the game developers. No unsupported material keys are introduced.
+
 ## Source smoke test
 
 A Node smoke test is included at `tools/models/check-library.mjs`. From the repository root, run:
@@ -41,7 +45,7 @@ It instantiates all 24 assets, checks IDs/dimensions/town declarations, verifies
 
 - [ ] Run `node tools/models/check-library.mjs` and attach the output to review.
 - [ ] Import each file and confirm the ES module path and named exports.
-- [ ] Instantiate all 17 assets through the documented `C.m.frame(...)` path.
+- [ ] Instantiate all 24 assets through the documented `C.m.frame(...)` path.
 - [ ] Confirm dimensions, orientation (+Z), pivot and ground contact.
 - [x] Static scan: all material keys used by the new assets exist in the current `src/surface.js` `NAMES` registry.
 - [ ] Confirm material appearance in the running renderer against the model guide.
