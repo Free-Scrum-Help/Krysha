@@ -7,7 +7,7 @@ There are 2,769 lines, and nobody can change voice halfway through a story, so w
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
 | 1 | Fourteen of Kostya's lines, in one steady voice | 14 | Nothing yet. Igor listens first |
-| 2 | **All of Krysha 2** | 338 (about 24 minutes) | When every one's in |
+| 2 | **All of Krysha 2. On hold: the story's being made much longer, so wait for the new script** | 338 now, a lot more later | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
 
