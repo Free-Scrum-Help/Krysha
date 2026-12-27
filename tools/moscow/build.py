@@ -85,7 +85,7 @@ CANAL = smooth(L('37.6068,55.7393 37.6105,55.7424 37.6150,55.7430 37.6200,55.744
 # ── Things worth a place of their own: name, where, how wide and deep, which way it faces (degrees), and how much room round it ──
 sq, sp = at((37.6182, 55.7550)), at((37.6214, 55.7525)); ax = math.atan2(sp[1] - sq[1], sp[0] - sq[0]); A = math.degrees(ax); nx, nz = math.sin(ax), -math.cos(ax); mid = ((sq[0] + sp[0]) / 2, (sq[1] + sp[1]) / 2)
 def by(t, o): return (mid[0] + math.cos(ax) * t + nx * o, mid[1] + math.sin(ax) * t + nz * o)
-MARK = [('gum', by(-2, 48), 70, 22, A, 1), ('basil', by(58, 22), 22, 22, A, 5), ('history', by(-52, 22), 26, 18, A - 90, 1), ('tomb', by(0, 5.5), 11, 9, A + 180, 0),
+MARK = [('gum', by(2, 50), 54, 20, A, 1), ('basil', by(58, 22), 22, 22, A, 5), ('history', by(-52, 22), 26, 18, A - 90, 1), ('tomb', by(0, 5.5), 11, 9, A + 180, 0),
  ('bolshoi', at((37.6207, 55.7604)), 24, 32, 0, 1), ('lubyanka', at((37.6296, 55.7614)), 40, 28, 35, 2), ('world', at((37.6245, 55.7607)), 26, 22, 0, 1), ('christ', at((37.6055, 55.7441)), 32, 32, 35, 6),
  ('mfa', at((37.5815, 55.7457)), 46, 20, -90, 3), ('kudrin', at((37.5812, 55.7591)), 40, 18, -90, 3), ('kotel', at((37.6452, 55.7478)), 34, 18, 60, 1), ('ukraina', at((37.5672, 55.7520)), 40, 18, 15, 3), ('hotel', at((37.6538, 55.7737)), 26, 16, 205, 2), ('gates', at((37.6472, 55.7698)), 30, 16, 20, 2),
  ('white', at((37.5742, 55.7571)), 46, 22, 0, 2), ('kazansky', at((37.6580, 55.7748)), 64, 22, 188, 2), ('leningradsky', at((37.6552, 55.7779)), 34, 18, 4, 2), ('yaroslavsky', at((37.6588, 55.7783)), 38, 20, 6, 2), ('belorussky', at((37.5812, 55.7783)), 34, 16, -30, 1), ('peter', at((37.6078, 55.7407)), 9, 9, 40, 2), ('gorky', at((37.6028, 55.7295)), 24, 12, -20, 3)]
@@ -107,7 +107,7 @@ for m in marks:
     if n not in ('peter', 'tomb', 'basil'):
         for k in range(0, 1400):
             t, o = k * 2.399963, math.sqrt(k) * 2.0; q = (c[0] + math.cos(t) * o, c[1] + math.sin(t) * o); e = rect(*q, w, d, a)
-            if not e.intersects(clear) and not e.intersects(wet) and not e.intersects(KREM) and not any(e.buffer(2).intersects(p[5]) for p in placed) and limits.contains(e): best = (e, q); break
+            if not e.intersects(clear) and not e.intersects(wet) and not e.intersects(KREM) and not e.intersects(SQUARE.buffer(-1.5)) and not any(e.buffer(2).intersects(p[5]) for p in placed) and limits.contains(e): best = (e, q); break
         else: print('no room for', n)
     placed.append((n, best[1], w, d, a, best[0], pad)); math.hypot(best[1][0] - c[0], best[1][1] - c[1]) > 12 and print(n, 'moved', round(math.hypot(best[1][0] - c[0], best[1][1] - c[1])), 'm')
 marks = placed
