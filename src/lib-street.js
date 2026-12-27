@@ -70,7 +70,7 @@ export const streetTrafficLight = {
     b(m, 'concrete', 0, 0, 0, 0.34, 0.12, 0.34, K.concrete);
     b(m, 'paint', 0, 2.02, 0.02, 0.32, 0.82, 0.3, K.dark);
     for (const [y, col] of [[2.28, K.red], [2.02, K.yellow], [1.76, K.green]]) {
-      m.tube('plain', 0, y, 0.19, 0.09, 0.09, 0.025, { axis: 'z', n: 12, col });
+      m.tube('plain', 0, y, 0.19, 0.09, 0.09, 0.025, { axis: 'z', n: 6, col });
     }
     b(m, 'paint', 0, 3.0, 0, 0.28, 0.46, 0.26, K.dark);
     m.tube('plain', 0, 3.12, 0.16, 0.075, 0.075, 0.025, { axis: 'z', n: 6, col: K.green });
@@ -78,7 +78,7 @@ export const streetTrafficLight = {
       m.rod('steel', [[0, 3.2, 0], [0.65, 3.2, 0]], 0.045, { col: K.steel });
       b(m, 'paint', 0.66, 2.98, 0, 0.28, 0.44, 0.25, K.dark);
       for (const [y, col] of [[3.1, K.red], [2.88, K.green]]) {
-        m.tube('plain', 0.66, y, 0.14, 0.07, 0.07, 0.025, { axis: 'z', n: 10, col });
+        m.tube('plain', 0.66, y, 0.14, 0.07, 0.07, 0.025, { axis: 'z', n: 6, col });
       }
     }
     fine.tube('steel', 0, 0.14, 0, 0.085, 0.085, 0.12, { n: 8, col: K.light });
