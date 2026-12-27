@@ -1,6 +1,6 @@
 # Krysha native architecture prefabs
 
-This folder contains **20 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
+This folder contains **25 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
 
 ## Runtime integration
 
@@ -44,6 +44,12 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 | `moscow-cinema` | Soviet-era cinema with projecting entrance and marquee | 30 × 8 × 18 m |
 | `moscow-rail-station` | Rail station with central tower and platform canopy | 42 × 18 × 24 m |
 | `moscow-orthodox-church` | Orthodox church with central dome and four smaller cupolas | 17 × 20 × 23 m |
+
+| `moscow-khrushchyovka` | Five-storey early mass-housing block with compact balconies | 20 × 13 × 1.5 m |
+| `moscow-nine-storey-panel` | Nine-storey late Soviet panel apartment block | 34 × 25 × 1.5 m |
+| `moscow-tower-block` | Tall Soviet residential tower with stacked balcony bays | 18 × 48 × 1.5 m |
+| `moscow-hotel` | Monumental late-Soviet hotel with raised tower and spire | 42 × 55 × 18 m |
+| `moscow-market-hall` | Covered market hall with glazed frontage and pitched roof | 28 × 9 × 18 m |
 
 ## Material slots
 
