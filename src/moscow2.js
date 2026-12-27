@@ -1,4 +1,4 @@
-// Part two, acts two and three: The Third Floor (the winter of 2000) and Mercury (the summer of 2004).
+// Krysha 2, acts two and three: The Third Floor (the winter of 2000) and Mercury (the summer of 2004).
 // He works for the man who made the telephone call, and counts every floor on the way up. Every choice goes into one of four columns, and the endings read them.
 import { S, far, cap } from './state.js';
 import { step } from './crowd.js';

@@ -1,4 +1,4 @@
-// Part two, acts four and five: The Campaign (the winter of 2007) and The Top Floor (the winter of 2011), and the six ways it can end.
+// Krysha 2, acts four and five: The Campaign (the winter of 2007) and The Top Floor (the winter of 2011), and the six ways it can end.
 // The party, the ministers, the candidates and the state are all made up, and nobody in it is meant to be anybody.
 import { S, far, cap, save, pick } from './state.js';
 import { step } from './crowd.js';

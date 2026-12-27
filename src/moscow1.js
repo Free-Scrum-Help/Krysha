@@ -1,4 +1,4 @@
-// Part two, act one: The Page. Moscow, October 2000. His father was on his way here with the evidence, on a Monday, to see somebody. This is who.
+// Krysha 2, act one: The Page. Moscow, October 2000. His father was on his way here with the evidence, on a Monday, to see somebody. This is who.
 // It follows on from every ending there is, because nobody in Moscow has heard of any of them. The offices, firms and people are all made up.
 import { S, far, rnd, cap } from './state.js';
 import { step, Npc } from './crowd.js';
