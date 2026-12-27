@@ -26,9 +26,13 @@ const budgets = {
   'moscow-embassy-compound': [15000, 10000],
   'moscow-small-church': [15000, 10000],
   'moscow-construction-crane': [15000, 10000],
+  'moscow-bridge-parapet-segment': [250, 250],
+  'moscow-departure-board': [250, 250],
+  'moscow-river-embankment-segment': [500, 2500],
+  'moscow-moored-river-boat': [500, 2500],
 };
 
-assert.equal(MODEL_LIBRARY.length, 24, 'Unexpected number of registered assets');
+assert.equal(MODEL_LIBRARY.length, 28, 'Unexpected number of registered assets');
 for (const asset of MODEL_LIBRARY) {
   assert(asset && typeof asset.id === 'string' && asset.id.length, 'Asset needs an id');
   assert(!ids.has(asset.id), `Duplicate asset id: ${asset.id}`);
