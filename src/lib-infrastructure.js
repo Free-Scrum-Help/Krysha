@@ -41,7 +41,7 @@ export const moscowBridgeParapet = {
       fine.box('granite', x, 1.08, 0, 0.34, 0.07, 0.42, { col: R.pale, under: true });
     }
     for (let x = -3.8; x <= 3.8; x += 0.38) {
-      m.tube('steel', x, 0.24, 0, 0.025, 0.025, 0.88, { n: 5, col: R.steel });
+      m.rod('steel', [[x, 0.24, 0], [x, 1.12, 0]], 0.025, { n: 4, col: R.steel });
     }
     b(m, 'steel', 0, 1.16, 0, 8.35, 0.08, 0.16, R.steel, true);
     solid(0, 0, 8.2, 0.5, 1.35);
