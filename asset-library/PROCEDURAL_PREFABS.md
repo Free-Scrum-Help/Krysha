@@ -2,6 +2,10 @@
 
 This folder contains **25 actual reusable game geometry prefabs**, not a mood-board or an external asset shortlist.
 
+## Visual inspection
+
+A browser gallery is included at `tools/models/architecture-preview.html`. From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/tools/models/architecture-preview.html`. It loads all prefabs through the actual game `Mesher` and lets developers orbit and inspect them before placement.
+
 ## Runtime integration
 
 The prefabs are built with the same `Mesher` used by the game. They return normal game `Mesher` instances, so they can be passed through the existing material/build pipeline without a GLB loader or a new runtime dependency.
