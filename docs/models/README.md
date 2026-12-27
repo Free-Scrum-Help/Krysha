@@ -54,7 +54,9 @@ What it can load:
 5. Look at it in the game itself, by day, at night and in snow, from 2 m, 30 m and 100 m. A `?prefabtest` yard like the one on the experiment branch is a good way to do it. Run `python3 -m http.server` in the repo and open `localhost:8000`.
 6. Open a pull request into `dev`, one group at a time, with a picture from the game for each asset.
 
-**Route B, packed.** Use it for vehicles, people, trees and anything curved or organic.
+**Making a car? Read [`cars.md`](cars.md) instead.** It has the sizes, the part names, an example to open and its own checker.
+
+**Route B, packed.** Use it for people, trees and anything else curved or organic.
 
 1. Model it in anything. GLB or glTF is the easiest to bring in. Blender runs from Python here (`bpy`); nobody needs the Blender window.
 2. `node tools/models/open.mjs file.glb <folder>` unpacks it. `tools/models/found.py` turns, scales, sorts into parts, thins and packs it. See `tools/models/README.md`.
@@ -190,7 +192,7 @@ Coordinates on both maps are the game's own: x to the right, z down.
 
 ## 8. Source files
 
-There are **no Blender, GLB, FBX or OBJ files in the repo**, and there's no exporter from `.bin` back to GLB. Everything is made by scripts from public downloads, so it can all be made again:
+There are **no Blender, FBX or OBJ files in the repo**, and only one GLB, the [example car](example-car.glb). `tools/models/unpack.mjs` turns any packed car back into a GLB. Everything is made by scripts from public downloads, so it can all be made again:
 
 | What | Script | Starts from |
 | --- | --- | --- |

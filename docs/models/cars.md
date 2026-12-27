@@ -1,0 +1,103 @@
+# Cars for Krysha: what we need, and how
+
+You make the shape. We do everything else: packing, the simpler version for the distance, shading, dirt, snow, number plates, the driver, sound, handling, prices and police rules. So **send one GLB per car, and leave `src/` and `models/*.bin` alone.**
+
+**The three things that matter most**
+
+1. Trace the real car. Start from a side, front, back and top drawing at real size, not from boxes.
+2. Cut real holes: wheel arches you can see the whole wheel in, and windows you can see through to the seats.
+3. Match [`example-car.glb`](example-car.glb). It's a car from the game, taken apart in exactly the format we want back. Open it in Blender next to yours.
+
+![The example, and its parts](example-car.jpg)
+
+`node tools/test-cars.mjs golf.glb` measures your car against ours in a second. It needs Node and nothing else. Send it when it says “No problems”. It can't judge likeness, so we look at that by eye.
+
+## 1. Which cars, in this order
+
+**Send the Golf first, by itself.** Once it's in the game and looks right, do the other three the same way.
+
+| File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `golf.glb` | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
+| `pajero.glb` | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
+| `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
+| `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
+
+All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on wheelbase.
+
+**What makes each one itself.** If somebody can't name the car from its outline alone, it isn't finished.
+
+- **Golf:** upright and square with soft corners, a very thick rear pillar, two round headlamps in a full-width black grille, black plastic bumpers.
+- **Pajero:** tall and flat-sided with swollen arches, side steps, a spare wheel on the back door, a big glasshouse.
+- **Omega:** smooth and rounded, a sloping nose with wide flat headlamps, a high boot, glass almost flush with the body.
+- **Gazelle:** a short sloping bonnet running into a big windscreen, **rectangular** headlamps (the teardrop ones came in 2003), black grille and bumper, a sliding door on the right, twin rear wheels.
+
+**Don't model these:**
+
+- **Militsiya car and ambulance.** We already have the right shapes: the Semyorka or Volga, and the Bukhanka van. Send the paint scheme instead: one flat PNG of the side of the car, 2048 pixels wide, seen square on, see-through wherever the car's own colour shows. Add one for the bonnet and the back doors if they're lettered. Russian lettering, with a link to a photo of a real one from the 1990s.
+- **Trolleybus and tram.** Hold these until the town has wires and tracks for them.
+
+## 2. How to build one
+
+1. **Collect the references first.** A four-view drawing, and at least six photos: front, back, both corners, close-ups of a lamp and a wheel. Put the drawing behind your model at real size.
+2. **Get the side outline right before anything else.** Bonnet, windscreen angle, roof, boot, arches. Lay your outline over the drawing: no more than 2 cm out anywhere.
+3. **Make the body one smooth skin**, not shapes pushed into each other. Roofs, bonnets and doors all bulge a little, even on a square car. Nothing on a car is truly flat.
+4. **Round every edge.** 3 to 8 mm on creases, more on bumpers and roof edges. The light catching those edges is most of what makes a car look real.
+5. **Cut the arches out.** Turn the lip in about 3 cm, with a dark wheel well behind. The tyre's outer face sits 0 to 6 cm inside the bodywork.
+6. **Cut the windows out**, frame them in thin black rubber, and hang one sheet of glass in each hole. Nothing solid behind the glass.
+7. **Model the lines you'd see from two metres:** door, bonnet and boot gaps as real grooves 4 to 6 mm wide, handles, wipers, mirrors on their stalks, side trim, indicators, grille slats, bumper ends, exhaust, fuel flap.
+8. **Lamps have depth:** a bowl, then a clear cover (`lens`). Not a flat panel.
+9. **Inside:** two front seats, a back bench, dashboard, door panels, and a steering wheel **on the left**. Simple shapes are fine.
+10. **Wheels:** a round tyre with a shaped sidewall, and the real car's hubcap or steel wheel. Make one and use it four times.
+
+## 3. How to hand it over
+
+- **Format:** `.glb`, glTF 2.0, **no compression** (no Draco, no meshopt), under 10 MB.
+- **Where:** `tools/models/cars/<name>.glb`, one car per pull request, into `dev`.
+- **Metres, Y up, front facing +Z, left side at +X.** In Blender that means the front faces **−Y**, and you leave “+Y up” ticked when you export. Centred, tyres touching 0. Apply the scale and any mirror modifiers.
+- **Triangles:** 10,000 to 40,000 without the wheels, at least 4,000 of them in `body`, and 1,200 to 3,500 a wheel. Don't make a distance version. We do that.
+- **Smooth normals**, with weighted normals or bevels holding the creases.
+- **Name every object after its part.** You can add to a name, like `body.door`:
+
+| Name | What goes in it |
+| --- | --- |
+| `body` | Everything painted. Leave it plain white: the game paints it |
+| `glass` | All the windows |
+| `inside` | Seats, dashboard, door panels, steering wheel |
+| `black` | Rubber, plastic, bumpers if they're black, wipers, grille |
+| `chrome` | Bright metal, handles if they're chrome |
+| `lampF`, `lampR` | Headlamps; tail lamps. These light up, so keep indicators out |
+| `trimc` | Small coloured things: orange indicators, reflectors |
+| `lens` | Clear covers over lamps |
+| `gap` | Dark hollows: wheel wells, underside, inside the door gaps |
+| `plate` | Two flat number plates, front and back, 0.46 × 0.115, left blank |
+| `wheel.FL` `wheel.FR` `wheel.RL` `wheel.RR` | One node each, **with its origin at the hub**, holding a `tyre` and a `rim` |
+
+- **Colour:** flat colours on the materials, or painted on the corners. **No picture textures.** The example has none.
+- **Leave out** dirt, rust, snow, baked shadows, makers' badges and names. The game adds the weather itself.
+- **Licence:** your own work, or CC0, MIT or CC BY 4.0, with the author and link added to `models/CREDITS.md`. Nothing non-commercial, and nothing taken from another game. A free model that you clean up and sort into our parts is welcome: that's how most of our cars were made.
+
+**Put in the pull request:** what `test-cars.mjs` printed; plain grey renders of the front, back, side, front corner, back corner and inside; the side view laid over the drawing; links to your references.
+
+## 4. What we'll look at
+
+- Can you name it from the outline alone?
+- Next to the Volga and the Bumer, does it look like it belongs in the same street?
+- From two metres: gaps, edges, lamps, arches, seats. From forty: the outline and the way it stands on its wheels.
+- By day, at night with the lamps on, and in snow.
+
+## 5. What the first try taught us
+
+![First try next to the cars in the game](cars-first-try.jpg)
+
+| First try | What we need |
+| --- | --- |
+| 100% square boxes, 36 to 48 triangles of bodywork | One smooth skin, 4,000 triangles or more |
+| About a fifth of each wheel shows | 80% or more, in proper arches |
+| Dark panels stuck on a solid block | Real holes, with seats behind them |
+| Bumpers, lamps and handles floating off the body | Everything touching what holds it |
+| Golf wheelbase 2.34 m | 2.475 m |
+
+Want to see how another of our cars is made? `node tools/models/unpack.mjs models/a-kopeyka.bin kopeyka.glb` turns any of them back into a GLB.
+
+The example is the game's Bumer, based on [BMW E34 [stance style]](https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46) by [Myedsu](https://sketchfab.com/myedsu), CC BY 4.0, changed by us (see `models/CREDITS.md`).
