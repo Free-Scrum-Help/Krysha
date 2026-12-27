@@ -11,3 +11,8 @@ These build everything in `models/`. You only need them to change how somebody l
 Where people sit, how high the floor is and where the steering wheel goes are in `SEAT` in `src/cars.js`.
 
 Who wears what is in `src/cast.js`.
+
+
+## Architecture prefab preview
+
+From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/tools/models/architecture-preview.html`. This page displays the original procedural architecture prefabs using the project's `Mesher` and Three.js runtime. See [ARCHITECTURE_PREVIEW.md](ARCHITECTURE_PREVIEW.md) for controls and details.
