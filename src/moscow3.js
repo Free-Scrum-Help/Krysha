@@ -8,9 +8,9 @@ import * as road from './road.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 import * as input from './input.js';
-import { spot, kerb, beside, mark, mine, pickup, wave, back, suit, secs, act, idle, scared, calm } from './moscow2.js';
+import { spot, kerb, beside, mark, mine, pickup, wave, back, suit, secs, act, idle, scared, calm, tally } from './moscow2.js';
 let G; export const init = (g) => (G = g);
-const T = () => ({ iron: 0, money: 0, people: 0, honest: 0, ...S.flags.tally });
+const T = tally;
 
 export const MOSCOW3 = [
   // ── Act four ──
@@ -196,6 +196,6 @@ const END = {
 export const finale = async (id) => {
   const [ru, en, place, hour, lines] = END[id], y = G.you, f = S.flags, more = []; st.noLimit(); G.lawless = true; if (G.car) G.leave(true); await G.hud.fade(true, 1200); G.hud.job(''); st.aim(null); G.cutting = true; G.hud.hide(true); G.hud.quiet(); for (const n of st.now.bin) n.remove?.(); st.now.bin = []; radio.radio(0); S.hour = hour; G.warm = false; const p = spot(place) || spot('square'), q = beside(p, 0, 2.5); y.hold(id === 'son' || id === 'ghost' ? 'case' : null); Object.assign(y, { x: q.x, z: q.z, face: id === 'ghost' ? p.face + Math.PI : p.face, down: false, lie: 0, pose: 'idle' }); G.city.push(y, 0.4); y.y = G.city.height(y.x, y.z); const c = beside(p, 2.2, 8.6), l = beside(p, -1.2, 0); st.shot(c.x, 1.7, c.z, l.x, 2.3, l.z, 46);
   if (f.witness === 'gone') more.push('Pilyugin teaches arithmetic in a school outside Pskov. He’s counted all the windows.'); else if (f.witness) more.push('Nobody ever found out what happened to a customs man called Pilyugin. It’s on page six, in pencil.'); if (f.colonel === 'jail') more.push('Grachyov gets nineteen years. He says the tea’s better.'); else if (f.colonel === 'kept' && id !== 'son') more.push('Grachyov still comes in at nine. The next man on the poster’s already in his notebook.'); if (f.orlov === 'fair') more.push('In a town on the Lake of Geneva, a man who’s never carried his own bags gets an envelope on the first of every month. He keeps the stamps.');
-  more.push(`Whatever else there is, there’s an engineer in the Urals who was home by Friday.`); f.act1 = true; f.end2 = id; S.job = 99; save(); await G.wait(0.4); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); const n = S.stats; G.hud.ending(ru, en, [...lines, ...more], `${n.fights} fights won, ${n.nicked} cars that weren’t yours, and one appointment kept. There are six endings.`, () => G.restart(), () => { st.now.job = null; st.now.stop = false; st.now.doing = ''; void G.carryOn(); }); await new Promise(() => { });
+  more.push(`Whatever else there is, there’s an engineer in the Urals who was home by Friday.`); f.act1 = true; f.end2 = id; S.job = 99; S.next = ''; save(); await G.wait(0.4); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); const n = S.stats; G.hud.ending(ru, en, [...lines, ...more], `${n.fights} fights won, ${n.nicked} cars that weren’t yours, and one appointment kept. There are six endings.`, () => G.restart(), () => { st.now.job = null; st.now.stop = false; st.now.doing = ''; void G.carryOn(); }); await new Promise(() => { });
 };
 void far; void ride; void parkAt; void soon; void wheels; void idle; void cap; void suit;

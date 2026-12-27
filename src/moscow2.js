@@ -13,7 +13,10 @@ export const spot = (id) => G.city.spots[id];
 export const kerb = (p) => { const s = G.city.street(p), [x, z, ux, uz] = G.city.along(s.e, s.s), o = s.e.h - 1.25, side = (p.x - x) * -uz + (p.z - z) * ux > 0 ? 1 : -1; return { x: x - uz * o * side, z: z + ux * o * side, face: Math.atan2(ux * side, uz * side) }; };
 export const beside = (p, dx, dz, turn = 0) => ({ x: p.x + dx * Math.cos(p.face) + dz * Math.sin(p.face), z: p.z - dx * Math.sin(p.face) + dz * Math.cos(p.face), face: p.face + turn });
 // The four columns: iron, money, people, honest
-export const mark = (k, n = 1) => { const T = (S.flags.tally ||= { iron: 0, money: 0, people: 0, honest: 0 }); T[k] += n; };
+// Kept chapter by chapter, so that playing one again changes what it said and doesn't say it twice. `tally` is what games from before that had
+export const mark = (k, n = 1) => { const M = ((S.flags.marks ||= {})[now.job?.id || ''] ||= {}); M[k] = (M[k] || 0) + n; };
+export const unmark = (id) => { if (S.flags.marks) delete S.flags.marks[id]; };
+export const tally = () => { const T = { iron: 0, money: 0, people: 0, honest: 0, ...S.flags.tally }; for (const m of Object.values(S.flags.marks || {})) for (const k in m) T[k] += m[k]; return T; };
 export const mine = () => (G.car && !G.car.gone ? G.car : G.mycar());
 // Bring the car up to somebody, and let them in. They come out to the kerb, as anybody would. If your car's in bits, there's always another
 export const pickup = async (n, text) => {
@@ -24,6 +27,12 @@ export const pickup = async (n, text) => {
 export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); };
 // One lot at a time, and if they put you down you start again from that lot, not from the first
 export const wave = (make, text) => leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); await beaten(make(), text); });
+// A car that doesn't do anything but follow you, and tell somebody where you've been. Out of its sight for a few seconds, and it's lost you
+export const shake = async (kind, text, { v = 16, away = 130, secs = 8 } = {}) => {
+  let c = null; await until(() => (c = G.garage.cruise(st.you(), kind))); Object.assign(c, { held: true, lent: true, keep: true }); let t = 9, out = 0, met = false; now.bin.push({ remove: () => { Object.assign(c, { held: false, lent: false, keep: false }); if (c.ai) { c.ai.trip = false; c.ai.e = null; } } });
+  const off = st.each((dt) => { t += dt; const y = st.you(), d = far(c.x, c.z, y.x, y.z); if (d < 22) { c.ai = null; c.gas = 0; c.vx *= 1 - dt * 3; c.vz *= 1 - dt * 3; t = 9; return; } if (t > 1.6 && d > 26) { t = 0; const P = G.city.trip(c, y); if (P.length > 2) c.ai = { mood: v, wait: 0, trip: true, path: P.slice(1), e: 1 }; } if (c.ai) c.ai.mood = d < 40 ? v * 0.7 : d < 60 ? v : v + 5; });
+  st.doing('lose', c); todo(text, null); try { await until(() => { const y = st.you(), d = far(c.x, c.z, y.x, y.z), seen = d < away && (d < 65 || G.city.ray(c.x, 1.4, c.z, y.x, 1.4, y.z) > 0.95); if (!met) { met = seen && d < 60; return c.gone || c.hp < c.k.hp * 0.3; } out = seen ? Math.max(0, out - G.dt * 1.5) : out + G.dt; st.gauge(seen ? 'They can see you' : 'Losing them', seen ? 1 - out / secs : out / secs, seen ? '#E5533C' : '#8EE07A'); return out > secs || c.gone || c.hp < c.k.hp * 0.3; }); } finally { off(); st.gauge(null); } snd.play('good'); return c;
+};
 // There's no gym in this part. You've been doing this for years, and it goes on getting easier
 export const grow = () => { S.muscle = Math.max(S.muscle, Math.min(9, 5 + S.job * 0.2)); S.nerve = Math.max(S.nerve, Math.min(9, 5 + S.job * 0.2)); S.bat = true; };
 export const suit = async (id, car) => { if (!S.clothes.includes(id)) S.clothes.push(id); S.jacket = id; S.hat = 'none'; await dress(); if (car) { S.car = car; if (!S.cars.includes(car)) S.cars.push(car); } };
