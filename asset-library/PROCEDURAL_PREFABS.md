@@ -38,9 +38,9 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 | `bus-stop` | Period-style glass bus shelter | 5 × 2.9 × 1.6 m |
 | `street-tree` | Low-poly deciduous tree | 4.8 × 7 × 4.8 m |
 
-## Material slots
+| `moscow-historic-block` | Historic Moscow perimeter block with mouldings and tall windows | 24 × 13 × 1.3 m |\n| `moscow-government-building` | Formal civic/government building with colonnade and stepped crown | 36 × 18 × 15 m |\n| `moscow-office-block` | Late-1990s/early-2000s glass-and-stone office block | 24 × 25 × 18 m |\n| `moscow-cinema` | Soviet-era cinema with projecting entrance and marquee | 30 × 8 × 18 m |\n| `moscow-rail-station` | Rail station with central tower and platform canopy | 42 × 18 × 24 m |\n| `moscow-orthodox-church` | Orthodox church with central dome and four smaller cupolas | 17 × 20 × 23 m |\n\n## Material slots
 
-The factories use the game's existing material keys: `plaster`, `glass`, `concrete`, `paint`, `brick`, `steel`, `wood`, and `dry`. The source maps all generated surfaces onto these existing slots; no new shader/material type is introduced.
+The factories use the game's existing material keys: `plaster`, `glass`, `concrete`, `paint`, `brick`, `steel`, `wood`, `dry`, and `gold`. The source maps all generated surfaces onto these existing slots; no new shader/material type is introduced.
 
 ## Part 1 reuse
 
