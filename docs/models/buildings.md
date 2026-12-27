@@ -20,18 +20,16 @@ This is how some of them look today:
 
 ![Belorussky, Kazansky, Red Square, the Bolshoi, Christ the Saviour, the Gorky Park gate](landmarks-now.jpg)
 
-**Belorussky's done.** Kazansky and Yaroslavsky are in the game too, and we'd like [a second version of both](#6-kazansky-and-yaroslavsky-the-second-version) before anything new. After those, carry on down the list, one pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
+**Red Square's next, all of it. It has [its own page](red-square.md).** After that come [the second versions of Kazansky and Yaroslavsky](#6-kazansky-and-yaroslavsky-the-second-version), then the rest of this list. One pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
 
 | File | Building | Room: across × front to back | What makes it itself |
 | --- | --- | --- | --- |
 | ~~`belorussky.glb`~~ done | Belorussky station | 34 × 22 m | Two wings meeting at a wide angle round the square, a big entrance arch, turrets. Pale green and white |
 | `kazansky.glb` (second version) | Kazansky station | 90 × 34 m | Cream walls with white stone carving, a stepped red and white tower at one end, the clock turret |
 | `yaroslavsky.glb` (second version) | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
-| `history.glb` | Historical Museum | 28 × 30 m | Dark red brick, a pair of tall pointed towers with small ones round them, rows of little arches, silver roofs |
 | `bolshoi.glb` | Bolshoi theatre | 24 × 36 m | Eight columns, the chariot over the porch, a second gable behind it |
 | `christ.glb` | Christ the Saviour | 34 × 38 m | White stone, one great gold dome and four small ones, rounded gables, tall narrow windows |
 | `gorky.glb` | Gorky Park gate | 40 × 16 m | A huge plain arch with columns either side. People walk through the middle |
-| `tomb.glb` | Lenin's Mausoleum | 24 × 18 m | Stepped red and black polished stone, ЛЕНИН over the door |
 
 The room was measured in the game: nothing else stands there. **Look up the real height** and say in the pull request where you found it. If the real building's wider than its room, keep the middle and the ends and take out bays in between. Belorussky keeps one whole entrance, and just the start of each wing.
 

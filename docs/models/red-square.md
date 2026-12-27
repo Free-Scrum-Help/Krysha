@@ -1,0 +1,111 @@
+# Red Square: what we need, and how
+
+Red Square is what people see first when they open Krysha 2, and three missions happen on it. Today it's made of plain boxes:
+
+![Red Square today](red-square-now.jpg)
+
+Everything in [the buildings brief](buildings.md) still goes: how to build one, material names, `near.`, `solid.`, `step.`, no textures, one GLB per pull request into `dev`. This page only adds what's special here.
+
+`node tools/test-buildings.mjs basil.glb` knows every name below, with its plot and its budget. Send a file when it says “No problems”, with renders next to a real photo from the same spot.
+
+## 1. What goes where
+
+![Plan of Red Square](red-square-plan.png)
+
+Please send them in this order. The first four change the square the most.
+
+| | File | What | Room: across × front to back | Real height | Triangles: always / close by |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `basil.glb` | St Basil's Cathedral | 32 × 34 m | [47.5 m](https://structurae.net/en/structures/saint-basil-s-cathedral) | 20,000 / 60,000 |
+| 2 | `spasskaya.glb` | Spasskaya tower | 16 × 16 m | [71 m with the star](https://en.wikipedia.org/wiki/Spasskaya_Tower) | 9,000 / 30,000 |
+| 3 | `wall.glb` | One 6 m length of the Kremlin wall | exactly 6 × 2.4 m | 12 m, see below | 150 / 800 |
+| 4 | `gum.glb` | GUM | 54 × 22 m | look it up | 15,000 / 45,000 |
+| 5 | `history.glb` | Historical Museum | 26 × 28 m | look it up | 15,000 / 45,000 |
+| 6 | `tomb.glb` | Lenin's Mausoleum | 24 × 15 m | [12 m](https://tass.com/society/1071335/amp) | 4,000 / 12,000 |
+| 7 | `nikolskaya.glb` | Nikolskaya tower | 14 × 14 m | [70.4 m with the star](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/nikolskaya-bashnya-moskovskogo-kremlya) | 9,000 / 30,000 |
+| 8 | `senatskaya.glb` | Senatskaya tower | 9 × 9 m | [34.3 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/senatskaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
+| 9 | `arsenalnaya.glb` | Corner Arsenal tower | 15 × 15 m | [60.2 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/uglovaya-arsenalnaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
+| 10 | `iverskaya.glb` | Resurrection Gate | 26 × 10 m | look it up | 9,000 / 30,000 |
+| 11 | `kazansobor.glb` | Kazan Cathedral | 18 × 20 m | look it up | 9,000 / 30,000 |
+| 12 | `minin.glb` | Minin and Pozharsky | 6 × 6 m | look it up | 4,000 / 15,000 |
+| 13 | `lobnoe.glb` | Lobnoye Mesto | 13 × 13 m | look it up | 4,000 / 15,000 |
+
+We'll move houses, a street and the old towers out of the way when each one arrives. The front (+Z) is the side with the red dot on the plan.
+
+**It's all in view at once**, so the budgets matter more here than anywhere else.
+
+## 2. The years matter
+
+The game runs from October 2000 to January 2012.
+
+- **The icons over the Spasskaya and Nikolskaya gates were still plastered over.** They were [uncovered in 2010](https://www.themoscowtimes.com/2010/08/30/long-lost-jesus-icon-returns-to-kremlin-gates-a413865). Leave each frame, with plain white plaster in it.
+- The Resurrection Gate and the Kazan Cathedral had both been rebuilt in the 1990s, so they're there.
+- Don't add scaffolding, stages, ice rinks, fairs or Christmas trees.
+
+## 3. What makes each one itself
+
+**1. St Basil's**
+- The front is the side that faces the square. It's a cluster, not a ring of equal towers: one tall tent in the middle with a small gold dome, four big towers and four small ones round it, a low chapel at the north-east corner and a separate bell tower at the south-east.
+- **No two domes are alike.** Give each one its own shape as well as its own colours: twisted ribs, zigzags, studs like a pineapple, plain stripes. The pattern has to stand out of the surface, not just be painted on.
+- Under the domes come rows of rounded and pointed gables, stacked like scales. They matter as much as the domes.
+- The covered gallery goes right round the bottom, with two tent-roofed porches and flights of steps. If it doesn't fit, pull the gallery in. **Keep the towers and domes at their real size.**
+- Red brick, white stone, and painted patterns on the gallery.
+
+**2. Spasskaya tower**
+- A plain, wide brick base with a gateway in it. Then a band of white stone lace with little turrets on the corners. Then a square stage with a clock on each side, an open stage for the bells, a green tent roof and a red star.
+- The clock's black with gold figures and hands, [about 6 m across](https://en.wikipedia.org/wiki/Spasskaya_Tower). Name the hands `near.gold.hour` and `near.gold.minute`, so we can make them tell the time. Point both at twelve.
+- Solid five-pointed star, [3.75 m across](https://wikipedia.com/wiki/Kremlin_stars). Name it `lamp.star` and make it red, because it glows at night.
+
+**3. The wall**
+- One piece that we repeat all the way round, so both ends have to match. **Exactly 6 m long**, ends closed off flat, nothing sticking out past them.
+- 12 m from the ground to the tips of the teeth. The real wall runs from [8 to 19 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/), and it's highest on this side, but our square's narrower.
+- Four swallowtail teeth to a piece, about 2.3 m tall, each with a slit in it. A thin white band under them.
+- Real brick needs a bit of life: the odd course that stands out, a shallow arch on the inside face. Nothing you'd spot repeating.
+
+**4. GUM**
+- Pale stone, three storeys, rows and rows of arched windows. The shop windows at street level are the biggest.
+- The middle entrance has a tall arch and **two pointed little towers**, one either side. The corners stand forward and have their own steep roofs.
+- The long glass roofs show over the top. Three of them, curved, on thin iron ribs.
+- Raised letters ГУМ over the middle door.
+- Take out repeated bays to fit. Keep the middle and both corners whole.
+
+**5. Historical Museum**
+- Very dark red brick, and hardly a flat patch on it: little columns, arches, square sunk panels and pointed gables in rows.
+- Two tall towers side by side over the entrance, with pointed roofs, and smaller ones at the corners. Pale silver roofs.
+- Look at your photos for what stood on the tips after 2000.
+
+**6. Mausoleum**
+- Polished stone, dark red and black, in steps. The edges are dead straight and the joints are thin. It's the quietest thing on the square, so keep it plain and exact.
+- A row of square columns under the top slab. ЛЕНИН over the door, in dark red stone set into black.
+- Steps up both sides to the stand.
+- `marble` for the polished stone.
+
+**7. Nikolskaya tower:** not a copy of Spasskaya. The upper part is white Gothic lace over red brick, much thinner and spikier. Red star, same as the other one.
+
+**8. Senatskaya tower:** square, plain, green tent roof, gilded flag on top. No star. It stands right behind the Mausoleum.
+
+**9. Corner Arsenal tower:** almost round, with many flat sides, and very thick at the bottom. Then a tall green tent with a small lantern on it. No star.
+
+**10. Resurrection Gate:** two arches side by side that **people walk through**, so leave them clear of `solid.` boxes. Two towers above with green tent roofs and gold eagles. Red with white trim. The small chapel with the blue starred dome stands between the arches, on the far side from the square.
+
+**11. Kazan Cathedral:** small, red and white, one gold dome over stacked rounded gables, a gallery round it and a bell tower.
+
+**12. Minin and Pozharsky:** two bronze figures on a granite block. One stands with an arm up, the other sits. `rusty` isn't right for old bronze, so use `plain` in dark green.
+
+**13. Lobnoye Mesto:** a round platform of white stone with a low wall, an iron gate and a few steps up.
+
+## 4. For all the Kremlin's towers
+
+- Make them **whole, all the way round**. You see them from the square, from the river and from inside.
+- The wall meets them at the middle of the left and right sides. Keep those two sides flat up to 12 m.
+- Roof tiles are dark green, `tilework`. Brick is `brick`, the same red on every tower and on the wall: `#8E3B2C`.
+- One `solid.` box is enough for each.
+
+## 5. And then the rest
+
+After Red Square, in this order:
+
+1. The [second version of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) stations.
+2. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
+3. Leningradsky station, which finishes the square with three stations on it.
+4. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
