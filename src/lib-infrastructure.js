@@ -13,7 +13,7 @@ const b = (m, key, x, y, z, w, h, d, col, under = false) =>
 
 // Retaining wall and coping. The final joint now terminates inside the wall ends.
 export const moscowRiverEmbankment = {
-  id: 'moscow-river-embankment-segment', towns: [2], size: [16.4, 2.98, 2.065],
+  id: 'moscow-river-embankment-segment', towns: [2], size: [16.4, 2.98, 2.105],
   build(m, fine, solid) {
     const z = -0.1725;
     b(m, 'granite', 0, 0, z, 16.0, 2.65, 1.45, R.stone);
@@ -33,18 +33,20 @@ export const moscowRiverEmbankment = {
 // Small wooden river launch with a pointed bow and a tapered hull.
 // Local y=0 is the river bed; water surface is approximately y=0.8 here.
 export const moscowMooredBoat = {
-  id: 'moscow-moored-river-boat', towns: [2], size: [2.2, 1.7, 5.8],
+  id: 'moscow-moored-river-boat', towns: [2], size: [1.76, 1.235, 5.45],
   build(m, fine, solid) {
     const hull = R.wood;
     // Flat keel and tapered sides: bow narrows to a point at +Z.
-    m.quad('wood', [-0.52, 0.12, -2.55], [0.52, 0.12, -2.55],
-      [0.52, 0.12, 1.95], [-0.52, 0.12, 1.95], undefined, hull);
+    m.quad('wood', [-0.52, 0, -2.55], [0.52, 0, -2.55],
+      [0.52, 0, 1.95], [-0.52, 0, 1.95], undefined, hull);
     m.quad('wood', [-0.88, 0.9, -2.55], [-0.88, 0.9, 1.55],
-      [-0.52, 0.12, 1.95], [-0.52, 0.12, -2.55], undefined, hull);
-    m.quad('wood', [0.88, 0.9, -2.55], [0.52, 0.12, -2.55],
-      [0.52, 0.12, 1.95], [0.88, 0.9, 1.55], undefined, hull);
-    m.quad('wood', [-0.88, 0.9, 1.55], [0.88, 0.9, 1.55],
+      [-0.52, 0, 1.95], [-0.52, 0, -2.55], undefined, hull);
+    m.quad('wood', [0.88, 0.9, -2.55], [0.52, 0, -2.55],
+      [0.52, 0, 1.95], [0.88, 0.9, 1.55], undefined, hull);
+    m.quad('wood', [-0.88, 0.9, 1.55], [-0.52, 0, 1.95],
       [0, 0.82, 2.9], [0, 0.82, 2.9], undefined, hull);
+    m.quad('wood', [0.88, 0.9, 1.55], [0, 0.82, 2.9],
+      [0.52, 0, 1.95], [0.52, 0, 1.95], undefined, hull);
     m.quad('wood', [-0.88, 0.9, -2.55], [-0.52, 0.12, -2.55],
       [0.52, 0.12, -2.55], [0.88, 0.9, -2.55], undefined, hull);
     // Deck edge, floorboards and simple bench seats sit above the waterline.
@@ -64,7 +66,7 @@ export const moscowMooredBoat = {
 // Freestanding departure board. The display is a screen, not a metal plate
 // laid over the face; one collision volume covers the whole visible unit.
 export const moscowDepartureBoard = {
-  id: 'moscow-departure-board', towns: [2], size: [3.2, 2.8, 0.62],
+  id: 'moscow-departure-board', towns: [2], size: [3.3, 2.8, 0.62],
   build(m, fine, solid) {
     b(m, 'concrete', 0, 0, 0, 3.2, 0.14, 0.62, R.dark);
     for (const x of [-1.35, 1.35]) {
