@@ -1,0 +1,86 @@
+# Recording the new voices
+
+Igor's listened to the pilot in #28 and he likes the new voices. So everybody's getting one.
+
+There are 2,769 lines, and nobody can change voice halfway through a story, so we'll do it a whole game at a time.
+
+| | What | Lines | When it goes live |
+| --- | --- | --- | --- |
+| 1 | Fourteen of Kostya's lines, in one steady voice | 14 | Nothing yet. Igor listens first |
+| 2 | **All of Krysha 2** | 338 (about 24 minutes) | When every one's in |
+| 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
+| 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
+
+Krysha 2 first because it's small and complete. Its packs all start with `m-`, and none of them are used in Krysha 1.
+
+## 1. First, Kostya
+
+He's the one you hear most: 482 lines, 112 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
+
+**Please send fourteen of his Krysha 2 lines**: the eight in `m-station`, and six more where he's angry, frightened, tired or joking. He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
+
+Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
+
+Arsen's how it should be. He's the same man in all eleven lines, and he still sounds alive.
+
+## 2. How to keep somebody the same person
+
+The sound tool makes a new voice every time you ask, so asking line by line gives you a different man each time. Instead:
+
+- **Record one character at a time, in long takes.** Give it as many of their lines as fit in one recording, one after another, with a second of silence between them. Then cut it up at the silences.
+- **Use the same description of the voice every time, word for word.** Keep them all in one file, `docs/voice/cast.md`, so step 3 can use them too.
+- **Check the take before you cut it.** A voice can change partway through. If it has, do the whole take again.
+- Any line that comes out wrong: do it again along with a few of their other lines, not by itself.
+
+## 3. Who's in Krysha 2
+
+| | Lines | Who they are and how they talk |
+| --- | --- | --- |
+| `me` | 112 | Kostya. See above |
+| `lavrova` | 37 | Kept his father's file for ten years. Older, educated, exact, kind underneath. She used to run an office, and you can hear it |
+| `grachyov` | 33 | The colonel. Polite, friendly, unhurried. He never raises his voice, and that's what's frightening |
+| `zhenya` | 22 | A reporter, about thirty. Quick, sharp, tired, funny |
+| `orlov` | 19 | One of the richest men in the country. Bored, soft, used to being listened to |
+| `lebedev` | 18 | Shares an office with Kostya. Young, light, ironic, likes him |
+| `arsen` | 17 | Eleven are done. Same voice for the other six |
+| `belova` | 14 | Runs election campaigns. Brisk, amused, always thinking of the next thing |
+| `pilyugin` | 9 | A small, nervous man who counts lorries from his window. High, fast, frightened, proud of his sums |
+| `mum` | 8 | Ten years older than in Krysha 1. Warm and dry |
+| `lad` | 7 | Several young men. The pilot's voice is right for the station. Give the others voices of their own |
+| `karelin` | 7 | A politician. Smooth, empty, a good voice he's proud of |
+| `foreman` | 7 | Stepanych, from the factory at home. Old, hoarse, slow to anger |
+| `guard` | 5 | Several people. Gruff |
+| `nyura` | 3 | Done, as long as she passes the check |
+| `porter` | 3 | A very old doorman who's seen everybody come and go |
+| `engineer` | 3 | Polite, precise, gone a bit mad from being right |
+| `clerk`, `man`, `babushka`, `worker`, `host`, `rival`, `woman` | 14 | One or two lines each. Everybody different. `host` is a television presenter |
+
+Read the whole scene before you record any of it. `node tools/voice/lines.mjs lines.json` gives you every line in order, with the English next to it, so you can see what each one's an answer to.
+
+## 4. The rules
+
+- **Say exactly what's written**, nothing before it and nothing after. Numbers are written as numbers: «Кабинет 412» is said «четыреста двенадцать».
+- **Get the stress right.** We can't check it with a program. The words that went wrong last time are listed under `STRESS` in [`tools/voice/speak.py`](../../tools/voice/speak.py). If you aren't sure about one, say so in the pull request and Igor will listen to it.
+- 11 to 14 letters a second for ordinary talk. Slower only where the scene asks for it.
+- Voice only: no music, no room, no street. The game adds those.
+- Mono MP3, 24 kHz, as loud as the pilot. No more than a tenth of a second of silence at the start, and two tenths at the end.
+- Nobody real. Don't describe a voice by naming an actor or a politician.
+- Leave any marks the tool puts in the sound to show it's computer-made, and keep `voice/CREDITS.md` up to date.
+
+## 5. Before you send it
+
+```
+node tools/voice/lines.mjs lines.json
+node tools/test-voices.mjs lines.json
+python tools/voice/listen.py lines.json voice <gigaam folder> <speaker model>.onnx m-
+```
+
+`listen.py` is new. It checks the words, that each person's one person all the way through, how fast they talk, and that no two people sound the same. The top of the file says where to get what it needs. On the recordings in the game now it finds three lines to look at out of 338, all with numbers in them. On the pilot it finds Kostya.
+
+**Everybody has to come out at 0.55 or more, and each of the main six at 0.65 or more.** A shout or a whisper can come out lower and still be right. If you've listened and it's right, say which ones in the pull request.
+
+## 6. How to hand it over
+
+- **Carry on in #28.** Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3.
+- Send it when all 338 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
+- Then the same again for Krysha 1, in a new pull request.
