@@ -2,7 +2,7 @@
 //   node tools/test-buildings.mjs belorussky.glb        ! has to be fixed    ? is worth a look
 import { read } from './models/glb.mjs';
 // The room there is for each, in metres: across, front to back
-const PLOT = { belorussky: [34, 22], kazansky: [90, 34], yaroslavsky: [50, 34], bolshoi: [24, 36], christ: [34, 38], gorky: [40, 16],
+const PLOT = { belorussky: [34, 22], kazansky: [90, 34], yaroslavsky: [50, 34], leningradsky: [48, 22], bolshoi: [24, 36], christ: [34, 38], gorky: [40, 16],
   basil: [32, 34], spasskaya: [16, 16], wall: [6, 2.4], gum: [54, 22], history: [26, 28], tomb: [24, 15], nikolskaya: [14, 14], senatskaya: [9, 9], arsenalnaya: [15, 15], iverskaya: [26, 10], kazansobor: [18, 20], minin: [6, 6], lobnoe: [13, 13] };
 // Not everything's a grand front. far, near: most triangles; few: fewest close by; edge: metres of edge to a square metre; glass: whether it has windows. Anything left out is as for a big landmark
 const TOWER = { far: 6000, near: 20000, edge: 1.5 }, SMALL = { far: 4000, near: 15000, edge: 1, glass: false }, KIND = { basil: { far: 20000, near: 60000 }, spasskaya: { ...TOWER, far: 9000, near: 30000 }, nikolskaya: { ...TOWER, far: 9000, near: 30000 }, senatskaya: { ...TOWER, glass: false }, arsenalnaya: { ...TOWER, glass: false }, wall: { far: 150, near: 800, few: 100, edge: 0.8, glass: false }, tomb: { ...SMALL, near: 12000 }, minin: { far: 12000, near: 40000, few: 1000, edge: 1, glass: false }, lobnoe: { ...SMALL, few: 500 }, iverskaya: { far: 9000, near: 30000 }, kazansobor: { far: 9000, near: 30000 } };

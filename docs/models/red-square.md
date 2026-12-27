@@ -149,10 +149,11 @@ The granite block's good, so keep it. The two figures look like wooden dolls, an
 
 ## 6. And then the rest
 
-The [second versions of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) don't have to wait for Red Square. Send them whenever they're ready.
+In this order:
 
-After that, in this order:
+1. The [second version of Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version). It's where the game starts.
+2. [Leningradsky station](buildings.md#7-leningradsky), on the same square.
+3. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
+4. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
 
-1. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
-2. Leningradsky station, which finishes the square with three stations on it.
-3. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
+The statue's second version can come whenever it's ready.
