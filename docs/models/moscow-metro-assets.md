@@ -62,6 +62,19 @@ All six are Zavodogorsk-only (`towns: [1]`). They fill gaps called out in the de
 
 These are generic, unbranded architectural assets. The cinema marquee, embassy frontage and retail signage are blank until shared-sheet lettering/artwork slots are approved. Final placement must be checked against the actual Moscow map plots.
 
+## Moscow riverfront and station-side props
+
+`src/lib-infrastructure.js` adds four assets:
+
+| Export | Asset id | Intended use | Footprint |
+|---|---|---|---:|
+| `moscowRiverEmbankment` | `moscow-river-embankment-segment` | Granite retaining-wall segment | 16.5 × 3.2 × 2.4 m |
+| `moscowBridgeParapet` | `moscow-bridge-parapet-segment` | Bridge-edge parapet | 8.4 × 1.55 × 0.55 m |
+| `moscowMooredBoat` | `moscow-moored-river-boat` | Small wooden moored launch | 2.2 × 1.7 × 5.8 m |
+| `moscowDepartureBoard` | `moscow-departure-board` | Freestanding blank timetable board | 3.4 × 2.8 × 0.7 m |
+
+The embankment's origin must be placed at the measured river-bank elevation (the guide records the river at -2.5 m). The departure board is blank pending an approved shared-sheet lettering slot. Platforms and trains are not included: standable platform geometry needs coordinated `decks` registration, and train assets belong in the packed-model pipeline.
+
 ## Integration required
 
 These files deliberately do not change `src/moscow.js`, `src/landmarks.js`, the map data, or any existing branch. The current game does not auto-discover assets from `src/lib-*.js`.
