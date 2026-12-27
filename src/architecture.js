@@ -333,6 +333,148 @@ function marketStall(m,o={}) {
   box(m,'wood',0,.45,0,w,.9,d*.55,C.wood);
 }
 
+
+function yaroslavskyStation(m,o={}) {
+  const w=o.width||38,d=o.depth||13,h=o.height||11;
+  const wall=hex('#D7C8A8'), trim=hex('#E8DCC2'), green=hex('#526E55');
+  box(m,'plaster',0,0,0,w,h,d,wall);
+  box(m,'concrete',0,0,0,w+1,.7,d+1,C.concrete);
+  // Long station frontage with regularly spaced tall windows.
+  for(let x=-w/2+2.6;x<=w/2-2;x+=3.1) {
+    win(m,x,4.0,d/2+.12,1.35,3.0,trim);
+    box(m,'plaster',x,7.0,d/2+.15,1.65,.18,.28,trim);
+  }
+  // Strong green horizontal bands from the reference frontage.
+  box(m,'paint',0,9.3,d/2+.18,w,.42,.28,green);
+  box(m,'paint',0,1.0,d/2+.18,w,.28,.28,green);
+  // Central raised tower and two cylindrical corner turrets.
+  box(m,'plaster',0,h+2.7,0,12,5.4,d+1,wall);
+  box(m,'plaster',0,h+5.45,0,13,.35,d+1.3,trim);
+  m.tube('plaster',-13,0,0,2.25,2.25,h+2.2,{n:12,col:wall});
+  m.tube('plaster',13,0,0,2.25,2.25,h+2.2,{n:12,col:wall});
+  m.tube('paint',-13,h+2.2,0,2.3,.04,5.0,{n:12,col:C.roof});
+  m.tube('paint',13,h+2.2,0,2.3,.04,5.0,{n:12,col:C.roof});
+  // Steep central pyramidal roof; four-sided low-poly silhouette.
+  m.lathe('paint',0,h+5.8,0,[[0,6.8,5.8],[1,5.7,4.8],[4,3.4,2.8],[7,.08,.08]],{n:4,col:C.roof});
+  // Turret caps and small finials.
+  m.tube('paint',-13,h+7.2,0,2.35,.04,4.0,{n:12,col:C.roof});
+  m.tube('paint',13,h+7.2,0,2.35,.04,4.0,{n:12,col:C.roof});
+  m.rod('steel',[[0,h+12.8,0],[0,h+14.2,0]],.045,{col:C.yellow,n:5});
+  // Entrance and blank signboard for the in-game text/texture pass.
+  box(m,'glass',0,2.0,d/2+.22,5.4,3.5,.16,C.dark);
+  box(m,'paint',0,8.35,d/2+.28,9.5,.8,.18,green);
+  box(m,'plaster',0,8.35,d/2+.39,8.8,.46,.05,trim);
+}
+function leningradskyStation(m,o={}) {
+  const w=o.width||34,d=o.depth||12,h=o.height||12, yellow=hex('#C7A765'), light=hex('#E0C98F');
+  box(m,'plaster',0,0,0,w,h,d,yellow);
+  box(m,'concrete',0,0,0,w+1,.7,d+1,C.concrete);
+  for(let x=-w/2+2.2;x<=w/2-1.5;x+=3.0) {
+    win(m,x,4.0,d/2+.12,1.35,3.0,light);
+    box(m,'plaster',x,6.0,d/2+.22,1.7,.22,.25,light);
+  }
+  // Classical central entrance pavilion with pediment and shallow pilasters.
+  box(m,'plaster',0,0,d/2-.2,13,h+1,1.0,light);
+  for(let x of [-5,-2.5,0,2.5,5]) {
+    m.tube('plaster',x,0,d/2+.35,.25,.22,9.3,{n:10,col:light});
+    box(m,'plaster',x,0,d/2+.35,.62,.3,.7,light);
+    box(m,'plaster',x,9.1,d/2+.35,.62,.3,.7,light);
+  }
+  m.lathe('plaster',0,h+0.2,d/2-.1,[[0,7,1],[2,5.2,.8],[4,.1,.1]],{n:4,col:light});
+  box(m,'plaster',0,h+1.2,0,w+1,.55,d+1,light);
+  box(m,'paint',0,2.0,d/2+.62,4.8,3.3,.16,C.dark);
+  for(let x of [-w/2+1,w/2-1]) box(m,'plaster',x,h-.1,0,1.2,.6,d+.5,light);
+}
+function gumDepartmentStore(m,o={}) {
+  const w=o.width||46,d=o.depth||18,h=o.height||15, stone=hex('#C8BFA9');
+  box(m,'plaster',0,0,0,w,h,d,stone);
+  box(m,'concrete',0,0,0,w+1,.65,d+1,C.concrete);
+  // Repeated arched-bay rhythm represented with paired piers and tall glazing.
+  for(let x=-w/2+2.5;x<=w/2-2;x+=3.3) {
+    win(m,x,3.1,d/2+.12,1.7,3.8,C.white);
+    win(m,x,8.4,d/2+.12,1.7,3.8,C.white);
+    box(m,'plaster',x,5.15,d/2+.2,2.15,.22,.28,C.white);
+    box(m,'plaster',x,10.45,d/2+.2,2.15,.22,.28,C.white);
+  }
+  box(m,'plaster',0,6.0,d/2+.08,w+1,.5,.5,C.white);
+  box(m,'plaster',0,12.3,d/2+.08,w+1,.65,.55,C.white);
+  box(m,'paint',0,h,0,w+1,.65,d+1,C.roof);
+  // Roofline pavilions and end corner emphasis.
+  for(let x of [-w/2+2,w/2-2]) {
+    box(m,'plaster',x,h,0,4,2.4,d+1,C.white);
+    m.tube('paint',x,h+2.4,0,2.0,.04,1.8,{n:8,col:C.roof});
+  }
+}
+function bolshoiTheatre(m,o={}) {
+  const w=o.width||38,d=o.depth||25,h=o.height||12, stone=hex('#D5C9AE');
+  box(m,'plaster',0,0,0,w,h,d,stone);
+  box(m,'concrete',0,0,0,w+1,.75,d+1,C.concrete);
+  for(let x=-w/2+3;x<=w/2-2;x+=4.5) win(m,x,4.2,d/2+.12,1.8,2.5,C.white);
+  // Deep projecting classical portico and eight-column frontage.
+  box(m,'plaster',0,0,d/2+1.8,25,9.2,4.0,stone);
+  for(let x=-10.5;x<=10.5;x+=3) {
+    m.tube('plaster',x,0,d/2+3.45,.42,.36,8.4,{n:12,col:C.white});
+    box(m,'plaster',x,0,d/2+3.45,.95,.45,.95,C.white);
+    box(m,'plaster',x,8.25,d/2+3.45,.95,.35,.95,C.white);
+  }
+  // Pediment and shallow roof sculpture plinth.
+  m.lathe('plaster',0,9.2,d/2+1.8,[[0,13,2],[3,0.1,.2]],{n:3,col:C.white});
+  box(m,'plaster',0,12.2,0,26,.55,5,C.white);
+  // Simplified chariot/roof sculpture silhouette.
+  box(m,'paint',0,12.9,0,4,.65,1.2,C.roof);
+  m.tube('gold',0,13.2,0,.25,.18,1.2,{n:8,col:C.yellow});
+}
+function stalinistSkyscraper(m,o={}) {
+  const w=o.width||28,d=o.depth||22,floors=o.floors||18,fh=3.0,h=floors*fh;
+  box(m,'plaster',0,0,0,w,h,d,hex('#B9AE98'));
+  box(m,'concrete',0,0,0,w+1,.8,d+1,C.concrete);
+  for(let f=0;f<floors;f++) for(let x=-w/2+2;x<=w/2-1;x+=3.2) {
+    win(m,x,1.5+f*fh,d/2+.12,1.25,1.8,C.white);
+  }
+  // Stepped central tower, setbacks and tall pyramidal crown.
+  const tw=w*.46, td=d*.62;
+  box(m,'plaster',0,h+2,0,tw,h*.32,td,hex('#C8BBA0'));
+  box(m,'plaster',0,h+h*.32+2,0,tw*.78,3,td*.8,C.white);
+  m.lathe('paint',0,h+h*.32+5,0,[[0,tw*.48,td*.48],[2,tw*.36,td*.36],[6,tw*.12,td*.12],[9,.08,.08]],{n:4,col:C.roof});
+  m.rod('gold',[[0,h+h*.32+14,0],[0,h+h*.32+17,0]],.05,{col:C.yellow,n:6});
+  for(let x of [-w*.42,w*.42]) {
+    box(m,'plaster',x,h*.55,0,w*.16,h*.45,d*.8,hex('#C8BBA0'));
+    box(m,'plaster',x,h*.55+h*.45,0,w*.18,.55,d*.85,C.white);
+  }
+}
+function marketSquareStall(m,o={}) {
+  const w=o.width||3.6,d=o.depth||2.5,canopy=o.canopy||C.red;
+  const cloth=o.cloth||hex('#303C50');
+  // Four light metal legs, pitched canopy rails and fabric roof.
+  for(let x of [-w/2,w/2]) for(let z of [-d/2,d/2]) {
+    m.tube('steel',x,0,z,.045,.045,2.45,{n:6,col:C.steel});
+    box(m,'steel',x,2.4,z,.12,.1,.12,C.steel);
+  }
+  for(let x of [-w/2,w/2]) m.rod('steel',[[x,2.38,-d/2],[x,2.55,0],[x,2.38,d/2]],.04,{col:C.steel,n:6});
+  box(m,'paint',0,2.48,0,w+.28,.16,d+.28,canopy);
+  // Front valance and hanging fabric side panels, matching the reference stalls.
+  box(m,'paint',0,2.22,d/2,w+.22,.42,.12,canopy);
+  box(m,'paint',-w/2,1.68,0,.55,1.05,d*.82,cloth);
+  box(m,'paint',w/2,1.68,0,.55,1.05,d*.82,o.sideCloth||hex('#52634F'));
+  // Timber counter and dark lower storage.
+  box(m,'wood',0,.92,d/2+.12,w,.16,.72,C.wood);
+  box(m,'wood',0,.42,0,w-.12,.82,d*.62,hex('#493B2E'));
+  box(m,'steel',0,.12,0,w+.08,.12,d*.72,C.steel);
+  // Coloured produce boxes across the counter.
+  const colours=[hex('#B84E3D'),hex('#C49B43'),hex('#627E55'),hex('#D0C5A7'),hex('#526C7B')];
+  for(let i=0;i<10;i++) box(m,'paint',-w*.43+i*w*.095,1.18,d/2+.14,.29,.28,.32,colours[i%colours.length]);
+  // Crates stored at the stall feet.
+  for(let i=0;i<3;i++) box(m,'wood',-w*.32+i*w*.32,.24,-d/2-.18,.72,.45,.55,hex('#8A6846'));
+}
+function marketCrate(m,o={}) {
+  const w=o.width||.8,h=o.height||.48,d=o.depth||.55;
+  box(m,'wood',0,0,0,w,h,d,hex('#8A6846'));
+  for(let y=-.12;y<=.12;y+=.12) {
+    box(m,'wood',0,h*.5+y,0,w+.02,.055,d+.02,hex('#B18A5A'));
+  }
+  for(let x of [-w*.42,w*.42]) box(m,'wood',x,h*.5,0,.08,h+.04,d+.03,hex('#6F5137'));
+}
+
 const FACTORIES = {
   'moscow-panelka':panelka,'moscow-brick-block':brickBlock,'moscow-stalin-block':stalinBlock,
   'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
@@ -343,6 +485,9 @@ const FACTORIES = {
   'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,
   'moscow-embassy-block':embassyBlock,'moscow-courtyard-gate':courtyardGate,
   'moscow-security-checkpoint':securityCheckpoint,'telephone-booth':telephoneBooth,'market-stall':marketStall,
+  'moscow-yaroslavsky-station':yaroslavskyStation,'moscow-leningradsky-station':leningradskyStation,
+  'moscow-gum':gumDepartmentStore,'moscow-bolshoi-theatre':bolshoiTheatre,
+  'moscow-stalinist-skyscraper':stalinistSkyscraper,'moscow-market-square-stall':marketSquareStall,'market-crate':marketCrate,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
