@@ -128,7 +128,7 @@ export const moscowCinema = {
 // Entrance canopy to pair with the native C.house() hotel shell.
 // The building itself is deliberately not duplicated here.
 export const moscowHotelEntrance = {
-  id: 'moscow-hotel-entrance-canopy', towns: [2], size: [6, 3.48, 2.5], budget: [500, 2500],
+  id: 'moscow-hotel-entrance-canopy', towns: [2], size: [6, 3.48, 2.58], budget: [500, 2500],
   build(m, fine, solid) {
     for (const x of [-2.45, 2.45]) {
       m.tube('steel', x, 0, 0.82, 0.13, 0.13, 3.18, { n: 8, col: M.steel });
@@ -149,7 +149,7 @@ export const moscowHotelEntrance = {
 export const moscowEmbassy = {
   id: 'moscow-embassy-compound', towns: [2], size: [26, 3.36, 24.2], budget: [1500, 6000],
   build(m, fine, solid) {
-    b(m, 'concrete', 0, 0, -2.8, 26, 0.18, 24.2, M.concrete);
+    b(m, 'concrete', 0, 0, -0.125, 26, 0.18, 24.2, M.concrete);
     // Side and rear perimeter walls; the front opening is closed by the gate.
     b(m, 'concrete', -12.1, 0.18, 0, 0.5, 2.55, 22.5, M.stone);
     b(m, 'concrete', 12.1, 0.18, 0, 0.5, 2.55, 22.5, M.stone);
