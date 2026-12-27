@@ -1,0 +1,22 @@
+  Everything’s named after a material we have
+  Normals are in the file
+  49.9 m wide, 30.5 m deep, 40.5 m tall
+  It stands on the ground
+  The middle’s 0.1 m off centre across
+  There’s room for 50 × 34 m
+  6204 triangles always drawn (want 15,000 at most)
+  25252 triangles only drawn close by (want 45,000 at most)
+  There’s fine detail for close up
+  The outline’s there without the near parts
+  Every surface you can see faces outwards
+  Nothing’s laid exactly on top of anything else
+  The front has 3.1 m of edges, where something steps in or out, to every square metre (want 3 or more: the example has 4, and our old stations 0.4 to 1)
+  There’s something to see on every side
+  510 triangles of window
+  Nothing solid in front of the glass
+  4 boxes to bump into
+  You bump into what you can see
+  No invisible walls
+  Nothing’s floating
+
+No problems.
