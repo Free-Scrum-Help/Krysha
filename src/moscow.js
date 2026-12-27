@@ -1,6 +1,6 @@
 // Moscow, September 2000. The street plan's the real one, drawn in from longitude and latitude by tools/moscow/build.py and squeezed to about a quarter; the houses are made here.
 // It answers to everything the town in the first part does, so that people, cars, fights and doors don't have to know which of the two they're in.
-import { prepareGiven } from './given.js';
+import { prepareGiven, settle } from './given.js';
 import * as T from '../vendor/three.js';
 import { City } from './city.js';
 import { hex as G } from './mesher.js';
@@ -117,7 +117,7 @@ export class Moscow {
   dry(x, z) { return look1(FREE, x, z); }
   offRoad(x, z) { return look1(ROAD, x, z); }
   // Nothing's allowed to stand in front of a station, a theatre or a ministry
-  clear() { const Z = { kazansky: 44, leningradsky: 34, yaroslavsky: 34, belorussky: 34, bolshoi: 30, lubyanka: 22, christ: 20, white: 34, mfa: 26, kudrin: 26, kotel: 20, ukraina: 26, gates: 20, hotel: 20, gum: 24, gorky: 24 }; for (const [n, x, z, w, d, t] of D.marks) if (Z[n]) { const c = Math.cos(t), s = Math.sin(t); D.houses = D.houses.filter((h) => { const X = h[1] - x, Y = h[2] - z, lx = X * c - Y * s, lz = X * s + Y * c; return !(Math.abs(lx) < w / 2 + 9 && lz > 0 && lz < d / 2 + Z[n]); }); } }
+  clear() { settle(D, this.kinds); const Z = { kazansky: 44, leningradsky: 34, yaroslavsky: 34, belorussky: 34, bolshoi: 30, lubyanka: 22, christ: 20, white: 34, mfa: 26, kudrin: 26, kotel: 20, ukraina: 26, gates: 20, hotel: 20, gum: 24, gorky: 24 }; for (const [n, x, z, w, d, t] of D.marks) if (Z[n]) { const c = Math.cos(t), s = Math.sin(t); D.houses = D.houses.filter((h) => { const X = h[1] - x, Y = h[2] - z, lx = X * c - Y * s, lz = X * s + Y * c; return !(Math.abs(lx) < w / 2 + 9 && lz > 0 && lz < d / 2 + Z[n]); }); } }
   // Stalls outside the stations and by the metro, as there were on every corner until they were all pulled down in one night
   trading() { for (const [n, r, k] of [['kazansky', 17, 5], ['leningradsky', 13, 3], ['yaroslavsky', 15, 3], ['belorussky', 14, 4]]) { const q = D.marks.find((m) => m[0] === n), [, x, z, , d, t] = q; this.start(); for (let i = 0; i < k; i++) { const o = (i - (k - 1) / 2) * 4.4 + (n === 'kazansky' ? 4 : 0), f = d / 2 + r, p = { x: x + o * Math.cos(t) + f * Math.sin(t), z: z - o * Math.sin(t) + f * Math.cos(t) }; if (this.offRoad(p.x, p.z) < 3 || this.push({ ...p }, 1.6)) continue; this.stall(p.x, p.z, t); } this.finish(x, z); } }
   // The ones who aren't going anywhere: selling flowers by the metro, waiting for somebody, arguing outside the shop
@@ -150,7 +150,8 @@ export class Moscow {
     const m = this.metro.find((p) => at(p)); if (m && (!here || G.metro !== false)) L.push({ label: 'Take the metro, $1', act: async () => { const to = this.metro.filter((q) => q !== m).sort((a, b) => Math.hypot(a.x - y.x, a.z - y.z) - Math.hypot(b.x - y.x, b.z - y.z)), i = await G.hud.ask(to.map((q) => ({ icon: 'metro', title: q.name, sub: '' }))); if (i < 0 || !to[i] || !pay(1)) return; G.cutting = true; G.hud.hide(true); await G.hud.fade(true, 500); for (const n of [...G.folk]) if (!n.crew && !n.keep) n.remove(); y.x = to[i].x; y.z = to[i].z; y.face = to[i].face; this.push(y, 0.4); S.hour = (S.hour + 0.3) % 24; G.warm = false; await G.wait(0.4); G.cutting = false; G.hud.hide(false); await G.hud.fade(false, 500); } }); return L;
   }
   // The title: round and round Red Square
-  view(a) { const [x, z] = D.square, r = 26 + Math.sin(a * 0.6) * 6; return { x: x + Math.cos(a) * r * 0.6, y: 11 + Math.sin(a * 0.7) * 3, z: z + Math.sin(a) * r * 0.6, lx: x + 46, ly: 11, lz: z + 34, cut: true, fov: 56 }; }
+  // The title: drifting about on Red Square, with St Basil's to the right of the words, or in the middle if the screen's tall
+  view(a) { const [, x, z, , , t] = D.marks.find((q) => q[0] === 'basil'), put = (u, v) => [x + u * Math.cos(t) + v * Math.sin(t), z - u * Math.sin(t) + v * Math.cos(t)], wide = clamp(innerWidth / innerHeight - 0.9), [cx, cz] = put(3 + Math.cos(a) * 5, 57 + Math.sin(a * 0.8) * 6), [lx, lz] = put(-21 * wide, 0); return { x: cx, y: 4.6 + Math.sin(a * 0.7) * 2.2, z: cz, lx, ly: 16.6, lz, cut: true, fov: 54 }; }
   // A way from one place to another for a car: on the right, all the way
   trip(a, b) { const R = this.route(a, b).slice(1, -1), L = []; for (let i = 0; i < R.length; i++) { const p = R[Math.max(0, i - 1)], q = R[Math.min(R.length - 1, i + 1)], l = Math.hypot(q.x - p.x, q.z - p.z); if (l < 0.5) continue; const ux = (q.x - p.x) / l, uz = (q.z - p.z) / l, last = L.at(-1), o = { x: R[i].x - uz * 2.7, z: R[i].z + ux * 2.7 }; if (!last || Math.hypot(last.x - o.x, last.z - o.z) > 5) L.push(o); } return L; }
   // ── Traffic: corners, streets, and which side to be on ──
