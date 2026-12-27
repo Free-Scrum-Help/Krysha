@@ -208,6 +208,46 @@
       "description": "Low-rise covered market hall with glazed frontage and pitched roof.",
       "source": "original-project-procedural",
       "licence": "project-authored"
+    },
+    {
+      "id": "moscow-embassy-block",
+      "category": "Government / diplomatic",
+      "parts": "Part 2",
+      "description": "Formal diplomatic building with symmetrical facade, columns and raised central roofline.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-courtyard-gate",
+      "category": "Urban infrastructure",
+      "parts": "Part 1 and Part 2",
+      "description": "Masonry courtyard gateway with iron double gates.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-security-checkpoint",
+      "category": "Government / security",
+      "parts": "Part 2",
+      "description": "Small guard booth and vehicle barrier for controlled entrances.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "telephone-booth",
+      "category": "Street furniture",
+      "parts": "Part 1 and Part 2",
+      "description": "Period-style red public telephone booth.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "market-stall",
+      "category": "Commercial / market",
+      "parts": "Part 1 and Part 2",
+      "description": "Modular covered street market stall with counter.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
     }
   ],
   "preview_page": "tools/models/architecture-preview.html"
