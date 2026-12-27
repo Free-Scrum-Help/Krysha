@@ -56,7 +56,7 @@ These are leads, not approved imports. Check the original download, exact licenc
 | Moscow Buildings Set 01 | Facade/building variety | CC BY; inspect contents and provenance before use | [Sketchfab listing](https://sketchfab.com/3d-models/moscow-buildings-set-01-7860b65374d84cc2beed706a999cf0d6) |
 | House of Government of the Russian Federation | Government district hero asset | Licence not established from the search result; blocked until confirmed | [Sketchfab listing](https://sketchfab.com/3d-models/house-of-the-government-of-the-russian-federation-2d7a1cd403184be9985092fef67b81a4) |
 | Ostankino Tower | Distant skyline landmark | CC BY stated; check scale and geometry optimisation | [Sketchfab listing](https://sketchfab.com/3d-models/ostankino-tower-80ba20d862e24d849eabded16ef2443c) |
-| Spasskaya Tower | Kremlin hero landmark | CC BY-NC-SA; **do not use in the game library** unless the project has compatible non-commercial/share-alike terms | [Sketchfab listing](https://sketchfab.com/3d-models/spasskaya-tower-8fcd3fe98964693b1dec0681ba60742) |
+| Spasskaya Tower | Kremlin hero landmark | CC BY-NC-SA; **do not use in the game library** unless the project has compatible non-commercial/share-alike terms | [Sketchfab listing](https://sketchfab.com/3d-models/spasskaya-tower-8fcd3fec98964693b1dec0681ba60742) |
 
 ## Import acceptance checklist
 
