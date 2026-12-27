@@ -88,3 +88,5 @@ SOFTWARE.
 - Museum review overlay: [Markus Bernet, 22 March 2008](https://commons.wikimedia.org/wiki/File:Moscow_State_Historical_Museum_Red_Square.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), cyan model contours and labels added.
 - Lenin's Mausoleum (`tools/models/buildings/tomb.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/tomb-review/README.md).
 - Mausoleum review overlay: [Rakoon, 2007](https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg), CC0; cyan model contours added.
+- Original Krysha procedural geometry, CC0; reference overlay Szilas 19 June 2009, public domain. (`tools/models/buildings/nikolskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/nikolskaya-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Nikolskaya_Tower,_Moscow_Kremlin,_2009-06-19.jpg
