@@ -19,3 +19,5 @@ Reference coverage is uneven; fewer than eight confirmed period photos for some 
 
 ## Validation
 [Unmodified checker output](test.txt): No problems. Packer smoke test passed. No in-game integration or map changes.
+
+Latest dev checker: two reachable entrance steps added. Hidden collision geometry only; renders unchanged.

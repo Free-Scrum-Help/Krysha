@@ -15,6 +15,7 @@
   There’s something to see on every side
   682 triangles of window
   Nothing solid in front of the glass
+  2 steps, and you can walk up them
   3 boxes to bump into
   You bump into what you can see
   No invisible walls
