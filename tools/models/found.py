@@ -92,7 +92,7 @@ class Found:
         for p, m in L: m.pos = m.pos - hub; sort(p, m, tag + '.')
         return dict(tag=tag, x=round(float(hub[0]), 3), y=round(float(hub[1]), 3), z=round(float(hub[2]), 3), r=round(float(r), 3))
     # ── Light and shade, thinning, and out ──
-    def finish(s, out, near=.0025, far=.02, smooth=(), rays=40, uvw=3., cap={}, flip=(), hull=(), drop=(), **meta):
+    def finish(s, out, near=.0025, far=.02, smooth=(), rays=40, uvw=3., cap={}, flip=(), hull=(), drop=(), clean=(), **meta):
         for k, d in s.extra.done().items(): s.put(k, Mesh(d['pos'][:, [1, 2, 0]], d['nor'][:, [1, 2, 0]], d['uv'], d['tri'], d['col'][:, :3]))
         P = {k: join(L) for k, L in s.parts.items()}; T = join([m for k, m in P.items() if not k.startswith('w') and k not in ('glass', 'lens', 'plate', 'sign')]); G = trimesh.Trimesh(T.pos, T.tri, process=False); rng = np.random.default_rng(4)
         for k in flip:   # panels that were made to be seen from both sides: turn each to face the open air
@@ -123,7 +123,7 @@ class Found:
             I = np.frombuffer(rb, np.uint32, r['m'], r['idx']); mp = np.frombuffer(rb, np.uint32, r['len'], r['remap']); n = r['n']; q = np.zeros(n, int); u = mp != 0xffffffff; q[mp[u]] = np.nonzero(u)[0]
             if not len(I): continue
             pos, nor, uv, col = m.pos[q], m.nor[q], m.uv[q], m.col[q]; nor = nor / (np.linalg.norm(nor, axis=1)[:, None] + 1e-9)
-            if k != 'shade' and not k.startswith('w') and k.rstrip('~') not in ('glass', 'lens', 'plate', 'sign', 'route', 'beacon', 'lampF', 'lampR'):   # how much sky each corner can see
+            if k != 'shade' and not k.startswith('w') and k.rstrip('~') not in ('glass', 'lens', 'plate', 'sign', 'route', 'beacon', 'lampF', 'lampR', *clean):   # how much sky each corner can see
                 d = rng.normal(size=(n, rays, 3)); d /= np.linalg.norm(d, axis=2)[..., None]; d += nor[:, None]; d /= np.linalg.norm(d, axis=2)[..., None] + 1e-9; O = np.repeat(pos + nor * .012, rays, 0); D_ = d.reshape(-1, 3); _, ri, loc = G.ray.intersects_id(O, D_, multiple_hits=False, return_locations=True); dist = np.full(len(O), 9.); dist[ri] = np.linalg.norm(loc - O[ri], axis=1); occ = np.clip(1 - dist / .9, 0, 1) ** .5; gr = (D_[:, 1] < -.05) & (dist > 5); occ[gr] = np.maximum(occ[gr], np.clip(1 - (O[gr, 1] / -D_[gr, 1]) / 1.2, 0, 1) * .55); a = 1 - occ.reshape(n, rays).mean(1); col = col * np.clip(a * 1.12, .06, 1)[:, None]
             c = len(pos); q_, l_, sz = q16(pos); arr[k + '.pos'] = np.column_stack([q_, np.zeros(c, np.uint16)]); arr[k + '.nor'] = n8(nor); arr[k + '.tri'] = I.astype(np.uint32 if c > 65535 else np.uint16); head['parts'][k] = dict(lo=l_, size=sz); tot[k] = len(I) // 3
             if k != 'shade': arr[k + '.col'] = np.round(np.clip(col, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)

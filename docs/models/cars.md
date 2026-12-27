@@ -73,6 +73,8 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 | `plate` | Two flat number plates, front and back, 0.46 × 0.115, left blank |
 | `wheel.FL` `wheel.FR` `wheel.RL` `wheel.RR` | One node each, **with its origin at the hub**, holding a `tyre` and a `rim` |
 
+- **Every surface faces outwards**, and nothing's left hidden under the bodywork. The game only draws the front of a surface, so one turned the wrong way is a hole you can see the street through. In Blender: Overlays, Face Orientation, and everything you can see should be blue. Fill holes with one clean surface, not a fan of triangles.
+- **Give it a floor.** You can see it through the windows.
 - **Colour:** flat colours on the materials, or painted on the corners. **No picture textures.** The example has none.
 - **Leave out** dirt, rust, snow, baked shadows, makers' badges and names. The game adds the weather itself.
 - **Licence:** your own work, or CC0, MIT or CC BY 4.0, with the author and link added to `models/CREDITS.md`. Nothing non-commercial, and nothing taken from another game. A free model that you clean up and sort into our parts is welcome: that's how most of our cars were made.
