@@ -6,6 +6,7 @@ import * as st from './stage.js';
 import { at, cast, chase, chat, choose, clue, evening, go, leg, morning, now, parkAt, ride, shot, talk, tail, todo, until, wait, beaten, gang, ram, wheels, trip, soon, black } from './stage.js';
 import * as road from './road.js';
 import * as snd from './sound.js';
+import { wave, back } from './moscow2.js';
 let G; export const init = (g) => (G = g);
 const spot = (id) => G.city.spots[id];
 // The nearest bit of kerb to somewhere, the right way round
@@ -163,7 +164,7 @@ export const MOSCOW1 = [
       grachyov: Good. Clever people ask questions. Very clever people do it later. | Хорошо. Умные задают вопросы. Очень умные задают их потом.`);
     B.forEach((n) => n.remove()); R.remove(); const m = spot('mercury'), O = cast('orlov', beside(m, 0.6, 0.4), { look: 'valentin' }); G.mycar(); await go('Pick Orlov up from <b>Mercury</b>.', O, 12);
     await leg(async (n) => {
-      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { O.inCar = null; O.x = beside(m, 0.6, 0.4).x; O.z = beside(m, 0.6, 0.4).z; O.mode = 'stand'; } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(O, M);
+      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { back(O, beside(m, 0.6, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(O, M);
       if (!n) soon(1.5, () => void chat(`
         orlov: So you’re the new one. The last new one lasted till Wednesday. | А, ты новенький. Прошлый новенький дотянул до среды.
         orlov: Dyomin. Dyomin. I used to know a town with that name in it. | Дёмин. Дёмин. Знал я один город с такой фамилией.
@@ -190,10 +191,8 @@ export const MOSCOW1 = [
       lavrova: That squiggle. Oh God. I saw it every day. It was on my holiday forms. | Эта закорючка. Господи. Я же её каждый день видела. На своих заявлениях на отпуск.
       me: What was his name? Your boss. | Как его звали? Вашего начальника.
       orlov: You’ve met him. He says your landlady makes terrible tea. | Ты с ним знаком. Он говорит, у твоей хозяйки ужасный чай.`); clue('pen');
-    await leg(async (n) => {
-      if (n) { O.down = false; O.lie = 0; } O.mode = V.mode = 'script'; O.script = V.script = () => { O.pose = V.pose = 'scared'; O.speed = V.speed = 0; }; snd.play('shot', 6); G.hud.page('Two cars, and no lights. So much for the tourists.'); S.hp = Math.max(S.hp, cap() * 0.8);
-      const a = gang(beside(p, -7, -6), 3, { looks: ['guard', 'rival'], hp: 50, hit: 8, bat: 1 }); await beaten(a, 'Keep them off Orlov and Lavrova. <b>1 of 2</b>'); await wait(1); const b = gang(beside(p, 6, -8), 4, { looks: ['guard', 'rival', 'lad'], hp: 52, hit: 8, bat: 1, gun: 1 }); await beaten(b, 'Keep them off Orlov and Lavrova. <b>2 of 2</b>');
-    });
+    O.mode = V.mode = 'script'; O.script = V.script = () => { O.pose = V.pose = 'scared'; O.speed = V.speed = 0; }; snd.play('shot', 6); G.hud.page('Two cars, and no lights. So much for the tourists.');
+    await wave(() => gang(beside(p, -7, -6), 3, { looks: ['guard', 'rival'], hp: 50, hit: 8, bat: 1 }), 'Keep them off Orlov and Lavrova. <b>1 of 2</b>'); await wait(1); await wave(() => gang(beside(p, 6, -8), 4, { looks: ['guard', 'rival', 'lad'], hp: 52, hit: 8, bat: 1, gun: 1 }), 'Keep them off Orlov and Lavrova. <b>2 of 2</b>');
     O.pose = V.pose = 'idle'; const R = cast('grachyov', beside(p, -3, -4), { look: 'director' }); await go('Somebody’s clapping.', R, 3.2);
     await talk(R, `
       grachyov: Seven men. In front of Lenin. I’m glad I didn’t send anybody I liked. | Семь человек. На глазах у Ленина. Хорошо, что я не послал тех, кто мне дорог.

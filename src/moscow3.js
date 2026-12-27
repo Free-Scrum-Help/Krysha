@@ -8,7 +8,7 @@ import * as road from './road.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 import * as input from './input.js';
-import { spot, kerb, beside, mark, mine, pickup, suit, secs, act, idle, scared, calm } from './moscow2.js';
+import { spot, kerb, beside, mark, mine, pickup, wave, back, suit, secs, act, idle, scared, calm } from './moscow2.js';
 let G; export const init = (g) => (G = g);
 const T = () => ({ iron: 0, money: 0, people: 0, honest: 0, ...S.flags.tally });
 
@@ -29,14 +29,15 @@ export const MOSCOW3 = [
 
   { id: 'm-debate', at: 191, where: 'slab', hint: 'There’s a debate tonight, live. Belova’s waiting on <b>New Arbat</b>.', title: 'ДЕБАТЫ', sub: 'Live, at nine', run: async () => {
     await evening(20); const p = spot('slab'), B = cast('belova', beside(p, 0.6, 0), { look: 'lena' }); await go('Belova’s looking at her watch.', B, 3.2); await talk(B, `
-      belova: They’ve moved it. The studio’s at Red Gates now, and we were told four minutes ago. | Они всё перенесли. Студия теперь у Красных Ворот, нам сказали четыре минуты назад.
+      belova: They’ve moved it. It’s in a casino now, at Red Gates. They say the lighting’s better. We were told four minutes ago. | Они всё перенесли. Теперь это в казино, у Красных Ворот. Говорят, там свет лучше. Нам сказали четыре минуты назад.
       me: He’s hoping I’ll be late. | Он надеется, что я опоздаю.
       belova: He’s hoping you’ll be dead. Late’s his second choice. | Он надеется, что вас убьют. Опоздаете, тоже хорошо.`);
-    await leg(async (n) => { if (n || B.gone) { B.inCar = null; B.mode = 'stand'; Object.assign(B, beside(p, 0.6, 0)); } await pickup(B, 'Get Belova in the car.'); if (!n) void chat(`
+    await leg(async (n) => { if (n || B.gone) { back(B, beside(p, 0.6, 0)); } await pickup(B, 'Get Belova in the car.'); if (!n) void chat(`
       belova: He’ll ask you about Zavodogorsk. Whatever you say, say it slowly. | Он спросит про Заводогорск. Что бы ни говорили, говорите медленно.
       me: And if it’s true? | А если это правда?
-      belova: Then very slowly. | Тогда очень медленно.`); await road.run(G.car, 'Get to the studio at <b>Red Gates</b> before nine.', spot('gates'), { secs: secs([spot('gates')], 8), late: 'You can hear the music from the pavement. They’ve started with an empty chair.', waves: [{ at: 300, n: 1 }], block: 520, kind: 'volga', hp: 60, v: 18, r: 17 }); st.outOf(B); });
-    const g = spot('gates'); let K, H; await st.move(async () => { K = cast('karelin', beside(g, 1.3, 3, Math.PI), { look: 'changer' }); H = cast('host', beside(g, 0, 5, Math.PI), { look: 'katya' }); G.you.x = beside(g, -1.3, 3).x; G.you.z = beside(g, -1.3, 3).z; G.you.face = g.face; const c = beside(g, 0.4, -1.8); K.watch = H.watch = false; K.face = g.face + 2.4; H.face = g.face + Math.PI; G.cutting = true; G.hud.hide(true); const e = beside(g, 0.2, 10); st.shot(c.x, 1.9, c.z, e.x, 1.2, e.z, 50); });
+      belova: Then very slowly. | Тогда очень медленно.`); await road.run(G.car, 'Get to the casino at <b>Red Gates</b> before nine.', spot('gates'), { secs: secs([spot('gates')], 8), late: 'You can hear the music from the pavement. They’ve started with an empty chair.', waves: [{ at: 300, n: 1 }], block: 520, kind: 'volga', hp: 60, v: 18, r: 17 }); st.outOf(B); });
+    const g = spot('gates'); let K, H; await st.move(async () => { // Upstairs they've hung a curtain and turned all the lights on
+      G.cutting = true; G.mark = null; if (G.car) G.leave(true); await G.halls.enter('casino', { quick: true }); const h = G.halls.here(), X = h.x, y = G.you; for (const n of [...h.folk]) n.remove?.(); h.folk = []; h.uses = []; K = cast('karelin', { x: X + 1.5, z: -4.4, face: -0.5 }, { look: 'changer' }); H = cast('host', { x: X, z: -2.5, face: Math.PI }, { look: 'katya' }); y.x = X - 1.5; y.z = -4.4; y.face = 0.5; y.y = K.y = H.y = G.city.height(X, -4); K.watch = H.watch = false; G.cutting = true; G.hud.hide(true); st.shot(X + 1.9, y.y + 1.75, 1.2, X - 0.1, y.y + 1.25, -4.4, 44); });
     let score = 0; const Q = [[`
       host: Mr Dyomin, viewers are asking: where does your money come from? | Господин Дёмин, зрители спрашивают: откуда у вас деньги?`, [['paper', 'From copper that was stolen from my town', 'It was. You’ve got the delivery note.', 'honest', 2], ['cash', 'From hard work', 'Everybody says it.', 'money', 0], ['hand', 'From the same place as yours. Ask me what I did with it', 'You paid a factory once.', 'people', S.flags.wages === 2 ? 0 : 2]]], [`
       karelin: He’s a man with a past. In the nineties they had a name for people like him. | Это человек с прошлым. В девяностые таких называли одним словом.`, [['fist', '“They did. And you used to ring us up.”', 'Slowly.', 'iron', 2], ['paper', '“Krysha. A roof. That’s what they called me.”', 'Very slowly.', 'honest', 2], ['no', '“I don’t know what he’s talking about.”', 'He’s got the photographs.', 'money', 0]]], [`
@@ -45,7 +46,7 @@ export const MOSCOW3 = [
     await st.say(score > 3 ? `
       karelin: Very moving. Who wrote that for you? | Очень трогательно. Кто вам это написал?
       me: Nobody. I’m not allowed to write anything down. | Никто. Мне ничего записывать нельзя.` : `
-      karelin: You see, he’s just like us. | Видите, он такой же, как мы.`); await black(() => { G.shot = null; G.cutting = false; G.hud.hide(false); K.remove(); H.remove(); }); S.flags.debate = score; B.x = beside(g, 0.8, 1).x; B.z = beside(g, 0.8, 1).z; await go('Belova’s got the numbers.', B, 3.4, { stop: false }); await talk(B, score > 3 ? `
+      karelin: You see, he’s just like us. | Видите, он такой же, как мы.`); await black(async () => { K.remove(); H.remove(); await G.halls.leave({ quick: true }); G.shot = null; G.cutting = false; G.hud.hide(false); const o = beside(g, -0.6, 0.6); G.you.x = o.x; G.you.z = o.z; G.city.push(G.you, 0.4); G.you.y = G.city.height(G.you.x, G.you.z); }); S.flags.debate = score; B.x = beside(g, 0.8, 1).x; B.z = beside(g, 0.8, 1).z; await go('Belova’s got the numbers.', B, 3.4, { stop: false }); await talk(B, score > 3 ? `
       belova: Nineteen per cent. In one evening. They’ve already lost the recording. | Девятнадцать процентов. За один вечер. Запись они уже потеряли.` : `
       belova: Eleven. You were careful. We can work with careful, but it’s dearer. | Одиннадцать. Вы осторожничали. С осторожным работать можно, но дороже.`);
   } },
@@ -55,11 +56,12 @@ export const MOSCOW3 = [
       mum: You’re thinner than on the wall. | Ты худее, чем на стене.
       me: That’s the glue, Mum. | Это клей, мам.
       mum: Nobody on the train believed me. I showed them your school photograph. Mind the cucumbers, I’ve carried them two thousand kilometres. | В поезде никто не верил. Я им твою школьную фотографию показала. Огурцы не урони, я их две тысячи километров везла.`);
-    mine(); await leg(async (n) => { if (n) { M.inCar = null; M.mode = 'stand'; Object.assign(M, beside(p, 0.6, 1)); } await pickup(M, 'Get Mum in the car.'); if (!n) void chat(`
+    mine(); await leg(async (n) => { if (n) { back(M, beside(p, 0.6, 1)); } await pickup(M, 'Get Mum in the car.'); if (!n) void chat(`
       mum: Your father was going to bring me here. He’d worked it all out, on squared paper. Red Square, the ice cream at GUM, and back by the night train. | Отец хотел меня сюда привезти. Всё рассчитал, на бумаге в клетку. Красная площадь, мороженое в ГУМе, и ночным обратно.
       me: What did he say when he left? That Thursday? | Что он сказал, когда уходил? В тот четверг?
       mum: That he’d be back by six. | Что к шести вернётся.
-      mum: Kostya, a man rang. Very well spoken. He said there’s a cassette from Zavodogorsk, and he’d hate me to see it on the television. | Костя, звонил мужчина. Очень культурный. Сказал, что есть кассета из Заводогорска и что ему бы не хотелось, чтобы я увидела её по телевизору.`); await road.run(G.car, 'Take Mum to your flat on <b>Kotelnicheskaya</b>. Gently.', spot('home'), { cargo: { name: 'Jars', n: 6, per: 6, least: 2, why: 'There’s brine coming out of the door. She isn’t saying anything, and that’s worse.' }, r: 15 }); st.outOf(M); });
+      mum: Kostya, a man rang. Very well spoken. He said there’s a cassette from Zavodogorsk, and he’d hate me to see it on the television. | Костя, звонил мужчина. Очень культурный. Сказал, что есть кассета из Заводогорска и что ему бы не хотелось, чтобы я увидела её по телевизору.`); await road.run(G.car, 'Take Mum to your flat on <b>Kotelnicheskaya</b>. Gently.', spot('home'), { cargo: { name: 'Jars', n: 12, per: 4, least: 1, why: 'There’s brine coming out of the door. She isn’t saying anything, and that’s worse.' }, r: 15, told: { lost: (k) => { S.flags.jars = k; } } }); st.outOf(M); });
+    { const k = S.flags.jars ?? 12; G.hud.page(k > 11 ? 'Twelve jars out of twelve. She counts them twice.' : `${k} jars out of twelve. She doesn’t say anything about the other${k > 10 ? '' : 's'}. She’s kept the lid${k > 10 ? '' : 's'}.`); }
     await talk(M, `
       mum: What’s on it, son? | Что на ней, сынок?
       me: Me, when I was twenty-one. | Я. В двадцать один год.
@@ -102,7 +104,7 @@ export const MOSCOW3 = [
       arsen: Two vans, brother. Ballot boxes. I looked in the window: they’re full. The voting’s still going on, and they’re full! | Два фургона, брат. Урны. Я в окно глянул: полные! Голосование ещё идёт, а они полные!
       me: Which way? | Куда?
       arsen: One’s for Belorussky. One’s for Kazansky. Eleven per cent, going for a drive. | Один на Белорусский. Другой на Казанский. Одиннадцать процентов кататься поехали.`);
-    await leg(async () => { mine(); const v = trip('van', kerb(p), kerb(spot('belorussky')), 12, '#D8D4C8'); v.keep = true; await ram(v, 'Stop the first van. <b>1 of 2</b>', 'Van'); }); await leg(async () => { mine(); const q = spot('kudrin'), v = trip('van', kerb(q), kerb(spot('kazansky')), 12.5, '#D8D4C8'); v.keep = true; await ram(v, 'Now the other one. <b>2 of 2</b>', 'Van'); await go('Look in the back.', v, 4, { stop: true }); snd.play('door'); });
+    await leg(async () => { mine(); const v = trip('van', kerb(p), kerb(spot('belorussky')), 12, '#D8D4C8'); v.keep = true; await ram(v, 'Stop the first van. <b>1 of 2</b>', 'Van'); }); await leg(async () => { mine(); const to = kerb(spot(far(G.you.x, G.you.z, spot('kazansky').x, spot('kazansky').z) > 420 ? 'kazansky' : 'kotel')), on = G.city.trip(G.you, to), v = trip('van', on[Math.min(9, on.length - 4)] || kerb(G.you), to, 12.5, '#D8D4C8'); v.keep = true; await ram(v, 'Here comes the other one. <b>2 of 2</b>', 'Van'); await go('Look in the back.', v, 4, { stop: true }); snd.play('door'); });
     await st.say(`
       me: Karelin, Karelin, Karelin. And under those… Dyomin. A whole box of me. | Карелин, Карелин, Карелин. А под ними… Дёмин. Целая урна меня.
       me: Four per cent. He’s put a bet on both of us. | Четыре процента. Он на обоих поставил.`);
@@ -133,17 +135,17 @@ export const MOSCOW3 = [
       me: Is she expecting you back? | Она вас ждёт?
       engineer: By Friday. | К пятнице.
       me: Then you’ll be back by Friday. | Значит, к пятнице вернётесь.`);
-    await leg(async (n) => { if (n || E.gone) { E.inCar = null; E.mode = 'stand'; Object.assign(E, beside(k, 0.6, 1.4)); } await pickup(E, 'Get him in the car.'); await road.run(G.car, 'Take the engineer to <b>Lavrova’s</b>. Nobody’ll look there.', spot('lavrova'), { waves: [{ at: 40, n: 2 }, { at: 420, n: 1 }, { at: 850, n: 2 }], block: 620, kind: ['bumer', 'volga'], hp: 66, v: 20, r: 16 }); st.outOf(E); }); const V = cast('lavrova', beside(spot('lavrova'), 1.2, 0), { look: 'nina' }); await go('Lavrova’s got the door open.', V, 3.4, { stop: false }); await talk(V, `
+    await leg(async (n) => { if (n || E.gone) { back(E, beside(k, 0.6, 1.4)); } await pickup(E, 'Get him in the car.'); await road.run(G.car, 'Take the engineer to <b>Lavrova’s</b>. Nobody’ll look there.', spot('lavrova'), { waves: [{ at: 40, n: 1 }, { at: 420, n: 1 }, { at: 850, n: 2 }], block: 620, kind: ['bumer', 'volga'], hp: 66, v: 20, r: 16 }); st.outOf(E); }); const V = cast('lavrova', beside(spot('lavrova'), 1.2, 0), { look: 'nina' }); await go('Lavrova’s got the door open.', V, 3.4, { stop: false }); await talk(V, `
       lavrova: He’s early. | Рано приехал.
       me: Who is? | Кто?
       lavrova: The man with the folder. I waited till six for the last one. | Человек с папкой. Прошлого я ждала до шести.`); clue('pipes');
   } },
 
   { id: 'm-book', at: 240, where: 'shchit', hint: 'The red book’s on the fourth floor at <b>Shchit</b>. There still isn’t a button.', title: 'ДЕВЯТЬСОТ', sub: 'Nine hundred', run: async () => {
-    await evening(22); const p = spot('shchit'); await leg(async () => { S.hp = Math.max(S.hp, cap() * 0.9); const a = gang(beside(p, 0, 4), 4, { looks: ['guard'], hp: 58, hit: 9, bat: 1 }); st.know('guard', a[0]); void chat(`
+    await evening(22); const p = spot('shchit'); void chat(`
         guard: Mr President? | Господин президент?
         me: I’m not here. | Меня здесь нет.
-        guard: Then we haven’t seen anybody. | Тогда мы никого не видели.`); await beaten(a, 'First floor: doors. <b>1 of 3</b>'); await wait(0.6); const b = gang(beside(p, 5, 3), 4, { looks: ['guard', 'rival'], hp: 58, hit: 9, bat: 1, gun: 1 }); await beaten(b, 'Second floor: people. <b>2 of 3</b>'); await wait(0.6); const c = gang(beside(p, -5, 3), 3, { looks: ['guard'], hp: 70, hit: 11, gun: 1 }); await beaten(c, 'Third floor: telephones. <b>3 of 3</b>'); });
+        guard: Then we haven’t seen anybody. | Тогда мы никого не видели.`); await wave(() => { const g = gang(beside(p, 0, 4), 4, { looks: ['guard'], hp: 56, hit: 9, bat: 1 }); st.know('guard', g[0]); return g; }, 'First floor: doors. <b>1 of 3</b>'); await wait(0.6); await wave(() => gang(beside(p, 5, 3), 4, { looks: ['guard', 'rival'], hp: 56, hit: 9, bat: 1, gun: 1 }), 'Second floor: people. <b>2 of 3</b>'); await wait(0.6); await wave(() => gang(beside(p, -5, 3), 3, { looks: ['guard'], hp: 68, hit: 11, gun: 1 }), 'Third floor: telephones. <b>3 of 3</b>');
     await go('Up the stairs.', p, 2.4, { foot: true }); snd.play('door'); await black(async () => { await G.wait(0.6); await st.say(`
       me: The fourth floor’s one room. A desk, a lamp, and a cup of terrible tea, still warm. | Четвёртый этаж. Одна комната. Стол, лампа и чашка ужасного чая, ещё тёплого.
       me: Red cover. Nine hundred and twelve names. Next to each one, what they were bought with. A flat. A diploma. A daughter’s operation. | Красная обложка. Девятьсот двенадцать фамилий. Против каждой, чем купили. Квартира. Диплом. Операция дочери.

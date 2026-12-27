@@ -15,8 +15,17 @@ export const beside = (p, dx, dz, turn = 0) => ({ x: p.x + dx * Math.cos(p.face)
 // The four columns: iron, money, people, honest
 export const mark = (k, n = 1) => { const T = (S.flags.tally ||= { iron: 0, money: 0, people: 0, honest: 0 }); T[k] += n; };
 export const mine = () => (G.car && !G.car.gone ? G.car : G.mycar());
-// Bring the car up to somebody, and let them in
-export const pickup = async (n, text) => { mine(); st.doing('drive', n, 'pickup'); todo(text, n); await until(() => { st.aim(n); return G.car && far(G.car.x, G.car.z, n.x, n.z) < 9 && Math.hypot(G.car.vx, G.car.vz) < 2.5; }); await st.inside(n, G.car); return G.car; };
+// Bring the car up to somebody, and let them in. They come out to the kerb, as anybody would. If your car's in bits, there's always another
+export const pickup = async (n, text) => {
+  mine(); const k = kerb(n), dx = n.x - k.x, dz = n.z - k.z, l = Math.hypot(dx, dz) || 1, q = { x: k.x + (dx / l) * 2.6, z: k.z + (dz / l) * 2.6 }; if (l > 3.4 && l < 30) { n.mode = 'script'; n.script = (dt) => { const d = far(n.x, n.z, q.x, q.z); d > 0.7 ? step(n, q.x - n.x, q.z - n.z, 2, dt) : (n.speed = 0, n.pose = 'idle'); }; }
+  st.doing('drive', n, 'pickup'); todo(text, n); let t = 0; await until(() => { st.aim(n); if (!G.car && (t += G.dt) > 1) { t = 0; mine(); } if (G.car && G.car.hp <= 0) return false; return G.car && far(G.car.x, G.car.z, n.x, n.z) < 11 && Math.hypot(G.car.vx, G.car.vz) < 3; }); n.mode = 'stand'; n.script = null; await st.inside(n, G.car); return G.car;
+};
+// Somebody who was with you when it went wrong, back where they were standing
+export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); };
+// One lot at a time, and if they put you down you start again from that lot, not from the first
+export const wave = (make, text) => leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); await beaten(make(), text); });
+// There's no gym in this part. You've been doing this for years, and it goes on getting easier
+export const grow = () => { S.muscle = Math.max(S.muscle, Math.min(9, 5 + S.job * 0.2)); S.nerve = Math.max(S.nerve, Math.min(9, 5 + S.job * 0.2)); S.bat = true; };
 export const suit = async (id, car) => { if (!S.clothes.includes(id)) S.clothes.push(id); S.jacket = id; S.hat = 'none'; await dress(); if (car) { S.car = car; if (!S.cars.includes(car)) S.cars.push(car); } };
 // How long a drive ought to take, if you don't stop to look at things
 export const secs = (list, v = 8.5) => { let a = G.car || G.you, d = 0; for (const p of list) { d += G.city.trip(a, p).reduce((s, q, i, L) => (i ? s + far(q.x, q.z, L[i - 1].x, L[i - 1].z) : 0), 0); a = p; } return Math.round(d / v + 35); };
@@ -73,7 +82,7 @@ export const MOSCOW2 = [
       pilyugin: I’m sorry. It’s when I’m frightened. | Простите. Это у меня когда страшно.` }); const R = cast('grachyov', beside(p, 0.6, 0), { look: 'director' }); await go('The Colonel’s come down himself.', R, 3.2); P.remove(); await talk(R, `
       grachyov: Thank you. Don’t look at me like that, he’ll be given a chair and some tea. | Благодарю. Не смотрите так, ему дадут стул и чаю.
       grachyov: You didn’t ask me why. I noticed. | Вы не спросили зачем. Я отметил.`); return; }
-    await leg(async (n) => { if (n) { P.inCar = null; P.mode = 'stand'; Object.assign(P, beside(e, 2, 3)); } const car = await pickup(P, 'Get him in the car.'); void chat(`
+    await leg(async (n) => { if (n) { back(P, beside(e, 2, 3)); } const car = await pickup(P, 'Get him in the car.'); void chat(`
       pilyugin: You’re letting me go? But that’s against the rules. | Вы меня отпускаете? Но это же не по правилам.
       me: What does your wife do? | Кто у вас жена?
       pilyugin: She’s a statistician. | Статистик.`); await road.run(car, 'Get Pilyugin to <b>Leningradsky station</b>. There’s a grey Volga behind you.', spot('leningradsky'), { waves: [{ at: 25, n: 1 }, { at: 170, n: 1 }], kind: 'volga', hp: 60, v: 18, r: 16 }); st.outOf(P); });
@@ -126,7 +135,7 @@ export const MOSCOW2 = [
       grachyov: Anton Karelin. Deputy minister, for another month. Then minister. Unless he doesn’t get to Belorussky. | Антон Карелин. Замминистра, ещё месяц. Потом министр. Если доедет до Белорусского.
       me: Who doesn’t want him to? | А кто не хочет, чтобы доехал?
       grachyov: The present minister. | Нынешний министр.`);
-    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { K.inCar = null; K.mode = 'stand'; Object.assign(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(K, M); if (!told) { told = true; void chat(`
+    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { back(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(K, M); if (!told) { told = true; void chat(`
       karelin: Not the ring road. Everybody’s killed on the ring road. | Только не по кольцу. На кольце всех и убивают.
       me: Everybody’s killed because they stop. | Убивают тех, кто останавливается.
       karelin: What did you do before this? | Чем вы раньше занимались?
@@ -153,7 +162,7 @@ export const MOSCOW2 = [
       me: He isn’t afraid of me. | Он меня не боится.
       orlov: He keeps you on the same floor as him. What do you think that’s for? | Он держит тебя на своём этаже. Как думаешь, для чего?
       orlov: Get me to Kazansky by one. I’ll sign on the way. | Довези меня до Казанского к часу. По дороге подпишу.`);
-    await leg(async (n) => { if (n || O.gone) { O.inCar = null; O.mode = 'stand'; Object.assign(O, beside(p, 0.6, 0)); } await pickup(O, 'Get Orlov in the car.'); if (!n) void chat(`
+    await leg(async (n) => { if (n || O.gone) { back(O, beside(p, 0.6, 0)); } await pickup(O, 'Get Orlov in the car.'); if (!n) void chat(`
       orlov: Four thousand people, two mines, a football team that can’t play. And one thing in the safe that isn’t on the list. | Четыре тысячи человек, два рудника, футбольная команда, которая не умеет играть. И кое-что в сейфе, чего в описи нет.
       me: What? | Что?
       orlov: Letters from his colonel’s time. He’ll want them more than the mines. | Письма, ещё с его полковничьих времён. Они ему нужнее рудников.
@@ -166,7 +175,7 @@ export const MOSCOW2 = [
   }, done: () => G.hud.page('Mercury’s yours. So’s Orlov’s flat, in the tower on <b>Kotelnicheskaya</b>. That’s where you sleep now.') },
 
   { id: 'm-wages', at: 150, where: 'mercury', hint: 'There are people outside <b>Mercury</b>, banging on the pavement with helmets.', title: 'КАСКИ', sub: 'Eight months’ wages', run: async () => {
-    await morning(10); const p = spot('mercury'), W = [['worker', -3, 4], ['worker', -1, 5], ['klava', 1, 4.4], ['worker', 3, 5], ['worker', 4.6, 3.8]].map(([k, x, z]) => cast(k, beside(p, x, z, Math.PI), { code: null })); W.forEach(idle); const F = cast('foreman', beside(p, 0.6, 2.6, Math.PI)); const off = st.each(() => { if ((G.frameT = (G.frameT || 0) - G.dt) < 0 && !G.cutting) { G.frameT = 0.55; snd.play('thud', 9); } });
+    await morning(10); const p = spot('mercury'), W = [['worker', -5.4, 0.2], ['worker', -3.6, 0.9], ['klava', 3.2, 0.7], ['worker', 4.9, 0.1], ['worker', 6.4, 0.9]].map(([k, x, z]) => cast(k, beside(p, x, z, x < 0 ? 1.2 : -1.2), { code: null })); W.forEach(idle); const F = cast('foreman', beside(p, 0.6, 0.6, Math.PI)); const off = st.each(() => { if ((G.frameT = (G.frameT || 0) - G.dt) < 0 && !G.cutting) { G.frameT = 0.55; snd.play('thud', 9); } });
     await go('One of them’s got a face you know.', F, 3.2); off(); await talk(F, `
       foreman: Dyomin’s boy. So it’s true. We’ve come two days on a train to shout at you. | Сын Дёмина. Значит, правда. Мы двое суток поездом ехали, чтобы на тебя наорать.
       me: Mercury owns the works? | Завод у «Меркурия»?
@@ -191,7 +200,7 @@ export const MOSCOW2 = [
       zhenya: I know they will. I’ve already packed. Are you driving, or am I? | Знаю, что закроют. Я уже вещи собрала. Кто за рулём, ты или я?
       me: You can’t drive. | Ты не умеешь.
       zhenya: So hurry up and be ashamed of yourself. | Тогда стыдись побыстрее.`);
-    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { Z.inCar = null; Z.mode = 'stand'; Object.assign(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await until(() => G.car === V); await st.inside(Z, V); if (!n) void chat(`
+    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { back(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await until(() => G.car === V); await st.inside(Z, V); if (!n) void chat(`
       zhenya: Do you know what the headline is? “Received.” Just the one word. And his signature, across the whole page. | Знаешь, какой заголовок? «Получено». Одно слово. И его подпись, на всю полосу.
       me: Lavrova’ll want it framed. | Лаврова в рамку повесит.
       zhenya: Lavrova found two mistakes in it. | Лаврова нашла там две ошибки.`); await road.run(V, 'Get the papers to the stations.', [spot('belorussky'), spot('leningradsky'), spot('kazansky')], { cargo: { name: 'Papers', n: 40, least: 14, why: 'They’re all over the road. By morning it’ll be wrapping fish.' }, waves: [{ at: 120, n: 1 }, { at: 700, n: 2 }, { at: 1250, n: 1 }], kind: 'volga', hp: 58, v: 17, r: 17, told: { lost: (k) => { if (k < 26 && !G.heavy) { G.heavy = 1; void chat('zhenya: That’s the sports pages! Never mind the sports pages! | Это спорт! Чёрт с ним, со спортом!'); } } } }); st.outOf(Z); G.heavy = 0; });
@@ -203,14 +212,14 @@ export const MOSCOW2 = [
   } },
 
   { id: 'm-comrade', at: 152, where: 'bar', hint: 'Lebedev wants to meet. Not at work. The <b>Ryumochnaya</b>, on Nikitskaya.', title: 'ТОВАРИЩ', sub: 'He used to go home at six', run: async () => {
-    await evening(21); const p = spot('bar'), L = cast('lebedev', beside(p, 0.8, 0), { look: 'edik' }); await go('Lebedev’s outside, without a coat.', L, 3.2); await talk(L, `
+    await evening(21); const p = spot('bar'), L = cast('lebedev', beside(p, -2.2, 0), { look: 'edik' }); await go('Lebedev’s outside, without a coat.', L, 3.2); await talk(L, `
       lebedev: They gave me a paper to sign. It says you’re a danger to the state. It’s very well written. | Мне дали бумагу на подпись. Там написано, что ты опасен для государства. Очень хорошо написано.
       me: Did you sign it? | Подписал?
       lebedev: I asked for a pencil. | Я попросил карандаш.
       lebedev: There’s a book, Kostya. I’ve seen it. Red cover, nine hundred names, and next to each one what it’d cost. He keeps it on the fourth floor. You’re in it. So am I. | Есть книга, Костя. Я видел. Красная обложка, девятьсот фамилий, и против каждой цена. Он её на четвёртом держит. Ты там есть. И я.
       me: What do I cost? | И сколько я стою?
       lebedev: It says: “Never ask him about his father.” | Там написано: «Про отца не спрашивать».`);
-    await leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); scared(L); void chat('guard: Captain Lebedev? You’re wanted at work. | Капитан Лебедев? Вас на работу вызывают.'); const a = gang(beside(p, 5, 3), 3, { looks: ['guard'], hp: 54, hit: 8, bat: 1 }); st.know('guard', a[0]); await beaten(a, 'They’ve come for him. <b>1 of 2</b>'); await wait(0.8); const b = gang(beside(p, -6, 3), 4, { looks: ['guard', 'rival'], hp: 54, hit: 9, bat: 1, gun: 1 }); await beaten(b, 'And for you. <b>2 of 2</b>'); });
+    scared(L); void chat('guard: Captain Lebedev? You’re wanted at work. | Капитан Лебедев? Вас на работу вызывают.'); await wave(() => { const g = gang(beside(p, 5, 3), 3, { looks: ['guard'], hp: 54, hit: 8, bat: 1 }); st.know('guard', g[0]); return g; }, 'They’ve come for him. <b>1 of 2</b>'); await wait(0.8); await wave(() => gang(beside(p, -6, 3), 4, { looks: ['guard', 'rival'], hp: 54, hit: 9, bat: 1, gun: 1 }), 'And for you. <b>2 of 2</b>');
     calm(L); const car = mine(); await go('Get him to the car.', L, 3); await wait(0.4); snd.play('shot', 4); L.down = true; L.hp = 0; G.slow = 0.35; await wait(0.5); G.slow = 1; await go('No.', L, 2.4, { stop: false }); void car; await st.say(`
       lebedev: From the roof. That’s funny. For you, that’s… | С крыши. Смешно. Это ведь у тебя…
       me: Don’t talk, Seryozha. | Молчи, Серёжа.

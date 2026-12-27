@@ -4,7 +4,7 @@ import { image, picture, load } from './assets.js';
 import { lit, U as LIGHT } from './light.js';
 export const LAYER = ['concrete', 'plaster', 'metal', 'wood', 'planks', 'tile', 'snow', 'asphalt', 'tar', 'earth', 'grass', 'gravel', 'cobble', 'leaves', 'brick', 'slab'], SIZE = [3, 3, 1.7, 1.3, 2.2, 1.25, 2.3, 2.7, 3.3, 3, 2.6, 1.7, 2.4, 2.4, 1.2, 2];
 const L = Object.fromEntries(LAYER.map((n, i) => [n, i]));
-export const W = { tMsk: { value: null }, uSnow: { value: 0 }, uWet: { value: 0 }, uMelt: { value: 0 }, uGrow: { value: 0 }, uFall: { value: 0 }, uTime: { value: 0 }, uLit: { value: 0 }, uGlow: { value: 0 }, uRich: { value: 1 }, tC: { value: null }, tN: { value: null }, tZ: { value: null }, tMask: { value: null }, uKinds: { value: new Float32Array(36) }, uR: { value: null }, uRM: { value: new T.Matrix4() }, uROn: { value: 0 } };
+export const W = { tMsk: { value: null }, uFlood: { value: Array.from({ length: 18 }, () => new T.Vector4()) }, uFloods: { value: 0 }, uSnow: { value: 0 }, uWet: { value: 0 }, uMelt: { value: 0 }, uGrow: { value: 0 }, uFall: { value: 0 }, uTime: { value: 0 }, uLit: { value: 0 }, uGlow: { value: 0 }, uRich: { value: 1 }, tC: { value: null }, tN: { value: null }, tZ: { value: null }, tMask: { value: null }, uKinds: { value: new Float32Array(36) }, uR: { value: null }, uRM: { value: new T.Matrix4() }, uROn: { value: 0 } };
 const U = { ...W, ...LIGHT };
 
 // Cloudy noise that repeats without a join, four different ones in one picture
@@ -26,7 +26,9 @@ export const prepareTown = async () => {
 };
 
 // ── Shader parts ──
-const HEAD = `uniform highp sampler2DArray tC, tN; uniform sampler2D tZ, tMask; uniform float uSnow, uWet, uMelt, uGrow, uFall, uTime, uLit, uGlow;
+const HEAD = `uniform highp sampler2DArray tC, tN; uniform sampler2D tZ, tMask; uniform float uSnow, uWet, uMelt, uGrow, uFall, uTime, uLit, uGlow; uniform vec4 uFlood[18]; uniform int uFloods;
+  // what's lit up from the ground after dark: x, z, how far, how bright
+  vec3 flood(vec3 p, vec3 n, vec3 c){ if (uFloods == 0 || kNight < 0.02 || p.y < 0.5) return vec3(0.0); float f = 0.0; for (int i = 0; i < 18; i++) { if (i >= uFloods) break; vec4 q = uFlood[i]; f = max(f, abs(q.w) * smoothstep(q.z, q.z * 0.86, distance(p.xz, q.xy))); } c = mix(c, vec3(dot(c, vec3(0.35, 0.5, 0.15))), 0.3); return c * mix(vec3(1.0, 0.74, 0.46), vec3(1.0, 0.9, 0.78), clamp(p.y / 40.0, 0.0, 1.0)) * f * kNight * (0.34 + 0.66 * exp(-p.y / 16.0)) * (n.y > 0.5 ? 0.25 : n.y < -0.3 ? 1.3 : 1.0); }
   const float SZ[16] = float[16](${SIZE.map((v) => (1 / v).toFixed(4)).join(', ')});
   vec3 wN, bN, C, G; float R;
   vec2 face(vec3 p, vec3 n){ vec3 a = abs(n); return a.y > a.x && a.y > a.z ? vec2(p.x, -p.z) : a.x > a.z ? vec2(n.x > 0.0 ? -p.z : p.z, p.y) : vec2(n.z > 0.0 ? p.x : -p.x, p.y); }
@@ -39,7 +41,7 @@ export const make = (name, { code, attrs = '', send = '', bend = '', extra = '',
     Object.assign(s.uniforms, U, uniforms); const vary = [...attrs.matchAll(/(\w+) (\w+)/g)].map(([, t, n]) => [t, n, 'v' + n[0].toUpperCase() + n.slice(1)]);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${vary.map(([t, n, v]) => (n === 'uv' ? '' : `attribute ${t} ${n}; `) + `varying ${t} ${v};`).join('\n')}\n${send}`).replace('#include <begin_vertex>', `#include <begin_vertex>\n${vary.map(([, n, v]) => `${v} = ${n};`).join(' ')}\n${bend}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${vary.map(([t, , v]) => `varying ${t} ${v};`).join('\n')}\n${head}\n${extra}`)
-      .replace('#include <map_fragment>', `wN = normalize(inverseTransformDirection(normalize(vNormal), viewMatrix)); ${o.side === T.DoubleSide && !leafy ? 'if (!gl_FrontFacing) wN = -wN;' : ''} bN = wN; R = 0.85; C = vec3(0.5); G = vec3(0.0); ${code} diffuseColor.rgb = C;`).replace('#include <color_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor;').replace('#include <normal_fragment_maps>', 'bN = normalize(mix(wN, bN, 0.8)); { vec3 a_ = dFdx(bN), b_ = dFdy(bN); R = sqrt(clamp(R * R + min((dot(a_, a_) + dot(b_, b_)) * 0.6, 0.22), 0.0, 1.0)); } normal = normalize((viewMatrix * vec4(bN, 0.0)).xyz); roughnessFactor = R;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = G;');
+      .replace('#include <map_fragment>', `wN = normalize(inverseTransformDirection(normalize(vNormal), viewMatrix)); ${o.side === T.DoubleSide && !leafy ? 'if (!gl_FrontFacing) wN = -wN;' : ''} bN = wN; R = 0.85; C = vec3(0.5); G = vec3(0.0); ${code} diffuseColor.rgb = C;`).replace('#include <color_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor;').replace('#include <normal_fragment_maps>', 'bN = normalize(mix(wN, bN, 0.8)); { vec3 a_ = dFdx(bN), b_ = dFdy(bN); R = sqrt(clamp(R * R + min((dot(a_, a_) + dot(b_, b_)) * 0.6, 0.22), 0.0, 1.0)); } normal = normalize((viewMatrix * vec4(bN, 0.0)).xyz); roughnessFactor = R;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = G + flood(vAt, wN, C);');
     lit(s); if (after) s.fragmentShader = after(s.fragmentShader);
   }; m.customProgramCacheKey = () => 'town-' + name; m.name = name; return m;
 };
