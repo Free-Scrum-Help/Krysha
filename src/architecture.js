@@ -153,9 +153,94 @@ function tree(m,o={}) {
   m.tube('wood',0,0,0,.18,.12,h*.52,{n:7,col:C.wood});
   m.ball('paint',0,h*.67,0,r,{n:7,m:5,sy:1.15,col:o.colour||hex('#47634A')});
 }
+
+function historicBlock(m,o={}) {
+  const w=o.width||24, floors=o.floors||4, h=facade(m,{w,floors,floorH:3.1,z:0,spacing:3,cols:8,colour:o.colour||hex('#BDAE91'),trim:hex('#E0D3B8')});
+  for(let y=1.1;y<h;y+=3.1) {
+    box(m,'plaster',0,y+1.15,0,w+0.5,.18,.95,C.white);
+    for(let x=-w/2+1.5;x<w/2-1;x+=3) {
+      box(m,'plaster',x,y+1.85,.45,1.35,.18,.22,C.white);
+      box(m,'plaster',x,y+2.0,.48,1.15,.12,.18,C.cream);
+    }
+  }
+  box(m,'paint',0,h,0,w+.8,.55,1.3,C.roof);
+  box(m,'plaster',0,h+.3,0,w+.4,.18,1.15,C.white);
+}
+function governmentBlock(m,o={}) {
+  const w=o.width||36, d=o.depth||15, h=o.height||15;
+  box(m,'plaster',0,0,0,w,h,d,C.cream);
+  box(m,'concrete',0,0,0,w+1,.7,d+1,C.concrete);
+  for(let x=-w/2+3;x<=w/2-2;x+=4) {
+    win(m,x,2.4,d/2+.12,1.25,2.0,C.white);
+    win(m,x,6.1,d/2+.12,1.25,2.0,C.white);
+    win(m,x,9.8,d/2+.12,1.25,2.0,C.white);
+    m.tube('plaster',x,0,d/2-0.18,.34,.3,h,{n:10,col:C.white});
+    box(m,'plaster',x,0,d/2-.18,.85,.25,.85,C.white);
+    box(m,'plaster',x,h-.25,d/2-.18,.85,.25,.85,C.white);
+  }
+  box(m,'plaster',0,h,0,w+1,.7,d+1,C.white);
+  box(m,'paint',0,h+.7,0,w*.38,3,d*.7,C.roof);
+  box(m,'plaster',0,h+3,0,w*.4,.35,d*.72,C.white);
+  box(m,'paint',0,h+3.4,0,w*.24,1.4,d*.5,C.roof);
+}
+function officeBlock(m,o={}) {
+  const w=o.width||24, d=o.depth||18, floors=o.floors||8, h=floors*3.1;
+  box(m,'concrete',0,0,0,w+1,.5,d+1,C.concrete);
+  box(m,'plaster',0,0,0,w,h,d,hex('#7C8585'));
+  for(let y=1.2;y<h-1;y+=2.25) {
+    box(m,'glass',0,y,d/2+.08,w-.6,1.25,.12,C.glass);
+    box(m,'steel',0,y-.68,d/2+.16,w,.09,.16,C.steel);
+    for(let x=-w/2+2;x<w/2;x+=4) box(m,'steel',x,y,d/2+.16,.055,1.35,.16,C.steel);
+  }
+  box(m,'paint',0,h,0,w+1,.45,d+1,C.roof);
+  box(m,'plaster',0,h+.45,0,w*.48,1.2,d*.6,C.concrete);
+}
+function cinema(m,o={}) {
+  const w=o.width||30,d=o.depth||18,h=o.height||8;
+  box(m,'plaster',0,0,0,w,h,d,hex('#A8A49A'));
+  box(m,'concrete',0,0,0,w+.8,.6,d+.8,C.concrete);
+  box(m,'glass',0,1.7,d/2+.1,w*.62,2.8,.14,C.dark);
+  box(m,'paint',0,4.2,d/2+.2,w*.78,1.1,.35,C.red);
+  box(m,'paint',0,5.25,d/2+.22,w*.72,.16,.38,C.yellow);
+  box(m,'paint',0,h,0,w+.4,.35,d+.4,C.roof);
+  for(let x of [-w*.36,w*.36]) box(m,'plaster',x,0,d/2-2,3.8,h+1,4,C.white);
+}
+function railStation(m,o={}) {
+  const w=o.width||42,d=o.depth||18,h=o.height||10;
+  box(m,'plaster',0,0,0,w,h,d,C.cream);
+  box(m,'concrete',0,0,0,w+1,.65,d+1,C.concrete);
+  for(let x=-w/2+4;x<w/2-2;x+=4) win(m,x,3,d/2+.1,1.5,2.3,C.white);
+  box(m,'plaster',0,h,0,w+1,.5,d+1,C.white);
+  box(m,'paint',0,h+.4,0,w*.28,4,d*.7,C.roof);
+  m.tube('paint',0,h+4,0,3.2,2.7,1.2,{n:12,col:C.roof});
+  m.tube('plaster',0,h+5.2,0,2.3,.15,3.5,{n:12,col:C.white});
+  box(m,'paint',0,2.0,d/2+.2,4.2,2.8,.2,C.dark);
+  // Long platform canopy, supported independently from the station shell.
+  for(let x=-w/2+2;x<=w/2-2;x+=8) {
+    m.tube('steel',x,0,-d/2-3,.12,.12,5.2,{n:6,col:C.steel});
+    box(m,'paint',x,5.2,-d/2-3,8,.18,6,C.roof);
+  }
+}
+function orthodoxChurch(m,o={}) {
+  const w=o.width||16, d=o.depth||22;
+  box(m,'plaster',0,0,0,w,10,d,C.cream);
+  box(m,'concrete',0,0,0,w+1,.5,d+1,C.concrete);
+  for(let x of [-w*.28,w*.28]) win(m,x,3,d/2+.08,1.1,2.2,C.white);
+  box(m,'plaster',0,10,0,w+1,.5,d+1,C.white);
+  m.tube('plaster',0,10.5,0,3.6,3.2,4,{n:12,col:C.cream});
+  m.tube('paint',0,14.5,0,3.1,.08,4.5,{n:18,col:C.green});
+  m.ball('gold',0,19,0,.35,{n:8,m:5,sy:1.6,col:C.yellow});
+  for(const [x,z] of [[-w*.36,-d*.32],[w*.36,-d*.32],[-w*.36,d*.32],[w*.36,d*.32]]) {
+    m.tube('plaster',x,10.5,z,1.35,1.2,2.2,{n:10,col:C.white});
+    m.tube('paint',x,12.7,z,1.2,.03,2.2,{n:16,col:C.red});
+    m.ball('gold',x,14.9,z,.22,{n:8,m:5,sy:1.5,col:C.yellow});
+  }
+  box(m,'paint',0,0,d/2+.12,3.2,4.2,.18,C.dark);
+}
+
 const FACTORIES = {
   'moscow-panelka':panelka,'moscow-brick-block':brickBlock,'moscow-stalin-block':stalinBlock,
-  'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
+  'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,\n  'moscow-historic-block':historicBlock,'moscow-government-building':governmentBlock,\n  'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,\n  'moscow-orthodox-church':orthodoxChurch,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
