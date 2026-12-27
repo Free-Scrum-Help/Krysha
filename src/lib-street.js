@@ -73,7 +73,7 @@ export const streetTrafficLight = {
       m.tube('plain', 0, y, 0.19, 0.09, 0.09, 0.025, { axis: 'z', n: 12, col });
     }
     b(m, 'paint', 0, 3.0, 0, 0.28, 0.46, 0.26, K.dark);
-    m.tube('plain', 0, 3.12, 0.16, 0.075, 0.075, 0.025, { axis: 'z', n: 10, col: K.green });
+    m.tube('plain', 0, 3.12, 0.16, 0.075, 0.075, 0.025, { axis: 'z', n: 6, col: K.green });
     if (arm) {
       m.rod('steel', [[0, 3.2, 0], [0.65, 3.2, 0]], 0.045, { col: K.steel });
       b(m, 'paint', 0.66, 2.98, 0, 0.28, 0.44, 0.25, K.dark);
