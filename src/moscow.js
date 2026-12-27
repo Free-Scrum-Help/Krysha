@@ -10,6 +10,7 @@ import { tex, W } from './surface.js';
 import { Plants } from './plants.js';
 import { SHARED, groundMaterial, flatGround, paintMask } from './ground.js';
 import { landmarks } from './landmarks.js';
+import { createArchitectureAsset } from './architecture.js';
 let D = null, PIC = null, FREE = null, ROAD = null, M = 900; const SZ = 170;
 const img = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(u)); i.src = u; });
 export const prepareMoscow = async () => {
@@ -48,8 +49,36 @@ const where = (lon, lat) => [(lon - 37.6175) * 111320 * Math.cos((55.7535 * Math
 export class Moscow {
   constructor(scene, look) {
     Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {} }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(); look.materials(); this.group = new T.Group(); scene.add(this.group);
-    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); this.lights(); this.floods();
+    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); this.lights(); this.floods(); if (new URLSearchParams(location.search).has('prefabtest')) this.prefabTest();
   }
+
+  // Developer-only visual test yard. Enable with ?prefabtest; no gameplay or map data is changed.
+  prefabTest() {
+    const add = (id, x, z, turn = 0, options = {}) => {
+      const object = createArchitectureAsset(id, options).build(this.look.mats, { cast: true, receive: true });
+      object.name = 'prefab-test:' + id;
+      object.position.set(x, 0, z);
+      object.rotation.y = turn;
+      this.group.add(object);
+      return object;
+    };
+    // A compact four-building comparison yard in an unbuilt outer block.
+    add('moscow-historic-block', 365, 285, 0, { width: 20, floors: 4 });
+    add('moscow-office-block', 395, 285, 0, { width: 20, depth: 16, floors: 5 });
+    add('moscow-factory', 365, 320, 0, { width: 24, depth: 16, height: 7 });
+    add('moscow-metro-entrance', 395, 320, 0);
+    // Period street dressing around the building comparison.
+    add('soviet-kiosk', 380, 303, 0);
+    add('bus-stop', 401, 306, Math.PI / 2);
+    add('telephone-booth', 374, 308, 0);
+    add('street-lamp', 386, 308, 0);
+    add('park-bench', 367, 309, 0);
+    add('litter-bin', 369, 309.8, 0);
+    add('metal-fence', 390, 312, Math.PI / 2, { width: 8, height: 1.5 });
+    add('street-tree', 356, 309, 0, { height: 6, radius: 2 });
+    console.info('[Krysha] Moscow prefab test yard enabled: 12 prefabs at (365–401, 285–320). No collision or map placement data is registered.');
+  }
+
   // ── The ground, and what's under it ──
   earth() {
     const t = new T.Texture(PIC); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; W.tMsk.value = t; const h = D.half.toFixed(1), S = `uniform vec4 kMap; uniform highp sampler2D tMsk; vec3 gAt(vec2 p){ return texture2D(tMsk, (p + ${h}) / (2.0 * ${h})).rgb; } float rawKind(vec2 p){ ivec2 s_ = ivec2(clamp((p + ${h}) / (2.0 * ${h}), 0.0, 0.9999) * 2048.0); return floor(texelFetch(tMsk, s_, 0).g * 255.0 / 20.0 + 0.5); } float kindAt(vec2 p){ float k = rawKind(p); return k == 6.0 ? 1.0 : k; } float edgeOf(vec2 p){ return (gAt(p).r * 255.0 - 128.0) / 8.0; } vec2 fromRoad(vec2 p){ return vec2(max(0.0, 8.0 + edgeOf(p)), 100.0); }\n` + SHARED.slice(SHARED.indexOf('// how deep'));
