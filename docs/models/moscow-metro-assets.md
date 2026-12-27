@@ -1,4 +1,4 @@
-# Moscow metro pavilion asset batch
+# Shared procedural asset batch
 
 Branch: `feature/model-library-moscow-metro`
 
@@ -45,6 +45,22 @@ The bus shelter, phone box, traffic light, advertising board, flower stall and r
 | `yardWashingLine` | `yard-washing-line` | Domestic washing lines | 5.4 × 2.75 × 1.1 m |
 
 All six are Zavodogorsk-only (`towns: [1]`). They fill gaps called out in the developer guide and avoid recreating existing garages, fences, lamps, benches and market stalls.
+
+## Moscow commercial and civic buildings
+
+`src/lib-moscow-buildings.js` adds seven reusable Moscow-only building/structure prefabs. They are intentionally separate from existing native house families and existing named landmarks.
+
+| Export | Asset id | Intended use | Footprint |
+|---|---|---|---:|
+| `moscowOfficeBlock` | `moscow-office-block-2000s` | Glazed office block | 26 × 30 × 24 m |
+| `moscowShoppingCentre` | `moscow-shopping-centre-2000s` | Retail centre | 38 × 17 × 29 m |
+| `moscowCinema` | `moscow-cinema-2000s` | Neighbourhood cinema | 24 × 13 × 21 m |
+| `moscowHotel` | `moscow-hotel-2000s` | Mid-rise hotel | 23 × 24 × 21.6 m |
+| `moscowEmbassy` | `moscow-embassy-compound` | Gated diplomatic compound and guard booth | 27 × 13 × 25 m |
+| `moscowSmallChurch` | `moscow-small-church` | Small parish church | 15 × 17 × 15 m |
+| `moscowConstructionCrane` | `moscow-construction-crane` | Tower crane | 28 × 25 × 5.5 m |
+
+These are generic, unbranded architectural assets. The cinema marquee, embassy frontage and retail signage are blank until shared-sheet lettering/artwork slots are approved. Final placement must be checked against the actual Moscow map plots.
 
 ## Integration required
 
