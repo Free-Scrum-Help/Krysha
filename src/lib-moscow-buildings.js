@@ -81,7 +81,7 @@ export const moscowShoppingCentre = {
     b(m, 'plaster', 0, 0.2, 0, 35, 15.9, 26, M.stone);
     b(m, 'roof', 0, 16.1, 0, 36, 0.5, 27, M.roof, true);
     // Broad front curtain wall and side/rear clerestory windows.
-    for (let i = 0; i < 12; i++) pane(fine, '+z', -15.0 + i * 2.72, 7.0, 13.04, 2.1, 9.8, M.blue);
+    for (let i = 0; i < 12; i++) pane(fine, '+z', -15.0 + i * 2.72, 3.2, 13.04, 2.1, 9.8, M.blue);
     for (let i = 0; i < 8; i++) {
       pane(fine, '-z', -12.0 + i * 3.4, 5.4, -13.04, 2.1, 2.4);
       pane(fine, '-z', -12.0 + i * 3.4, 10.2, -13.04, 2.1, 2.4);
