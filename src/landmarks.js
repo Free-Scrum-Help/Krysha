@@ -61,7 +61,7 @@ export const landmarks = (C, D) => {
   const COL = { mfa: '#C9B78E', kudrin: '#C4A97A', kotel: '#CBB48A', ukraina: '#CDBB94', hotel: '#C8AE7E', gates: '#BFB6A0' }; kremlin(C, D);
   for (const [name, x, z, w, d, turn] of D.marks) {
     C.start(); const m = C.m; m.frame(x, z, turn, () => {
-      if (has(name)) m.frame(0, GIVEN[name].z || 0, 0, () => given(C, name), 0.14); // somebody's modelled it properly
+      if (has(name)) m.frame(GIVEN[name].x || 0, GIVEN[name].z || 0, 0, () => given(C, name), 0.14); // somebody's modelled it properly
       else if (COL[name]) sister(C, m, w, d, G(COL[name]), name === 'hotel' || name === 'gates' ? 0.8 : 1);
       else if (name === 'slab') { C.house('civic', 0, 0, w, d, 20, { doors: 0, fh: 2.9, base: 5, col: G('#B9BCB8'), style: { bay: 2.8 } }); m.box('concrete', 0, 0, 0, w + 6, 4.6, d + 3, { col: GREY }); C.solid(0, 0, w + 6, d + 3, 5); }
       else if (name === 'book') for (const s of [-1, 1]) m.frame(s * w * 0.24, 0, s * 0.42, () => C.house('tower', 0, 0, w * 0.52, d * 0.72, 18, { doors: s < 0 ? 1 : 0, fh: 2.9, base: 1.4, col: G('#C9C4B4') }));

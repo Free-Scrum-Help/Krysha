@@ -1,8 +1,8 @@
 // Buildings somebody modelled for us (docs/models/buildings.md), packed by tools/models/building.mjs. They go into the same few big meshes as everything else, so they get the same walls, weather and light.
 import { shape } from './assets.js';
 import { rnd } from './dice.js';
-// The ones that have arrived. Each takes the place of the one we built in code. z: how far to bring it forward, if it's too close to the house behind; steps: x, z, width, depth, height, highest first, for a file that came without them
-export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] } };
+// The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; steps: x, z, width, depth, height, highest first, for a file that came without them
+export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 } };
 const kept = {}; export const prepareGiven = async (names = Object.keys(GIVEN)) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
 export const has = (n) => !!kept[n];
 // Call it inside C.start() ... C.finish(), and inside m.frame() if it stands anywhere but the middle
@@ -20,5 +20,14 @@ export const given = (C, n) => {
   // Steps you can walk up
   for (const [x, z, w, e, h] of [...(d.steps || []), ...(GIVEN[n]?.steps || [])].sort((p, q) => q[4] - p[4])) C.decks.push({ ...C.solid(x, z, w, e, h, 'step'), h: h + 0.14 });
 };
-// Footpaths that would cut its corner go round instead
-export const skirt = (C, n, x, z, turn) => { const d = kept[n], c = Math.cos(turn), s = Math.sin(turn), o = GIVEN[n].z || 0, by = 2.2, B = d.solids.filter((b) => b[4] > 2), W = Math.max(...B.map(([u, , w]) => Math.abs(u) + w / 2)) + by, lo = Math.min(...B.map(([, v, , e]) => v - e / 2)) + o - by, hi = Math.max(...B.map(([, v, , e]) => v + e / 2)) + o + by; for (const P of C.data.paths) for (const p of P) { const X = p[0] - x, Z = p[1] - z; let u = X * c - Z * s, v = X * s + Z * c; if (Math.abs(u) >= W || v <= lo || v >= hi) continue; const side = W - Math.abs(u), front = hi - v, back = v - lo; if (front <= side && front <= back) v = hi; else if (back < side) v = lo; else u = W * (Math.sign(u) || 1); p[0] = x + u * c + v * s; p[1] = z - u * s + v * c; } };
+// Footpaths that would cut across it go round instead. First they get a point every 3 m where they cross, then every point inside moves out to the nearest side
+export const skirt = (C, n, x, z, turn) => {
+  const c = Math.cos(turn), s = Math.sin(turn), { x: ox = 0, z: oz = 0 } = GIVEN[n], by = 2.2, B = kept[n].solids.filter((b) => b[4] > 2), W = Math.max(...B.map(([u, , w]) => Math.abs(u) + w / 2)) + by, lo = Math.min(...B.map(([, v, , e]) => v - e / 2)) + oz - by, hi = Math.max(...B.map(([, v, , e]) => v + e / 2)) + oz + by;
+  const near = ([a, b]) => { const X = a - x, Z = b - z; return [X * c - Z * s - ox, X * s + Z * c]; }, inside = ([u, v]) => Math.abs(u) < W && v > lo && v < hi, out = ([u, v]) => [x + u * c + v * s, z - u * s + v * c];
+  for (const P of C.data.paths) {
+    for (let i = P.length - 1; i >= 0; i--) { const a = P[i], b = P[(i + 1) % P.length], k = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3), on = Array.from({ length: Math.max(0, k - 1) }, (_, j) => [a[0] + (b[0] - a[0]) * (j + 1) / k, a[1] + (b[1] - a[1]) * (j + 1) / k]); if (on.some((q) => inside(near(q)))) P.splice(i + 1, 0, ...on); }
+    for (const p of P) { let [u, v] = near(p); if (!inside([u, v])) continue; const side = W - Math.abs(u), front = hi - v, back = v - lo; if (front <= side && front <= back) v = hi; else if (back < side) v = lo; else u = W * (Math.sign(u) || 1); u += ox; [p[0], p[1]] = out([u, v]); }
+    // and where one side's been joined straight to the next, the corner goes in
+    const far = ([u, v]) => Math.abs(u) < W - 1.4 && v > lo + 1.4 && v < hi - 1.4, corners = [[-W, lo], [W, lo], [W, hi], [-W, hi]]; for (let go = 0, i = 0; i < P.length && go < 12; i++) { const a = near(P[i]), b = near(P[(i + 1) % P.length]), l = Math.hypot(b[0] - a[0], b[1] - a[1]); let cut = false; for (let t = 0.5; t < l && !cut; t += 0.5) cut = far([a[0] + (b[0] - a[0]) * t / l, a[1] + (b[1] - a[1]) * t / l]); if (!cut) continue; const way = (q) => Math.hypot(q[0] - a[0], q[1] - a[1]) + Math.hypot(q[0] - b[0], q[1] - b[1]), q = corners.filter((k) => Math.hypot(k[0] - a[0], k[1] - a[1]) > 0.1 && Math.hypot(k[0] - b[0], k[1] - b[1]) > 0.1).sort((j, k) => way(j) - way(k))[0]; P.splice(i + 1, 0, out([q[0] + ox, q[1]])); go++; i--; }
+  }
+};

@@ -20,13 +20,13 @@ This is how some of them look today:
 
 ![Belorussky, Kazansky, Red Square, the Bolshoi, Christ the Saviour, the Gorky Park gate](landmarks-now.jpg)
 
-**Belorussky's done and in the game.** The others are next, in this order, one pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) before you start.
+**Belorussky's done.** Kazansky and Yaroslavsky are in the game too, and we'd like [a second version of both](#6-kazansky-and-yaroslavsky-the-second-version) before anything new. After those, carry on down the list, one pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
 
 | File | Building | Room: across × front to back | What makes it itself |
 | --- | --- | --- | --- |
 | ~~`belorussky.glb`~~ done | Belorussky station | 34 × 22 m | Two wings meeting at a wide angle round the square, a big entrance arch, turrets. Pale green and white |
-| `kazansky.glb` | Kazansky station | 90 × 34 m | Red brick with white stone carving, the stepped tower at one end, the clock tower |
-| `yaroslavsky.glb` | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
+| `kazansky.glb` (second version) | Kazansky station | 90 × 34 m | Red brick with white stone carving, the stepped tower at one end, the clock tower |
+| `yaroslavsky.glb` (second version) | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
 | `history.glb` | Historical Museum | 28 × 30 m | Dark red brick, a pair of tall pointed towers with small ones round them, rows of little arches, silver roofs |
 | `bolshoi.glb` | Bolshoi theatre | 24 × 36 m | Eight columns, the chariot over the porch, a second gable behind it |
 | `christ.glb` | Christ the Saviour | 34 × 38 m | White stone, one great gold dome and four small ones, rounded gables, tall narrow windows |
@@ -108,7 +108,43 @@ It went in first time, and it's the best building in the city. What we did on th
 | Daylight showed over the doors | Nothing to do. We now put something dark inside every building |
 | It touched the house behind | Nothing to do. We moved it forward |
 
-## 6. How the checker sees the rest
+## 6. Kazansky and Yaroslavsky: the second version
+
+They're far better than what was there, and the overall shapes are right. But they don't look like *those* stations yet. Stand your render next to your own reference photo ([Kazansky](kazansky-review/front-overlay.jpg), [Yaroslavsky](yaroslavsky-review/front-overlay.jpg)) and work down these lists. Keep the size, the place of each part and the file name. Send each as a new pull request.
+
+**Both of them**
+
+1. **Windows are far too tall, and all the same.** Yours run 5 to 7 m, so a railway station looks like an office block. Upstairs windows on the real ones are about 1.2 m wide and 2 m tall, with plain wall above and below. Downstairs there are a few wide round arches, 5 to 6 m across.
+2. **The way in is a small door in a big blank wall.** Make it the biggest thing at street level: a round arch 6 to 8 m wide, with a pale stone ring round it, and doors and glass inside.
+3. **Recalculate the normals on the ornaments over the windows** (`near.plaster`). Some are (0, 0, 0), which comes out as black holes, and wet ground smears them across the street. We've mended them for now. The checker catches it from today.
+4. Add `step.` boxes wherever there's a step.
+
+![Yaroslavsky in the game](yaroslavsky.jpg)
+
+**Yaroslavsky: it's all about the big roof**
+
+1. **The roof curves.** Its sides are steep at the top and sweep outwards at the bottom, like a skirt. Yours is a straight-sided wedge.
+2. **The roof and the arch are one shape.** The edge of the roof rises in the middle and wraps over the entrance as a deep hood, with wooden beams showing underneath. Take away the pale tube that stands in front of the roof and stops in mid-air.
+3. Under the hood, from the top down: a pale carved panel, a wide band of small panes, then the arched doorway. A fat round turret stands either side, from the ground up to the edge of the roof.
+4. **The crest is the finishing touch**: an openwork iron band, curved, a bit wider than the flat top of the roof and about 3 m tall.
+5. The roofs are nearly black, not green.
+6. The walls are brown brick below and pale plaster above, with **a deep band of green tiles** right along under the roof of the middle part.
+7. The left tower is pale at the top, then an eight-sided drum, then a thin dark red cone with a star in a ring on the tip.
+8. The sign is big green letters standing up on the edge of the roof.
+
+![Kazansky in the game](kazansky.jpg)
+
+**Kazansky: the tower and the middle**
+
+1. **The tower's a wedding cake, and it should be slimmer.** On a pale two-storey base go two square red tiers with white corners. Above them go two much narrower open drums, eight-sided, with arches you can see the sky through. Then a thin dark spire, about a quarter of the whole height. Keep the 73 m.
+2. **The base of the tower has a round archway**, not a glass wall. It's about two fifths of the height of the base, with small windows either side.
+3. **The middle has a gable**: a wide, low triangle of wall, with a row of small windows under it and three wide arches at street level.
+4. The square block on the left has a steeper, taller pyramid roof, and a row of small stone points along the top of its wall.
+5. The clock has a pale blue face you can read, with hands and marks, in its own little turret.
+6. The walls are warm cream, lighter than yours.
+7. The sign runs straight across four windows. It should be white letters standing on the edge of the base, clear of any glass.
+
+## 7. How the checker sees the rest
 
 It counts how many metres of edge, where the wall steps in or out, there are to each square metre of the front.
 
@@ -117,8 +153,8 @@ It counts how many metres of edge, where the wall steps in or out, there are to 
 | The example | 4.1 |
 | The new Belorussky | 5.3 |
 | Belorussky before | 0.8 |
-| Yaroslavsky today | 1.0 |
-| Kazansky today | 0.6 |
+| Yaroslavsky, first version | 3.1 (it was 1.0) |
+| Kazansky, first version | 3.0 (it was 0.6) |
 | Historical Museum today | 0.4 |
 | **What we want** | **3 or more** |
 
