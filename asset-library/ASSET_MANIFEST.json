@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "coordinate_system": {
+    "units": "metres",
+    "up_axis": "Y",
+    "front_axis": "+Z",
+    "ground_level": "y=0"
+  },
+  "generator": "src/architecture.js",
+  "construction": "Original procedural geometry using the game's Mesher; no third-party mesh licence applies.",
+  "assets": [
+    {
+      "id": "moscow-panelka",
+      "category": "Residential",
+      "parts": "Part 1 and Part 2",
+      "description": "Five-storey panel apartment block with balconies and roof plant.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-brick-block",
+      "category": "Residential",
+      "parts": "Part 1 and Part 2",
+      "description": "Low-rise brick apartment block with stone trim and balconies.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-stalin-block",
+      "category": "Residential / landmark background",
+      "parts": "Part 2",
+      "description": "Monumental Stalin-era block with central crown and spire.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-shopfront",
+      "category": "Commercial",
+      "parts": "Part 1 and Part 2",
+      "description": "Ground-floor retail facade with display windows and sign fascia.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-factory",
+      "category": "Industrial",
+      "parts": "Part 1 and Part 2",
+      "description": "Factory hall with industrial windows and twin stacks.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-garage-row",
+      "category": "Industrial / courtyard",
+      "parts": "Part 1 and Part 2",
+      "description": "Modular row of five garage units.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-metro-entrance",
+      "category": "Transport",
+      "parts": "Part 2",
+      "description": "Metro pavilion with glazed entrance and descending steps.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "soviet-kiosk",
+      "category": "Street furniture / retail",
+      "parts": "Part 1 and Part 2",
+      "description": "Small kiosk suitable for newsstand or convenience shop dressing.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "street-lamp",
+      "category": "Street furniture",
+      "parts": "Part 1 and Part 2",
+      "description": "Single-arm street light.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "park-bench",
+      "category": "Street furniture",
+      "parts": "Part 1 and Part 2",
+      "description": "Timber slat bench with metal supports.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "litter-bin",
+      "category": "Street furniture",
+      "parts": "Part 1 and Part 2",
+      "description": "Compact public litter bin.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "metal-fence",
+      "category": "Street furniture / boundaries",
+      "parts": "Part 1 and Part 2",
+      "description": "Repeatable metal railing section.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "bus-stop",
+      "category": "Transport",
+      "parts": "Part 1 and Part 2",
+      "description": "Glass-sided bus shelter.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "street-tree",
+      "category": "Vegetation",
+      "parts": "Part 1 and Part 2",
+      "description": "Low-poly deciduous tree.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    }
+  ]
+}
