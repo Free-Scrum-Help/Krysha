@@ -32,6 +32,7 @@ export const stow = (t, rows = 6, layers = 2) => { const L = []; for (let y = 0;
 
 // ── Two cars across the road, somewhere in front of you ── There's room to go round on the pavement, or you can go through
 export const across = (t, ahead = 95, kind = 'volga') => {
+  if (G.city.data) { const L = G.mark && G.city.block(t, G.mark, ahead); return L ? L.map((p, i) => st.parkAt(kind, p, p.face, i ? '#2B2F3A' : '#6A6F73')) : null; }
   const v = Math.hypot(t.vx, t.vz) > 3 ? Math.atan2(t.vx, t.vz) : t.face, f = Math.round(v / (Math.PI / 2)) * (Math.PI / 2), dx = Math.round(Math.sin(f)), dz = Math.round(Math.cos(f)), [i, j] = [clamp(Math.round((t.x + HALF) / PITCH), 0, N), clamp(Math.round((t.z + HALF) / PITCH), 0, N)], r = st.spotOf([i, j]), /* between two crossroads, not on one: there you'd just turn off */ mid = (a, d) => { const c = Math.round((a + HALF) / PITCH) * PITCH - HALF; return Math.abs(a - c) < 30 ? c + d * 32 : a; }, x = dx ? mid(t.x + dx * ahead, dx) : r.x, z = dz ? mid(t.z + dz * ahead, dz) : r.z; if (Math.abs(x) > HALF - 8 || Math.abs(z) > HALF - 8 || G.onScreen(x, z) && far(x, z, t.x, t.z) < 70) return null;
   return [-1, 1].map((s) => st.parkAt(kind, { x: x + dz * s * 3.1 + dx * s * 1.4, z: z + dx * s * 3.1 + dz * s * 1.4 }, Math.atan2(dz, dx) + (s > 0 ? 0 : Math.PI) + 0.25, s > 0 ? '#2B2F3A' : '#6A6F73')); };
 

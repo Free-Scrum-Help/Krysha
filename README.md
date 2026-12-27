@@ -27,7 +27,7 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
 - Follow a story of 51 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It hadn’t snowed yet. Every place you look after knows a piece of what really happened.
 - Two more threads run through it. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
-- Whatever the ending, take the train. Part two is Moscow in October 2000: the rings, the radial streets and the river where they really are, at about a quarter of the size, with Red Square, the seven Stalin towers, three stations and ten metro stops. Act one is six chapters. The next acts aren’t written yet.
+- Whatever the ending, take the train. Part two is Moscow in October 2000: the rings, the radial streets and the river where they really are, at about a quarter of the size, with Red Square, the seven Stalin towers, three stations and ten metro stops. Twenty-three chapters in five acts, from October 2000 to January 2012, with six endings that depend on what you chose on the way.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -67,7 +67,8 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/friends.js`, `src/katya.js`, `src/sagas.js` | The old friends and Katya: their chapters, and where they come in the story |
 | `src/front.js`, `src/windows.js`, `src/frontpaint.js` | Outside the department store: the windows, the way in, the mosaic, and who’s there |
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
-| `src/moscow.js`, `src/landmarks.js`, `src/moscow1.js` | Moscow: the city, the buildings you’d know it by, and act one |
+| `src/moscow.js`, `src/landmarks.js` | Moscow: the city, and the buildings you’d know it by |
+| `src/moscow1.js`, `src/moscow2.js`, `src/moscow3.js` | The Moscow story: act one, acts two and three, acts four and five and the endings |
 | `tools/moscow/build.py` | Draws `moscow/map.json` and two pictures from longitudes and latitudes |
 | `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
 | `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |

@@ -14,14 +14,16 @@ import * as three from './chapters3.js';
 import * as four from './places1.js';
 import * as five from './places2.js';
 import * as msk from './moscow1.js';
+import * as msk2 from './moscow2.js';
+import * as msk3 from './moscow3.js';
 import * as road from './road.js';
 import * as input from './input.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 import * as voice from './voice.js';
 import { canvas } from './paint.js';
-let G, meet = null, soon = null, soonT = 0, ended = null; const JOBS = MSK ? msk.MOSCOW1 : [...one.ACT1, ...two.ACT2, ...three.ACT3, ...four.PLACES1, ...five.PLACES2].sort((a, b) => a.at - b.at);
-export const init = (g) => { G = g; for (const m of [one, two, three, four, five, road, msk]) m.init(g); }, running = () => !!now.job, speaking = () => st.speaking(), fail = () => { if (now.job) { now.stop = true; now.why = ''; } }, jobs = JOBS.length, index = (id) => JOBS.findIndex((j) => j.id === id), past = (id) => S.job > index(id), list = JOBS;
+let G, meet = null, soon = null, soonT = 0, ended = null; const JOBS = MSK ? [...msk.MOSCOW1, ...msk2.MOSCOW2, ...msk3.MOSCOW3] : [...one.ACT1, ...two.ACT2, ...three.ACT3, ...four.PLACES1, ...five.PLACES2].sort((a, b) => a.at - b.at);
+export const init = (g) => { G = g; for (const m of [one, two, three, four, five, road, msk, msk2, msk3]) m.init(g); }, running = () => !!now.job, speaking = () => st.speaking(), fail = () => { if (now.job) { now.stop = true; now.why = ''; } }, jobs = JOBS.length, index = (id) => JOBS.findIndex((j) => j.id === id), past = (id) => S.job > index(id), list = JOBS;
 // Everything there is to do in the main story, in the order it's best told: his father, his friends and Katya, a chapter of one and then a chapter of another
 export const line = () => { if (MSK) return JOBS; const L = G.sagas.LINE; return JOBS.flatMap((j) => [...L.filter((q) => q.before === j.id), j]); }, told = (j) => (j.saga ? !!S.saga?.[j.id] : JOBS.indexOf(j) < S.job || (!!S.flags.end && j === JOBS.at(-1))), count = () => line().filter(told).length;
 export const marking = () => now.mark; export const drop = () => { now.mark = null; };

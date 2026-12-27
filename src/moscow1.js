@@ -212,6 +212,6 @@ export const MOSCOW1 = [
       lavrova: Then take a pencil, Kostya. Not a pen. With a pencil you can still change your mind. | Тогда возьмите карандаш, Костя. Не ручку. Карандаш ещё можно стереть.`);
   }, done: () => { S.flags.act1 = true; } },
 ];
-// Act two isn't written yet. Until it is, the city's yours
-export const rest = 'You’ve finished act one of Moscow. Act two’s being written. <b>The city’s yours</b> until then.';
+// What it says at the top once it's all over
+export const rest = 'It’s all been counted. <b>The city’s yours</b>.';
 void rnd; void Npc;
