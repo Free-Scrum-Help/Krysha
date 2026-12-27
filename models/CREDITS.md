@@ -76,3 +76,5 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- GUM (`tools/models/buildings/gum.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/gum-review/README.md).
+- GUM review overlay: [Photo: Marcin Konsek / Wikimedia Commons, 30 June 2010](https://commons.wikimedia.org/wiki/File:GUM_w_Moskwie.JPG), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cyan model contour and labels added; no photo in GLB.
