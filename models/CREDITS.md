@@ -96,3 +96,5 @@ SOFTWARE.
 - https://commons.wikimedia.org/wiki/File:Uglovaya_Arsenalnaya_tower.JPG
 - Original geometry CC0; overlay Alex Zelenko, 25 Sep 2005, CC BY-SA 4.0; derivative same licence. (`tools/models/buildings/iverskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/iverskaya-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Russia-Moscow-Resurrection_Gate.jpg
+- Original CC0 mesh; overlay Konstantin Papushin, 30 Jun 2008, CC BY-SA 2.0; derivative same licence. (`tools/models/buildings/kazansobor.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/kazansobor-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Kazan_Cathedral_in_Red_Square.jpg
