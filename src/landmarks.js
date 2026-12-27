@@ -64,6 +64,8 @@ export const landmarks = (C, D) => {
       else if (name === 'slab') { C.house('civic', 0, 0, w, d, 20, { doors: 0, fh: 2.9, base: 5, col: G('#B9BCB8'), style: { bay: 2.8 } }); m.box('concrete', 0, 0, 0, w + 6, 4.6, d + 3, { col: GREY }); C.solid(0, 0, w + 6, d + 3, 5); }
       else if (name === 'book') for (const s of [-1, 1]) m.frame(s * w * 0.24, 0, s * 0.42, () => C.house('tower', 0, 0, w * 0.52, d * 0.72, 18, { doors: s < 0 ? 1 : 0, fh: 2.9, base: 1.4, col: G('#C9C4B4') }));
       else ({ gum, basil, history, tomb, bolshoi, lubyanka, world, christ, white, kazansky, leningradsky, yaroslavsky, belorussky, peter, gorky })[name]?.(C, m, w, d);
+      // Floodlit after dark, the ones worth it
+      if (['basil', 'bolshoi', 'christ', 'history', 'kazansky', 'white', 'lubyanka'].includes(name)) { for (const s of [-0.34, 0.34]) C.hot.push(m.put([s * w, 6.5, d / 2 + 6])); if (name === 'basil') for (const [a, b] of [[-14, 0], [14, 0], [-6, -14], [6, -14]]) for (const h of [5, 13]) C.hot.push(m.put([a, h, b])); }
     }); C.finish(x, z); C.details[C.details.length - 1].r = 190;
   }
 };

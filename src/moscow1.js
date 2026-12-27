@@ -180,7 +180,7 @@ export const MOSCOW1 = [
   } },
 
   { id: 'm-square', at: 106, where: 'square', hint: 'Midnight, <b>Red Square</b>. Orlov’s going to tell you whose pen it was.', title: 'КРАСНАЯ ПЛОЩАДЬ', sub: 'Whose pen it was', run: async () => {
-    if (S.hour < 23 && S.hour > 1) await black(() => { S.hour = 23.6; }); const p = spot('square'), O = cast('orlov', beside(p, 0, 9, Math.PI), { look: 'valentin' }), V = cast('lavrova', beside(p, 1.8, 8, Math.PI), { look: 'nina' }); await go('Orlov’s by the Kremlin wall. He’s not by himself.', O, 3.4, { foot: true });
+    if (S.hour < 23 && S.hour > 1) await black(() => { S.hour = 23.6; }); const p = spot('square'), O = cast('orlov', beside(p, 0, 9, Math.PI), { look: 'valentin' }), V = cast('lavrova', beside(p, 1.8, 8, Math.PI), { look: 'nina' }); await go('Orlov’s in front of St Basil’s. He’s not by himself.', O, 3.4, { foot: true });
     await talk(O, `
       orlov: I didn’t know you’d brought an accountant. | Я не знал, что ты с бухгалтером.
       lavrova: I brought myself. You were wearing that suit in nineteen ninety, young man. | Я сама пришла. Вы в девяностом в этом же костюме были, молодой человек.

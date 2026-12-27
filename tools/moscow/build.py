@@ -100,6 +100,17 @@ river = unary_union([LineString(p).buffer(17, cap_style=2) for p in RIVER]); can
 limits = road_area.buffer(62).buffer(-24).simplify(3); limits = max(limits.geoms, key=lambda g: g.area) if isinstance(limits, MultiPolygon) else limits; limits = Polygon(limits.exterior)
 water = unary_union([river, canal]).difference(bridges).simplify(.25); water = [p for p in (water.geoms if hasattr(water, 'geoms') else [water]) if p.area > 60 and p.distance(limits) < 60]; WATER = unary_union(water)
 marks = [m for m in marks if m[5].intersection(WATER).area < 8 or m[0] == 'peter']
+# A map that's been squeezed to a quarter doesn't leave room for everything: whatever's come out standing in a road moves over to the nearest place where it isn't
+clear, wet = road_area.buffer(2.2), unary_union([river, canal]).buffer(1.5); placed = []
+for m in marks:
+    n, c, w, d, a, r, pad = m; best = (r, c)
+    if n not in ('peter', 'tomb', 'basil'):
+        for k in range(0, 1400):
+            t, o = k * 2.399963, math.sqrt(k) * 2.0; q = (c[0] + math.cos(t) * o, c[1] + math.sin(t) * o); e = rect(*q, w, d, a)
+            if not e.intersects(clear) and not e.intersects(wet) and not e.intersects(KREM) and not any(e.buffer(2).intersects(p[5]) for p in placed) and limits.contains(e): best = (e, q); break
+        else: print('no room for', n)
+    placed.append((n, best[1], w, d, a, best[0], pad)); math.hypot(best[1][0] - c[0], best[1][1] - c[1]) > 12 and print(n, 'moved', round(math.hypot(best[1][0] - c[0], best[1][1] - c[1])), 'm')
+marks = placed
 # ── Houses. Along every street, shoulder to shoulder, with yards behind ──
 C = at((37.6190, 55.7535)); P_ = []  # what kinds of house there are
 def kind(key, w, d, floors, fh, base, col, shop=0, doors=1, **o): P_.append(dict(key=key, w=w, d=d, floors=floors, fh=fh, base=base, col=col, shop=shop, doors=doors, **o)); return len(P_) - 1
