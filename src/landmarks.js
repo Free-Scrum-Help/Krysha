@@ -67,7 +67,7 @@ export const landmarks = (C, D) => {
       else if (name === 'book') for (const s of [-1, 1]) m.frame(s * w * 0.24, 0, s * 0.42, () => C.house('tower', 0, 0, w * 0.52, d * 0.72, 18, { doors: s < 0 ? 1 : 0, fh: 2.9, base: 1.4, col: G('#C9C4B4') }));
       else ({ gum, basil, history, tomb, bolshoi, lubyanka, world, christ, white, kazansky, leningradsky, yaroslavsky, belorussky, peter, gorky })[name]?.(C, m, w, d);
       // Floodlit after dark, the ones worth it
-      if (['basil', 'bolshoi', 'christ', 'history', 'kazansky', 'white', 'lubyanka'].includes(name)) { for (const s of [-0.34, 0.34]) C.hot.push(m.put([s * w, 6.5, d / 2 + 6])); if (name === 'basil') for (const [a, b] of [[-14, 0], [14, 0], [-6, -14], [6, -14]]) for (const h of [5, 13]) C.hot.push(m.put([a, h, b])); }
+      if (['basil', 'bolshoi', 'christ', 'history', 'kazansky', 'white', 'lubyanka'].includes(name)) { for (const s of [-0.34, 0.34]) C.hot.push(m.put([s * w, 6.5, d / 2 + 6])); if (name === 'basil') for (const [a, b] of has(name) ? [[-19, 4], [19, 4], [0, 21], [-9, -20], [9, -20]] : [[-14, 0], [14, 0], [-6, -14], [6, -14]]) for (const h of [5, 13]) C.hot.push(m.put([a, h, b])); }
     }); if (has(name)) skirt(C, name, x, z, turn); C.finish(x, z); C.details[C.details.length - 1].r = 190;
   }
 };
