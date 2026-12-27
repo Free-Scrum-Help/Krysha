@@ -76,5 +76,7 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- St Basil's Cathedral (`tools/models/buildings/basil.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/basil-review/README.md).
+- St Basil's review overlay: [Alvesgaspar, 10 July 2011](https://commons.wikimedia.org/wiki/File:Moscow_July_2011-39a.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Cyan model contours and labels added; no photo data in GLB.
 - Spasskaya Tower (`tools/models/buildings/spasskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/spasskaya-review/README.md).
 - Spasskaya review overlay: [Dart Revan, summer 2009](https://commons.wikimedia.org/wiki/File:Kremlin_Spasskaya_tower.jpg), public domain; cyan contours added, no photo in GLB.

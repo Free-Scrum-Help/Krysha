@@ -3,7 +3,9 @@ import fs from 'node:fs'; import { read } from './glb.mjs';
 const [file, dir] = process.argv.slice(2); if (!dir) { console.log('node tools/models/building.mjs <building>.glb <models>'); process.exit(1); }
 const id = file.replace(/^.*\//, '').replace(/\.glb$/i, ''), parts = {}, solids = [], steps = [];
 const sort = (o) => { const w = [...o.up, o.name].flatMap((s) => s.split(/[._\- ]+/)); return { near: w.includes('near'), solid: w.includes('solid') || w.includes('step'), step: w.includes('step'), key: o.name.split(/[._\- ]+/).find((s) => s && s !== 'near') || '' }; };
-for (const o of read(file)) { const { near, solid, step, key } = sort(o);
+// Small things put right on the way in, by building: what, which corners, and where they go
+const MEND = { basil: [(o, p) => { if (/granite|step/.test(o.name) && p[0] > 9.3 && p[0] < 11.8 && Math.abs(Math.abs(p[2]) - 14.685) < 0.01) p[2] = Math.sign(p[2]) * 13.24; }] }; // the landings lay over the top four steps, so you walked up six and met a wall
+for (const o of read(file)) { for (const f of MEND[id] || []) o.P.forEach((p) => f(o, p)); const { near, solid, step, key } = sort(o);
   if (solid) { const c = Math.hypot(o.M[0], o.M[2]) || 1, a = Math.atan2(-o.M[2] / c, o.M[0] / c), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const [x, y, z] of o.P) { const q = [x * Math.cos(a) - z * Math.sin(a), y, x * Math.sin(a) + z * Math.cos(a)]; q.forEach((v, j) => { lo[j] = Math.min(lo[j], v); hi[j] = Math.max(hi[j], v); }); } const u = (lo[0] + hi[0]) / 2, v = (lo[2] + hi[2]) / 2; (step ? steps : solids).push([u * Math.cos(a) + v * Math.sin(a), -u * Math.sin(a) + v * Math.cos(a), hi[0] - lo[0], hi[2] - lo[2], hi[1], a].map((n) => +n.toFixed(3))); continue; }
   const p = (parts[(near ? 'near.' : '') + key] ||= { P: [], N: [], C: [], I: [] }), at = p.P.length; for (let i = 0; i < o.P.length; i++) { p.P.push(o.P[i]); p.N.push(o.N?.[i] || [0, 1, 0]); p.C.push(o.C[i]); } for (const i of o.I) p.I.push(at + i); }
 // A corner that doesn't say which way it faces comes out as a black hole, and the wet ground smears it across half the street. It gets its surface's own direction. Slivers with no area go
