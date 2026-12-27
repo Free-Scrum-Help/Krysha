@@ -60,3 +60,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Original 1990s traffic models
+
+The following packed models are original, unbranded procedural meshes made for this project: Omega-class European saloon, Pajero-class 4x4, Golf-class hatchback, Gazelle minibus, militsiya saloon, ambulance, trolleybus and tram. They are generic period silhouettes rather than exact licensed replicas; no manufacturer badges or third-party source meshes are included. The six road vehicles are loaded by the existing car pipeline. Trolleybus and tram are available as packed model assets for the transit/rail integration work; they are not added to ordinary road traffic.

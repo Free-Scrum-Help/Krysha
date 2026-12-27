@@ -17,6 +17,12 @@ export const KINDS = {
   van: { L: 4.4, W: 1.85, H: 2.05, max: 25, power: 6.5, mass: 1.6, hp: 140, cols: ['#7C8A76', '#B9B4A2', '#5E7FA0'], name: 'Bukhanka' },
   bus: { L: 8.7, W: 2.45, H: 2.77, max: 18, power: 4, mass: 5, hp: 400, cols: ['#9A1F1A', '#9A1F1A', '#C2621F', '#2E5A8C', '#C9A23A'], name: 'Bus' },
   truck: { L: 7.4, W: 2.6, H: 3.13, max: 21, power: 4.5, mass: 6, hp: 450, cols: ['#C9702E', '#4B6E4F', '#3E6AA0'], load: 1, name: 'Truck' },
+  omega: { L: 4.72, W: 1.78, H: 1.48, max: 42, power: 12, mass: 1.5, hp: 180, cols: ['#202329', '#D7D5CC', '#53636C', '#7D332C'], name: 'Omega' },
+  pajero: { L: 4.65, W: 1.82, H: 1.90, max: 36, power: 10, mass: 2, hp: 210, cols: ['#17191B', '#B9B8AE', '#4A5B4A', '#4B5667'], name: 'Pajero' },
+  golf: { L: 4.02, W: 1.69, H: 1.42, max: 38, power: 11, mass: 1.15, hp: 130, cols: ['#6C2830', '#D6D5CC', '#324D65', '#6B7155'], name: 'Golf' },
+  gazelle: { L: 5.47, W: 2.00, H: 2.45, max: 29, power: 8, mass: 2, hp: 170, cols: ['#E2E0D7', '#6D7B6B', '#4D6C8A'], name: 'Gazelle' },
+  militsiya: { L: 4.65, W: 1.78, H: 1.47, max: 40, power: 12, mass: 1.5, hp: 180, cols: ['#F0EEE5'], beacon: 1, name: 'Militsiya' },
+  ambulance: { L: 5.47, W: 2.00, H: 2.45, max: 31, power: 8, mass: 2.3, hp: 190, cols: ['#F0EEE5'], beacon: 1, name: 'Ambulance' },
 };
 // Where people sit, measured from the ground under the middle of the car: x to the left, y the height of the hips, z forward. Then the back seat (y, z), the floor, how far the pedals are, and the steering wheel (x, y, z, size)
 const SEAT = {
@@ -24,6 +30,12 @@ const SEAT = {
   devyatka: { x: 0.34, y: 0.395, z: -0.14, back: [0.395, -0.84], floor: 0.22, wheel: [0.34, 0.75, 0.30, 0.18] }, volga: { x: 0.40, y: 0.56, z: 0.12, back: [0.54, -0.60], floor: 0.36, wheel: [0.42, 0.96, 0.40, 0.21] },
   bumer: { x: 0.37, y: 0.455, z: 0.0, back: [0.46, -0.82], floor: 0.22, wheel: [0.37, 0.85, 0.44, 0.19] }, shestisoty: { x: 0.42, y: 0.52, z: -0.10, back: [0.51, -0.92], floor: 0.25, wheel: [0.42, 0.84, 0.30, 0.20] },
   bobik: { x: 0.40, y: 0.93, z: 0.08, back: [0.96, -0.74], floor: 0.60, wheel: [0.40, 1.27, 0.44, 0.21] }, van: { x: 0.44, y: 0.84, z: 0.92, back: [0.84, -0.23], floor: 0.50, wheel: [0.44, 1.14, 1.34, 0.20] },
+  omega: { x: 0.38, y: 0.50, z: 0.02, back: [0.50, -0.85], floor: 0.25, wheel: [0.38, 0.82, 0.38, 0.20] },
+  pajero: { x: 0.42, y: 0.85, z: 0.30, back: [0.85, -0.60], floor: 0.55, wheel: [0.42, 1.18, 0.65, 0.21] },
+  golf: { x: 0.34, y: 0.44, z: -0.05, back: [0.44, -0.75], floor: 0.22, wheel: [0.34, 0.78, 0.34, 0.18] },
+  gazelle: { x: 0.46, y: 0.84, z: 0.85, back: [0.82, -0.30], floor: 0.50, wheel: [0.46, 1.14, 1.20, 0.20] },
+  militsiya: { x: 0.38, y: 0.50, z: 0.02, back: [0.50, -0.85], floor: 0.25, wheel: [0.38, 0.82, 0.38, 0.20] },
+  ambulance: { x: 0.46, y: 0.84, z: 0.85, back: [0.82, -0.30], floor: 0.50, wheel: [0.46, 1.14, 1.20, 0.20] },
   bus: { x: 0.60, y: 1.36, z: 3.10, back: [1.36, 0.6], floor: 0.98, wheel: [0.60, 1.56, 3.62, 0.24] }, truck: { x: 0.70, y: 1.76, z: 2.42, back: [1.76, 2.42], floor: 1.26, wheel: [0.70, 1.96, 2.90, 0.23] },
 };
 // The driver is number -1, and 0 sits beside him. Tall people slide down a little
@@ -65,7 +77,7 @@ export class Garage {
   route(c, a, b) { const d = [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])], r = [-d[1], d[0]], at = (n, k) => ({ x: line(n[0]) + d[0] * k + r[0] * 3.7, z: line(n[1]) + d[1] * k + r[1] * 3.7 }); c.ai.a = a; c.ai.b = b; c.ai.path = [at(a, 11), at(a, PITCH * 0.5), at(b, -11)]; }
   next(c) { if (c.ai.plan) { const n = c.ai.plan.shift(); if (n) return this.route(c, c.ai.b, n); c.ai.there = true; c.ai.mood = 0.01; c.ai.path = [{ x: c.x + Math.sin(c.face) * 8, z: c.z + Math.cos(c.face) * 8 }]; return; } const { a, b } = c.ai, d = [b[0] - a[0], b[1] - a[1]], ways = [d, d, [-d[1], d[0]], [d[1], -d[0]]].map(([x, y]) => [b[0] + x, b[1] + y]).filter(([x, y]) => x >= 0 && y >= 0 && x <= N && y <= N); this.route(c, b, ways.length ? pick(ways) : a); }
   cruise(near, kind, hidden) { // Put a car on some road near a place, but not too near
-    for (let t = 0; t < 14; t++) { const a = [Math.floor(rnd(N + 1)), Math.floor(rnd(N + 1))], w = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]), b = [a[0] + w[0], a[1] + w[1]]; if (b[0] < 0 || b[1] < 0 || b[0] > N || b[1] > N) continue; const f = rnd(0.15, 0.85), r = [-w[1], w[0]], x = line(a[0]) + w[0] * PITCH * f + r[0] * 3.7, z = line(a[1]) + w[1] * PITCH * f + r[1] * 3.7, d = Math.hypot(x - near.x, z - near.z); if (d < (hidden ? 95 : 75) || d > 185 || (hidden && t < 10 && this.city.ray(near.x, 1.4, near.z, x, 1.4, z) > 0.98) || this.all.some((c) => Math.hypot(c.x - x, c.z - z) < 14)) continue; const c = this.make(kind || pick(['kopeyka', 'kopeyka', 'semyorka', 'semyorka', 'semyorka', 'devyatka', 'devyatka', 'volga', 'van', 'bus', 'truck', 'bumer']), x, z, Math.atan2(w[0], w[1])); c.ai = { mood: rnd(7.5, 11), wait: 0 }; this.route(c, a, b); if (f > 0.5) c.ai.path.splice(0, 2); else c.ai.path.shift(); c.held = true; c.vx = w[0] * 7; c.vz = w[1] * 7; return c; } return null;
+    for (let t = 0; t < 14; t++) { const a = [Math.floor(rnd(N + 1)), Math.floor(rnd(N + 1))], w = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]), b = [a[0] + w[0], a[1] + w[1]]; if (b[0] < 0 || b[1] < 0 || b[0] > N || b[1] > N) continue; const f = rnd(0.15, 0.85), r = [-w[1], w[0]], x = line(a[0]) + w[0] * PITCH * f + r[0] * 3.7, z = line(a[1]) + w[1] * PITCH * f + r[1] * 3.7, d = Math.hypot(x - near.x, z - near.z); if (d < (hidden ? 95 : 75) || d > 185 || (hidden && t < 10 && this.city.ray(near.x, 1.4, near.z, x, 1.4, z) > 0.98) || this.all.some((c) => Math.hypot(c.x - x, c.z - z) < 14)) continue; const c = this.make(kind || pick(['kopeyka', 'kopeyka', 'semyorka', 'semyorka', 'semyorka', 'devyatka', 'devyatka', 'volga', 'van', 'bus', 'truck', 'bumer', 'omega', 'omega', 'pajero', 'golf', 'golf', 'gazelle', 'militsiya', 'ambulance']), x, z, Math.atan2(w[0], w[1])); c.ai = { mood: rnd(7.5, 11), wait: 0 }; this.route(c, a, b); if (f > 0.5) c.ai.path.splice(0, 2); else c.ai.path.shift(); c.held = true; c.vx = w[0] * 7; c.vz = w[1] * 7; return c; } return null;
   }
   steerTo(c, x, z, fast) { const want = Math.atan2(x - c.x, z - c.z), off = angle(want - c.face), f = this.speed(c); c.steer = clamp(off * 2.1, -1, 1); const v = fast * (1 - clamp(Math.abs(off) * 0.75, 0, 0.72)); c.brake = f > v + 2 ? clamp((f - v) / 7) : 0; c.gas = f < v ? clamp((v - f) / 3) : 0; c.hand = 0; return off; }
   follow(c, dt, blocks) {
