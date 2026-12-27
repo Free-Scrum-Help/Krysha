@@ -76,3 +76,5 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- Original CC0 mesh; overlay Konstantin Papushin, 30 Jun 2008, CC BY-SA 2.0; derivative same licence. (`tools/models/buildings/kazansobor.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/kazansobor-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Kazan_Cathedral_in_Red_Square.jpg
