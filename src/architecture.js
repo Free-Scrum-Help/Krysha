@@ -281,7 +281,9 @@ const FACTORIES = {
   'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
   'moscow-historic-block':historicBlock,'moscow-government-building':governmentBlock,
   'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,
-  'moscow-orthodox-church':orthodoxChurch,\n  'moscow-khrushchyovka':hrushchyovka,'moscow-nine-storey-panel':nineStoreyPanel,\n  'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,
+  'moscow-orthodox-church':orthodoxChurch,
+  'moscow-khrushchyovka':hrushchyovka,'moscow-nine-storey-panel':nineStoreyPanel,
+  'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
