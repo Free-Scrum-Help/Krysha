@@ -18,7 +18,7 @@ The exact source credits and licence conditions are in [../models/CREDITS.md](..
 
 ## New native procedural prefabs in this branch
 
-The branch now adds `src/architecture.js`, a set of original, reusable prefabs built with the game's own `Mesher`. These are real game geometry generators, not external asset links. See [PROCEDURAL_PREFABS.md](PROCEDURAL_PREFABS.md) for dimensions and usage. Included: panelka, brick residential block, Stalin-era residential block, historic perimeter block, government building, early-2000s office block, cinema, rail station, Orthodox church, shopfront, factory, garage row, metro entrance, kiosk, street lamp, bench, litter bin, fence, bus shelter and deciduous tree. They are reusable across both parts where appropriate.
+The branch now adds `src/architecture.js`, a set of original, reusable prefabs built with the game's own `Mesher`. These are real game geometry generators, not external asset links. See [PROCEDURAL_PREFABS.md](PROCEDURAL_PREFABS.md) for dimensions and usage. Included: panelka, brick residential block, Stalin-era residential block, historic perimeter block, government building, early-2000s office block, cinema, rail station, Orthodox church, shopfront, factory, garage row, metro entrance, kiosk, street lamp, bench, litter bin, fence, bus shelter and deciduous tree, plus Khrushchyovka, nine-storey panel, residential tower, monumental hotel and covered market hall variants. They are reusable across both parts where appropriate.
 
 ## Part 1 — Zavodogorsk additions
 
