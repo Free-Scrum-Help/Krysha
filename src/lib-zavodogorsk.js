@@ -79,7 +79,7 @@ export const yardBoilerHouse = {
     box(m, 'steel', 0, 0.14, 1.63, 1.1, 2.15, 0.08, Z.steel);
     box(m, 'paint', 0, 0.14, 1.69, 0.94, 2.0, 0.035, Z.dark);
     for (const x of [-1.15, 1.15]) {
-      box(m, 'window', x, 1.85, 1.66, 0.52, 0.62, 0.04, Z.glass);
+      box(m, 'plain', x, 1.85, 1.66, 0.52, 0.62, 0.04, Z.glass);
       fine.box('steel', x, 1.85, 1.69, 0.045, 0.62, 0.05, { col: Z.warm });
       fine.box('steel', x, 1.85, 1.69, 0.52, 0.045, 0.05, { col: Z.warm });
     }
