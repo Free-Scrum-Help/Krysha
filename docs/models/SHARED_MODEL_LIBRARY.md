@@ -16,8 +16,9 @@ Base: `dev` at the commit measured by the developer guide (`440c686`).
 | Street furniture | `src/lib-street.js` | 8 | Both towns, with selected Moscow-only assets |
 | Courtyard and utility props | `src/lib-zavodogorsk.js` | 6 | Zavodogorsk |
 | Moscow buildings | `src/lib-moscow-buildings.js` | 7 | Moscow |
+| Riverfront/station props | `src/lib-infrastructure.js` | 4 | Moscow |
 | Registry | `src/lib-index.js` | — | Import point for all groups |
-| **Total assets** | | **24** | |
+| **Total assets** | | **28** | |
 
 The individual IDs, dimensions, and intended uses are listed in [the asset batch notes](moscow-metro-assets.md). Import the complete list from `src/lib-index.js` using `MODEL_LIBRARY`; use `MODEL_LIBRARY_BY_TOWN[1]` for Zavodogorsk and `[2]` for Moscow.
 
@@ -39,13 +40,13 @@ A Node smoke test is included at `tools/models/check-library.mjs`. From the repo
 node tools/models/check-library.mjs
 ```
 
-It instantiates all 24 assets, checks IDs/dimensions/town declarations, verifies material keys against the current `NAMES` registry, checks generated vertex/index data and collision registration, and enforces the published triangle budgets for the asset types with explicit limits. It does not render the models or replace the in-game visual review.
+It instantiates all 28 assets, checks IDs/dimensions/town declarations, verifies material keys against the current `NAMES` registry, checks generated vertex/index data and collision registration, and enforces the published triangle budgets for the asset types with explicit limits. It does not render the models or replace the in-game visual review.
 
 ## Required developer review before integration
 
 - [ ] Run `node tools/models/check-library.mjs` and attach the output to review.
 - [ ] Import each file and confirm the ES module path and named exports.
-- [ ] Instantiate all 24 assets through the documented `C.m.frame(...)` path.
+- [ ] Instantiate all 28 assets through the documented `C.m.frame(...)` path.
 - [ ] Confirm dimensions, orientation (+Z), pivot and ground contact.
 - [x] Static scan: all material keys used by the new assets exist in the current `src/surface.js` `NAMES` registry.
 - [ ] Confirm material appearance in the running renderer against the model guide.
