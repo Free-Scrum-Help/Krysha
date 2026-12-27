@@ -168,6 +168,46 @@
       "description": "Orthodox church with central drum, green dome and four smaller cupolas.",
       "source": "original-project-procedural",
       "licence": "project-authored"
+    },
+    {
+      "id": "moscow-khrushchyovka",
+      "category": "Residential",
+      "parts": "Part 1 and Part 2",
+      "description": "Five-storey early Soviet mass-housing block with compact balconies.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-nine-storey-panel",
+      "category": "Residential",
+      "parts": "Part 1 and Part 2",
+      "description": "Nine-storey late Soviet panel apartment block.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-tower-block",
+      "category": "Residential skyline",
+      "parts": "Part 2",
+      "description": "Tall Soviet residential tower block with stacked balcony bays.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-hotel",
+      "category": "Hospitality / skyline",
+      "parts": "Part 2",
+      "description": "Monumental late-Soviet hotel block with raised central tower and spire.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-market-hall",
+      "category": "Commercial / market",
+      "parts": "Part 1 and Part 2",
+      "description": "Low-rise covered market hall with glazed frontage and pitched roof.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
     }
   ]
 }
