@@ -14,11 +14,11 @@ You make the shape. We do everything else: packing, the simpler version for the 
 
 ## 1. Which cars, in this order
 
-**Send the Golf first, by itself.** Once it's in the game and looks right, do the other three the same way.
+**The Golf's done and in the game.** The other three are next, in any order, one pull request each. Read [what the Golf taught us](#5-what-the-golf-taught-us) before you start.
 
 | File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `golf.glb` | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
+| ~~`golf.glb`~~ done | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
 | `pajero.glb` | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
 | `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
 | `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
@@ -43,11 +43,11 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 2. **Get the side outline right before anything else.** Bonnet, windscreen angle, roof, boot, arches. Lay your outline over the drawing: no more than 2 cm out anywhere.
 3. **Make the body one smooth skin**, not shapes pushed into each other. Roofs, bonnets and doors all bulge a little, even on a square car. Nothing on a car is truly flat.
 4. **Round every edge.** 3 to 8 mm on creases, more on bumpers and roof edges. The light catching those edges is most of what makes a car look real.
-5. **Cut the arches out.** Turn the lip in about 3 cm, with a dark wheel well behind. The tyre's outer face sits 0 to 6 cm inside the bodywork.
+5. **Cut the arches out**, with at least 20 steps round each so they look round close up. Turn the lip in about 3 cm, with a dark wheel well behind. The tyre's outer face sits 0 to 6 cm inside the bodywork.
 6. **Cut the windows out**, frame them in thin black rubber, and hang one sheet of glass in each hole. Nothing solid behind the glass.
 7. **Model the lines you'd see from two metres:** door, bonnet and boot gaps as real grooves 4 to 6 mm wide, handles, wipers, mirrors on their stalks, side trim, indicators, grille slats, bumper ends, exhaust, fuel flap.
 8. **Lamps have depth:** a bowl, then a clear cover (`lens`). Not a flat panel.
-9. **Inside:** two front seats, a back bench, dashboard, door panels, and a steering wheel **on the left**. Simple shapes are fine.
+9. **Inside:** two front seats, a back bench, dashboard, door panels, and a steering wheel **on the left**. Simple shapes are fine. Leave at least 0.95 m between the front seat and the roof, or tall drivers' heads come through it.
 10. **Wheels:** a round tyre with a shaped sidewall, and the real car's hubcap or steel wheel. Make one and use it four times.
 
 ## 3. How to hand it over
@@ -68,10 +68,10 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 | `chrome` | Bright metal, handles if they're chrome |
 | `lampF`, `lampR` | Headlamps; tail lamps. These light up, so keep indicators out |
 | `trimc` | Small coloured things: orange indicators, reflectors |
-| `lens` | Clear covers over lamps |
+| `lens` | Clear covers over **headlamps** only. Over a red lamp it just turns it pink |
 | `gap` | Dark hollows: wheel wells, underside, inside the door gaps |
 | `plate` | Two flat number plates, front and back, 0.46 × 0.115, left blank |
-| `wheel.FL` `wheel.FR` `wheel.RL` `wheel.RR` | One node each, **with its origin at the hub**, holding a `tyre` and a `rim` |
+| `wheel.FL` `wheel.FR` `wheel.RL` `wheel.RR` | One node each, **with its origin at the hub**, holding a `tyre` and a `rim`. For twin wheels, put both in the one node. A spare wheel isn't a wheel: it goes in `black` and `chrome` |
 
 - **Every surface faces outwards**, and nothing's left hidden under the bodywork. The game only draws the front of a surface, so one turned the wrong way is a hole you can see the street through. In Blender: Overlays, Face Orientation, and everything you can see should be blue. Fill holes with one clean surface, not a fan of triangles.
 - **Give it a floor.** You can see it through the windows.
@@ -88,7 +88,23 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 - From two metres: gaps, edges, lamps, arches, seats. From forty: the outline and the way it stands on its wheels.
 - By day, at night with the lamps on, and in snow.
 
-## 5. What the first try taught us
+## 5. What the Golf taught us
+
+![The Golf in the game](golf.jpg)
+
+It took one round, and it sits on the street next to the Volga without looking out of place. These are what we had to repair on the way in. The checker now catches the first two.
+
+| On the Golf | Next time |
+| --- | --- |
+| One tail lamp and the front indicators faced inwards, so you could see the street through the lamp | Turn on Face Orientation in Blender and look all the way round: everything blue |
+| No floor | A flat one is fine, from the pedals to the back seat |
+| The bonnet vent was filled with a fan of triangles, half facing down, with the old ribs poking through | One clean surface, and delete what's underneath |
+| A dent and faint lines where the three-door's handle had been | When you change a free model, look at every spot you changed, close up, in shiny grey |
+| Slits of daylight above and below the bumpers | Let the bodywork run at least 1 cm behind bumpers and trim |
+| The back of the roof about 10 cm too long, the nose about 5 cm short | Fix the outline first, against a clean drawing of the exact version. Nose, base of the windscreen, both ends of the roof, tail |
+| Arches with corners you can count | 20 steps or more |
+
+## 6. What the first try taught us
 
 ![First try next to the cars in the game](cars-first-try.jpg)
 
