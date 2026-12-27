@@ -47,7 +47,7 @@ export const yardDovecote = {
 // Brick transformer hut. The masonry returns fill both sides of the door;
 // handrails now start at ground level.
 export const yardTransformerHut = {
-  id: 'yard-transformer-hut', towns: [1], size: [3.0, 2.63, 2.8],
+  id: 'yard-transformer-hut', towns: [1], size: [3.0, 2.63, 3.08],
   build(m, fine, solid) {
     const w = 2.65, d = 2.45, h = 2.45;
     box(m, 'concrete', 0, 0, 0, 2.95, 0.14, 2.75, Z.concrete);
@@ -63,8 +63,8 @@ export const yardTransformerHut = {
     for (let y = 0.55; y < 1.65; y += 0.18) fine.box('steel', 0, y, 1.37, 0.7, 0.035, 0.04, { col: Z.warm });
     fine.box('paint', 0.34, 1.15, 1.39, 0.045, 0.12, 0.045, { col: Z.warm });
     for (const x of [-1.0, 1.0]) {
-      m.tube('steel', x, 0, 1.58, 0.035, 0.035, 1.06, { n: 6, col: Z.steel });
-      m.rod('steel', [[x, 1.02, 1.58], [x, 1.02, 1.95]], 0.025, { col: Z.steel });
+      m.tube('steel', x, 0, 1.4, 0.035, 0.035, 1.06, { n: 6, col: Z.steel });
+      m.rod('steel', [[x, 1.02, 1.4], [x, 1.02, 1.65]], 0.025, { col: Z.steel });
     }
     fine.box('plain', 0, 2.12, 1.22, 0.45, 0.16, 0.025, { col: Z.warm });
     solid(0, -1.12, w, 0.2, h);
@@ -121,7 +121,7 @@ export const yardCourtyardTable = {
       box(m, 'planks', 0, 0.42, z, 1.8, 0.09, 0.34, Z.wood, true);
       for (const x of [-0.65, 0.65]) m.tube('steel', x, 0, z, 0.03, 0.03, 0.42, { n: 6, col: Z.steel });
     }
-    fine.box('wood', 0, 0.79, 0, 1.55, 0.035, 0.72, { col: Z.warm });
+    fine.box('wood', 0, 0.76, 0, 1.55, 0.035, 0.72, { col: Z.warm });
     solid(0, 0, 1.7, 0.9, 0.8);
     for (const z of [-0.82, 0.82]) solid(0, z, 1.8, 0.34, 0.55);
   },
@@ -129,7 +129,7 @@ export const yardCourtyardTable = {
 
 // Two timber posts with taut lines and cloth attached at line height.
 export const yardWashingLine = {
-  id: 'yard-washing-line', towns: [1], size: [5.224, 2.35, 0.5],
+  id: 'yard-washing-line', towns: [1], size: [5.51, 2.35, 0.524],
   build(m, fine, solid) {
     for (const x of [-2.45, 2.45]) {
       m.tube('wood', x, 0, 0, 0.065, 0.055, 2.35, { n: 7, col: Z.wood });
@@ -140,8 +140,8 @@ export const yardWashingLine = {
       m.rod('steel', [[-2.6, 2.18 - i * 0.08, z], [0, 2.03 - i * 0.08, z], [2.6, 2.18 - i * 0.08, z]], 0.012, { col: Z.steel, n: 5 });
       if (i < 2) {
         const x = -0.92 + i * 1.12;
-        fine.quad('planks', [x - 0.32, 1.55, z], [x + 0.32, 1.55, z], [x + 0.32, 2.24, z], [x - 0.32, 2.24, z], undefined, i ? Z.warm : Z.light);
-        fine.rod('steel', [[x - 0.28, 2.24, z], [x - 0.28, 2.32, z]], 0.012, { col: Z.steel, n: 4 });
+        fine.quad('planks', [x - 0.32, 1.55, z], [x + 0.32, 1.55, z], [x + 0.32, 2.18, z], [x - 0.32, 2.18, z], undefined, i ? Z.warm : Z.light);
+        fine.rod('steel', [[x - 0.28, 2.18, z], [x - 0.28, 2.26, z]], 0.012, { col: Z.steel, n: 4 });
       }
     }
     solid(-2.45, 0, 0.14, 0.14, 2.4, 'post');
