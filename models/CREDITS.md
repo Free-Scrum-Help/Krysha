@@ -68,3 +68,7 @@ SOFTWARE.
 
 - Belorussky station (`tools/models/buildings/belorussky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Period reference links, renders and approximation notes: [Belorussky model review](../docs/models/belorussky-review/README.md). No third-party models or photo textures.
 - Belorussky review overlay: cropped public-domain [5 October 2007 photograph by Stoljaroff](https://commons.wikimedia.org/wiki/File:Moskow-Belorussia.jpg), with original model contours superimposed for comparison only.
+## Landmarks
+
+- Kazansky station (`tools/models/buildings/kazansky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/kazansky-review/README.md).
+- Kazansky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Kazan-terminal.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
