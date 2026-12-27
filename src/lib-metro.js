@@ -65,7 +65,7 @@ export const metroRound = {
 export const metroStalin = {
   id: 'metro-stalin-portico',
   towns: [2],
-  size: [16, 9, 11],
+  size: [16, 8.6, 10.8],
   budget: [1500, 6000],
   build(m, fine, solid) {
     const h = 7.1;
@@ -111,7 +111,7 @@ export const metroStalin = {
 export const metroGlass = {
   id: 'metro-glass-1970s',
   towns: [2],
-  size: [12, 6.5, 9],
+  size: [12, 6.13, 9],
   budget: [1500, 6000],
   build(m, fine, solid) {
     const w = 11.4, d = 8.4, h = 5.75, t = 0.1;
