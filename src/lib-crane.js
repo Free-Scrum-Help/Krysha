@@ -10,7 +10,7 @@ const b = (m, key, x, y, z, w, h, d, col, under = false) =>
   m.box(key, x, y, z, w, h, d, { col, under });
 
 export const moscowConstructionCrane = {
-  id: 'moscow-construction-crane', towns: [2], size: [28, 40, 5.5], budget: [1500, 6000],
+  id: 'moscow-construction-crane', towns: [2], size: [28, 40, 5.5], budget: [15000, 10000],
   build(m, fine, solid) {
     const mx = -4.0, mz = 0, leg = 0.68, bottom = 0.65, top = 36.2;
     // Heavy concrete foundation and four lattice mast legs.
@@ -25,7 +25,7 @@ export const moscowConstructionCrane = {
       for (const z of [-leg, leg]) {
         m.rod('steel', [[mx - leg, y, z], [mx + leg, y, z]], 0.045, { col: C.steel, n: 5 });
         m.rod('steel', [[mx - leg, y2, z], [mx + leg, y2, z]], 0.045, { col: C.steel, n: 5 });
-        m.rod('warm', [[mx - leg, y, z], [mx + leg, y2, z]], 0.035, { col: C.warm, n: 5 });
+        m.rod('steel', [[mx - leg, y, z], [mx + leg, y2, z]], 0.035, { col: C.warm, n: 5 });
         m.rod('warm', [[mx + leg, y, z], [mx - leg, y2, z]], 0.035, { col: C.warm, n: 5 });
       }
       for (const x of [-leg, leg]) {
@@ -65,7 +65,7 @@ export const moscowConstructionCrane = {
     b(m, 'concrete', -10.2, 36.95, 0, 3.6, 1.35, 2.35, C.concrete);
     b(m, 'steel', 8.5, 37.0, 0, 1.25, 0.55, 1.9, C.dark);
     m.rod('steel', [[8.5, 37.0, 0], [8.5, 2.2, 0]], 0.018, { col: C.steel, n: 4 });
-    m.rod('yellow', [[8.5, 2.2, 0], [8.5, 1.45, 0.0], [8.85, 1.8, 0]], 0.07, { col: C.yellow, n: 6 });
+    m.rod('steel', [[8.5, 2.2, 0], [8.5, 1.45, 0.0], [8.85, 1.8, 0]], 0.07, { col: C.yellow, n: 6 });
     // Mast head rises above the jib; warning beacon is the highest point.
     m.rod('steel', [[mx, 38.55, 0], [mx, 39.72, 0]], 0.055, { col: C.steel, n: 6 });
     m.ball('lamp', mx, 39.88, 0, 0.12, { n: 8, m: 5, col: C.yellow });
