@@ -1,5 +1,6 @@
 // Moscow, September 2000. The street plan's the real one, drawn in from longitude and latitude by tools/moscow/build.py and squeezed to about a quarter; the houses are made here.
 // It answers to everything the town in the first part does, so that people, cars, fights and doors don't have to know which of the two they're in.
+import { prepareGiven } from './given.js';
 import * as T from '../vendor/three.js';
 import { City } from './city.js';
 import { hex as G } from './mesher.js';
@@ -15,7 +16,7 @@ let D = null, PIC = null, FREE = null, ROAD = null, M = 900; const SZ = 170;
 const img = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(u)); i.src = u; });
 export const prepareMoscow = async () => {
   const at = (n) => new URL('../moscow/' + n, import.meta.url).href, [d, g, w] = await Promise.all([fetch(at('map.json')).then((r) => r.json()), img(at('ground.png')), img(at('walk.png'))]); D = d; PIC = g; M = w.width;
-  const c = document.createElement('canvas'); c.width = c.height = M; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(w, 0, 0); const p = x.getImageData(0, 0, M, M).data; FREE = new Float32Array(M * M); ROAD = new Float32Array(M * M); for (let i = 0; i < M * M; i++) { FREE[i] = (p[i * 4] - 128) / 6; ROAD[i] = (p[i * 4 + 1] - 128) / 16; }
+  const c = document.createElement('canvas'); c.width = c.height = M; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(w, 0, 0); const p = x.getImageData(0, 0, M, M).data; FREE = new Float32Array(M * M); ROAD = new Float32Array(M * M); for (let i = 0; i < M * M; i++) { FREE[i] = (p[i * 4] - 128) / 6; ROAD[i] = (p[i * 4 + 1] - 128) / 16; } await prepareGiven();
 };
 const look1 = (A, x, z) => { const k = M / (D.half * 2), u = clamp((x + D.half) * k - 0.5, 0, M - 1.01), v = clamp((z + D.half) * k - 0.5, 0, M - 1.01), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, o = j * M + i; return (A[o] * (1 - a) + A[o + 1] * a) * (1 - b) + (A[o + M] * (1 - a) + A[o + M + 1] * a) * b; };
 // Up over the shops: twenty years of shortages, and then this

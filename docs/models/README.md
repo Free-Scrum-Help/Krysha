@@ -4,7 +4,8 @@ For whoever is making the shared model library. Every number here was measured i
 
 **The short version**
 
-- The game can't load GLB, FBX or OBJ. Buildings and street things are JavaScript that calls `Mesher`. Cars, people and trees are packed `.bin` files made with Python and Blender.
+- **Making a landmark? Read [`buildings.md`](buildings.md). Making a car? Read [`cars.md`](cars.md).** Both want a GLB, and we bring it in. The rest of this page is for street things and everything else.
+- The game itself can't load GLB, FBX or OBJ. Street things are JavaScript that calls `Mesher`. Cars, people and trees are packed `.bin` files made with Python and Blender.
 - One unit is one metre. Y is up. Build at the origin, facing +Z, standing on y = 0.
 - In `m.box(key, x, y, z, w, h, d)`, **`y` is the bottom of the box**, and there's **no underside unless you pass `under: true`**.
 - Every asset has two parts, one that's always drawn and one that's only drawn close by, and brings its own collision boxes.
@@ -32,7 +33,7 @@ What it can load:
 
 ## 2. How to make one and get it in
 
-**Route A, code.** Use it for buildings, landmarks, street furniture, market things, fences and signs.
+**Route A, code.** Use it for street furniture, market things, fences and signs. Landmarks go by [`buildings.md`](buildings.md).
 
 1. Add it to a file in `src/` named `lib-<group>.js` (`lib-street.js`, `lib-metro.js`). Keep these flat in `src/`, because `tools/vendor.mjs` reads that folder and trips over subfolders.
 2. Export an object like this:
@@ -192,7 +193,7 @@ Coordinates on both maps are the game's own: x to the right, z down.
 
 ## 8. Source files
 
-There are **no Blender, FBX or OBJ files in the repo**, and only one GLB, the [example car](example-car.glb). `tools/models/unpack.mjs` turns any packed car back into a GLB. Everything is made by scripts from public downloads, so it can all be made again:
+There are **no Blender, FBX or OBJ files in the repo**, and only a few GLBs: the [example car](example-car.glb), the [example building](example-building.glb), and what's come in under `tools/models/cars` and `tools/models/buildings`. `tools/models/unpack.mjs` turns any packed car back into a GLB. Everything is made by scripts from public downloads, so it can all be made again:
 
 | What | Script | Starts from |
 | --- | --- | --- |

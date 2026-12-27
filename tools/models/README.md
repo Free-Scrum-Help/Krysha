@@ -7,6 +7,8 @@ These build everything in `models/`. You only need them to change how somebody l
 - `moves.py <models>`: every movement, fitted to these skeletons.
 - `autos.py <models>`: the van.
 - `given.py <car>.glb <models>`: a car made to `docs/models/cars.md`. The parts come named, so it only thins, shades and packs them. Small repairs to one car go in `FIX`.
+- `building.mjs <building>.glb <models>`: a landmark made to `docs/models/buildings.md`. Then add its name to `GIVEN` in `src/given.js`.
+- `example-building.mjs <out>.glb`: builds the example. `glb.mjs` reads and writes plain GLB files.
 - `found.py <opened> <models> [names]`: every other car, the bus and the lorry. Other people modelled them (see `models/CREDITS.md`). Fetch each one from the project named there, open it with `node open.mjs <file.gltf or .glb> <opened>/<name>`, then run this. It turns them round, takes the wheels off, sorts them into our parts, adds what's missing and thins them out (`thin.mjs`). It needs `embreex`, `trimesh` and `opencv-python` for Python, and `@gltf-transform/core`, `@gltf-transform/extensions`, `meshoptimizer` and `draco3dgltf` for Node, in `/tmp/k/gt`.
 
 Where people sit, how high the floor is and where the steering wheel goes are in `SEAT` in `src/cars.js`.
