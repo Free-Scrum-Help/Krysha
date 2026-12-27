@@ -19,6 +19,7 @@ const budgets = {
   'street-road-sign': [250, 250],
   'street-flower-stall': [100, 8000],
   'street-kiosk-2000s': [100, 8000],
+  'yard-courtyard-table': [250, 250],
   'moscow-office-block-2000s': [15000, 10000],
   'moscow-shopping-centre-2000s': [15000, 10000],
   'moscow-cinema-2000s': [15000, 10000],
