@@ -78,12 +78,14 @@ What it can load:
 | Metal | `paint` (painted) `steel` (bare, worn) `plain` (clean) `gold` `rusty` |
 | Wood and ground | `wood` `planks` `gravel` `earth` `roof` |
 | Under cover, so no snow settles | `dry` `dryconc` `frame` |
-| Glass | `window` for a dark pane that glows at night. You can't see through it. `clear` for glass you do see through. Use one or the other, never both in the same place, and don't put a solid wall behind either |
+| Glass | `window` for a dark pane that glows at night. You can't see through it. `clear` for glass you do see through. Use one or the other, never both in the same place, and don't put a solid wall in front of either |
 | White light | `lamp` lights up at night, `bulb` is always on. **Both ignore the colour you give them** |
 | Coloured light | `neon` `tube`. Traffic lights and signs need `neon`, with strong colours like `[0.9, 0.04, 0.02]`, because the glow washes pale ones out |
 | Indoors only | `in` `inwood` `inbrick` `inconc` `inplank` `iniron` `inleather` `inlinen` `china` `silver` `tile` |
 
-These place themselves by world position, so **they need no UVs**. The rest read a shared picture or extra data:
+**These are all real, even though they're kept in two places.** Most are in the `NAMES` list in `src/surface.js`. `window` `clear` `lamp` `bulb` `neon` `tube` `gold` `rusty` `marble` are materials of their own, lower down in the same file as `M.window`, `M.clear` and so on, so a check against `NAMES` alone will wrongly say they're missing. Painting glass as `plain` instead means it never shines or lights up.
+
+They place themselves by world position, so **they need no UVs**. The rest read a shared picture or extra data:
 
 - `sign` `print` `goods` `board` `decal` need UVs into a shared sheet. New lettering gets drawn into the sheet, so ask for a slot.
 - `glass` and `wall` need extra data for every corner (which room is behind it, how the plaster's laid). Don't use them directly. Call `C.house()`, `C.shop()` or `C.pane()`, which fill it in.
@@ -96,7 +98,7 @@ Triangles:
 | --- | --- | --- |
 | Ordinary house, always drawn | 1,200 to 12,600, average 2,900 | 4,000, or 9,000 for a tower block |
 | Ordinary house, close by | 6,600 to 89,000, average 23,000 | 30,000 |
-| Landmark, always drawn | 130 to 17,900 | 15,000 |
+| Landmark, or a one-off building, always drawn | 130 to 17,900 | 15,000 |
 | Landmark, close by | 0 to 5,800 | 10,000 |
 | Lamp, bench, bin, sign, bollard (hundreds of them) | lamp 212, bench 100 | 250 in total |
 | Bus stop, phone box, kiosk-sized things | none yet | 500 always, 2,500 close by |
@@ -133,6 +135,7 @@ It's separate from the model, and nothing is worked out from the mesh. **An asse
 - `solid(x, z, w, d, h, tag)` is an upright box standing on the ground: middle, width, depth, height. Call it inside `build`, and it moves and turns with the asset.
 - In Moscow boxes can sit at any angle. In Zavodogorsk they only line up with the grid, so turn things by quarter turns there.
 - A box always starts at the ground, so **it can't float**. For an arch, a gate or a shelter, give each leg or wall its own box and leave the middle open.
+- **A closed building is one box the size of the building.** If you can't go in, don't leave a gap at the door, or people walk through it and into the walls.
 - Everything you can see between knee and shoulder needs a box behind it: columns, counters, benches, panels, glass. A doorway needs a clear 0.75 m, both in the boxes and in what you see.
 - Use as few as you can: one for a house or a closed kiosk, one a side for a gate, none for anything under about 0.3 m.
 - Tags: `tree` for a trunk, `step` for a platform edge that people walk onto but cars can't, `post` for a thin upright. Leave it off for everything else.
