@@ -62,3 +62,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Landmarks
+
+- Belorussky station (`tools/models/buildings/belorussky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Period reference links, renders and approximation notes: [Belorussky model review](../docs/models/belorussky-review/README.md). No third-party models or photo textures.
+- Belorussky review overlay: cropped public-domain [5 October 2007 photograph by Stoljaroff](https://commons.wikimedia.org/wiki/File:Moskow-Belorussia.jpg), with original model contours superimposed for comparison only.
