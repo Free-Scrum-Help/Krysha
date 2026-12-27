@@ -36,7 +36,7 @@ export const metroRound = {
     // Continuous cornice and shallow dome.
     b(m, 'granite', 0, 5.2, 0, 10.2, 0.28, 10.2, C.pale, true);
     m.lathe('roof', 0, 5.42, 0,
-      [[0, 5.45], [0.16, 5.35], [0.42, 4.95], [0.78, 4.15], [1.12, 3.05], [1.48, 1.7], [1.82, 0.12]],
+      [[0, 4.8], [0.2, 4.65], [0.55, 4.2], [0.9, 3.4], [1.25, 2.45], [1.55, 1.25], [1.8, 0.1]],
       { n: 24, col: C.roof });
     // Metro M sits on the front fascia, with no floating cap or loose bars.
     m.rod('paint', [[-0.52, 5.05, 5.22], [-0.34, 5.68, 5.22], [0, 5.22, 5.22],
