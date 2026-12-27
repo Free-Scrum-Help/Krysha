@@ -76,3 +76,5 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- Original CC0 geometry; overlay Szilas, 19 Jun 2009, public domain. (`tools/models/buildings/minin.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/minin-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Monument_to_Minin_and_Pozharsky,_Red_Square,_2009-06-19.jpg
