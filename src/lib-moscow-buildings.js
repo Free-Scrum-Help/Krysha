@@ -123,7 +123,7 @@ export const moscowCinema = {
 
 // Mid-rise hotel with a stepped entrance, repeated balcony bays and roof plant.
 export const moscowHotel = {
-  id: 'moscow-hotel-2000s', towns: [2], size: [23, 24, 21],
+  id: 'moscow-hotel-2000s', towns: [2], size: [23, 24, 21.6],
   build(m, fine, solid) {
     const w = 20, d = 18, h = 21.5;
     b(m, 'concrete', 0, 0, 0, 21.5, 0.18, 19.5, M.concrete);
@@ -192,6 +192,7 @@ export const moscowEmbassy = {
     solid(-8.1, 11.0, 7.8, 0.5, 2.8);
     solid(8.1, 11.0, 7.8, 0.5, 2.8);
     solid(8.2, 7.4, 3.2, 3.0, 3.0);
+    solid(0, 11.0, 7.0, 0.12, 2.4);
   },
 };
 
