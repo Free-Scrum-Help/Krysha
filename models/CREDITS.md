@@ -82,3 +82,5 @@ SOFTWARE.
 - Spasskaya review overlay: [Dart Revan, summer 2009](https://commons.wikimedia.org/wiki/File:Kremlin_Spasskaya_tower.jpg), public domain; cyan contours added, no photo in GLB.
 - Kremlin wall (`tools/models/buildings/wall.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/wall-review/README.md).
 - Wall review overlay: [Andrew Bossi, 5 October 2008](https://commons.wikimedia.org/wiki/File:Kremlin_alongside_Red_Square.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped and cyan contour added, no photo in GLB.
+- GUM (`tools/models/buildings/gum.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/gum-review/README.md).
+- GUM review overlay: [Photo: Marcin Konsek / Wikimedia Commons, 30 June 2010](https://commons.wikimedia.org/wiki/File:GUM_w_Moskwie.JPG), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cyan model contour and labels added; no photo in GLB.
