@@ -76,3 +76,5 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- State Historical Museum (`tools/models/buildings/history.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/history-review/README.md).
+- Museum review overlay: [Markus Bernet, 22 March 2008](https://commons.wikimedia.org/wiki/File:Moscow_State_Historical_Museum_Red_Square.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), cyan model contours and labels added.
