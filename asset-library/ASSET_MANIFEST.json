@@ -120,6 +120,54 @@
       "description": "Low-poly deciduous tree.",
       "source": "original-project-procedural",
       "licence": "project-authored"
+    },
+    {
+      "id": "moscow-historic-block",
+      "category": "Historic residential",
+      "parts": "Part 2",
+      "description": "Historic Moscow perimeter block with mouldings, cornices and tall windows.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-government-building",
+      "category": "Government / civic",
+      "parts": "Part 2",
+      "description": "Formal neoclassical institutional block with colonnade and stepped crown.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-office-block",
+      "category": "Commercial / office",
+      "parts": "Part 2",
+      "description": "Late-1990s/early-2000s glass-and-stone office building.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-cinema",
+      "category": "Culture / entertainment",
+      "parts": "Part 1 and Part 2",
+      "description": "Soviet-era cinema with projecting entrance glazing and marquee.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-rail-station",
+      "category": "Transport",
+      "parts": "Part 2",
+      "description": "Rail station facade with central tower and platform canopy.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
+    },
+    {
+      "id": "moscow-orthodox-church",
+      "category": "Religious / historic",
+      "parts": "Part 2",
+      "description": "Orthodox church with central drum, green dome and four smaller cupolas.",
+      "source": "original-project-procedural",
+      "licence": "project-authored"
     }
   ]
 }
