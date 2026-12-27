@@ -20,7 +20,7 @@ This is how some of them look today:
 
 ![Belorussky, Kazansky, Red Square, the Bolshoi, Christ the Saviour, the Gorky Park gate](landmarks-now.jpg)
 
-**Red Square's next, all of it. It has [its own page](red-square.md).** [The second versions of Kazansky and Yaroslavsky](#6-kazansky-and-yaroslavsky-the-second-version) can come at the same time, whenever they're ready. Then the rest of this list. One pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
+**Red Square's done, apart from a second version of the statue. It has [its own page](red-square.md).** [The second versions of Kazansky and Yaroslavsky](#6-kazansky-and-yaroslavsky-the-second-version) can come at the same time, whenever they're ready. Then the rest of this list. One pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
 
 | File | Building | Room: across × front to back | What makes it itself |
 | --- | --- | --- | --- |

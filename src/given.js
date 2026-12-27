@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { shape } from './assets.js';
 import { rnd } from './dice.js';
 // The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; open: people walk through it, so footpaths needn't go round; dial: how high the middle of its clock is; steps: x, z, width, depth, height, highest first, for a file that came without them
-export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 }, basil: {}, gum: {}, history: {}, tomb: {}, iverskaya: { open: true }, kazansobor: {}, wall: {}, spasskaya: { dial: 39.3 }, nikolskaya: {}, senatskaya: {}, arsenalnaya: {} };
+export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 }, basil: {}, gum: {}, history: {}, tomb: {}, iverskaya: { open: true }, kazansobor: {}, lobnoe: {}, wall: {}, spasskaya: { dial: 39.3 }, nikolskaya: {}, senatskaya: {}, arsenalnaya: {} };
 const kept = {}; export const prepareGiven = async (names = Object.keys(GIVEN)) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
 export const has = (n) => !!kept[n];
 // Unpacked once, however many times it's used

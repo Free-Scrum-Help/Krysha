@@ -1,8 +1,10 @@
 # Red Square: what we need, and how
 
-Red Square is what people see first when they open Krysha 2, and three missions happen on it. Today it's made of plain boxes:
+Red Square is what people see first when they open Krysha 2, and three missions happen on it. This is how it looks with the new models in:
 
-![Red Square today](red-square-now.jpg)
+![Red Square with the new models](red-square.jpg)
+
+[And this is what stood there before.](red-square-now.jpg)
 
 Everything in [the buildings brief](buildings.md) still goes: how to build one, material names, `near.`, `solid.`, `step.`, no textures, one GLB per pull request into `dev`. This page only adds what's special here.
 
@@ -12,23 +14,23 @@ Everything in [the buildings brief](buildings.md) still goes: how to build one, 
 
 ![Plan of Red Square](red-square-plan.png)
 
-**St Basil's is done, and Spasskaya's next.** Here's the rest, with the ones that change the square the most first. Send each one as soon as it's ready. Read [what St Basil's taught us](#5-what-st-basils-taught-us) first.
+**Twelve of the thirteen are in.** Only the statue's left: it needs [a second version](#the-statue-needs-a-second-version).
 
 | | File | What | Room: across × front to back | Real height | Triangles: always / close by |
 | --- | --- | --- | --- | --- | --- |
 | 1 | ~~`basil.glb`~~ done | St Basil's Cathedral | 32 × 34 m | [47.5 m](https://structurae.net/en/structures/saint-basil-s-cathedral) | 20,000 / 60,000 |
-| 2 | `spasskaya.glb` | Spasskaya tower | 16 × 16 m | [71 m with the star](https://en.wikipedia.org/wiki/Spasskaya_Tower) | 9,000 / 30,000 |
-| 3 | `wall.glb` | One 6 m length of the Kremlin wall | exactly 6 × 2.4 m | 12 m, see below | 150 / 800 |
-| 4 | `gum.glb` | GUM | 54 × 22 m | look it up | 15,000 / 45,000 |
-| 5 | `history.glb` | Historical Museum | 26 × 28 m | look it up | 15,000 / 45,000 |
-| 6 | `tomb.glb` | Lenin's Mausoleum | 24 × 15 m | [12 m](https://tass.com/society/1071335/amp) | 4,000 / 12,000 |
-| 7 | `nikolskaya.glb` | Nikolskaya tower | 14 × 14 m | [70.4 m with the star](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/nikolskaya-bashnya-moskovskogo-kremlya) | 9,000 / 30,000 |
-| 8 | `senatskaya.glb` | Senatskaya tower | 9 × 9 m | [34.3 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/senatskaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
-| 9 | `arsenalnaya.glb` | Corner Arsenal tower | 15 × 15 m | [60.2 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/uglovaya-arsenalnaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
-| 10 | `iverskaya.glb` | Resurrection Gate | 26 × 10 m | look it up | 9,000 / 30,000 |
-| 11 | `kazansobor.glb` | Kazan Cathedral | 18 × 20 m | look it up | 9,000 / 30,000 |
-| 12 | `minin.glb` | Minin and Pozharsky | 6 × 6 m | look it up | 4,000 / 15,000 |
-| 13 | `lobnoe.glb` | Lobnoye Mesto | 13 × 13 m | look it up | 4,000 / 15,000 |
+| 2 | ~~`spasskaya.glb`~~ done | Spasskaya tower | 16 × 16 m | [71 m with the star](https://en.wikipedia.org/wiki/Spasskaya_Tower) | 9,000 / 30,000 |
+| 3 | ~~`wall.glb`~~ done | One 6 m length of the Kremlin wall | exactly 6 × 2.4 m | 12 m, see below | 150 / 800 |
+| 4 | ~~`gum.glb`~~ done | GUM | 54 × 22 m | look it up | 15,000 / 45,000 |
+| 5 | ~~`history.glb`~~ done | Historical Museum | 26 × 28 m | look it up | 15,000 / 45,000 |
+| 6 | ~~`tomb.glb`~~ done | Lenin's Mausoleum | 24 × 15 m | [12 m](https://tass.com/society/1071335/amp) | 4,000 / 12,000 |
+| 7 | ~~`nikolskaya.glb`~~ done | Nikolskaya tower | 14 × 14 m | [70.4 m with the star](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/nikolskaya-bashnya-moskovskogo-kremlya) | 9,000 / 30,000 |
+| 8 | ~~`senatskaya.glb`~~ done | Senatskaya tower | 9 × 9 m | [34.3 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/senatskaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
+| 9 | ~~`arsenalnaya.glb`~~ done | Corner Arsenal tower | 15 × 15 m | [60.2 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/uglovaya-arsenalnaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
+| 10 | ~~`iverskaya.glb`~~ done | Resurrection Gate | 26 × 10 m | look it up | 9,000 / 30,000 |
+| 11 | ~~`kazansobor.glb`~~ done | Kazan Cathedral | 18 × 20 m | look it up | 9,000 / 30,000 |
+| 12 | `minin.glb` (second version) | Minin and Pozharsky | 6 × 6 m | look it up | 12,000 / 40,000 |
+| 13 | ~~`lobnoe.glb`~~ done | Lobnoye Mesto | 13 × 13 m | look it up | 4,000 / 15,000 |
 
 We'll move houses, a street and the old towers out of the way when each one arrives. The front (+Z) is the side with the red dot on the plan.
 
@@ -116,6 +118,34 @@ It's the best thing in the city. No second version needed. What we did on the wa
 | The gold dome went black at night | Nothing to do. Floodlights catch `gold` now |
 
 If you ever come back to it, the gallery and those white lines are what to change.
+
+### The other eleven went straight in
+
+None of them needs a second version. If you've time to polish, this is what we'd do first:
+
+| Piece | What would make it better |
+| --- | --- |
+| Historical Museum | The four bottom floors are the same window over and over. Give the ground floor its own bigger arches, and bring the two small pointed roofs down to either side of the door |
+| GUM | A band of stone runs straight across the glass over the main door. Stop it either side of the arch. The real sign's much bigger, and stands on the roof between the two spires |
+| Mausoleum | The steps up to the stand are inside solid boxes, so nobody can climb them. That's fine, because it's shut, but leave the `step.` boxes out |
+| Resurrection Gate | The arches are a bit tall and wide next to the photo |
+| Kazan Cathedral | The gallery's windows are glazed. On the real one they're open arches |
+| Wall | The teeth are sharp Ms. The real ones curve, like a swallow's tail |
+
+The towers round the rest of the Kremlin are yours too: Senatskaya and Corner Arsenal, a bit bigger or smaller.
+
+### The statue needs a second version
+
+The granite block's good, so keep it. The two figures look like wooden dolls, and they stand right in front of St Basil's, so they have to look like bronze people.
+
+1. **Start from a real human shape**, not tubes and balls. A free human base mesh is fine if it's CC0 or your own: say which one in `CREDITS.md`. Right proportions first, then pose it.
+2. **Minin stands with his weight on one leg**, his body turned, one arm flung up and out towards the Kremlin, the other hand holding out the sword.
+3. **Pozharsky sits leaning back**, one hand on the sword, the other on his shield, looking up at Minin.
+4. **The cloth does most of the work.** Deep folds in Minin's tunic and in the cloak over Pozharsky's legs, 5 to 15 cm deep.
+5. Faces only need brows, noses, beards and hair as solid shapes. No drawn-on eyes, and ears flat to the head.
+6. Colour: old bronze, nearly black-brown with green in the hollows, not one flat green.
+7. The people in the panel need bodies too, or make it a shallow panel with shapes you can't quite make out.
+8. The budget goes up to 12,000 always and 40,000 close by.
 
 ## 6. And then the rest
 
