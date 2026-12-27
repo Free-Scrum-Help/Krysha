@@ -18,15 +18,15 @@ function pane(fine, face, x, y, z, w, h, col = M.glass) {
   if (face === '+z' || face === '-z') {
     const s = face === '+z' ? 1 : -1, zz = z + s * 0.025;
     fine.box('window', x, y, zz, w, h, t, { col });
-    fine.box('steel', x, y - h / 2, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
-    fine.box('steel', x, y + h / 2, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
+    fine.box('steel', x, y, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
+    fine.box('steel', x, y + h - f, zz + s * 0.035, w + 0.08, f, 0.06, { col: M.pale });
     fine.box('steel', x - w / 2, y, zz + s * 0.035, f, h, 0.06, { col: M.pale });
     fine.box('steel', x + w / 2, y, zz + s * 0.035, f, h, 0.06, { col: M.pale });
   } else {
     const s = face === '+x' ? 1 : -1, xx = x + s * 0.025;
     fine.box('window', xx, y, z, t, h, w, { col });
-    fine.box('steel', xx + s * 0.035, y - h / 2, z, 0.06, f, w + 0.08, { col: M.pale });
-    fine.box('steel', xx + s * 0.035, y + h / 2, z, 0.06, f, w + 0.08, { col: M.pale });
+    fine.box('steel', xx + s * 0.035, y, z, 0.06, f, w + 0.08, { col: M.pale });
+    fine.box('steel', xx + s * 0.035, y + h - f, z, 0.06, f, w + 0.08, { col: M.pale });
     fine.box('steel', xx + s * 0.035, y, z - w / 2, 0.06, h, f, { col: M.pale });
     fine.box('steel', xx + s * 0.035, y, z + w / 2, 0.06, h, f, { col: M.pale });
   }
@@ -36,7 +36,7 @@ function door(fine, z, width = 2.0, height = 2.25) {
   for (const x of [-width / 2, 0, width / 2]) {
     fine.box('steel', x, 0.18, z + 0.045, 0.045, height, 0.05, { col: M.warm });
   }
-  fine.box('steel', 0, 0.18 + height / 2, z + 0.045, width, 0.045, 0.05, { col: M.warm });
+  fine.box('steel', 0, 0.18 + height - 0.045, z + 0.045, width, 0.045, 0.05, { col: M.warm });
 }
 function windowsOnLongSides(fine, z, y0, floors, bays, width, height, spacing) {
   for (let floor = 0; floor < floors; floor++) for (let i = 0; i < bays; i++) {
@@ -75,7 +75,7 @@ export const moscowOfficeBlock = {
 
 // Large shopping centre with a glazed public frontage and detailed side/rear elevations.
 export const moscowShoppingCentre = {
-  id: 'moscow-shopping-centre-2000s', towns: [2], size: [38, 17, 29], budget: [9000, 30000],
+  id: 'moscow-shopping-centre-2000s', towns: [2], size: [38, 16.6, 29], budget: [9000, 30000],
   build(m, fine, solid) {
     b(m, 'concrete', 0, 0, 0, 38, 0.2, 29, M.concrete);
     b(m, 'plaster', 0, 0.2, 0, 35, 15.9, 26, M.stone);
@@ -102,7 +102,7 @@ export const moscowShoppingCentre = {
 // Cinema with a proper four-sided mass. The marquee and poster frames are attached
 // to the street wall; side and rear walls are no longer blank slabs.
 export const moscowCinema = {
-  id: 'moscow-cinema-2000s', towns: [2], size: [24, 13, 21], budget: [4000, 30000],
+  id: 'moscow-cinema-2000s', towns: [2], size: [24, 11.13, 21], budget: [4000, 30000],
   build(m, fine, solid) {
     b(m, 'concrete', 0, 0, 0, 24, 0.18, 21, M.concrete);
     b(m, 'plaster', 0, 0.18, 0, 21.5, 10.6, 18.5, M.stone);
@@ -111,7 +111,7 @@ export const moscowCinema = {
     for (let i = 0; i < 7; i++) pane(fine, '+z', -8.5 + i * 2.83, 2.6, 9.28, 1.45, 2.0);
     door(fine, 9.38, 2.2, 2.4);
     b(fine, 'steel', 0, 7.25, 9.34, 15.0, 2.0, 0.14, M.dark);
-    b(fine, 'plain', 0, 7.25, 9.43, 14.2, 1.55, 0.035, M.blue);
+    b(fine, 'window', 0, 7.25, 9.43, 14.2, 1.55, 0.035, M.blue);
     for (const x of [-7.0, 7.0]) b(fine, 'steel', x, 2.4, 9.4, 1.25, 2.1, 0.09, M.steel);
     // Side and rear windows on both sides, with modest blank service sections.
     for (const x of [-10.78, 10.78]) for (let i = 0; i < 4; i++) {
@@ -127,7 +127,7 @@ export const moscowCinema = {
 
 // Mid-rise hotel with windows and balcony rhythm on all elevations.
 export const moscowHotel = {
-  id: 'moscow-hotel-2000s', towns: [2], size: [23, 24, 21.6], budget: [4000, 30000],
+  id: 'moscow-hotel-2000s', towns: [2], size: [23, 23.7, 21.6], budget: [4000, 30000],
   build(m, fine, solid) {
     b(m, 'concrete', 0, 0, 0, 23, 0.18, 21.6, M.concrete);
     b(m, 'plaster', 0, 0.18, 0, 20.5, 23.1, 18.5, M.pale);
@@ -150,7 +150,7 @@ export const moscowHotel = {
 // Diplomatic compound: enclosed main building, perimeter walls, closed gate and guard hut.
 // The main building uses a complete collision volume; no invisible route through its shell.
 export const moscowEmbassy = {
-  id: 'moscow-embassy-compound', towns: [2], size: [27, 13, 25], budget: [4000, 30000],
+  id: 'moscow-embassy-compound', towns: [2], size: [26, 9.26, 24.2], budget: [4000, 30000],
   build(m, fine, solid) {
     // Compound base and main building, set back behind the front wall.
     b(m, 'concrete', 0, 0, -2.8, 26, 0.18, 24.2, M.concrete);
@@ -194,7 +194,7 @@ export const moscowEmbassy = {
 // Small Orthodox church with an apse, raised drum and larger onion dome.
 // Generic architecture only; no real-world institutional marks.
 export const moscowSmallChurch = {
-  id: 'moscow-small-church', towns: [2], size: [15, 17, 15], budget: [4000, 30000],
+  id: 'moscow-small-church', towns: [2], size: [15, 14.65, 15], budget: [4000, 30000],
   build(m, fine, solid) {
     b(m, 'concrete', 0, 0, 0, 15, 0.18, 15, M.concrete);
     // Nave and apse are full masses; the doorway is decorative and collision remains closed.
