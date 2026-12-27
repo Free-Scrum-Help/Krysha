@@ -238,12 +238,50 @@ function orthodoxChurch(m,o={}) {
   box(m,'paint',0,0,d/2+.12,3.2,4.2,.18,C.dark);
 }
 
+
+function hrushchyovka(m,o={}) {
+  const w=o.width||20, floors=o.floors||5, h=facade(m,{w,floors,floorH:2.5,z:0,spacing:2.8,cols:7,colour:hex('#B7B0A1'),trim:hex('#C7C0B4'),balconies:true});
+  box(m,'paint',0,h,0,w+.3,.3,1,C.roof);
+  for(let x=-w/2+2;x<w/2;x+=5) box(m,'plaster',x,h+.15,0,1.2,.35,.85,C.concrete);
+}
+function nineStoreyPanel(m,o={}) {
+  const w=o.width||34, floors=o.floors||9, h=facade(m,{w,floors,floorH:2.75,z:0,spacing:3.1,cols:11,colour:hex('#A3A6A1'),trim:hex('#C9C6BB'),balconies:true});
+  box(m,'paint',0,h,0,w+.4,.4,1.1,C.roof);
+  for(let x=-w/2+2;x<w/2;x+=6) box(m,'plaster',x,h+.2,0,1.4,.4,.85,C.concrete);
+}
+function towerBlock(m,o={}) {
+  const w=o.width||18, floors=o.floors||16, h=facade(m,{w,floors,floorH:2.85,z:0,spacing:3,cols:6,colour:hex('#A7A49B'),trim:hex('#D1C9B9'),balconies:true});
+  box(m,'paint',0,h,0,w+.4,.5,1.1,C.roof);
+  box(m,'plaster',0,h+.5,0,w*.5,2,.95,C.concrete);
+  for(let f=0;f<floors;f++) for(let x of [-w*.42,w*.42]) box(m,'steel',x,1.2+f*2.85,.98,.08,1.65,.08,C.steel);
+}
+function hotelTower(m,o={}) {
+  const w=o.width||42, d=o.depth||18, floors=o.floors||12, h=facade(m,{w,floors,floorH:3.1,z:0,spacing:3.4,cols:12,colour:hex('#C6B38F'),trim:C.white});
+  box(m,'plaster',0,h,0,w+1,.7,d+1,C.white);
+  box(m,'plaster',0,h+.7,0,w*.32,7,d*.72,C.cream);
+  box(m,'plaster',0,h+7.7,0,w*.36,.45,d*.76,C.white);
+  m.lathe('paint',0,h+8.15,0,[[0,w*.2],[2,w*.15],[5,w*.06],[7,.05]],{n:4,col:C.roof});
+  m.rod('gold',[[0,h+15.2,0],[0,h+17.5,0]],.045,{col:C.yellow,n:6});
+}
+function marketHall(m,o={}) {
+  const w=o.width||28,d=o.depth||18,h=o.height||6.5;
+  box(m,'plaster',0,0,0,w,h,d,hex('#B7B2A5'));
+  box(m,'concrete',0,0,0,w+.8,.55,d+.8,C.concrete);
+  box(m,'glass',0,1.6,d/2+.1,w*.68,2.7,.12,C.glass);
+  for(let x=-w/2+2;x<w/2;x+=4) box(m,'steel',x,1.6,d/2+.18,.07,2.7,.08,C.steel);
+  box(m,'paint',0,h,0,w+.8,.3,d+.8,C.roof);
+  for(let x=-w/2;x<=w/2;x+=w/2) {
+    m.rod('steel',[[x,h, -d/2],[x,h+2.6,0],[x,h,d/2]],.09,{col:C.steel,n:6});
+  }
+  box(m,'paint',0,h+2.6,0,w+.3,.18,.18,C.roof);
+}
+
 const FACTORIES = {
   'moscow-panelka':panelka,'moscow-brick-block':brickBlock,'moscow-stalin-block':stalinBlock,
   'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
   'moscow-historic-block':historicBlock,'moscow-government-building':governmentBlock,
   'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,
-  'moscow-orthodox-church':orthodoxChurch,
+  'moscow-orthodox-church':orthodoxChurch,\n  'moscow-khrushchyovka':hrushchyovka,'moscow-nine-storey-panel':nineStoreyPanel,\n  'moscow-tower-block':towerBlock,'moscow-hotel':hotelTower,'moscow-market-hall':marketHall,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
