@@ -1,11 +1,11 @@
 // Moscow, September 2000. The street plan's the real one, drawn in from longitude and latitude by tools/moscow/build.py and squeezed to about a quarter; the houses are made here.
 // It answers to everything the town in the first part does, so that people, cars, fights and doors don't have to know which of the two they're in.
-import { prepareGiven, settle } from './given.js';
+import { prepareGiven } from './given.js';
 import * as T from '../vendor/three.js';
 import { City } from './city.js';
 import { hex as G } from './mesher.js';
 import { rnd, pick, again } from './dice.js';
-import { clamp, cap as most } from './state.js';
+import { S as NOW, clamp, cap as most } from './state.js';
 import { signs, signAt, stencils, boards } from './paint.js';
 import { tex, W } from './surface.js';
 import { Plants } from './plants.js';
@@ -49,7 +49,7 @@ const STREETS = { 'Садовое кольцо': ['Garden Ring', 24, [0.1, 0.32,
 const where = (lon, lat) => [(lon - 37.6175) * 111320 * Math.cos((55.7535 * Math.PI) / 180) * D.scale, -(lat - 55.7535) * 111320 * D.scale];
 export class Moscow {
   constructor(scene, look) {
-    Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {} }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(); look.materials(); this.group = new T.Group(); scene.add(this.group);
+    Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], hands: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {} }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(); look.materials(); this.group = new T.Group(); scene.add(this.group);
     this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); dress(this, D, (x, z) => look1(ROAD, x, z)); this.lights(); this.floods();
   }
   // ── The ground, and what's under it ──
@@ -92,9 +92,10 @@ export class Moscow {
     W.uKinds.value.fill(1); paintMask({ solids: [], paths: this.paths }, D.half); this.group.traverse((q) => (q.renderOrder ||= -0.5)); this.plants = new Plants(this.look, this.trees, this.spruce, this.outer); for (const l of this.hot) this.lamps.push(l); this.look.addLamps(this.lamps, this); this.look.addSmoke(this.smoke);
   }
   // The mayor had everything lit up. You could see it from the ring road
-  floods() { const K = D.kremlin, c = K.reduce((s, p) => [s[0] + p[0] / K.length, s[1] + p[1] / K.length], [0, 0]), L = [[...c, Math.max(...K.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) + 6, 0.62]], B = { basil: 0.95, history: 0.6, gum: 0.55, bolshoi: 0.6, christ: 0.8, white: 0.55, mfa: 0.6, kudrin: 0.55, kotel: 0.6, ukraina: 0.55, hotel: 0.5, gates: 0.5, kazansky: 0.6, lubyanka: 0.5, belorussky: 0.5, yaroslavsky: 0.5, leningradsky: 0.45 }; for (const [n, x, z, w, d] of D.marks) if (B[n]) L.push([x, z, Math.hypot(w, d) / 2 + 2, B[n]]); L.slice(0, 18).forEach((q, i) => W.uFlood.value[i].set(...q)); W.uFloods.value = Math.min(18, L.length); }
+  floods() { const K = D.kremlin, c = K.reduce((s, p) => [s[0] + p[0] / K.length, s[1] + p[1] / K.length], [0, 0]), L = [[...c, Math.max(...K.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) + 6, 0.62]], B = { basil: 0.95, history: 0.6, gum: 0.55, iverskaya: 0.6, kazansobor: 0.75, bolshoi: 0.6, christ: 0.8, white: 0.55, mfa: 0.6, kudrin: 0.55, kotel: 0.6, ukraina: 0.55, hotel: 0.5, gates: 0.5, kazansky: 0.6, lubyanka: 0.5, belorussky: 0.5, yaroslavsky: 0.5, leningradsky: 0.45 }; for (const [n, x, z, w, d] of D.marks) if (B[n]) L.push([x, z, Math.hypot(w, d) / 2 + 2, B[n]]); L.slice(0, 20).forEach((q, i) => W.uFlood.value[i].set(...q)); W.uFloods.value = Math.min(20, L.length); }
   // ── What's drawn and what isn't. The houses round you have window frames and drainpipes; the rest have windows ──
   update(x, z) {
+    for (const h of this.hands) h.e.quaternion.setFromAxisAngle(h.axis, -NOW.hour * h.turns * Math.PI * 2); // the Kremlin clock's right
     const L = this.look, q = L.quality, R = [44, 60, 95][q], F = [300, 420, 800][q], S = [95, 125, 160][q]; for (const d of this.details) d.g.visible = (d.x - x) ** 2 + (d.z - z) ** 2 < (d.r || S) ** 2; this.plants.update(x, z); if (this.at_ && Math.hypot(x - this.at_[0], z - this.at_[1]) < 5) return; this.at_ = [x, z];
     for (const s of this.sectors) { const d = Math.hypot(s.x - x, s.z - z); s.g.visible = d < Math.min(F, s.most || F); if (d > R + 130 && !s.on) continue; s.on = false; for (const h of s.near) { const on = (h[1] - x) ** 2 + (h[2] - z) ** 2 < R * R; if (on) s.on = true; if (on && !h.g) { const P = this.kinds[h[0]], g = (h.g = new T.Group()); g.position.set(h[1], 0, h[2]); g.rotation.y = h[3]; g.updateMatrixWorld(); for (const n in P.fine) { const m = mesh(P.fine[n], L.mats[n], n, q > 1); m.renderOrder = -0.5; g.add(m); m.matrixWorld.copy(g.matrixWorld); } this.group.add(g); g.matrixAutoUpdate = false; } else if (!on && h.g) { h.g.removeFromParent(); h.g = null; } } }
   }
@@ -117,7 +118,7 @@ export class Moscow {
   dry(x, z) { return look1(FREE, x, z); }
   offRoad(x, z) { return look1(ROAD, x, z); }
   // Nothing's allowed to stand in front of a station, a theatre or a ministry
-  clear() { settle(D, this.kinds); const Z = { kazansky: 44, leningradsky: 34, yaroslavsky: 34, belorussky: 34, bolshoi: 30, lubyanka: 22, christ: 20, white: 34, mfa: 26, kudrin: 26, kotel: 20, ukraina: 26, gates: 20, hotel: 20, gum: 24, gorky: 24 }; for (const [n, x, z, w, d, t] of D.marks) if (Z[n]) { const c = Math.cos(t), s = Math.sin(t); D.houses = D.houses.filter((h) => { const X = h[1] - x, Y = h[2] - z, lx = X * c - Y * s, lz = X * s + Y * c; return !(Math.abs(lx) < w / 2 + 9 && lz > 0 && lz < d / 2 + Z[n]); }); } }
+  clear() { const Z = { kazansky: 44, leningradsky: 34, yaroslavsky: 34, belorussky: 34, bolshoi: 30, lubyanka: 22, christ: 20, white: 34, mfa: 26, kudrin: 26, kotel: 20, ukraina: 26, gates: 20, hotel: 20, gum: 24, gorky: 24 }; for (const [n, x, z, w, d, t] of D.marks) if (Z[n]) { const c = Math.cos(t), s = Math.sin(t); D.houses = D.houses.filter((h) => { const X = h[1] - x, Y = h[2] - z, lx = X * c - Y * s, lz = X * s + Y * c; return !(Math.abs(lx) < w / 2 + 9 && lz > 0 && lz < d / 2 + Z[n]); }); } }
   // Stalls outside the stations and by the metro, as there were on every corner until they were all pulled down in one night
   trading() { for (const [n, r, k] of [['kazansky', 17, 5], ['leningradsky', 13, 3], ['yaroslavsky', 15, 3], ['belorussky', 14, 4]]) { const q = D.marks.find((m) => m[0] === n), [, x, z, , d, t] = q; this.start(); for (let i = 0; i < k; i++) { const o = (i - (k - 1) / 2) * 4.4 + (n === 'kazansky' ? 4 : 0), f = d / 2 + r, p = { x: x + o * Math.cos(t) + f * Math.sin(t), z: z - o * Math.sin(t) + f * Math.cos(t) }; if (this.offRoad(p.x, p.z) < 3 || this.push({ ...p }, 1.6)) continue; this.stall(p.x, p.z, t); } this.finish(x, z); } }
   // The ones who aren't going anywhere: selling flowers by the metro, waiting for somebody, arguing outside the shop

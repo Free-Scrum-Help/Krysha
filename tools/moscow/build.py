@@ -154,6 +154,20 @@ for poly in sorted((land.geoms if hasattr(land, 'geoms') else [land]), key=lambd
         if g.area < 60 or g.is_empty: continue
         for _ in range(min(9, int(g.area / 110))):  # trees in the yards
             x0, y0, x1, y1 = g.bounds; p = Point(R.uniform(x0, x1), R.uniform(y0, y1)); g.buffer(-1.5).contains(p) and yards.append([round(p.x, 1), round(p.y, 1), 0 if R.random() < .85 else 1])
+# ── Red Square's laid out by hand (docs/models/red-square-plan.png), so the models of it fit: name, x, z, width, depth, which way it faces. Houses in the way go, and Nikolskaya stops short of the gate. It's done here, after the houses, so nothing else in the city moves ──
+PLOT = {'basil': (90.3, 17.2, 32, 34, -2.516),
+        'gum': (68.4, -48.4, 54, 22, -0.945),
+        'history': (18.91, -62.9, 26, 28, 0.626),
+        'tomb': (43.02, -13.71, 24, 15, 2.197),
+        'iverskaya': (22.86, -90.19, 26, 11, 0.626),
+        'kazansobor': (44.31, -79.3, 18, 20, -0.945)}
+for n, (x, z, w, d, t) in PLOT.items():
+    m = (n, (x, z), w, d, -math.degrees(t), rect(x, z, w, d, -math.degrees(t)), 1); i = next((i for i, q in enumerate(marks) if q[0] == n), None); marks.append(m) if i is None else marks.__setitem__(i, m)
+taken = unary_union([m[5] for m in marks if m[0] in PLOT]).buffer(1); houses = [h for h in houses if not rect(h[1], h[2], P_[h[0]]['w'], P_[h[0]]['d'], -math.degrees(h[3])).intersects(taken)]
+for r in roads:
+    if r['name'] == 'Никольская улица': r['line'] = substring(r['line'], r['line'].project(Point(66, -97.5)), r['line'].length)
+road_area = unary_union([r['line'].buffer(r['h'], cap_style=2, join_style=1) for r in roads]); wide = unary_union([r['line'].buffer(r['h'] + 4.2, cap_style=2) for r in roads])
+KREM = Polygon([(88, 62) if i == 3 else p for i, p in enumerate(list(KREM.exterior.coords)[:-1])])  # the corner by the river came out in the road
 # ── Boulevards have trees down the middle of the pavement, avenues have them along the kerb; lamps go everywhere ──
 trees, lamps, signs = yards, [], []; solid = unary_union([rect(x, z, P_[k]['w'], P_[k]['d'], -math.degrees(f)) for k, x, z, f, _ in houses] + [m[5] for m in marks] + [KREM])
 for r in roads:
