@@ -209,5 +209,6 @@
       "source": "original-project-procedural",
       "licence": "project-authored"
     }
-  ]
+  ],
+  "preview_page": "tools/models/architecture-preview.html"
 }
