@@ -3,13 +3,15 @@
 import { metroPavilions } from './lib-metro.js';
 import { streetAssets } from './lib-street.js';
 import { zavodogorskAssets } from './lib-zavodogorsk.js';
+import { moscowBuildingAssets } from './lib-moscow-buildings.js';
 
-export { metroPavilions, streetAssets, zavodogorskAssets };
+export { metroPavilions, streetAssets, zavodogorskAssets, moscowBuildingAssets };
 
 export const MODEL_LIBRARY = [
   ...metroPavilions,
   ...streetAssets,
   ...zavodogorskAssets,
+  ...moscowBuildingAssets,
 ];
 
 export const MODEL_LIBRARY_BY_TOWN = {
