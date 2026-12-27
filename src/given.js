@@ -1,8 +1,9 @@
 // Buildings somebody modelled for us (docs/models/buildings.md), packed by tools/models/building.mjs. They go into the same few big meshes as everything else, so they get the same walls, weather and light.
 import { shape } from './assets.js';
 import { rnd } from './dice.js';
-export const GIVEN = []; // the ones that have arrived. Each takes the place of the one we built in code
-const kept = {}; export const prepareGiven = async (names = GIVEN) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
+// The ones that have arrived. Each takes the place of the one we built in code. z: how far to bring it forward, if it's too close to the house behind; steps: x, z, width, depth, height, highest first, for a file that came without them
+export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] } };
+const kept = {}; export const prepareGiven = async (names = Object.keys(GIVEN)) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
 export const has = (n) => !!kept[n];
 // Call it inside C.start() ... C.finish(), and inside m.frame() if it stands anywhere but the middle
 export const given = (C, n) => {
@@ -14,5 +15,10 @@ export const given = (C, n) => {
     const U = [], R = []; for (const L of Object.values(sheets)) { const [a, , b] = N[L[0]], along = (i) => P[i][0] * b - P[i][2] * a, x0 = Math.min(...L.map(along)), x1 = Math.max(...L.map(along)), y0 = Math.min(...L.map((i) => P[i][1])), y1 = Math.max(...L.map((i) => P[i][1])), r = [12 + Math.floor(rnd(4)), Math.floor(rnd(255)), Math.floor(rnd(255)), 0]; for (const i of L) { U[i] = [(along(i) - x0) / (x1 - x0 || 1), (P[i][1] - y0) / (y1 - y0 || 1)]; R[i] = r; } }
     m.add('glass', P, N, t, K, U); const g = m.part('glass'); g.x ||= { room: [] }; for (const r of R) g.x.room.push(...r);
   }
-  for (const [x, z, w, e, h, a] of d.solids) a ? C.m.frame(x, z, a, () => C.solid(0, 0, w, e, h)) : C.solid(x, z, w, e, h);
+  // Something dark inside each block, set back behind the windows, or the daylight shows through over the doors
+  for (const [x, z, w, e, h, a] of d.solids) C.m.frame(x, z, a, () => { C.solid(0, 0, w, e, h); if (h > 3 && Math.min(w, e) > 3.5) C.m.box('dry', 0, 0.3, 0, w - 2, h - 0.4, e - 2, { col: [0.012, 0.012, 0.014] }); });
+  // Steps you can walk up
+  for (const [x, z, w, e, h] of [...(d.steps || []), ...(GIVEN[n]?.steps || [])].sort((p, q) => q[4] - p[4])) C.decks.push({ ...C.solid(x, z, w, e, h, 'step'), h: h + 0.14 });
 };
+// Footpaths that would cut its corner go round instead
+export const skirt = (C, n, x, z, turn) => { const d = kept[n], c = Math.cos(turn), s = Math.sin(turn), o = GIVEN[n].z || 0, by = 2.2, B = d.solids.filter((b) => b[4] > 2), W = Math.max(...B.map(([u, , w]) => Math.abs(u) + w / 2)) + by, lo = Math.min(...B.map(([, v, , e]) => v - e / 2)) + o - by, hi = Math.max(...B.map(([, v, , e]) => v + e / 2)) + o + by; for (const P of C.data.paths) for (const p of P) { const X = p[0] - x, Z = p[1] - z; let u = X * c - Z * s, v = X * s + Z * c; if (Math.abs(u) >= W || v <= lo || v >= hi) continue; const side = W - Math.abs(u), front = hi - v, back = v - lo; if (front <= side && front <= back) v = hi; else if (back < side) v = lo; else u = W * (Math.sign(u) || 1); p[0] = x + u * c + v * s; p[1] = z - u * s + v * c; } };

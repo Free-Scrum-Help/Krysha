@@ -113,7 +113,7 @@ export class Moscow {
     for (let i = 0; i <= n; i++) for (const b of this.near(ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n)) { if (b.gone || seen.has(b)) continue; seen.add(b); const X = ax - b.x, Z = az - b.z, dx = bx - ax, dz = bz - az, o = [X * b.c - Z * b.s, ay, X * b.s + Z * b.c], v = [dx * b.c - dz * b.s, by - ay, dx * b.s + dz * b.c], lo = [-b.hw, -1, -b.hd], hi = [b.hw, b.h, b.hd]; let t0 = 0, t1 = best; for (let k = 0; k < 3; k++) { if (Math.abs(v[k]) < 1e-6) { if (o[k] < lo[k] || o[k] > hi[k]) { t1 = -1; break; } continue; } const p = (lo[k] - o[k]) / v[k], q = (hi[k] - o[k]) / v[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)); } if (t0 <= t1) best = Math.min(best, t0); }
     return best;
   }
-  height(x, z) { if (x > 900) return City.prototype.height.call(this, x, z); for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) return d.h; return look1(ROAD, x, z) < 0.05 ? 0 : 0.14; }
+  height(x, z) { if (x > 900) return City.prototype.height.call(this, x, z); for (const d of this.decks) if (x > d.x0 && x < d.x1 && z > d.z0 && z < d.z1) { if (d.hw) { const X = x - d.x, Z = z - d.z; if (Math.abs(X * d.c - Z * d.s) > d.hw || Math.abs(X * d.s + Z * d.c) > d.hd) continue; } return d.h; } return look1(ROAD, x, z) < 0.05 ? 0 : 0.14; }
   dry(x, z) { return look1(FREE, x, z); }
   offRoad(x, z) { return look1(ROAD, x, z); }
   // Nothing's allowed to stand in front of a station, a theatre or a ministry

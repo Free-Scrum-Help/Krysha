@@ -1,6 +1,6 @@
 // The buildings everybody would know the city by, made by hand and stood where they stand. Front is +z, before turning.
 import { hex as G } from './mesher.js';
-import { given, has } from './given.js';
+import { GIVEN, given, has, skirt } from './given.js';
 const RED = G('#8E3B2C'), DARKRED = G('#74301F'), WHITE = G('#D8D2C2'), CREAM = G('#CDB98F'), GREY = G('#8C8880'), GREEN = G('#3E6B52'), STAR = [0.62, 0.03, 0.03], GOLD = [1, 0.76, 0.33];
 const onion = (m, x, y, z, r, key, col, o = {}) => { const R = [[0, 0.72], [0.18, 0.92], [0.42, 1], [0.7, 0.94], [0.98, 0.72], [1.26, 0.42], [1.5, 0.2], [1.75, 0.07], [2, 0.03]].map(([h, w]) => [h * r, w * r]); m.lathe(key, x, y, z, R, { n: o.n || 18, col, ring: o.ring }); m.box('gold', x, y + r * 2, z, 0.09, r * 0.8, 0.09); m.box('gold', x, y + r * 2.45, z, r * 0.42, 0.09, 0.09, { under: true }); };
 const star = (m, x, y, z, r) => { for (const t of [0, Math.PI / 2]) m.frame(x, z, t, () => { const P = Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; return [Math.sin(a) * q, y + Math.cos(a) * q, 0]; }); for (const s of [1, -1]) for (let i = 0; i < 10; i++) { const a = P[i], b = P[(i + 1) % 10], c = [0, y, s * r * 0.22]; s > 0 ? m.quad('paint', b, a, c, c, undefined, STAR) : m.quad('paint', a, b, c, c, undefined, STAR); } }); };
@@ -61,13 +61,13 @@ export const landmarks = (C, D) => {
   const COL = { mfa: '#C9B78E', kudrin: '#C4A97A', kotel: '#CBB48A', ukraina: '#CDBB94', hotel: '#C8AE7E', gates: '#BFB6A0' }; kremlin(C, D);
   for (const [name, x, z, w, d, turn] of D.marks) {
     C.start(); const m = C.m; m.frame(x, z, turn, () => {
-      if (has(name)) m.frame(0, 0, 0, () => given(C, name), 0.14); // somebody's modelled it properly
+      if (has(name)) m.frame(0, GIVEN[name].z || 0, 0, () => given(C, name), 0.14); // somebody's modelled it properly
       else if (COL[name]) sister(C, m, w, d, G(COL[name]), name === 'hotel' || name === 'gates' ? 0.8 : 1);
       else if (name === 'slab') { C.house('civic', 0, 0, w, d, 20, { doors: 0, fh: 2.9, base: 5, col: G('#B9BCB8'), style: { bay: 2.8 } }); m.box('concrete', 0, 0, 0, w + 6, 4.6, d + 3, { col: GREY }); C.solid(0, 0, w + 6, d + 3, 5); }
       else if (name === 'book') for (const s of [-1, 1]) m.frame(s * w * 0.24, 0, s * 0.42, () => C.house('tower', 0, 0, w * 0.52, d * 0.72, 18, { doors: s < 0 ? 1 : 0, fh: 2.9, base: 1.4, col: G('#C9C4B4') }));
       else ({ gum, basil, history, tomb, bolshoi, lubyanka, world, christ, white, kazansky, leningradsky, yaroslavsky, belorussky, peter, gorky })[name]?.(C, m, w, d);
       // Floodlit after dark, the ones worth it
       if (['basil', 'bolshoi', 'christ', 'history', 'kazansky', 'white', 'lubyanka'].includes(name)) { for (const s of [-0.34, 0.34]) C.hot.push(m.put([s * w, 6.5, d / 2 + 6])); if (name === 'basil') for (const [a, b] of [[-14, 0], [14, 0], [-6, -14], [6, -14]]) for (const h of [5, 13]) C.hot.push(m.put([a, h, b])); }
-    }); C.finish(x, z); C.details[C.details.length - 1].r = 190;
+    }); if (has(name)) skirt(C, name, x, z, turn); C.finish(x, z); C.details[C.details.length - 1].r = 190;
   }
 };
