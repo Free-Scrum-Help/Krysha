@@ -12,7 +12,7 @@ Everything in [the buildings brief](buildings.md) still goes: how to build one, 
 
 ![Plan of Red Square](red-square-plan.png)
 
-**St Basil's is done, and Spasskaya's next.** Please send the rest in this order. The first four change the square the most. Read [what St Basil's taught us](#5-what-st-basils-taught-us) first.
+**St Basil's is done, and Spasskaya's next.** Here's the rest, with the ones that change the square the most first. Send each one as soon as it's ready. Read [what St Basil's taught us](#5-what-st-basils-taught-us) first.
 
 | | File | What | Room: across × front to back | Real height | Triangles: always / close by |
 | --- | --- | --- | --- | --- | --- |
@@ -119,9 +119,10 @@ If you ever come back to it, the gallery and those white lines are what to chang
 
 ## 6. And then the rest
 
-After Red Square, in this order:
+The [second versions of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) don't have to wait for Red Square. Send them whenever they're ready.
 
-1. The [second version of Yaroslavsky and Kazansky](buildings.md#6-kazansky-and-yaroslavsky-the-second-version) stations.
-2. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
-3. Leningradsky station, which finishes the square with three stations on it.
-4. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
+After that, in this order:
+
+1. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
+2. Leningradsky station, which finishes the square with three stations on it.
+3. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
