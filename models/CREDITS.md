@@ -76,5 +76,7 @@ SOFTWARE.
 
 - Yaroslavsky station (`tools/models/buildings/yaroslavsky.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review documentation](../docs/models/yaroslavsky-review/README.md).
 - Yaroslavsky station review overlay: [A.Savin, Wikipedia, period photo](https://commons.wikimedia.org/wiki/File:Yaroslavsky_rail_terminal_front_side.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cyan model contours and labels added. Review image only; no photograph in GLB.
+- St Basil's Cathedral (`tools/models/buildings/basil.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/basil-review/README.md).
+- St Basil's review overlay: [Alvesgaspar, 10 July 2011](https://commons.wikimedia.org/wiki/File:Moscow_July_2011-39a.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Cyan model contours and labels added; no photo data in GLB.
 - Original geometry CC0; overlay Alex Zelenko, 25 Sep 2005, CC BY-SA 4.0; derivative same licence. (`tools/models/buildings/iverskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/iverskaya-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Russia-Moscow-Resurrection_Gate.jpg

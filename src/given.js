@@ -1,10 +1,12 @@
 // Buildings somebody modelled for us (docs/models/buildings.md), packed by tools/models/building.mjs. They go into the same few big meshes as everything else, so they get the same walls, weather and light.
 import { shape } from './assets.js';
 import { rnd } from './dice.js';
-// The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; steps: x, z, width, depth, height, highest first, for a file that came without them
-export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 } };
+// The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; at: x, z, width, depth, turn, for one that needs a plot of its own (docs/models/red-square-plan.png), and any house in the way goes; steps: x, z, width, depth, height, highest first, for a file that came without them
+export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 }, basil: { at: [90.3, 17.2, 32, 34, -2.516] } };
 const kept = {}; export const prepareGiven = async (names = Object.keys(GIVEN)) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
 export const has = (n) => !!kept[n];
+// Before anything's built: the ones with a plot of their own move to it, and the houses that stood there go
+export const settle = (D, kinds) => { for (const n of Object.keys(kept)) { const at = GIVEN[n]?.at, m = at && D.marks.find((q) => q[0] === n); if (!m) continue; m.splice(1, 5, ...at); const [x, z, w, d, t] = at, c = Math.cos(t), s = Math.sin(t); D.houses = D.houses.filter(([k, X, Z, f]) => { const P = kinds[k], C = Math.cos(f), S = Math.sin(f); for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) { const u = (i / 8) * P.w, v = (j / 8) * P.d, a = X + u * C + v * S - x, b = Z - u * S + v * C - z; if (Math.abs(a * c - b * s) < w / 2 + 2 && Math.abs(a * s + b * c) < d / 2 + 2) return false; } return true; }); } };
 // Call it inside C.start() ... C.finish(), and inside m.frame() if it stands anywhere but the middle
 export const given = (C, n) => {
   const d = kept[n]; for (const k in d.parts) {
