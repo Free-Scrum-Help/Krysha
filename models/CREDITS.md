@@ -90,3 +90,5 @@ SOFTWARE.
 - Mausoleum review overlay: [Rakoon, 2007](https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg), CC0; cyan model contours added.
 - Original Krysha procedural geometry, CC0; reference overlay Szilas 19 June 2009, public domain. (`tools/models/buildings/nikolskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/nikolskaya-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Nikolskaya_Tower,_Moscow_Kremlin,_2009-06-19.jpg
+- Original Krysha procedural geometry, CC0; overlay Rakoon 2007 CC0. (`tools/models/buildings/senatskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/senatskaya-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Lenin_mausoleum_Red_Square_2007.jpg
