@@ -63,7 +63,7 @@ export const streetPhoneBox = {
 
 // Traffic signal: compact pole, signal heads and pedestrian box. No text atlas required.
 export const streetTrafficLight = {
-  id: 'street-traffic-light', towns: [1, 2], size: [0.9, 3.65, 0.9],
+  id: 'street-traffic-light', towns: [1, 2], size: [1.8, 3.65, 0.9],
   build(m, fine, solid, o = {}) {
     const arm = o.arm !== false;
     m.tube('steel', 0, 0, 0, 0.075, 0.065, 3.35, { n: 8, col: K.steel });
