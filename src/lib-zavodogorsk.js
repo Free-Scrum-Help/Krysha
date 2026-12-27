@@ -13,7 +13,7 @@ const box = (m, key, x, y, z, w, h, d, col, under = false) =>
 
 // Hand-operated yard water pump on a concrete plinth.
 export const yardWaterPump = {
-  id: 'yard-water-pump', towns: [1], size: [1.325, 1.455, 1.185],
+  id: 'yard-water-pump', towns: [1], size: [1.53, 1.455, 1.185],
   build(m, fine, solid) {
     box(m, 'concrete', 0, 0, 0, 1.12, 0.12, 1.12, Z.concrete);
     m.tube('steel', 0, 0.12, 0, 0.15, 0.13, 0.82, { n: 8, col: Z.paint });
@@ -94,7 +94,7 @@ export const yardBoilerHouse = {
     box(m, 'steel', 0, 0.14, 1.78, 1.1, 2.15, 0.08, Z.steel);
     box(m, 'paint', 0, 0.14, 1.84, 0.94, 2.0, 0.035, Z.dark);
     for (const x of [-1.15, 1.15]) {
-      box(m, 'plain', x, 1.85, 1.78, 0.52, 0.62, 0.04, Z.glass);
+      box(m, 'window', x, 1.85, 1.78, 0.52, 0.62, 0.04, Z.glass);
       fine.box('steel', x, 1.85, 1.81, 0.045, 0.62, 0.05, { col: Z.warm });
       fine.box('steel', x, 1.85, 1.81, 0.52, 0.045, 0.05, { col: Z.warm });
     }
@@ -133,7 +133,7 @@ export const yardCourtyardTable = {
 
 // Two timber posts with taut lines and cloth attached at line height.
 export const yardWashingLine = {
-  id: 'yard-washing-line', towns: [1], size: [5.51, 2.35, 0.524],
+  id: 'yard-washing-line', towns: [1], size: [5.224, 2.415, 0.524],
   build(m, fine, solid) {
     for (const x of [-2.45, 2.45]) {
       m.tube('wood', x, 0, 0, 0.065, 0.055, 2.35, { n: 7, col: Z.wood });
@@ -144,7 +144,7 @@ export const yardWashingLine = {
       m.rod('steel', [[-2.6, 2.18 - i * 0.08, z], [0, 2.03 - i * 0.08, z], [2.6, 2.18 - i * 0.08, z]], 0.012, { col: Z.steel, n: 5 });
       if (i < 2) {
         const x = -0.92 + i * 1.12;
-        fine.quad('planks', [x - 0.32, 1.55, z], [x + 0.32, 1.55, z], [x + 0.32, 2.18, z], [x - 0.32, 2.18, z], undefined, i ? Z.warm : Z.light);
+        fine.quad('planks', [x - 0.32, 1.55, z], [x + 0.32, 1.55, z], [x + 0.32, 2.18, z], [x - 0.32, 2.18, z], undefined, Z.warm);
         fine.rod('steel', [[x - 0.28, 2.18, z], [x - 0.28, 2.26, z]], 0.012, { col: Z.steel, n: 4 });
       }
     }
