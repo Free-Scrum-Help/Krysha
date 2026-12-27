@@ -98,3 +98,5 @@ SOFTWARE.
 - https://commons.wikimedia.org/wiki/File:Russia-Moscow-Resurrection_Gate.jpg
 - Original CC0 mesh; overlay Konstantin Papushin, 30 Jun 2008, CC BY-SA 2.0; derivative same licence. (`tools/models/buildings/kazansobor.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/kazansobor-review/README.md).
 - https://commons.wikimedia.org/wiki/File:Kazan_Cathedral_in_Red_Square.jpg
+- Original CC0 geometry; overlay verygreen, 27 Feb 2009, CC BY 2.0. (`tools/models/buildings/lobnoe.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/lobnoe-review/README.md).
+- https://commons.wikimedia.org/wiki/File:Moscow-Lobnoye_mesto.jpg
