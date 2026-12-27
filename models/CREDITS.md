@@ -80,3 +80,5 @@ SOFTWARE.
 - St Basil's review overlay: [Alvesgaspar, 10 July 2011](https://commons.wikimedia.org/wiki/File:Moscow_July_2011-39a.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Cyan model contours and labels added; no photo data in GLB.
 - Spasskaya Tower (`tools/models/buildings/spasskaya.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/spasskaya-review/README.md).
 - Spasskaya review overlay: [Dart Revan, summer 2009](https://commons.wikimedia.org/wiki/File:Kremlin_Spasskaya_tower.jpg), public domain; cyan contours added, no photo in GLB.
+- Kremlin wall (`tools/models/buildings/wall.glb`): original geometry created for Krysha by OpenAI, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Review](../docs/models/wall-review/README.md).
+- Wall review overlay: [Andrew Bossi, 5 October 2008](https://commons.wikimedia.org/wiki/File:Kremlin_alongside_Red_Square.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped and cyan contour added, no photo in GLB.
