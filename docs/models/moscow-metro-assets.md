@@ -14,6 +14,23 @@ Branch: `feature/model-library-moscow-metro`
 
 All three are Moscow-only (`towns: [2]`). Each has an always-drawn silhouette, close-up detail and separate collision calls. The front entrance is kept open. Roof undersides are included. No external textures, model downloads, manufacturer badges or extra dependencies are used.
 
+## Street furniture included
+
+`src/lib-street.js` adds eight reusable assets. Existing native lamps, benches, bins and fences are intentionally not recreated.
+
+| Export | Asset id | Intended use | Footprint |
+|---|---|---|---:|
+| `streetBusShelter` | `street-bus-shelter-2000s` | Bus or trolleybus shelter | 4.5 × 2.85 × 1.9 m |
+| `streetPhoneBox` | `street-phone-box` | Public telephone booth | 1.35 × 2.55 × 1.25 m |
+| `streetTrafficLight` | `street-traffic-light` | Vehicle and pedestrian signal | 0.9 × 3.65 × 0.9 m |
+| `streetUnderpass` | `street-underpass-entrance` | Raised underpass portal | 4.8 × 2.65 × 4.4 m |
+| `streetAdBoard` | `street-advertising-board` | Roadside advertising panel | 3.4 × 3.15 × 0.65 m |
+| `streetFlowerStall` | `street-flower-stall` | Pavement flower stall | 3.1 × 2.55 × 2.25 m |
+| `streetModernKiosk` | `street-kiosk-2000s` | Post-2000 street kiosk | 3.5 × 3.25 × 2.9 m |
+| `streetRoadSign` | `street-road-sign` | Generic road sign panel | 1.15 × 2.7 × 0.55 m |
+
+The bus shelter, phone box, traffic light, advertising board, flower stall and road sign support both towns. The underpass and 2000s kiosk are Moscow-only. The sign and advertising faces are deliberately blank: lettering/artwork needs an approved shared-sheet UV slot. The underpass is a raised portal with visible shallow steps because the terrain cannot be cut below ground level.
+
 ## Integration required
 
 These files deliberately do not change `src/moscow.js`, `src/landmarks.js`, the map data, or any existing branch. The current game does not auto-discover assets from `src/lib-*.js`.
