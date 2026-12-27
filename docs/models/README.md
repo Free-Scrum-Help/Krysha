@@ -1,0 +1,225 @@
+# Building models for Krysha
+
+For whoever is making the shared model library. Every number here was measured in the running game on 27 December 2026 (commit `440c686`), not estimated. The **budgets** are what new work should aim for.
+
+**The short version**
+
+- The game can't load GLB, FBX or OBJ. Buildings and street things are JavaScript that calls `Mesher`. Cars, people and trees are packed `.bin` files made with Python and Blender.
+- One unit is one metre. Y is up. Build at the origin, facing +Z, standing on y = 0.
+- In `m.box(key, x, y, z, w, h, d)`, **`y` is the bottom of the box**, and there's **no underside unless you pass `under: true`**.
+- Every asset has two parts, one that's always drawn and one that's only drawn close by, and brings its own collision boxes.
+- [`example-bus-stop.js`](example-bus-stop.js) follows every rule here and has been run in the game. Copy it.
+
+![The example bus stop in the game](example-bus-stop.jpg)
+
+## 1. Renderer and formats
+
+| | |
+| --- | --- |
+| Engine | three.js r188, WebGL2, plain ES modules, no build step, served from GitHub Pages |
+| Library file | `vendor/three.js` holds only the parts of three.js the game uses. Assets shouldn't import three.js at all, only `Mesher` and `hex` from `src/mesher.js` |
+| Camera | 62° field of view, sees from 0.1 m to 1,100 m, with fog |
+| Light | One sun with a shadow box 124 m across (4096 map on High, 1024 on Medium, none on Low), plus one shadow from the nearest lamp |
+| Finish | The game does its own bloom, colour and film pass. Wet ground reflects on High, when the computer's keeping up |
+| Weather | Snow, wet, dirt and wear are added by the materials. **Never model or paint snow, dirt or rust onto an asset** |
+
+What it can load:
+
+- **`Mesher` code**, for buildings, landmarks and street things.
+- **`models/<name>.bin`**, for cars, people, moves, trees and the kiosk. It's a little-endian uint32 header length, a JSON header, then raw arrays. `header.arrays[name] = [type, byte offset, length, width]`. Positions are uint16 squeezed into each part's own box (`lo`, `size`), normals int8, colours uint8, UVs uint16. The writer is `tools/street/pack.py`, the reader is `src/assets.js`.
+- **`.webp` pictures**, top row first (no vertical flip). Phones halve anything wider than 256.
+
+## 2. How to make one and get it in
+
+**Route A, code.** Use it for buildings, landmarks, street furniture, market things, fences and signs.
+
+1. Add it to a file in `src/` named `lib-<group>.js` (`lib-street.js`, `lib-metro.js`). Keep these flat in `src/`, because `tools/vendor.mjs` reads that folder and trips over subfolders.
+2. Export an object like this:
+
+   ```js
+   { id: 'bus-stop', towns: [1, 2], size: [4.4, 2.75, 1.7], build(m, fine, solid, o) { … } }
+   ```
+
+   `size` is width, height, depth in metres. `m` is always drawn, `fine` only from close by, `solid` registers collision.
+3. The game places it like this, so you never deal with world positions:
+
+   ```js
+   C.m.frame(x, z, turn, () => asset.build(C.m, C.fine, C.solid.bind(C), options), 0.14);
+   ```
+
+4. Look at it in the game itself, by day, at night and in snow, from 2 m, 30 m and 100 m. A `?prefabtest` yard like the one on the experiment branch is a good way to do it. Run `python3 -m http.server` in the repo and open `localhost:8000`.
+5. Open a pull request into `dev`, one group at a time, with a picture from the game for each asset.
+
+**Route B, packed.** Use it for vehicles, people, trees and anything curved or organic.
+
+1. Model it in anything. GLB or glTF is the easiest to bring in. Blender runs from Python here (`bpy`); nobody needs the Blender window.
+2. `node tools/models/open.mjs file.glb <folder>` unpacks it. `tools/models/found.py` turns, scales, sorts into parts, thins and packs it. See `tools/models/README.md`.
+3. Add its line to `models/CREDITS.md` in the same pull request.
+
+**Licences:** CC0, MIT or CC BY 4.0 only, with the author's name and link. Nothing marked non-commercial, no-derivatives, "editorial", or ripped from another game. No real makers' badges.
+
+## 3. Scale, direction, pivot and materials
+
+- **Scale:** metres, real size. A door is about 2.1 m, a flat's floor 2.8 m, a shop floor 4 to 4.5 m, a person 1.75 m. In Moscow the streets are squeezed to about a quarter of their real length but **buildings keep their real height**, so landmark footprints have to fit the plots in `moscow/map.json` (`marks`: name, x, z, width, depth, angle).
+- **Direction:** the front faces +Z (south). `turn` is in radians, and positive turns the front towards +X (east). Vehicles also point along +Z.
+- **Pivot:** the middle of the footprint, on the ground. Cars: the middle of the car, with the tyres touching y = 0.
+- **Ground:** road is at 0, pavement at 0.14, the river at −2.5. The ground can't be cut, so stairs going down won't show.
+- **Colour:** `hex('#BEB5A3')`, one per call or one per corner. Keep it muted, because the surface picture and the weather add contrast.
+
+**Materials.** There are no per-asset materials. You name one of these, and everything with the same material in a block becomes one draw.
+
+| Use for | Keys |
+| --- | --- |
+| Walls and stone | `plaster` `brick` `concrete` `granite` `marble` `slab` `cobble` `tilework` |
+| Metal | `paint` (painted) `steel` (bare, worn) `plain` (clean) `gold` `rusty` |
+| Wood and ground | `wood` `planks` `gravel` `earth` `roof` |
+| Under cover, so no snow settles | `dry` `dryconc` `frame` |
+| Glass | `window` for a dark pane that glows at night. `clear` for glass you see through |
+| Light | `lamp` `tube` `neon` `bulb` |
+| Indoors only | `in` `inwood` `inbrick` `inconc` `inplank` `iniron` `inleather` `inlinen` `china` `silver` `tile` |
+
+These place themselves by world position, so **they need no UVs**. The rest read a shared picture or extra data:
+
+- `sign` `print` `goods` `board` `decal` need UVs into a shared sheet. New lettering gets drawn into the sheet, so ask for a slot.
+- `glass` and `wall` need extra data for every corner (which room is behind it, how the plaster's laid). Don't use them directly. Call `C.house()`, `C.shop()` or `C.pane()`, which fill it in.
+
+## 4. Budgets, textures and detail levels
+
+Triangles:
+
+| | What's there now | Budget for new work |
+| --- | --- | --- |
+| Ordinary house, always drawn | 1,200 to 12,600, average 2,900 | 4,000, or 9,000 for a tower block |
+| Ordinary house, close by | 6,600 to 89,000, average 23,000 | 30,000 |
+| Landmark, always drawn | 130 to 17,900 | 15,000 |
+| Landmark, close by | 0 to 5,800 | 10,000 |
+| Lamp, bench, bin, sign, bollard (hundreds of them) | lamp 212, bench 100 | 250 in total |
+| Bus stop, phone box, metro pavilion | none yet | 500 always, 2,500 close by |
+| Kiosk, market stall | 11,600 and 7,500, close by only | 8,000 close by, plus **a 100-triangle block that's always drawn** |
+| Car, near, with its wheels | 5,100 to 40,500 | 20,000 |
+| Car, far, with its wheels | 2,000 to 8,000 | 2,500 |
+| Car, shadow only | 420 to 3,340 | 1,000 |
+| Tree, near | 3,800 to 13,400 | 8,000 |
+| Person, body and head | 6,500 to 10,600 | 8,000 |
+
+A whole frame at Medium, with shadows, came to 0.26 to 1.74 million triangles and 69 to 416 draws in Zavodogorsk, and 0.62 to 2.12 million and 94 to 252 draws in Moscow. Moscow is the heavier town. **Please don't push a street over 2 million.**
+
+When things switch, for Low, Medium and High:
+
+| | Low | Medium | High |
+| --- | --- | --- | --- |
+| Moscow houses, close detail | 44 m | 60 m | 95 m |
+| Moscow blocks drawn at all | 300 m | 420 m | 800 m |
+| Moscow street things (`fine`) | 95 m | 125 m | 160 m |
+| Landmarks (`fine`) | 190 m, the Kremlin 260 m | the same | the same |
+| Zavodogorsk (`fine`) | 78 m | 78 m | 84 to 122 m |
+| Trees turn into flat pictures | 34 m | 34 m | 62 m |
+| Cars go simple | about 40 m | the same | the same |
+
+So there are two levels, not a chain of four. The `m` part has to look right alone at 100 m.
+
+Pictures, in pixels: surfaces 1024 × 1024, cars 1024 (three use 2048), bodies and heads 1024 for colour and bumps (a few are 2048), 512 for shine. The whole `models` folder is 49 MB, so a new asset shouldn't bring its own picture unless it can't do without one, and then 1024 at most.
+
+## 5. Collision
+
+It's separate from the model, and nothing is worked out from the mesh. **An asset with no `solid` calls can be walked and driven straight through.**
+
+- `solid(x, z, w, d, h, tag)` is an upright box standing on the ground: middle, width, depth, height. Call it inside `build`, and it moves and turns with the asset.
+- In Moscow boxes can sit at any angle. In Zavodogorsk they only line up with the grid, so turn things by quarter turns there.
+- A box always starts at the ground, so **it can't float**. For an arch, a gate or a shelter, give each leg or wall its own box and leave the middle open.
+- Use as few as you can: one for a house, one a side for a gate, none for anything under about 0.3 m.
+- Tags: `tree` for a trunk, `step` for a platform edge that people walk onto but cars can't, `post` for a thin upright. Leave it off for everything else.
+- Something you can stand on also has to go into `decks`. Say so in the pull request and we'll wire it.
+
+## 6. What there is, and what's missing
+
+**In the game now**
+
+| Group | What | State |
+| --- | --- | --- |
+| Houses | `C.house(kind, x, z, w, d, floors, options)` builds `panel` `brick` `stalin` `store` `civic` `hall`; Moscow adds `panel2` `glass` `tower`. Rooms behind the windows, balconies, drains, entrances, roofs and shops, on all four sides | Good. **Don't remake these.** Moscow has 35 sizes over 1,213 houses |
+| Moscow landmarks | The Kremlin, GUM, St Basil's, Historical Museum, Mausoleum, Bolshoi, Lubyanka, children's store, Christ the Saviour, six Stalin towers, White House, four stations, Peter, Gorky Park gate, New Arbat | In place and recognisable. See the table below |
+| Zavodogorsk places | Works, market, station and platform, town hall square, department store, bank, hospital, militsiya, depot, garages, cemetery, cottage | Good |
+| Street things | Lamp, bench, concrete fence, garages, bins, stall, kiosk, playground, wreck, heating pipe, poster pillar, statue, fountain | Good, and the same calls work in Moscow, but only lamps, trees and the station stalls have been put out there |
+| Vehicles | Kopeyka, semyorka, devyatka, Volga, bumer, shestisoty, bobik, van, bus, lorry | Good for 1992 to 1998 |
+| People | 28 bodies, 36 heads, 80 bones, 63 moves (Rocketbox skeleton) | Good for the 1990s |
+| Trees | Three birches, one spruce | Fine, but only two kinds |
+
+**Needs replacing or finishing**
+
+| What | Why |
+| --- | --- |
+| Belorussky, Yaroslavsky and Kazansky stations | Only 530 to 1,018 triangles. Belorussky is a bare box from the side |
+| Historical Museum | 1,448 triangles, flat walls, the towers are plain boxes |
+| Bolshoi, Christ the Saviour | The shape's right, but there's no close-up detail at all |
+| Gorky Park gate, Mausoleum | Very plain, and you walk right up to them |
+| New Arbat "book" towers | 17,700 triangles each before any detail. Needs a lighter version |
+| `van` | No far version and no shadow version, so it costs 30,700 at any distance |
+| `truck`, `bus`, `bobik`, `volga`, `bumer` | 25,000 to 40,500 near, and the lorry's still 8,000 far. They want thinning |
+
+**Missing, in the order we'd like them**
+
+1. **Moscow metro pavilions.** All ten are shop fronts with an М on them. Two or three kinds: a round pre-war one, a Stalin one with columns, a glass 1970s one.
+2. **Moscow street furniture:** bus and trolleybus stops, phone boxes, benches, litter bins, bollards, railings, traffic lights, road signs, advertising hoardings, underpass entrances, flower stalls, 2000s kiosks.
+3. **Vehicles for 2000 to 2012:** a foreign saloon, a black four-by-four, a hatchback, a Gazelle minibus, a trolleybus, a tram, a police car, an ambulance.
+4. **Clothes for 2000 to 2012:** suits, down jackets, jeans, an office look, riot police, Moscow militsiya.
+5. **Moscow buildings:** 2000s glass offices, a shopping centre, a cinema, a hotel, an embassy with its gate and guard hut, small churches, a construction site with a crane.
+6. **Stations inside:** platforms, trains, departure boards.
+7. **Embankment and bridges:** granite walls, lamps, moored boats, parapets.
+8. **Zavodogorsk:** bus stop, phone box, water pump, dovecote, transformer hut, boiler house with a chimney, courtyard tables, washing lines.
+9. **Plants:** lime, poplar, hedges, flower beds.
+
+## 7. Maps and pictures
+
+Coordinates on both maps are the game's own: x to the right, z down.
+
+![Zavodogorsk map](map-zavodogorsk.jpg)
+![Zavodogorsk, twelve areas](areas-zavodogorsk.jpg)
+![Moscow map](map-moscow.jpg)
+![Moscow, twelve areas](areas-moscow.jpg)
+
+## 8. Source files
+
+There are **no Blender, GLB, FBX or OBJ files in the repo**, and there's no exporter from `.bin` back to GLB. Everything is made by scripts from public downloads, so it can all be made again:
+
+| What | Script | Starts from |
+| --- | --- | --- |
+| Bodies and heads | `tools/models/cast.py` | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), FBX, MIT. It has many more people than we use |
+| Moves | `tools/models/moves.py` | Rocketbox, and Carnegie Mellon motion capture as BVH |
+| Van | `tools/models/autos.py` | Nothing, it's modelled in the script |
+| The other cars, bus, lorry | `tools/models/found.py` | GLB or glTF, CC BY 4.0. Links in `models/CREDITS.md` |
+| Trees, kiosk, window rooms | `tools/street/tree.py`, `tools/town/kiosk.py`, `rooms.py`, `shops.py` | Nothing, they're modelled in Blender from Python |
+| Surfaces | `tools/town/tex.py` | ambientCG, CC0 |
+| Moscow's plan | `tools/moscow/build.py` | Street lines typed in by hand |
+
+## 9. What went wrong in the first batch
+
+We ran all 37 prefabs from `experiment/moscow-prefab-integration` in the game. They load without errors, and every material name is right. These are the things to fix, with the cause of each:
+
+![The first batch, photographed in the game](first-batch.jpg)
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| Roofs float over kiosks, stalls, the guard hut and the bus stop | Boxes have no underside by default, so you see straight through the overhang | `under: true` on anything overhanging |
+| The tower on Yaroslavsky station hangs in the air | It starts at `h + 2.7`, as if `y` were the middle. The wall ends at `h` | `y` is the bottom, so start it at `h` |
+| White lines float under every window, and a bar crosses the middle | `win()` treats `y` as the middle of the pane | Put the trims at `y - 0.1` and `y + h` |
+| Kiosk, shop and guard hut windows look like rusty metal | The steel "frame" is a solid plate in front of the glass | Four thin bars, or leave it out |
+| No rooms behind the panes | `glass` is missing its room data | `window` for far, `C.pane()` for near |
+| Panel, brick, Stalin and historic blocks are thin slabs, and the phone box is a flat panel | Only the front was built. The walls are 0.65 m thick with nothing behind | Use `C.house()`, which does all four sides. Give the phone box a floor and three glass sides |
+| The metro stairs can't be seen | They go below y = 0, and the ground isn't cut | A raised entrance, or a dark opening |
+| You can walk through all of them | No `solid` calls | See part 5 |
+| The hotel and the towers cost 8,000 to 8,800 at any distance | Everything's in one level | Windows and balconies go in `fine` |
+
+**Worth carrying on with**, because the game hasn't got them: metro entrance, bus stop, phone box, litter bin, guard hut, courtyard gate, cinema, market hall, church, office block, government building, embassy, hotel, crate.
+
+**Please drop**, because the game's own are more detailed: the panel, brick, Khrushchyovka, nine-storey, tower, Stalin and historic blocks, GUM, the Bolshoi, the skyscraper, kiosk, lamp, bench, fence, garages, stalls and tree. The shop front, factory and general station are covered by `C.shop()` and what's on the map already. Yaroslavsky and Leningradsky are better done as improvements to `src/landmarks.js`.
+
+## Before you open a pull request
+
+- [ ] Stands on y = 0, faces +Z, right size next to a person
+- [ ] Nothing floats, and overhangs have an underside
+- [ ] Looks right from 100 m with `fine` switched off
+- [ ] Inside the budget, both levels
+- [ ] Collision matches what you see, and doorways are open
+- [ ] Seen in the game by day, at night and in snow, with a picture
+- [ ] Credits added, if any of it came from somebody else
