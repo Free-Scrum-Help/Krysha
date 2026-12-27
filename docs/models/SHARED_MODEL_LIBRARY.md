@@ -15,9 +15,10 @@ Base: `dev` at the commit measured by the developer guide (`440c686`).
 | Metro pavilions | `src/lib-metro.js` | 3 | Moscow |
 | Street furniture | `src/lib-street.js` | 8 | Both towns, with selected Moscow-only assets |
 | Courtyard and utility props | `src/lib-zavodogorsk.js` | 6 | Zavodogorsk |
-| **Total** | | **17** | |
+| Registry | `src/lib-index.js` | 1 | Import point for all groups |
+| **Total assets** | | **17** | |
 
-The individual IDs, dimensions, and intended uses are listed in [the asset batch notes](moscow-metro-assets.md).
+The individual IDs, dimensions, and intended uses are listed in [the asset batch notes](moscow-metro-assets.md). Import the complete list from `src/lib-index.js` using `MODEL_LIBRARY`; use `MODEL_LIBRARY_BY_TOWN[1]` for Zavodogorsk and `[2]` for Moscow.
 
 ## Scope boundaries
 
@@ -30,7 +31,8 @@ The following native content is deliberately not duplicated: ordinary house fami
 - [ ] Import each file and confirm the ES module path and named exports.
 - [ ] Instantiate all 17 assets through the documented `C.m.frame(...)` path.
 - [ ] Confirm dimensions, orientation (+Z), pivot and ground contact.
-- [ ] Confirm material names against `src/surface.js` and the model guide.
+- [x] Static scan: all material keys used by the new assets exist in the current `src/surface.js` `NAMES` registry.
+- [ ] Confirm material appearance in the running renderer against the model guide.
 - [ ] Check the actual geometry counts against the relevant always/fine budgets.
 - [ ] Check collision shape, accessible entrances and standable surfaces.
 - [ ] Check at 2 m, 30 m and 100 m, by day, at night and in snow.
