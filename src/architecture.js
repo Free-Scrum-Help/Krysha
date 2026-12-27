@@ -240,7 +240,10 @@ function orthodoxChurch(m,o={}) {
 
 const FACTORIES = {
   'moscow-panelka':panelka,'moscow-brick-block':brickBlock,'moscow-stalin-block':stalinBlock,
-  'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,\n  'moscow-historic-block':historicBlock,'moscow-government-building':governmentBlock,\n  'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,\n  'moscow-orthodox-church':orthodoxChurch,
+  'moscow-shopfront':shopfront,'moscow-factory':factory,'moscow-garage-row':garageRow,
+  'moscow-historic-block':historicBlock,'moscow-government-building':governmentBlock,
+  'moscow-office-block':officeBlock,'moscow-cinema':cinema,'moscow-rail-station':railStation,
+  'moscow-orthodox-church':orthodoxChurch,
   'moscow-metro-entrance':metroEntrance,'soviet-kiosk':kiosk,'street-lamp':streetLamp,
   'park-bench':bench,'litter-bin':litterBin,'metal-fence':fence,'bus-stop':busStop,'street-tree':tree
 };
