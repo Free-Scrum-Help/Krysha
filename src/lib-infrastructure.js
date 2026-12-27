@@ -47,8 +47,8 @@ export const moscowMooredBoat = {
       [0, 0.82, 2.9], [0, 0.82, 2.9], undefined, hull);
     m.quad('wood', [0.88, 0.9, 1.55], [0, 0.82, 2.9],
       [0.52, 0, 1.95], [0.52, 0, 1.95], undefined, hull);
-    m.quad('wood', [-0.88, 0.9, -2.55], [-0.52, 0.12, -2.55],
-      [0.52, 0.12, -2.55], [0.88, 0.9, -2.55], undefined, hull);
+    m.quad('wood', [-0.88, 0.9, -2.55], [-0.52, 0, -2.55],
+      [0.52, 0, -2.55], [0.88, 0.9, -2.55], undefined, hull);
     // Deck edge, floorboards and simple bench seats sit above the waterline.
     b(m, 'planks', 0, 0.9, -0.45, 1.58, 0.10, 3.7, R.wood, true);
     for (const z of [-1.5, -0.1, 1.15]) {
@@ -59,7 +59,7 @@ export const moscowMooredBoat = {
     }
     fine.box('steel', 0, 1.2, -1.8, 0.72, 0.035, 0.035, { col: R.dark });
     // Collision covers the hull and gunwales so the boat cannot be walked through.
-    solid(0, 0, 1.8, 5.45, 1.2);
+    solid(0, 0, 1.76, 5.45, 1.2);
   },
 };
 
