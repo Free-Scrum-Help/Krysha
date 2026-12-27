@@ -16,7 +16,11 @@ The current `/models/` directory contains 397 files: 78 packed `.bin` files and 
 
 The exact source credits and licence conditions are in [../models/CREDITS.md](../models/CREDITS.md). Do not detach vehicle assets from their attribution requirements.
 
-## New native procedural prefabs in this branch\n\nThe branch now adds `src/architecture.js`, a set of original, reusable prefabs built with the game's own `Mesher`. These are real game geometry generators, not external asset links. See [PROCEDURAL_PREFABS.md](PROCEDURAL_PREFABS.md) for dimensions and usage. Included: panelka, brick residential block, Stalin-era residential block, shopfront, factory, garage row, metro entrance, kiosk, street lamp, bench, litter bin, fence, bus shelter and deciduous tree. They are reusable across both parts where appropriate.\n\n## Part 1 — Zavodogorsk additions
+## New native procedural prefabs in this branch
+
+The branch now adds `src/architecture.js`, a set of original, reusable prefabs built with the game's own `Mesher`. These are real game geometry generators, not external asset links. See [PROCEDURAL_PREFABS.md](PROCEDURAL_PREFABS.md) for dimensions and usage. Included: panelka, brick residential block, Stalin-era residential block, shopfront, factory, garage row, metro entrance, kiosk, street lamp, bench, litter bin, fence, bus shelter and deciduous tree. They are reusable across both parts where appropriate.
+
+## Part 1 — Zavodogorsk additions
 
 | Priority | Asset family | Required variants | Notes |
 |---|---|---|---|
