@@ -44,7 +44,7 @@ export const metroRound = {
     m.lathe('roof', 0, h + 0.14, 0,
       [[0, 2.05], [0.18, 1.98], [0.42, 1.65], [0.68, 1.1], [0.9, 0.38], [0.98, 0.06]],
       { n: 12, col: C.roof });
-    box(m, 'gold', 0, 4.37, 0, 0.16, 0.12, 0.16, C.warm);
+    box(m, 'plain', 0, 4.37, 0, 0.16, 0.12, 0.16, C.warm);
     // Red metro marker, built from simple rods rather than a texture/sign atlas.
     m.rod('paint', [[-0.42, 3.38, 1.68], [-0.28, 3.86, 1.68], [0, 3.52, 1.68],
                     [0.28, 3.86, 1.68], [0.42, 3.38, 1.68]], 0.055, { col: C.red });
@@ -129,14 +129,14 @@ export const metroGlass = {
     box(m, 'paint', 0, h - 0.18, d / 2 - 0.05, 4.75, 0.22, 0.12, C.metal, true);
     // Dark glass blocks are the readable distance silhouette; clear glazing
     // and narrow divisions are reserved for the near pass.
-    box(m, 'window', 0, 0.22, -d / 2 + 0.06, 3.95, 2.28, 0.025, C.glass);
+    box(m, 'plain', 0, 0.22, -d / 2 + 0.06, 3.95, 2.28, 0.025, C.glass);
     for (const x of [-w / 2 + 0.06, w / 2 - 0.06]) {
-      box(m, 'window', x, 0.22, -0.12, 0.025, 2.28, 2.55, C.glass);
+      box(m, 'plain', x, 0.22, -0.12, 0.025, 2.28, 2.55, C.glass);
     }
     for (const x of [-1.95, 1.95]) box(m, 'paint', x, 0.14, 1.18, 0.12, h - 0.14, 0.12, C.metal);
-    fine.quad('clear', [-1.9, 0.32, -1.56], [1.9, 0.32, -1.56], [1.9, 2.48, -1.56], [-1.9, 2.48, -1.56]);
-    fine.quad('clear', [-2.12, 0.32, -1.18], [-2.12, 0.32, 1.12], [-2.12, 2.48, 1.12], [-2.12, 2.48, -1.18]);
-    fine.quad('clear', [2.12, 0.32, 1.12], [2.12, 0.32, -1.18], [2.12, 2.48, -1.18], [2.12, 2.48, 1.12]);
+    fine.quad('plain', [-1.9, 0.32, -1.56], [1.9, 0.32, -1.56], [1.9, 2.48, -1.56], [-1.9, 2.48, -1.56]);
+    fine.quad('plain', [-2.12, 0.32, -1.18], [-2.12, 0.32, 1.12], [-2.12, 2.48, 1.12], [-2.12, 2.48, -1.18]);
+    fine.quad('plain', [2.12, 0.32, 1.12], [2.12, 0.32, -1.18], [2.12, 2.48, -1.18], [2.12, 2.48, 1.12]);
     // Aluminium mullions, handles and roof lip.
     for (const x of [-1.32, -0.66, 0, 0.66, 1.32]) {
       fine.box('steel', x, 0.24, -1.53, 0.035, 2.25, 0.055, { col: C.light });
@@ -146,7 +146,7 @@ export const metroGlass = {
       fine.box('steel', x, 0.24, 0, 0.055, 2.25, 0.045, { col: C.light });
     }
     fine.box('steel', 0, 2.56, 1.62, 4.45, 0.035, 0.035, { col: C.light });
-    fine.box('lamp', 0, 2.18, 1.48, 0.48, 0.08, 0.035, { col: [0.95, 0.76, 0.42] });
+    fine.box('plain', 0, 2.18, 1.48, 0.48, 0.08, 0.035, { col: [0.95, 0.76, 0.42] });
     // Collision is only the rear and side glazing; front is open.
     solid(0, -1.62, w, 0.12, h);
     solid(-2.17, 0, 0.12, d, h);
