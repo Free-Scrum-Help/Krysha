@@ -73,7 +73,7 @@ export const yardTransformerHut = {
 // Low boiler house with a tall, tapered chimney. The chimney is deliberately a
 // separate silhouette and collision post so it remains readable above roofs.
 export const yardBoilerHouse = {
-  id: 'yard-boiler-house', towns: [1], size: [4.6, 8.6, 4.2],
+  id: 'yard-boiler-house', towns: [1], size: [4.6, 8.8, 4.2],
   build(m, fine, solid) {
     const w = 3.8, d = 3.35, h = 3.1;
     box(m, 'concrete', 0, 0, 0, 4.1, 0.14, 3.7, Z.concrete);
