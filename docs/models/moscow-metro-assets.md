@@ -22,7 +22,7 @@ All three are Moscow-only (`towns: [2]`). Each has an always-drawn silhouette, c
 |---|---|---|---:|
 | `streetBusShelter` | `street-bus-shelter-2000s` | Bus or trolleybus shelter | 4.5 × 2.85 × 1.9 m |
 | `streetPhoneBox` | `street-phone-box` | Public telephone booth | 1.35 × 2.55 × 1.25 m |
-| `streetTrafficLight` | `street-traffic-light` | Vehicle and pedestrian signal | 0.9 × 3.65 × 0.9 m |
+| `streetTrafficLight` | `street-traffic-light` | Vehicle and pedestrian signal | 1.8 × 3.65 × 0.9 m |
 | `streetUnderpass` | `street-underpass-entrance` | Raised underpass portal | 4.8 × 2.65 × 4.4 m |
 | `streetAdBoard` | `street-advertising-board` | Roadside advertising panel | 3.4 × 3.15 × 0.65 m |
 | `streetFlowerStall` | `street-flower-stall` | Pavement flower stall | 3.1 × 2.55 × 2.25 m |
@@ -40,7 +40,7 @@ The bus shelter, phone box, traffic light, advertising board, flower stall and r
 | `yardWaterPump` | `yard-water-pump` | Hand-operated yard pump | 1.35 × 1.65 × 1.35 m |
 | `yardDovecote` | `yard-dovecote` | Raised courtyard dovecote | 1.45 × 3.2 × 1.45 m |
 | `yardTransformerHut` | `yard-transformer-hut` | Brick electrical hut | 3.2 × 2.9 × 3.0 m |
-| `yardBoilerHouse` | `yard-boiler-house` | Boiler house and chimney | 4.6 × 8.6 × 4.2 m |
+| `yardBoilerHouse` | `yard-boiler-house` | Boiler house and chimney | 4.6 × 8.8 × 4.2 m |
 | `yardCourtyardTable` | `yard-courtyard-table` | Shared table and benches | 2.8 × 1.05 × 2.1 m |
 | `yardWashingLine` | `yard-washing-line` | Domestic washing lines | 5.4 × 2.75 × 1.1 m |
 
@@ -79,14 +79,20 @@ The embankment's origin must be placed at the measured river-bank elevation (the
 
 These files deliberately do not change `src/moscow.js`, `src/landmarks.js`, the map data, or any existing branch. The current game does not auto-discover assets from `src/lib-*.js`.
 
-The game-side integration should:
-1. Import `metroPavilions` from `./lib-metro.js`.
-2. Select suitable positions from the ten existing metro locations in the Moscow map data.
-3. Place each asset through the documented `C.m.frame(x, z, turn, () => asset.build(C.m, C.fine, C.solid.bind(C), options), 0.14)` path.
-4. Add a `?prefabtest` yard or equivalent preview placement before deploying across all ten locations.
-5. Check day, night and snow at 2 m, 30 m and 100 m; confirm the always-on silhouette, collision, triangle count and door clearance in the running game.
+The complete registry is `src/lib-index.js`:
+- Import `MODEL_LIBRARY` for all 28 prefabs.
+- Use `MODEL_LIBRARY_BY_TOWN[1]` for Zavodogorsk and `MODEL_LIBRARY_BY_TOWN[2]` for Moscow.
+- Each asset exposes `id`, `towns`, `size` and `build(m, fine, solid, options)`.
 
-Suggested distribution: rotate the three styles across the ten locations rather than repeating one model at every station. Confirm each actual plot's footprint and angle against `moscow/map.json` before placement.
+The game-side integration should:
+1. Import the registry in a separate test-only integration change.
+2. Add a `?prefabtest` yard or equivalent preview placements, grouped by town and asset family.
+3. Place each asset through the documented `C.m.frame(x, z, turn, () => asset.build(C.m, C.fine, C.solid.bind(C), options), y)` path. Use the normal pavement height for street props; the river embankment requires placement at the measured river-bank elevation.
+4. Use the actual map coordinates and plot dimensions before placing Moscow buildings or landmarks. Do not scatter generic buildings over existing named landmarks.
+5. Check day, night and snow at 2 m, 30 m and 100 m; confirm the always-on silhouette, collision, triangle count, door clearance and declared footprint in the running game.
+6. Capture an in-game screenshot for each asset family and attach the results to the PR.
+
+Suggested first preview: rotate the three metro pavilion styles across the ten existing metro locations, then test the other assets individually in the prefab yard. Do not deploy the full set across the live maps until the developer review is complete.
 
 ## Review status
 
