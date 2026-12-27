@@ -25,6 +25,7 @@ These were modelled by other people, who gave them away under [Creative Commons 
 | Bobik, and the van's wheels | [UAZ 469 1973 (Classic)](https://sketchfab.com/3d-models/uaz-469-1973-classic-027fa204ce25452fac61a93ccfb8f1f8) | [zhe_kan](https://sketchfab.com/zhe_kan) | [kaytestudio/ekron-realms](https://github.com/kaytestudio/ekron-realms) |
 | Bus | [Laz 695](https://sketchfab.com/3d-models/laz-695-ddfd0b9846c24a058874521e9d170bcb) | [Alt](https://sketchfab.com/whisper.alt) | [Graphic-task-22/220812032-](https://github.com/Graphic-task-22/220812032-) |
 | Lorry | [KAMAZ (body) / Lowpoly](https://sketchfab.com/3d-models/kamaz-body-lowpoly-805cad8006624ec78ebac14aca4460e9) | romunql | [sahurhub/sahurhub.github.io](https://github.com/sahurhub/sahurhub.github.io) |
+| Golf (source GLB) | [Volkswagen Golf II](https://sketchfab.com/3d-models/volkswagen-golf-ii-740500f10bc94e7a91c2290e445fcb39) | [ARDmation](https://sketchfab.com/ardmation) | [Sketchfab](https://sketchfab.com/3d-models/volkswagen-golf-ii-740500f10bc94e7a91c2290e445fcb39) |
 
 What was changed, on all of them: turned, scaled, thinned out, sorted into fewer parts, given a simpler version for the distance, shaded again, made to take any colour, and given this town's number plates. Makers' badges that came as separate pieces were left off. And one by one:
 
@@ -36,6 +37,7 @@ What was changed, on all of them: turned, scaled, thinned out, sorted into fewer
 - Bobik: painted for the militsiya, with a blue light, and simpler tyres.
 - Bus: a route board.
 - Lorry: the wooden sides made lighter.
+- Golf source GLB (not yet packed): adapted the three-door source to five doors; rescaled and reshaped the body, door lines and windows; positioned wheels at real hubs; removed picture textures and badges; separated materials and parts, and added blank plates. Original model by ARDmation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Microsoft Rocketbox
 
