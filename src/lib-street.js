@@ -65,19 +65,19 @@ export const streetPhoneBox = {
 export const streetTrafficLight = {
   id: 'street-traffic-light', towns: [1, 2], size: [0.97, 3.46, 0.36],
   build(m, fine, solid, o = {}) {
-    const arm = o.arm !== false;
+    const arm = o.arm !== false, on = o.on || 'wait', off = [0.03, 0.03, 0.03], lit = (k) => (on === k ? K[k] : off); // nobody's told the traffic about these, so they sit on amber
     m.tube('steel', 0, 0, 0, 0.075, 0.065, 3.35, { n: 6, col: K.steel });
     b(m, 'concrete', 0, 0, 0, 0.34, 0.12, 0.34, K.concrete);
     b(m, 'paint', 0, 2.02, 0.02, 0.32, 0.82, 0.3, K.dark, true);
-    for (const [y, col] of [[2.68, K.stop], [2.43, K.wait], [2.18, K.go]]) {
+    for (const [y, col] of [[2.68, lit('stop')], [2.43, lit('wait')], [2.18, lit('go')]]) {
       m.tube('neon', 0, y, 0.165, 0.09, 0.09, 0.025, { axis: 'z', n: 6, col });
     }
     b(m, 'paint', 0, 3.0, 0, 0.28, 0.46, 0.26, K.dark, true);
-    m.tube('neon', 0, 3.23, 0.125, 0.075, 0.075, 0.025, { axis: 'z', n: 6, col: K.go });
+    m.tube('neon', 0, 3.23, 0.125, 0.075, 0.075, 0.025, { axis: 'z', n: 6, col: lit('stop') });
     if (arm) {
       m.rod('steel', [[0, 3.2, 0], [0.65, 3.2, 0]], 0.045, { n: 4, col: K.steel });
       b(m, 'paint', 0.66, 2.98, 0, 0.28, 0.44, 0.25, K.dark, true);
-      for (const [y, col] of [[3.31, K.stop], [3.09, K.go]]) {
+      for (const [y, col] of [[3.31, lit('go')], [3.09, lit('stop')]]) {
         m.tube('neon', 0.66, y, 0.12, 0.07, 0.07, 0.025, { axis: 'z', n: 6, col });
       }
     }

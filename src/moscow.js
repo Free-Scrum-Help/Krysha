@@ -10,6 +10,7 @@ import { tex, W } from './surface.js';
 import { Plants } from './plants.js';
 import { SHARED, groundMaterial, flatGround, paintMask } from './ground.js';
 import { landmarks } from './landmarks.js';
+import { dress, pavilion } from './dress.js';
 let D = null, PIC = null, FREE = null, ROAD = null, M = 900; const SZ = 170;
 const img = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(u)); i.src = u; });
 export const prepareMoscow = async () => {
@@ -48,7 +49,7 @@ const where = (lon, lat) => [(lon - 37.6175) * 111320 * Math.cos((55.7535 * Math
 export class Moscow {
   constructor(scene, look) {
     Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {} }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(); look.materials(); this.group = new T.Group(); scene.add(this.group);
-    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); this.lights(); this.floods();
+    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); dress(this, D, (x, z) => look1(ROAD, x, z)); this.lights(); this.floods();
   }
   // ── The ground, and what's under it ──
   earth() {
@@ -82,7 +83,7 @@ export class Moscow {
       for (const [x, z, a, h] of s.zebra) n.frame(x, z, a, () => { for (let o = -h + 0.7; o < h - 0.3; o += 1.05) n.quad('paint', [o, 0.014, 1.8], [o + 0.5, 0.014, 1.8], [o + 0.5, 0.014, -1.8], [o, 0.014, -1.8], undefined, white, [0, 1, 0]); });
       this.finish(s.x, s.z); const g = this.group.children.at(-2); for (const q in by) g.add(mesh(weld(by[q]), this.look.mats[q], q)); this.sectors.push({ g, x: s.x, z: s.z, near: s.near || [] });
     }
-    for (const [x, z, k] of D.trees) { (k ? this.spruce : this.trees).push([x, 0.14, z, rnd(0.62, 1), rnd(6.28)]); this.solid(x, z, 0.45, 0.45, 6, 'tree'); }
+    for (const [x, z, k, gone] of D.trees) { const t = [x, 0.14, z, rnd(0.62, 1), rnd(6.28)]; if (gone) continue; (k ? this.spruce : this.trees).push(t); this.solid(x, z, 0.45, 0.45, 6, 'tree'); }
   }
   // More of the same, as far as you can see
   beyond() { this.start(); const m = this.m; for (let r = 0; r < 3; r++) for (let i = 0; i < 74; i++) { const a = ((i + r * 0.5) / 74) * 6.283 + rnd(-0.03, 0.03); let d = 300; while (d < 1000 && look1(FREE, Math.sin(a) * d, Math.cos(a) * d) > 0) d += 12; d += 45 + r * 60 + rnd(30); if (d > 1040) continue; const w = rnd(36, 74), h = pick([13.5, 27, 27, 40.5, 54]), k = 1 / 67.2, o = rnd(); m.frame(Math.sin(a) * d, Math.cos(a) * d, a + Math.PI + rnd(-0.4, 0.4), () => { m.quad('far', [-w / 2, 0, 7], [w / 2, 0, 7], [w / 2, h, 7], [-w / 2, h, 7], [o, 0, o + w * k, h / 13.5]); for (const s of [-1, 1]) m.quad('far', s > 0 ? [w / 2, 0, 7] : [-w / 2, 0, -7], s > 0 ? [w / 2, 0, -7] : [-w / 2, 0, 7], s > 0 ? [w / 2, h, -7] : [-w / 2, h, 7], s > 0 ? [w / 2, h, 7] : [-w / 2, h, -7], [o, 0, o + 14 * k, h / 13.5]); m.quad('far', [-w / 2, h, 7], [w / 2, h, 7], [w / 2, h, -7], [-w / 2, h, -7]); }); } this.group.add(m.build(this.look.mats, { cast: false, receive: false })); }
@@ -94,7 +95,7 @@ export class Moscow {
   // ── What's drawn and what isn't. The houses round you have window frames and drainpipes; the rest have windows ──
   update(x, z) {
     const L = this.look, q = L.quality, R = [44, 60, 95][q], F = [300, 420, 800][q], S = [95, 125, 160][q]; for (const d of this.details) d.g.visible = (d.x - x) ** 2 + (d.z - z) ** 2 < (d.r || S) ** 2; this.plants.update(x, z); if (this.at_ && Math.hypot(x - this.at_[0], z - this.at_[1]) < 5) return; this.at_ = [x, z];
-    for (const s of this.sectors) { const d = Math.hypot(s.x - x, s.z - z); s.g.visible = d < F; if (d > R + 130 && !s.on) continue; s.on = false; for (const h of s.near) { const on = (h[1] - x) ** 2 + (h[2] - z) ** 2 < R * R; if (on) s.on = true; if (on && !h.g) { const P = this.kinds[h[0]], g = (h.g = new T.Group()); g.position.set(h[1], 0, h[2]); g.rotation.y = h[3]; g.updateMatrixWorld(); for (const n in P.fine) { const m = mesh(P.fine[n], L.mats[n], n, q > 1); m.renderOrder = -0.5; g.add(m); m.matrixWorld.copy(g.matrixWorld); } this.group.add(g); g.matrixAutoUpdate = false; } else if (!on && h.g) { h.g.removeFromParent(); h.g = null; } } }
+    for (const s of this.sectors) { const d = Math.hypot(s.x - x, s.z - z); s.g.visible = d < Math.min(F, s.most || F); if (d > R + 130 && !s.on) continue; s.on = false; for (const h of s.near) { const on = (h[1] - x) ** 2 + (h[2] - z) ** 2 < R * R; if (on) s.on = true; if (on && !h.g) { const P = this.kinds[h[0]], g = (h.g = new T.Group()); g.position.set(h[1], 0, h[2]); g.rotation.y = h[3]; g.updateMatrixWorld(); for (const n in P.fine) { const m = mesh(P.fine[n], L.mats[n], n, q > 1); m.renderOrder = -0.5; g.add(m); m.matrixWorld.copy(g.matrixWorld); } this.group.add(g); g.matrixAutoUpdate = false; } else if (!on && h.g) { h.g.removeFromParent(); h.g = null; } } }
   }
   // ── Walls that aren't square to anything ──
   solid(x, z, w, d, h = 3, tag) { const f = this.m?.f, p = f ? this.m.put([x, 0, z]) : [x, 0, z], c = f ? f.c : 1, s = f ? f.s : 0, W2 = (Math.abs(c) * w + Math.abs(s) * d) / 2, D2 = (Math.abs(s) * w + Math.abs(c) * d) / 2, b = { x: p[0], z: p[2], hw: w / 2, hd: d / 2, c, s, h, tag, x0: p[0] - W2, x1: p[0] + W2, z0: p[2] - D2, z1: p[2] + D2 }; this.solids.push(b); for (let i = Math.floor(b.x0 / 20); i <= Math.floor(b.x1 / 20); i++) for (let j = Math.floor(b.z0 / 20); j <= Math.floor(b.z1 / 20); j++) { const k = i * 1000 + j; this.grid.has(k) ? this.grid.get(k).push(b) : this.grid.set(k, [b]); } return b; }
@@ -127,7 +128,7 @@ export class Moscow {
   address() {
     const T_ = (this.named = new Map()), L = D.houses.map((h, i) => [h, i]).filter(([h]) => this.kinds[h[0]].shop), take = (id, lon, lat, sign) => { const [x, z] = where(lon, lat); let b = null, bd = 1e9; for (const [h, i] of L) { if (T_.has(i)) continue; const d = Math.hypot(h[1] - x, h[2] - z) + (within(sign) && !INSIDE[this.kinds[h[0]].tile].includes(sign) ? 75 : 0); if (d < bd) { bd = d; b = [h, i]; } } const [[k, X, Z, f], i] = b, P = this.kinds[k], o = P.w > 24 ? -P.w / 4 + 0.5 : 0, at = P.d / 2 + 2.3; T_.set(i, [id, sign]); this.spots[id] = { x: X + o * Math.cos(f) + at * Math.sin(f), z: Z - o * Math.sin(f) + at * Math.cos(f), face: f, off: Math.round(bd) }; return this.spots[id]; };
     for (const [id, lon, lat, sign, name, icon, col] of DOORS) { const p = take(id, lon, lat, sign); if (icon) this.places.push({ id, x: p.x, z: p.z, name, icon, col, heals: id === 'home' || id === 'hospital', sort: id === 'home' ? 'home' : 'shop' }); } EATS.forEach(([a, b], i) => { const p = take('eat' + i, a, b, i % 2 ? 'shaurma' : 'prod'); this.places.push({ id: 'eat' + i, x: p.x, z: p.z, name: 'Something to eat', icon: 'food', col: '#F4EFDF', heals: true, sort: 'trade' }); }); AIDS.forEach(([a, b], i) => { const p = take('aid' + i, a, b, 'apteka'); this.places.push({ id: 'aid' + i, x: p.x, z: p.z, name: 'Chemist', icon: 'cross', col: '#fff', heals: true, sort: 'trade' }); });
-    this.metro = METRO.map(([name, a, b], i) => { const p = take('m' + i, a, b, 'metro'); this.places.push({ id: 'm' + i, x: p.x, z: p.z, name: `Metro: ${name}`, icon: 'metro', col: '#F0574A', sort: 'shop' }); return { name, ...p }; });
+    this.metro = METRO.map(([name, a, b], i) => { const p = take('m' + i, a, b, 'metro'), hall = pavilion(this, D, i, p, (x, z) => look1(ROAD, x, z)); if (hall) { for (const [k, v] of T_) if (v[0] === 'm' + i) T_.delete(k); Object.assign(p, hall); } this.places.push({ id: 'm' + i, x: p.x, z: p.z, name: `Metro: ${name}`, icon: 'metro', col: '#F0574A', sort: 'shop' }); return { name, ...p }; });
     for (const [n, x, z] of D.marks) if (LABELS[n]) this.labels.push([LABELS[n], x, z]);
   }
   // Somewhere to stand in front of everything you'd recognise
