@@ -43,11 +43,11 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 | `street-tree` | Low-poly deciduous tree | 4.8 × 7 × 4.8 m |
 
 | `moscow-historic-block` | Historic Moscow perimeter block with mouldings and tall windows | 24 × 13 × 1.3 m |
-| `moscow-government-building` | Formal civic/government building with colonnade and stepped crown | 36 × 18 × 15 m |
+| `moscow-government-building` | Formal civic/government building with colonnade and stepped crown | 36 × 20.5 × 15 m |
 | `moscow-office-block` | Late-1990s/early-2000s glass-and-stone office block | 24 × 25 × 18 m |
 | `moscow-cinema` | Soviet-era cinema with projecting entrance and marquee | 30 × 8 × 18 m |
 | `moscow-rail-station` | Rail station with central tower and platform canopy | 42 × 18 × 24 m |
-| `moscow-orthodox-church` | Orthodox church with central dome and four smaller cupolas | 17 × 20 × 23 m |
+| `moscow-orthodox-church` | Orthodox church with central dome and four smaller cupolas | 17 × 20 × 22 m |
 
 | `moscow-khrushchyovka` | Five-storey early mass-housing block with compact balconies | 20 × 13 × 1.5 m |
 | `moscow-nine-storey-panel` | Nine-storey late Soviet panel apartment block | 34 × 25 × 1.5 m |
@@ -57,7 +57,7 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 
 ## Material slots
 
-The factories use the game's existing material keys: `plaster`, `glass`, `concrete`, `paint`, `brick`, `steel`, `wood`, `dry`, and `gold`. The source maps all generated surfaces onto these existing slots; no new shader/material type is introduced.
+The geometry uses the existing surface keys `plaster`, `glass`, `concrete`, `paint`, `brick`, `steel`, `wood`, `dry`, and `gold`. The game's `NAMES` mapping groups the ordinary surfaces under the existing `solid` renderer material; `glass` and `gold` retain their own material groups. No new shader or runtime material type is introduced.
 
 ## Part 1 reuse
 
