@@ -1,0 +1,428 @@
+[
+  {
+    "who": "arsen",
+    "total_lines": 17,
+    "pilot_lines": 11,
+    "status": "pilot"
+  },
+  {
+    "who": "babushka",
+    "total_lines": 40,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "belova",
+    "total_lines": 14,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "boris",
+    "total_lines": 17,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "captain",
+    "total_lines": 51,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "changer",
+    "total_lines": 38,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "clerk",
+    "total_lines": 90,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "diktor",
+    "total_lines": 27,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "dima",
+    "total_lines": 19,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "director",
+    "total_lines": 28,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "doctor",
+    "total_lines": 18,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "drunk",
+    "total_lines": 19,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "edik",
+    "total_lines": 25,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "engineer",
+    "total_lines": 3,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "foreman",
+    "total_lines": 24,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "genka",
+    "total_lines": 64,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "gia",
+    "total_lines": 56,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "girl",
+    "total_lines": 26,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "gosha",
+    "total_lines": 12,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "grachyov",
+    "total_lines": 33,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "guard",
+    "total_lines": 12,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "host",
+    "total_lines": 2,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "inga",
+    "total_lines": 30,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "karelin",
+    "total_lines": 7,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "kastet",
+    "total_lines": 20,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "katya",
+    "total_lines": 100,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "klava",
+    "total_lines": 35,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "kristina",
+    "total_lines": 12,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "lad",
+    "total_lines": 71,
+    "pilot_lines": 3,
+    "status": "pilot"
+  },
+  {
+    "who": "lavrova",
+    "total_lines": 37,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "lebedev",
+    "total_lines": 18,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "lena",
+    "total_lines": 37,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "lyokha",
+    "total_lines": 64,
+    "pilot_lines": 7,
+    "status": "pilot"
+  },
+  {
+    "who": "lyuda",
+    "total_lines": 43,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "man",
+    "total_lines": 84,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "marat",
+    "total_lines": 33,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "mason",
+    "total_lines": 30,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "me",
+    "total_lines": 482,
+    "pilot_lines": 14,
+    "status": "pilot"
+  },
+  {
+    "who": "militsiya",
+    "total_lines": 5,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "misha",
+    "total_lines": 25,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "mum",
+    "total_lines": 61,
+    "pilot_lines": 5,
+    "status": "pilot"
+  },
+  {
+    "who": "nina",
+    "total_lines": 38,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "nyura",
+    "total_lines": 3,
+    "pilot_lines": 3,
+    "status": "pilot"
+  },
+  {
+    "who": "orlov",
+    "total_lines": 19,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "palych",
+    "total_lines": 30,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "pasha",
+    "total_lines": 26,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "pilyugin",
+    "total_lines": 9,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "porter",
+    "total_lines": 3,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "radio",
+    "total_lines": 1,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "raisa",
+    "total_lines": 27,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "rimma",
+    "total_lines": 23,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "rival",
+    "total_lines": 58,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "ryzhy",
+    "total_lines": 32,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "sanya",
+    "total_lines": 39,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "semyonych",
+    "total_lines": 30,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "shurup",
+    "total_lines": 10,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "slava",
+    "total_lines": 79,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "sveta",
+    "total_lines": 73,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "tamara",
+    "total_lines": 25,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "teacher",
+    "total_lines": 39,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "tolik",
+    "total_lines": 48,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "tyoma",
+    "total_lines": 15,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "valentin",
+    "total_lines": 3,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "vera",
+    "total_lines": 41,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "vova",
+    "total_lines": 13,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "vovka",
+    "total_lines": 33,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "woman",
+    "total_lines": 74,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "worker",
+    "total_lines": 55,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "zhenya",
+    "total_lines": 22,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "zhora",
+    "total_lines": 6,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  },
+  {
+    "who": "zina",
+    "total_lines": 66,
+    "pilot_lines": 0,
+    "status": "unrecorded in pilot"
+  }
+]

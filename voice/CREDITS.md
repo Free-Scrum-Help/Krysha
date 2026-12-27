@@ -8,3 +8,11 @@ Nobody in this game is a real person speaking. Every voice is made by a computer
 | Checking that the words came out right | [GigaAM v2](https://github.com/salute-developers/GigaAM), a Russian speech recogniser. Nothing of it is in the game. | MIT |
 
 The words were written for this game, in English and in Russian. If you use the recordings somewhere else, say that they're computer-made: the voice model's licence asks for that.
+
+## Russian dialogue pilot
+
+The replacement takes in `home.bin` and `m-station.bin` are original
+computer-generated speech made for Krysha using OpenAI Sound. Six separate
+fictional voice profiles were used; no person was impersonated or sampled.
+The original script is unchanged. All other recordings retain their original
+credits above. See [pilot scope and listening notes](../docs/voice/README.md).
