@@ -40,7 +40,7 @@ The front of each prefab faces +Z. Coordinates and dimensions are metres; the ba
 
 ## Material slots
 
-The factories use named parts rather than hard-coded Three.js materials: `wall`, `glass`, `trim`, `plaster`, `brick`, `concrete`, `roof`, `steel`, `wood`, `paint`, `leaves`, and `dark`. Map these to the same material objects used by the existing city renderer. Unknown or unused material slots are not created.
+The factories use the game's existing material keys: `plaster`, `glass`, `concrete`, `paint`, `brick`, `steel`, `wood`, and `dry`. The source maps all generated surfaces onto these existing slots; no new shader/material type is introduced.
 
 ## Part 1 reuse
 
