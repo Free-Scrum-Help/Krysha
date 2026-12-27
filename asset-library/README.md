@@ -8,6 +8,12 @@ The current game already has a bespoke packed model library in `/models/`. Its r
 
 Moscow Part 2 is already implemented in `src/moscow.js`, with hand-built landmark geometry in `src/landmarks.js`. Its map data and story are in `/moscow/` and `src/moscow1.js`–`src/moscow3.js`. The current landmarks are procedural meshes, not a general-purpose imported architecture library.
 
+## Original in-repository prefab library
+
+The first usable prefab batch lives in `src/architecture.js`: 25 original game-native geometry generators built on the existing `Mesher`. The machine-readable list is `ASSET_MANIFEST.json`; dimensions, integration notes and the browser preview are documented in `PROCEDURAL_PREFABS.md`. Preview all prefabs at `tools/models/architecture-preview.html`.
+
+These procedural prefabs are developer-usable geometry source, but are not yet placed into either city map. No third-party model binaries have been downloaded or added in this branch.
+
 ## Folder layout for incoming assets
 
 Use this structure for source assets before conversion:
