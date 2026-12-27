@@ -64,9 +64,8 @@ The developer guide's remaining gaps, ordered by practical dependency:
 
 1. **Moscow 2000–2012 vehicles** — foreign saloon, black 4x4, hatchback, Gazelle minibus, trolleybus, tram, police car and ambulance. These require the packed-model route, vetted source models and CC0/MIT/CC BY 4.0 credits.
 2. **Moscow 2000–2012 clothing** — suits, down jackets, jeans, office wear, riot police and Moscow militsiya. Reuse existing body/rig/motion system; add only genuinely missing outfits and heads.
-3. **Moscow buildings** — glass offices, shopping centre, cinema, hotel, embassy/guard hut, small churches and construction site/crane. Reuse `C.house()` and `C.shop()` where appropriate.
-4. **Stations and riverfront** — platform and train interiors, departure boards, granite embankments, bridge parapets, lamps and boats.
-5. **Vegetation** — lime, poplar, hedge and flower-bed packed models, with near geometry and billboard LOD.
+3. **Stations** — platform geometry and trains/interiors remain. Platform geometry requires `decks` registration coordinated with the game team; trains belong in the packed-model pipeline.
+4. **Vegetation** — lime, poplar, hedge and flower-bed packed models, with near geometry and billboard LOD.
 6. **Further Zavodogorsk infill** — only items confirmed missing after checking the native street set and actual map.
 
 ## Acceptance standard
