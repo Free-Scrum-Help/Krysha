@@ -1,0 +1,156 @@
+[
+  {
+    "i": 1,
+    "pack": "m-station",
+    "ru": "Десять лет назад отец купил билет до этого вокзала. В четверг он упал. А поезд был в понедельник.",
+    "duration": 6.57,
+    "pace": 14.8,
+    "median_f0_hz": 164.4,
+    "rms_db": -19.6,
+    "peak_db": -5.0,
+    "silence_trimmed": 1.01
+  },
+  {
+    "i": 2,
+    "pack": "m-station",
+    "ru": "Из его дела пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени.",
+    "duration": 6.47,
+    "pace": 14.5,
+    "median_f0_hz": 163.3,
+    "rms_db": -19.6,
+    "peak_db": -4.3,
+    "silence_trimmed": 1.08
+  },
+  {
+    "i": 3,
+    "pack": "m-station",
+    "ru": "Сам донесу.",
+    "duration": 1.16,
+    "pace": 9.5,
+    "median_f0_hz": 118.2,
+    "rms_db": -19.6,
+    "peak_db": -4.400000095367432,
+    "silence_trimmed": 0.0
+  },
+  {
+    "i": 4,
+    "pack": "m-station",
+    "ru": "И одна бумажка. Вот за неё я бы тебя убил.",
+    "duration": 3.06,
+    "pace": 13.7,
+    "median_f0_hz": 122.4,
+    "rms_db": -19.6,
+    "peak_db": -3.7,
+    "silence_trimmed": 0.21
+  },
+  {
+    "i": 5,
+    "pack": "m-station",
+    "ru": "Сколько до Пятницкой?",
+    "duration": 1.35,
+    "pace": 15.5,
+    "median_f0_hz": 187.5,
+    "rms_db": -19.6,
+    "peak_db": -6.199999809265137,
+    "silence_trimmed": 0.0
+  },
+  {
+    "i": 6,
+    "pack": "m-station",
+    "ru": "За что?",
+    "duration": 0.94,
+    "pace": 7.5,
+    "median_f0_hz": 157.9,
+    "rms_db": -19.6,
+    "peak_db": -3.200000047683716,
+    "silence_trimmed": 0.0
+  },
+  {
+    "i": 7,
+    "pack": "m-station",
+    "ru": "С поезда.",
+    "duration": 1.01,
+    "pace": 8.9,
+    "median_f0_hz": 142.0,
+    "rms_db": -19.6,
+    "peak_db": -8.800000190734863,
+    "silence_trimmed": 0.0
+  },
+  {
+    "i": 8,
+    "pack": "m-station",
+    "ru": "Я тихий.",
+    "duration": 1.02,
+    "pace": 7.8,
+    "median_f0_hz": 116.5,
+    "rms_db": -20.0,
+    "peak_db": -8.199999809265137,
+    "silence_trimmed": 0.0
+  },
+  {
+    "i": 9,
+    "pack": "m-dawn",
+    "ru": "Вы убили человека и не спросили, кому это надо.",
+    "duration": 3.48,
+    "pace": 13.5,
+    "median_f0_hz": 171.4,
+    "rms_db": -19.6,
+    "peak_db": -4.2,
+    "silence_trimmed": 0.24
+  },
+  {
+    "i": 10,
+    "pack": "m-motorcade",
+    "ru": "Десять метров. Он ко мне спиной. Отсчитывает мелочь за свечку.",
+    "duration": 4.67,
+    "pace": 13.3,
+    "median_f0_hz": 156.9,
+    "rms_db": -23.7,
+    "peak_db": -8.7,
+    "silence_trimmed": 0.23
+  },
+  {
+    "i": 11,
+    "pack": "m-tell",
+    "ru": "Я ударил человека по имени Геннадий, потому что он не заплатил. Ему был сорок один. Я к нему потом ездил. Он мне чаю налил.",
+    "duration": 8.53,
+    "pace": 14.4,
+    "median_f0_hz": 157.4,
+    "rms_db": -19.6,
+    "peak_db": -2.9,
+    "silence_trimmed": 1.28
+  },
+  {
+    "i": 12,
+    "pack": "m-pipes",
+    "ru": "Указ номер пять. Его никто не отменил. Пятая линия три года звонит в моей приёмной, а я ни разу не спросил зачем.",
+    "duration": 7.71,
+    "pace": 14.7,
+    "median_f0_hz": 158.9,
+    "rms_db": -19.6,
+    "peak_db": -2.8,
+    "silence_trimmed": 1.36
+  },
+  {
+    "i": 13,
+    "pack": "m-lastnight",
+    "ru": "Он купил билет до этой улицы. Я от вокзала сюда двадцать один год шёл.",
+    "duration": 4.59,
+    "pace": 15.2,
+    "median_f0_hz": 162.2,
+    "rms_db": -19.6,
+    "peak_db": -3.0,
+    "silence_trimmed": 1.0
+  },
+  {
+    "i": 14,
+    "pack": "m-bus",
+    "ru": "Тогда в нём был бы медведь.",
+    "duration": 2.12,
+    "pace": 12.7,
+    "median_f0_hz": 120.6,
+    "rms_db": -22.1,
+    "peak_db": -5.0,
+    "silence_trimmed": 0.0
+  }
+]

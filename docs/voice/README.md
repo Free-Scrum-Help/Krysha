@@ -20,3 +20,30 @@ only that pack's index entry changes. No other part of the game is changed.
 
 The developers requested 14 lines of Kostya in one steady voice before proceeding.
 No further character recording should begin until Igor approves the new audition.
+
+### Kostya audition — ready for Igor
+
+[Listen to all fourteen lines](kostya.mp3) (1:06; eight station lines, then the
+six specified emotional tests in the brief's order). One continuous 79.3-second
+take, cut on verified silent gaps, with excessive quiet gaps shortened. No pitch
+shifting or voice effects. Speech levels matched to the pilot; the whisper is
+quieter. One second of silence between clips for listening. MP3 mono 24 kHz.
+
+The actual isolated clips were checked with the unmodified developer
+`listen.py` using GigaAM v2 and the requested speaker embedding model:
+
+- 14 lines, 0 flagged for another listen
+- 0.77 average speaker similarity (target 0.65)
+- 13.7 letters per second (target 11–14)
+- «Сам донесу» now recognised as «сам донесу».
+
+[Checker output](kostya-check.txt) and [per-line metrics](kostya-lines.json).
+An approximate independent median-F0 measurement ranges 116.5–187.5 Hz,
+so some lines remain higher than the old Kostya's 91–128 Hz; these estimates
+are not a substitute for listening. The audio could not be auditioned by ear
+in this chat; the test cannot confirm natural accent, word stress or acting.
+Please review those and the voice identity across emotions. Nothing from this
+audition has been installed in the game. Stop here until Igor approves.
+
+Full repository validation on the updated PR branch: `tools/test-voices.mjs`
+with all 253 actual voice packs present reports **All 3659 lines have a voice.**

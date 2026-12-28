@@ -1,0 +1,35 @@
+Kostya audition — 14 isolated clips from one long Sound take.
+Unmodified dev tools/voice/listen.py (GigaAM v2 Russian transducer and
+3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx; sherpa-onnx 2.0.4).
+The 14 exact lines are isolated in temporary audition packs, not applied to the game.
+Command:
+python dev/tools/voice/listen.py audition/lines.json audition/voice models/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19 models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx m- me
+
+
+me: 14 lines, 13.7 letters a second, 0.77 like themselves
+
+14 lines, 0 to listen to again.
+
+Additional check: explicitly recognised the prior problematic line.
+Expected: Сам донесу.
+Heard: сам донесу
+
+Reapplied original Moscow pilot (25 clips) check, for reference:
+Words, m-station, me: Сам донесу.
+    heard: сам дай несу
+
+arsen: 11 lines, 12.7 letters a second, 0.77 like themselves
+me: 8 lines, 9.9 letters a second, 0.69 like themselves
+lad: 3 lines, 9.2 letters a second
+nyura: 3 lines, 11.1 letters a second, 0.59 like themselves
+
+25 lines, 1 to listen to again.
+
+The pilot's old Kostya line is intentionally still unchanged in the runtime
+pack pending approval. The audition corrects it, but is not installed.
+
+Full repository voice check on the reconciled PR branch with all 253 binary
+packs present (sparse checkout of src, tools/voice, tools/test-voices.mjs, voice):
+node tools/voice/lines.mjs /tmp/krysha-voice-lines.json
+node tools/test-voices.mjs /tmp/krysha-voice-lines.json
+All 3659 lines have a voice.
