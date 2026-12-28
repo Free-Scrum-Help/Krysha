@@ -27,7 +27,7 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Drink. It dulls the pain, then the steering, and then you wake up in a fountain.
 - Follow a story of 51 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It hadn’t snowed yet. Every place you look after knows a piece of what really happened.
 - Two more threads run through it. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
-- Then play **Krysha 2**: Moscow, in October 2000. It’s on the title screen, or take the train at the end of the first one, whatever the ending, and bring what’s in your pockets. You get the rings, the radial streets and the river where they really are, at about a quarter of the size, with Red Square, the seven Stalin towers, three stations and ten metro stops. Twenty-three chapters in five acts, from October 2000 to January 2012, with six endings that depend on what you chose on the way.
+- Then play **Krysha 2**: Moscow, in October 2000. It’s on the title screen, or take the train at the end of the first one, whatever the ending, and bring what’s in your pockets. You get the rings, the radial streets and the river where they really are, at about a quarter of the size, with Red Square, the seven Stalin towers, three stations and ten metro stops. Ninety-six chapters in eight acts, from October 2000 to January 2012. You go to find out who had your father killed, and the order turns out to have come from the very top. So you start with one house, and work your way up until you’re the one who can put it right, if you can do it without turning into them. Six endings, depending on what you chose on the way. You can go back to any chapter from the menu.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -68,7 +68,9 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/front.js`, `src/windows.js`, `src/frontpaint.js` | Outside the department store: the windows, the way in, the mosaic, and who’s there |
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
 | `src/moscow.js`, `src/landmarks.js` | Moscow: the city, and the buildings you’d know it by |
-| `src/moscow1.js`, `src/moscow2.js`, `src/moscow3.js` | The Moscow story: act one, acts two and three, acts four and five and the endings |
+| `src/krysha2.js` | The running order of Krysha 2: every chapter, and the month it happens in |
+| `src/moscow1.js` to `moscow3.js`, `src/act2.js` to `act8.js` | The chapters themselves. `moscow1` is act one, `moscow2` and `moscow3` have the oldest chapters of the later acts, and the endings |
+| `src/kit.js`, `src/puzzles.js` | What those chapters are built from: driving somebody, following on foot, standing your ground, convoys, signatures, counting lorries, reading a typewriter ribbon |
 | `tools/moscow/build.py` | Draws `moscow/map.json` and two pictures from longitudes and latitudes |
 | `src/halls.js`, `src/inside.js` | Going in and out of them, and what everybody inside will do for you |
 | `src/parlour.js`, `src/tips.js` | Arm wrestling, cards, cups, fruit machines and safes; and the rumours |

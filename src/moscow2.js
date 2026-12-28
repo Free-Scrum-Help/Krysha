@@ -13,7 +13,10 @@ export const spot = (id) => G.city.spots[id];
 export const kerb = (p) => { const s = G.city.street(p), [x, z, ux, uz] = G.city.along(s.e, s.s), o = s.e.h - 1.25, side = (p.x - x) * -uz + (p.z - z) * ux > 0 ? 1 : -1; return { x: x - uz * o * side, z: z + ux * o * side, face: Math.atan2(ux * side, uz * side) }; };
 export const beside = (p, dx, dz, turn = 0) => ({ x: p.x + dx * Math.cos(p.face) + dz * Math.sin(p.face), z: p.z - dx * Math.sin(p.face) + dz * Math.cos(p.face), face: p.face + turn });
 // The four columns: iron, money, people, honest
-export const mark = (k, n = 1) => { const T = (S.flags.tally ||= { iron: 0, money: 0, people: 0, honest: 0 }); T[k] += n; };
+// Kept chapter by chapter, so that playing one again changes what it said and doesn't say it twice. `tally` is what games from before that had
+export const mark = (k, n = 1) => { const M = ((S.flags.marks ||= {})[now.job?.id || ''] ||= {}); M[k] = (M[k] || 0) + n; };
+export const unmark = (id) => { if (S.flags.marks) delete S.flags.marks[id]; };
+export const tally = () => { const T = { iron: 0, money: 0, people: 0, honest: 0, ...S.flags.tally }; for (const m of Object.values(S.flags.marks || {})) for (const k in m) T[k] += m[k]; return T; };
 export const mine = () => (G.car && !G.car.gone ? G.car : G.mycar());
 // Bring the car up to somebody, and let them in. They come out to the kerb, as anybody would. If your car's in bits, there's always another
 export const pickup = async (n, text) => {
@@ -21,9 +24,15 @@ export const pickup = async (n, text) => {
   st.doing('drive', n, 'pickup'); todo(text, n); let t = 0; await until(() => { st.aim(n); if (!G.car && (t += G.dt) > 1) { t = 0; mine(); } if (G.car && G.car.hp <= 0) return false; return G.car && far(G.car.x, G.car.z, n.x, n.z) < 11 && Math.hypot(G.car.vx, G.car.vz) < 3; }); n.mode = 'stand'; n.script = null; await st.inside(n, G.car); return G.car;
 };
 // Somebody who was with you when it went wrong, back where they were standing
-export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); };
+export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); st.ashore(n); };
 // One lot at a time, and if they put you down you start again from that lot, not from the first
 export const wave = (make, text) => leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); await beaten(make(), text); });
+// A car that doesn't do anything but follow you, and tell somebody where you've been. Out of its sight for a few seconds, and it's lost you
+export const shake = async (kind, text, { v = 16, away = 130, secs = 8 } = {}) => {
+  let c = null; await until(() => (c = G.garage.cruise(st.you(), kind))); Object.assign(c, { held: true, lent: true, keep: true }); let t = 9, out = 0, met = false; now.bin.push({ remove: () => { Object.assign(c, { held: false, lent: false, keep: false }); if (c.ai) { c.ai.trip = false; c.ai.e = null; } } });
+  const off = st.each((dt) => { t += dt; const y = st.you(), d = far(c.x, c.z, y.x, y.z); if (d < 22) { c.ai = null; c.gas = 0; c.vx *= 1 - dt * 3; c.vz *= 1 - dt * 3; t = 9; return; } if (t > 1.6 && d > 26) { t = 0; const P = G.city.trip(c, y); if (P.length > 2) c.ai = { mood: v, wait: 0, trip: true, path: P.slice(1), e: 1 }; } if (c.ai) c.ai.mood = d < 40 ? v * 0.7 : d < 60 ? v : v + 5; });
+  st.doing('lose', c); todo(text, null); try { await until(() => { const y = st.you(), d = far(c.x, c.z, y.x, y.z), seen = d < away && (d < 65 || G.city.ray(c.x, 1.4, c.z, y.x, 1.4, y.z) > 0.95); if (!met) { met = seen && d < 60; return c.gone || c.hp < c.k.hp * 0.3; } out = seen ? Math.max(0, out - G.dt * 1.5) : out + G.dt; st.gauge(seen ? 'They can see you' : 'Losing them', seen ? 1 - out / secs : out / secs, seen ? '#E5533C' : '#8EE07A'); return out > secs || c.gone || c.hp < c.k.hp * 0.3; }); } finally { off(); st.gauge(null); } snd.play('good'); return c;
+};
 // There's no gym in this part. You've been doing this for years, and it goes on getting easier
 export const grow = () => { S.muscle = Math.max(S.muscle, Math.min(9, 5 + S.job * 0.2)); S.nerve = Math.max(S.nerve, Math.min(9, 5 + S.job * 0.2)); S.bat = true; };
 export const suit = async (id, car) => { if (!S.clothes.includes(id)) S.clothes.push(id); S.jacket = id; S.hat = 'none'; await dress(); if (car) { S.car = car; if (!S.cars.includes(car)) S.cars.push(car); } };
@@ -87,7 +96,7 @@ export const MOSCOW2 = [
       me: What does your wife do? | Кто у вас жена?
       pilyugin: She’s a statistician. | Статистик.`); await road.run(car, 'Get Pilyugin to <b>Leningradsky station</b>. There’s a grey Volga behind you.', spot('leningradsky'), { waves: [{ at: 25, n: 1 }, { at: 170, n: 1 }], kind: 'volga', hp: 60, v: 18, r: 16 }); st.outOf(P); });
     await talk(P, `
-      pilyugin: Two hundred and sixty on paper. Four hundred in life. It’s Mercury’s seal on the difference. Write it down, would you? I’m not allowed a pencil any more. | По бумагам двести шестьдесят. В жизни четыреста. На разнице пломба «Меркурия». Запишите, а? Мне карандаш больше нельзя.`); clue('lorries');
+      pilyugin: Two hundred and sixty on paper. Four hundred in life. It’s Mercury’s seal on the difference. Write it down, would you? I’m not allowed a pencil any more. | По бумагам двести шестьдесят. В жизни четыреста. На разнице пломба «Меркурия». Запишите, а? Мне карандаш больше нельзя.`); clue('lorries2');
   } },
 
   { id: 'm-archive', at: 108, where: 'history', hint: 'Lebedev’s got a key he shouldn’t have. Meet him at night by the <b>Historical Museum</b>, on Red Square.', title: 'АРХИВ', sub: 'The archive', run: async () => {
@@ -100,6 +109,7 @@ export const MOSCOW2 = [
     while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); snd.play('door'); await black(async () => { await G.wait(0.5); await st.say(`
       me: Room 412. Shelf nine. They’ve even kept the tea stains. | Кабинет 412. Стеллаж девять. Даже пятна от чая сохранили.
       me: The switchboard log. Wednesday, the ninth of May. Victory Day, the whole building’s on holiday. Third floor, a trunk call to Zavodogorsk. A minute and a half. | Журнал телефонной станции. Среда, девятое мая. День Победы, всё здание отдыхает. Третий этаж, межгород, Заводогорск. Полторы минуты.
+      me: And just before it, one coming in. Forty seconds, from inside Moscow, on line five. | А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.
       me: And underneath, the same hand. Another town. Another minute and a half. There’s a whole page of them. | А ниже тем же почерком. Другой город. Ещё полторы минуты. Тут их целая страница.`); }); clue('log');
     await leg(async () => { const B = gang(beside(p, -2, 6), 3, { looks: ['guard'], hp: 48, hit: 8, bat: 1 }); void chat('guard: Museum’s shut! Hands out of your pockets! | Музей закрыт! Руки из карманов!'); await beaten(B, 'It had an alarm. Of course it had an alarm.'); });
     await talk(L, `
@@ -129,7 +139,7 @@ export const MOSCOW2 = [
       arsen: That’s right. You remember that one. | Правильно. Вот этого и не забывай.`);
   } },
 
-  { id: 'm-convoy', at: 110, where: 'white', hint: 'There’s a deputy minister who needs driving. Go to the <b>White House</b>, on the embankment.', title: 'СОПРОВОЖДЕНИЕ', sub: 'The passenger', run: async () => {
+  { id: 'm-convoy', at: 110, where: 'white', hint: 'Grachyov wants somebody delivered alive. He’s a deputy minister called Karelin, he’s going up in the world, and somebody’d rather he didn’t. The <b>White House</b>, on the embankment.', title: 'СОПРОВОЖДЕНИЕ', sub: 'The passenger', run: async () => {
     await evening(18.5); const p = spot('white'), R = cast('grachyov', beside(p, -1, 0), { look: 'director' }), K = cast('karelin', beside(p, 1, 0.4), { look: 'changer' }); idle(K); await go('The Colonel’s with a man in a very long scarf.', R, 3.2);
     await talk(R, `
       grachyov: Anton Karelin. Deputy minister, for another month. Then minister. Unless he doesn’t get to Belorussky. | Антон Карелин. Замминистра, ещё месяц. Потом министр. Если доедет до Белорусского.
@@ -155,7 +165,7 @@ export const MOSCOW2 = [
 
   // ── Act three ──
   { id: 'm-heir', at: 149, where: 'mercury', hint: 'Three and a half years, and Orlov’s rung you himself. He’s at <b>Mercury</b>, and he’s whispering.', title: 'НАСЛЕДСТВО', sub: 'The inheritance', run: async () => {
-    await act('АКТ ТРЕТИЙ', 'Mercury. June 2004'); await morning(11); const p = spot('mercury'), O = cast('orlov', beside(p, 0.6, 0), { look: 'valentin' }); await go('Orlov’s at the side door, with one suitcase.', O, 3.2); await talk(O, `
+    await act('АКТ ЧЕТВЁРТЫЙ', 'Mercury. June 2004'); await morning(11); const p = spot('mercury'), O = cast('orlov', beside(p, 0.6, 0), { look: 'valentin' }); await go('Orlov’s at the side door, with one suitcase.', O, 3.2); await talk(O, `
       orlov: They came yesterday. Very polite. They asked if I’d ever thought about my health. | Вчера приходили. Очень вежливые. Спросили, не думал ли я о здоровье.
       me: Who? | Кто?
       orlov: His. They want Mercury. They were going to give it to somebody’s son-in-law. So I thought: no. I’ll give it to somebody he’s afraid of. | Его. Хотят «Меркурий». Собирались отдать чьему-то зятю. А я подумал: нет уж. Отдам тому, кого он боится.
@@ -171,7 +181,7 @@ export const MOSCOW2 = [
       orlov: You’re serious. You’re going to post me money. God, he’s right to be afraid of you. | Ты серьёзно. Будешь мне деньги слать. Господи, правильно он тебя боится.` : `
       orlov: One dollar. Well, I paid nothing at all, so you’re already a more honest man than me. | Один доллар. Ну, я-то вообще ничего не платил, так что ты уже честнее меня.`);
     await talk(O, `
-      orlov: You know I’ve never been past the third carriage? I always had somebody carry the bags. | Знаешь, я дальше третьего вагона никогда не ходил. За мной всегда сумки носили.`); st.walkOff(O, -Math.sin(spot('kazansky').face), -Math.cos(spot('kazansky').face), 1.8); await suit('italian', 'shestisoty'); S.flags.flat = 'kotel'; G.city.lodge(S); G.gain(20000); clue('letters');
+      orlov: You know I’ve never been past the third carriage? I always had somebody carry the bags. | Знаешь, я дальше третьего вагона никогда не ходил. За мной всегда сумки носили.`); st.walkOff(O, -Math.sin(spot('kazansky').face), -Math.cos(spot('kazansky').face), 1.8); await suit('italian', 'shestisoty'); S.flags.flat = 'kotel'; G.city.lodge(S); G.gain(20000); clue('letters2');
   }, done: () => G.hud.page('Mercury’s yours. So’s Orlov’s flat, in the tower on <b>Kotelnicheskaya</b>. That’s where you sleep now.') },
 
   { id: 'm-wages', at: 150, where: 'mercury', hint: 'There are people outside <b>Mercury</b>, banging on the pavement with helmets.', title: 'КАСКИ', sub: 'Eight months’ wages', run: async () => {
@@ -190,7 +200,7 @@ export const MOSCOW2 = [
       foreman: You’ve been standing here for two hours, you know that? Till the last one. | Ты уже два часа тут стоишь, заметил? Пока последнему не выдали.`);
   } },
 
-  { id: 'm-print', at: 151, where: 'paper', hint: 'Zhenya’s printing something tonight. She wants a driver. Go to <b>Stolitsa</b>.', title: 'ТИРАЖ', sub: 'The print run', run: async () => {
+  { id: 'm-print', at: 151, where: 'paper', hint: 'You won in court, and by the morning there wasn’t a court. There’s still the newspaper. Zhenya’s printing tonight, and she needs a driver. <b>Stolitsa</b>.', title: 'ТИРАЖ', sub: 'The print run', run: async () => {
     await evening(22.5); const p = spot('paper'), Z = cast('zhenya', beside(p, 0.8, 0), { look: 'inga' }); await go('Find Zhenya.', Z, 3.2); await talk(Z, `
       zhenya: Four years, Kostya. Lorries, judges, copper. It’s eight pages, and I’ve left your name out. | Четыре года, Костя. Фуры, судьи, медь. Восемь полос, и твоей фамилии там нет.
       me: Put it in. | Впиши.
@@ -230,7 +240,7 @@ export const MOSCOW2 = [
       me: We’ve got the letters, the log and the lorries. Who do we take it to? | У нас письма, журнал, фуры. Кому нести?
       lavrova: That’s what I’ve been sitting here thinking. There’s nobody on any floor who isn’t in his book. | Вот я сижу и думаю. Ни на одном этаже нет человека, которого нет в его книге.
       me: So somebody has to go up to the last one, and turn round. | Значит, кто-то должен подняться на последний и обернуться.
-      lavrova: Kostya. That’s an election. | Костя. Это же выборы.`); clue('book'); mark('honest');
+      lavrova: Kostya. That’s an election. | Костя. Это же выборы.`); clue('book2'); mark('honest');
   } },
 ];
 void tail; void ram; void trip; void soon; void now;

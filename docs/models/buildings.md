@@ -20,13 +20,14 @@ This is how some of them look today:
 
 ![Belorussky, Kazansky, Red Square, the Bolshoi, Christ the Saviour, the Gorky Park gate](landmarks-now.jpg)
 
-**Red Square's next, all of it. It has [its own page](red-square.md).** [The second versions of Kazansky and Yaroslavsky](#6-kazansky-and-yaroslavsky-the-second-version) can come at the same time, whenever they're ready. Then the rest of this list. One pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
+**Red Square's done, apart from a second version of the statue. It has [its own page](red-square.md).** **Next are two stations: [a second version of Kazansky](#6-kazansky-and-yaroslavsky-the-second-version), then [Leningradsky](#7-leningradsky).** Then the rest of this list. One pull request each. Read [what Belorussky taught us](#5-what-belorussky-taught-us) first.
 
 | File | Building | Room: across × front to back | What makes it itself |
 | --- | --- | --- | --- |
 | ~~`belorussky.glb`~~ done | Belorussky station | 34 × 22 m | Two wings meeting at a wide angle round the square, a big entrance arch, turrets. Pale green and white |
 | `kazansky.glb` (second version) | Kazansky station | 90 × 34 m | Cream walls with white stone carving, a stepped red and white tower at one end, the clock turret |
-| `yaroslavsky.glb` (second version) | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
+| `leningradsky.glb` | Leningradsky station | 48 × 22 m | Two long, calm storeys with a clock tower in the middle. [Its own section](#7-leningradsky) |
+| ~~`yaroslavsky.glb`~~ fine for now | Yaroslavsky station | 50 × 34 m | The deep entrance porch under a steep, tall roof, two towers that don't match, bands of coloured tile |
 | `bolshoi.glb` | Bolshoi theatre | 24 × 36 m | Eight columns, the chariot over the porch, a second gable behind it |
 | `christ.glb` | Christ the Saviour | 34 × 38 m | White stone, one great gold dome and four small ones, rounded gables, tall narrow windows |
 | `gorky.glb` | Gorky Park gate | 40 × 16 m | A huge plain arch with columns either side. People walk through the middle |
@@ -108,6 +109,8 @@ It went in first time, and it's the best building in the city. What we did on th
 
 ## 6. Kazansky and Yaroslavsky: the second version
 
+**Kazansky first: it's where the game starts, so it's the first building anybody sees. Yaroslavsky can stay as it is for now.** No mission goes there, and it does its job as you pass. Its list is below in case you ever come back to it.
+
 They're far better than what was there, and the overall shapes are right. But they don't look like *those* stations yet. Stand your render next to your own reference photo ([Kazansky](kazansky-review/front-overlay.jpg), [Yaroslavsky](yaroslavsky-review/front-overlay.jpg)) and work down these lists. Keep the size, the place of each part and the file name. Send each as a new pull request.
 
 **Both of them**
@@ -142,7 +145,20 @@ They're far better than what was there, and the overall shapes are right. But th
 6. The walls are warm cream, lighter than yours. Our list used to say red brick, which was our mistake: only the tower's red.
 7. The sign runs straight across four windows. It should be white letters standing on the edge of the base, clear of any glass.
 
-## 7. How the checker sees the rest
+## 7. Leningradsky
+
+It stands next to Yaroslavsky, across the square from Kazansky, and it's still our old plain yellow box. It should be the quiet one of the three.
+
+- **Room: 48 × 22 m**, and up to 15,000 triangles always and 45,000 close by, as for any landmark. Look up the height. If the real front's wider, take out bays from the wings, the same number each side.
+- **It's symmetrical.** Two storeys, long and level, with [a two-stage clock tower and a flagpole in the middle](https://new-eng.nu.oooinex.ru/en/9446/page/2012302?id=1923). Moskovsky station in St Petersburg is [its twin, built to the same design](https://en.wikipedia.org/wiki/Moskovsky_railway_station_(Saint_Petersburg)), so photos of that help with the detail, but not with the size or the colour.
+- **The windows make it.** Big round-headed pairs under one arch, with a thin column between them, all along the upper floor. Keep the real size of the windows, with wall between them: see what went wrong [on the other two](#6-kazansky-and-yaroslavsky-the-second-version).
+- Thin columns or flat pilasters between the bays on both floors, a deep cornice between the floors, and a deeper one under the roof.
+- **The way in** is in the middle, under the tower: the biggest arch at street level, with doors and glass set well back.
+- The clock has a pale face, with hands and marks. Name the hands `near.gold.hour` and `near.gold.minute` and point them at twelve, as on Spasskaya, and it'll tell the time.
+- ЛЕНИНГРАДСКИЙ ВОКЗАЛ in raised letters you can read from across the road, clear of any glass.
+- Take the colours from photos from 2000 to 2012. It's been repainted and rebuilt since.
+
+## 8. How the checker sees the rest
 
 It counts how many metres of edge, where the wall steps in or out, there are to each square metre of the front.
 

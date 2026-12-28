@@ -1,0 +1,27 @@
+# Krysha voice casting notes
+
+Saved fictional profiles from PR #28. Reuse each established voice; no real person or actor. These are the original profile descriptions, not instructions to recreate a different voice. For the telephone reveal, follow the recording brief: `five` is a younger `karelin`, not an unrelated voice. Other roles will be added only after casting. Generic roles need scene-specific voices during the full Part 2 rollout.
+
+## `arsen`
+
+Original fictional middle-aged male Moscow taxi driver named Arsen, circa 2000. Native fluent Russian conversational speech with normal natural Moscow phrasing, warm resonant mid-low baritone, animated but never exaggerated. Dry wit, relaxed storyteller rhythm, quick changes between jokes and earnest advice. Dry close microphone, no effects.
+
+## `lad`
+
+Original fictional native Russian-speaking young male street hustler, 18 to 21, Moscow in October 2000. Light quick middle-high tenor with a sly playful edge, informal city Russian, clear consonants and naturally reduced unstressed vowels. Nervous bravado when caught, conversational, no theatrical stereotype. Dry microphone, no effects.
+
+## `nyura`
+
+Original fictional older Russian-speaking woman in her late sixties, a Moscow landlady circa 2000. Native Russian with natural vowel reduction, lightly grainy grounded contralto, direct practical conversational delivery, dry humorous timing and natural small breaths. Not caricatured, no announcer or forced tremor. Dry microphone.
+
+## `lyokha`
+
+Original fictional native Russian-speaking young man around 22 from a provincial industrial city, Russia 1992. Everyday colloquial central Russian with natural vowel reduction and softness, bright slightly grainy mid-register tenor, cheerful old friend with quick wit, warm and spontaneous, relaxed pace with lively irregular emphasis and natural breath. Dry close conversational microphone, no radio announcer or exaggerated accent.
+
+## `mum`
+
+Original fictional Russian-speaking woman in her late forties, Kostya’s mother, from an industrial town in central Russia in 1992. Native contemporary-to-period neutral Russian pronunciation. Warm, worn but steady mid-low alto, matter-of-fact affection, slight breath at phrase ends, gentle worried intonation, no theatrical sobbing, clear dry close-mic conversation.
+
+## `me`
+
+Original fictional Russian-speaking man, Kostya, a 20-year-old recently returned from army service in 1992. Native central Russian pronunciation, naturally reduced unstressed vowels and soft consonants, restrained low-middle baritone, slightly dry, unshowy, guarded but human. Everyday conversational Russian, not a stage announcer or caricature. Moderate pace, subtle natural pauses, clear dry close-mic voice.

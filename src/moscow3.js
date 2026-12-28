@@ -1,4 +1,4 @@
-// Krysha 2, acts four and five: The Campaign (the winter of 2007) and The Top Floor (the winter of 2011), and the six ways it can end.
+// Krysha 2, the first and best-known chapters of acts seven and eight: The Campaign (the winter of 2007) and The Top Floor (2008 to 2012), and the six ways it can end.
 // The party, the ministers, the candidates and the state are all made up, and nobody in it is meant to be anybody.
 import { S, far, cap, save, pick } from './state.js';
 import { step } from './crowd.js';
@@ -8,26 +8,26 @@ import * as road from './road.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 import * as input from './input.js';
-import { spot, kerb, beside, mark, mine, pickup, wave, back, suit, secs, act, idle, scared, calm } from './moscow2.js';
+import { spot, kerb, beside, mark, mine, pickup, wave, back, suit, secs, act, idle, scared, calm, tally } from './moscow2.js';
 let G; export const init = (g) => (G = g);
-const T = () => ({ iron: 0, money: 0, people: 0, honest: 0, ...S.flags.tally });
+const T = tally;
 
 export const MOSCOW3 = [
-  // ── Act four ──
+  // ── Act seven ──
   { id: 'm-poster', at: 190, where: 'slab', hint: 'There’s a woman on <b>New Arbat</b> who gets people elected. She’s expecting you.', title: 'ОБЩАЯ КРЫША', sub: 'The face on the poster', run: async () => {
-    await act('АКТ ЧЕТВЁРТЫЙ', 'The campaign. November 2007'); await morning(10); const p = spot('slab'), B = cast('belova', beside(p, 0.6, 0), { look: 'lena' }); await go('Meet Marina Belova outside her office.', B, 3.2); await talk(B, `
+    await act('АКТ СЕДЬМОЙ', 'The campaign. November 2007'); await morning(10); const p = spot('slab'), B = cast('belova', beside(p, 0.6, 0), { look: 'lena' }); await go('Meet Marina Belova outside her office.', B, 3.2); await talk(B, `
       belova: Turn round. Again. Good, you look as though you’ve carried something. Karelin looks as though he’s been carried. | Повернитесь. Ещё раз. Хорошо, видно, что вы что-то носили. А по Карелину видно, что носили его.
-      me: He’s prime minister. | Он премьер.
-      belova: And by March he wants to be president. He’s got the television, the trains and the weather forecast. You’ve got four per cent, and a surname nobody can spell. | А к марту хочет быть президентом. У него телевидение, поезда и прогноз погоды. А у вас четыре процента и фамилия, в которой делают ошибки.
-      me: What’s the party called? | Как партия называется?
-      belova: Common Roof. You told a newspaper you used to do roofs. People like it. They think you’re a builder. | «Общая крыша». Вы сказали газете, что занимались крышами. Людям нравится. Думают, что вы строитель.
+      me: I drove him once. He sat in the back and never looked out of the window. | Я его возил однажды. Он сидел сзади и ни разу не посмотрел в окно.
+      belova: And by March he wants to be President. He’s got the television, the trains and the weather forecast. You’ve got four per cent, and a surname nobody can spell. | А к марту хочет быть президентом. У него телевидение, поезда и прогноз погоды. А у вас четыре процента и фамилия, в которой делают ошибки.
+      me: And I’ve got a party. Common Roof. | А ещё у меня есть партия. «Общая крыша».
+      belova: That’s the four per cent. People like it. They think you’re a builder. | Это и есть четыре процента. Людям нравится. Думают, что вы строитель.
       belova: Four posters, four squares, before his people get there with the paint. Yes, you. A candidate with glue on his sleeve is worth two per cent. | Четыре плаката, четыре площади, пока его люди не приехали с краской. Да, вы сами. Кандидат с клеем на рукаве даёт два процента.`);
     const L = ['kudrin', 'mfa', 'christ', 'bolshoi']; await leg(async () => { mine(); limit(secs(L.map(spot), 7) + 90, 'They’ve been round with the paint. It’s all over your face.'); for (const [i, id] of L.entries()) { const q = beside(spot(id), 2, -1); await go(`Put up a poster. <b>${i + 1} of 4</b>`, q, 3, { foot: true }); G.you.face = spot(id).face + Math.PI; G.you.play('give', 0.8); snd.play('thud', 4); await wait(0.9); snd.play('good'); G.hud.page(pick(['It’s crooked. It’s staying crooked.', 'An old woman tells you to put it lower, so she can see.', 'A boy asks if you’re the one off the poster. You say no.', 'A policeman watches you do it, and then he watches something else.'])); } noLimit(); });
     await leg(async () => { const g = gang(beside(spot('bolshoi'), 1, 6), 4, { looks: ['lad', 'track'], hp: 48, hit: 7, bat: 1 }); void chat('lad: Look, it’s come to life! | Гляди, ожил!'); await beaten(g, 'Four lads with a bucket of black paint.'); });
     await st.say('me: Two per cent for the glue. Nobody’s said what you get for the fighting. | Два процента за клей. А сколько дают за драку, никто не сказал.');
   } },
 
-  { id: 'm-debate', at: 191, where: 'slab', hint: 'There’s a debate tonight, live. Belova’s waiting on <b>New Arbat</b>.', title: 'ДЕБАТЫ', sub: 'Live, at nine', run: async () => {
+  { id: 'm-debate', at: 191, where: 'slab', hint: 'They’re laughing at the wrong one of you now, so Karelin’s got to debate you. It’s tonight, live. Belova’s waiting on <b>New Arbat</b>.', title: 'ДЕБАТЫ', sub: 'Live, at nine', run: async () => {
     await evening(20); const p = spot('slab'), B = cast('belova', beside(p, 0.6, 0), { look: 'lena' }); await go('Belova’s looking at her watch.', B, 3.2); await talk(B, `
       belova: They’ve moved it. It’s in a casino now, at Red Gates. They say the lighting’s better. We were told four minutes ago. | Они всё перенесли. Теперь это в казино, у Красных Ворот. Говорят, там свет лучше. Нам сказали четыре минуты назад.
       me: He’s hoping I’ll be late. | Он надеется, что я опоздаю.
@@ -35,7 +35,9 @@ export const MOSCOW3 = [
     await leg(async (n) => { if (n || B.gone) { back(B, beside(p, 0.6, 0)); } await pickup(B, 'Get Belova in the car.'); if (!n) void chat(`
       belova: He’ll ask you about Zavodogorsk. Whatever you say, say it slowly. | Он спросит про Заводогорск. Что бы ни говорили, говорите медленно.
       me: And if it’s true? | А если это правда?
-      belova: Then very slowly. | Тогда очень медленно.`); await road.run(G.car, 'Get to the casino at <b>Red Gates</b> before nine.', spot('gates'), { secs: secs([spot('gates')], 8), late: 'You can hear the music from the pavement. They’ve started with an empty chair.', waves: [{ at: 300, n: 1 }], block: 520, kind: 'volga', hp: 60, v: 18, r: 17 }); st.outOf(B); });
+      belova: Then very slowly. | Тогда очень медленно.
+      me: I could ask him about the ninth of May. | А я мог бы спросить его про девятое мая.
+      belova: With one old lady and some ducks? He’d thank you for it. Ask him after you’ve won. | С одной старушкой и утками? Он вам только спасибо скажет. Спросите, когда победите.`); await road.run(G.car, 'Get to the casino at <b>Red Gates</b> before nine.', spot('gates'), { secs: secs([spot('gates')], 8), late: 'You can hear the music from the pavement. They’ve started with an empty chair.', waves: [{ at: 300, n: 1 }], block: 520, kind: 'volga', hp: 60, v: 18, r: 17 }); st.outOf(B); });
     const g = spot('gates'); let K, H; await st.move(async () => { // Upstairs they've hung a curtain and turned all the lights on
       G.cutting = true; G.mark = null; if (G.car) G.leave(true); await G.halls.enter('casino', { quick: true }); const h = G.halls.here(), X = h.x, y = G.you; for (const n of [...h.folk]) n.remove?.(); h.folk = []; h.uses = []; K = cast('karelin', { x: X + 1.5, z: -4.4, face: -0.5 }, { look: 'changer' }); H = cast('host', { x: X, z: -2.5, face: Math.PI }, { look: 'katya' }); y.x = X - 1.5; y.z = -4.4; y.face = 0.5; y.y = K.y = H.y = G.city.height(X, -4); K.watch = H.watch = false; G.cutting = true; G.hud.hide(true); st.shot(X + 1.9, y.y + 1.75, 1.2, X - 0.1, y.y + 1.25, -4.4, 44); });
     let score = 0; const Q = [[`
@@ -51,7 +53,7 @@ export const MOSCOW3 = [
       belova: Eleven. You were careful. We can work with careful, but it’s dearer. | Одиннадцать. Вы осторожничали. С осторожным работать можно, но дороже.`);
   } },
 
-  { id: 'm-mum', at: 192, where: 'kazansky', hint: 'Mum’s on the ten forty-two. Meet her at <b>Kazansky station</b>.', title: 'МАМА', sub: 'Three litres of cucumbers', run: async () => {
+  { id: 'm-mum', at: 192, where: 'kazansky', hint: 'Mum’s seen the poster at the station at home, and she’s coming to make sure it’s you. She’s on the ten forty-two. <b>Kazansky</b>.', title: 'МАМА', sub: 'Three litres of cucumbers', run: async () => {
     await morning(10.6); const p = spot('kazansky'), M = cast('mum', beside(p, 0.6, 1)); await go('She’s the one with all the bags.', M, 3.2); await talk(M, `
       mum: You’re thinner than on the wall. | Ты худее, чем на стене.
       me: That’s the glue, Mum. | Это клей, мам.
@@ -108,16 +110,15 @@ export const MOSCOW3 = [
     await st.say(`
       me: Karelin, Karelin, Karelin. And under those… Dyomin. A whole box of me. | Карелин, Карелин, Карелин. А под ними… Дёмин. Целая урна меня.
       me: Four per cent. He’s put a bet on both of us. | Четыре процента. Он на обоих поставил.`);
-    const c = await choose([{ icon: 'fist', title: 'Burn all of them', sub: 'His and yours.' }, { icon: 'cash', title: 'Burn his. Leave yours', sub: 'It’s going to be close.' }]); mark(c ? 'money' : 'honest', c ? 1 : 2); S.flags.ballots = c ? 'kept' : 'burnt'; const y = G.you; snd.play('glass'); G.look.burst(y.x + 2, 0.6, y.z + 2, { n: 30, col: '#FFB347', v: 3, up: 4, size: 0.2 }); await wait(1.2); await black(async () => { S.hour = 3; await G.wait(1.2); G.hud.card(c ? '50,9 %' : '50,2 %', 'With everything counted', 4); }); const B = cast('belova', beside({ ...y, face: y.face }, 0, 3, Math.PI), { look: 'lena' }); await go('Belova’s crying. It looks as though it’s for the first time.', B, 3.4, { stop: false }); await talk(B, `
-      belova: Karelin’s rung. He said congratulations. Then he said it again, to check. | Звонил Карелин. Сказал: поздравляю. Потом ещё раз, на всякий случай.
-      me: How many people voted? Really? | Сколько человек проголосовало? На самом деле?
-      belova: Do you want to know that tonight? | Вы хотите знать это сегодня?
-      me: I want to know it to the last one. | Я хочу знать до последнего.`);
+    const c = await choose([{ icon: 'fist', title: 'Burn all of them', sub: 'His and yours.' }, { icon: 'cash', title: 'Burn his. Leave yours', sub: 'It’s going to be close.' }]); mark(c ? 'money' : 'honest', c ? 1 : 2); S.flags.ballots = c ? 'kept' : 'burnt'; const y = G.you; snd.play('glass'); G.look.burst(y.x + 2, 0.6, y.z + 2, { n: 30, col: '#FFB347', v: 3, up: 4, size: 0.2 }); await wait(2.2); const B = cast('belova', beside({ ...y, face: y.face }, 0, 5, Math.PI), { look: 'lena' }); await go('Belova’s come in a taxi, without her coat.', B, 3.4, { stop: false }); await talk(B, `
+      belova: They’re announcing it at midnight. Fifty-two per cent. Not for you. | В полночь объявят. Пятьдесят два процента. Не за вас.
+      me: They haven’t finished counting. | Ещё же не досчитали.
+      belova: They finished on Thursday. | Досчитали в четверг.`);
   } },
 
-  // ── Act five ──
-  { id: 'm-phone', at: 239, where: 'gate', hint: 'You’ve got an office now. It’s through the <b>Saviour’s Gate</b>, and there’s a telephone on the desk.', title: 'ВЕРХНИЙ ЭТАЖ', sub: 'A minute and a half', run: async () => {
-    await act('АКТ ПЯТЫЙ', 'The top floor. November 2011'); await evening(20.5); const p = spot('gate'), R = cast('grachyov', beside(p, 0.8, 0.6), { look: 'director' }); R.hold('case'); await go('Grachyov’s come with the evening papers. He’s head of the Service now.', R, 3.2); await talk(R, `
+  // ── Act eight ──
+  { id: 'm-phone', at: 239, where: 'gate', hint: 'Three and a half years. You’ve got used to the desk, and nearly used to the telephone. Grachyov’s coming up with the evening papers. The <b>Saviour’s Gate</b>.', title: 'ВЕРХНИЙ ЭТАЖ', sub: 'A minute and a half', run: async () => {
+    await evening(20.5); const p = spot('gate'), R = cast('grachyov', beside(p, 0.8, 0.6), { look: 'director' }); R.hold('case'); await go('Grachyov’s come with the papers. He finished drawing his wires, and you gave him back the Service. <b>Nobody else could read the drawing.</b>', R, 3.2); await talk(R, `
       grachyov: Three to sign, and one for the telephone. | Три на подпись и один звонок.
       me: What’s the call? | Что за звонок?
       grachyov: Nothing. An engineer, out in the Urals. He counts pipes. He says there are fewer in the ground than on paper. He’s got an appointment here on Monday, with a folder. | Пустяки. Инженер, с Урала. Считает трубы. Говорит, в земле их меньше, чем на бумаге. У него в понедельник приём, едет с папкой.
@@ -141,7 +142,7 @@ export const MOSCOW3 = [
       lavrova: The man with the folder. I waited till six for the last one. | Человек с папкой. Прошлого я ждала до шести.`); clue('pipes');
   } },
 
-  { id: 'm-book', at: 240, where: 'shchit', hint: 'The red book’s on the fourth floor at <b>Shchit</b>. There still isn’t a button.', title: 'ДЕВЯТЬСОТ', sub: 'Nine hundred', run: async () => {
+  { id: 'm-book', at: 240, where: 'shchit', hint: 'You’ve cancelled Number Five, in writing. Now you want everybody it ever paid. They’re all in one red book, on the fourth floor at <b>Shchit</b>. There still isn’t a button.', title: 'ДЕВЯТЬСОТ', sub: 'Nine hundred', run: async () => {
     await evening(22); const p = spot('shchit'); void chat(`
         guard: Mr President? | Господин президент?
         me: I’m not here. | Меня здесь нет.
@@ -156,7 +157,11 @@ export const MOSCOW3 = [
       grachyov: Then you’ve got the country. Congratulations. That’s all it is, you know. There isn’t anything else in the drawer. | Значит, у вас страна. Поздравляю. Это ведь она и есть. Больше в ящике ничего нет.
       grachyov: I did remember, by the way. Nikolai Petrovich. He said on the telephone that he was bringing his good tie. | А я, кстати, вспомнил. Николай Петрович. Он сказал по телефону, что наденет хороший галстук.
       me: You talked to him. | Вы с ним говорили.
-      grachyov: He rang to ask what floor. I told him the third. | Он позвонил спросить, какой этаж. Я сказал: третий.`);
+      grachyov: He rang to ask what floor. I told him the third. | Он позвонил спросить, какой этаж. Я сказал: третий.
+      me: And the page? In the autumn of two thousand, under my door? | А страница? Осенью двухтысячного, под дверью?
+      grachyov: Mine, naturally. I’d read about you. I’ve got nine hundred people, and there’s not one of them I’d leave all this to. | Моя, разумеется. Я про вас читал. У меня девятьсот человек, и ни одному я бы всего этого не оставил.
+      me: You sent for me. | Вы меня вызвали.
+      grachyov: I gave you an address. You came by yourself. Your father did, too. | Я дал вам адрес. Пришли вы сами. Как и ваш отец.`);
     const c = await choose([{ icon: 'paper', title: 'Arrest him', sub: 'With a number, a lawyer, and a chair and some tea.' }, { icon: 'fist', title: 'Leave him by the river', sub: 'You know nine hundred people who’d understand.' }, { icon: 'hand', title: 'Keep him', sub: 'On the bottom floor. He knows where everything is.' }]); S.flags.colonel = ['jail', 'river', 'kept'][c]; mark(['honest', 'iron', 'money'][c], 2); await talk(R, ['grachyov: A trial. How charming. I’ll need a pen. | Суд. Какая прелесть. Мне понадобится ручка.', 'grachyov: There. You see? It doesn’t even take a minute and a half. | Ну вот. Видите? Даже полутора минут не нужно.', 'grachyov: I thought you might. Nine o’clock on Monday, then? | Я так и думал. Значит, в понедельник, в девять?'][c]);
     if (c === 1) { await black(async () => { snd.play('shot', 5); await G.wait(1); R.remove(); }); } else { R.mode = 'script'; R.script = (dt) => step(R, 1, 0.3, 1.5, dt); await wait(1.2); }
   } },
@@ -169,7 +174,7 @@ export const MOSCOW3 = [
       lavrova: Forty-eight pages. I’ve been through it twice. You’re on eleven of them. | Сорок восемь листов. Я два раза прошла. Вы на одиннадцати.
       me: I know. I wrote them. | Знаю. Я их сам писал.
       lavrova: It’s all in pencil, Kostya. There’s a rubber on the desk, and there’s a pen. | Тут всё карандашом, Костя. На столе есть ластик, и есть ручка.`);
-    const t = T(), straight = t.honest >= 6, c = await choose([{ icon: 'paper', title: 'Open every drawer, and stay', sub: 'Print it all, yours too, and see if they still want you.' }, { icon: 'fist', title: 'Lock the book in your desk', sub: 'Somebody’s got to hold it. Better you.' }, straight ? { icon: 'hand', title: 'Make a statement', sub: 'As Dyomin, Konstantin Nikolayevich, witness and accused. Then go home.' } : { icon: 'hand', title: 'Leave it all on her desk', sub: 'You’ve signed too much to be the witness. But she can count.' }, { icon: 'no', title: 'Go out by the back stairs', sub: 'You never did like the view.' }]);
+    const t = T(), straight = t.honest >= 38 /* a bit over twenty come by themselves, and there are about thirty-five more to choose */, c = await choose([{ icon: 'paper', title: 'Open every drawer, and stay', sub: 'Print it all, yours too, and see if they still want you.' }, { icon: 'fist', title: 'Lock the book in your desk', sub: 'Somebody’s got to hold it. Better you.' }, straight ? { icon: 'hand', title: 'Make a statement', sub: 'As Dyomin, Konstantin Nikolayevich, witness and accused. Then go home.' } : { icon: 'hand', title: 'Leave it all on her desk', sub: 'You’ve signed too much to be the witness. But she can count.' }, { icon: 'no', title: 'Go out by the back stairs', sub: 'You never did like the view.' }]);
     const id = c === 0 ? (t.honest > t.people * 1.25 ? 'reformer' : 'people') : c === 1 ? (t.iron >= t.money * 1.5 ? 'iron' : 'pocket') : c === 2 && straight ? 'son' : 'ghost'; await talk(V, { reformer: `
       lavrova: Then we’ll need a bigger printing press. And Zhenya. | Тогда нужна типография побольше. И Женя.`, people: `
       lavrova: They’ll shout at you. | На вас будут кричать.
@@ -195,7 +200,7 @@ const END = {
 };
 export const finale = async (id) => {
   const [ru, en, place, hour, lines] = END[id], y = G.you, f = S.flags, more = []; st.noLimit(); G.lawless = true; if (G.car) G.leave(true); await G.hud.fade(true, 1200); G.hud.job(''); st.aim(null); G.cutting = true; G.hud.hide(true); G.hud.quiet(); for (const n of st.now.bin) n.remove?.(); st.now.bin = []; radio.radio(0); S.hour = hour; G.warm = false; const p = spot(place) || spot('square'), q = beside(p, 0, 2.5); y.hold(id === 'son' || id === 'ghost' ? 'case' : null); Object.assign(y, { x: q.x, z: q.z, face: id === 'ghost' ? p.face + Math.PI : p.face, down: false, lie: 0, pose: 'idle' }); G.city.push(y, 0.4); y.y = G.city.height(y.x, y.z); const c = beside(p, 2.2, 8.6), l = beside(p, -1.2, 0); st.shot(c.x, 1.7, c.z, l.x, 2.3, l.z, 46);
-  if (f.witness === 'gone') more.push('Pilyugin teaches arithmetic in a school outside Pskov. He’s counted all the windows.'); else if (f.witness) more.push('Nobody ever found out what happened to a customs man called Pilyugin. It’s on page six, in pencil.'); if (f.colonel === 'jail') more.push('Grachyov gets nineteen years. He says the tea’s better.'); else if (f.colonel === 'kept' && id !== 'son') more.push('Grachyov still comes in at nine. The next man on the poster’s already in his notebook.'); if (f.orlov === 'fair') more.push('In a town on the Lake of Geneva, a man who’s never carried his own bags gets an envelope on the first of every month. He keeps the stamps.');
-  more.push(`Whatever else there is, there’s an engineer in the Urals who was home by Friday.`); f.act1 = true; f.end2 = id; S.job = 99; save(); await G.wait(0.4); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); const n = S.stats; G.hud.ending(ru, en, [...lines, ...more], `${n.fights} fights won, ${n.nicked} cars that weren’t yours, and one appointment kept. There are six endings.`, () => G.restart(), () => { st.now.job = null; st.now.stop = false; st.now.doing = ''; void G.carryOn(); }); await new Promise(() => { });
+more.push('Pilyugin’s still at the customs house. Four hundred come in, and four hundred are written down. He’s got a wife who checks.'); if (f.tanya === 0) more.push('Tanya got two years. She runs the yards now, and she shows everybody the receipts, even the people who don’t ask.'); else if (f.tanya) more.push('Tanya still sends you a card at New Year. She’s never once written your name on it.'); if (f.colonel === 'jail') more.push('Grachyov gets nineteen years. He says the tea’s better.'); else if (f.colonel === 'kept' && id !== 'son') more.push('Grachyov still comes in at nine. The next man on the poster’s already in his notebook.'); if (f.orlov === 'fair') more.push('In a town on the Lake of Geneva, a man who’s never carried his own bags gets an envelope on the first of every month. He keeps the stamps.');
+  more.push(`Whatever else there is, there’s an engineer in the Urals who was home by Friday.`); f.act1 = true; f.end2 = id; S.job = 99; S.next = ''; save(); await G.wait(0.4); await G.hud.fade(false, 1600); snd.play('hero'); G.mode = 'end'; await G.wait(1.2); input.lock(false); G.hud.busy(true); const n = S.stats; G.hud.ending(ru, en, [...lines, ...more], `${n.fights} fights won, ${n.nicked} cars that weren’t yours, and one appointment kept. There are six endings.`, () => G.restart(), () => { st.now.job = null; st.now.stop = false; st.now.doing = ''; void G.carryOn(); }); await new Promise(() => { });
 };
 void far; void ride; void parkAt; void soon; void wheels; void idle; void cap; void suit;
