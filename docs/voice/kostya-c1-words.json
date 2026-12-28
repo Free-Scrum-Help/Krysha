@@ -1,0 +1,433 @@
+[
+  {
+    "line": 1,
+    "take": 1,
+    "start": 0.0,
+    "end": 10.02,
+    "expected": "Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.",
+    "heard": "десять лет назад отец купил билет до этого вокзала в четверг он погиб а поезд был в понедельник",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 2,
+    "take": 1,
+    "start": 10.02,
+    "end": 15.94,
+    "expected": "Он купил билет сюда. А дошёл я. Через двадцать один год.",
+    "heard": "он купил билет сюда подошел я через двадцать один год",
+    "character_error": 0.051,
+    "word_differences": [
+      [
+        "replace",
+        "а дошел",
+        "подошел"
+      ]
+    ]
+  },
+  {
+    "line": 3,
+    "take": 1,
+    "start": 15.94,
+    "end": 25.09,
+    "expected": "Из его де́ла пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени.",
+    "heard": "из его дела пропал один лист на той неделе мне подсунули его под дверь ни записки ни имени",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 4,
+    "take": 1,
+    "start": 25.09,
+    "end": 27.54,
+    "expected": "Сам донесу.",
+    "heard": "сам донесу",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 5,
+    "take": 1,
+    "start": 27.54,
+    "end": 29.67,
+    "expected": "С по́езда.",
+    "heard": "с пояса",
+    "character_error": 0.333,
+    "word_differences": [
+      [
+        "replace",
+        "поезда",
+        "пояса"
+      ]
+    ]
+  },
+  {
+    "line": 6,
+    "take": 1,
+    "start": 29.67,
+    "end": 39.21,
+    "expected": "Журнал приёма. Понедельник, десять утра́. Дёмин Н., с завода. Кабинет четыреста двенадцать, Лаврова.",
+    "heard": "журнал приема понедельник десять утра демин н завода кабинет четыреста двенадцать лаврова",
+    "character_error": 0.028,
+    "word_differences": [
+      [
+        "replace",
+        "эн с",
+        "н"
+      ]
+    ]
+  },
+  {
+    "line": 7,
+    "take": 1,
+    "start": 39.21,
+    "end": 44.57,
+    "expected": "Комитет народного контроля. Что ж, народ пришёл.",
+    "heard": "комитет народного контроля что ж народ пришел",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 8,
+    "take": 1,
+    "start": 44.57,
+    "end": 49.21,
+    "expected": "Мне нужен кабинет четыреста двенадцать.",
+    "heard": "мне нужен кабинет четыреста двенадцати",
+    "character_error": 0.036,
+    "word_differences": [
+      [
+        "replace",
+        "двенадцать",
+        "двенадцати"
+      ]
+    ]
+  },
+  {
+    "line": 9,
+    "take": 1,
+    "start": 49.21,
+    "end": 51.44,
+    "expected": "А Лаврова?",
+    "heard": "а лаврова",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 10,
+    "take": 1,
+    "start": 51.44,
+    "end": 54.65,
+    "expected": "Простите, вы Лаврова?",
+    "heard": "простите вы лаврова",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 11,
+    "take": 1,
+    "start": 54.65,
+    "end": 63.42,
+    "expected": "Моя фамилия Дёмин. Вы назначили встречу моему отцу. На четырнадцатое мая девяностого года.",
+    "heard": "моя фамилия дмин вы назначили встречу моему отцу на четнадцатого мая девяностого года",
+    "character_error": 0.058,
+    "word_differences": [
+      [
+        "replace",
+        "демин",
+        "дмин"
+      ],
+      [
+        "replace",
+        "четырнадцатое",
+        "четнадцатого"
+      ]
+    ]
+  },
+  {
+    "line": 12,
+    "take": 1,
+    "start": 63.42,
+    "end": 68.4,
+    "expected": "В четверг его столкнули с крыши.",
+    "heard": "в четверг его столкнули с крыши",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 13,
+    "take": 2,
+    "start": 0.0,
+    "end": 3.94,
+    "expected": "Кому вы об этом сказали?",
+    "heard": "кому вы об этом сказали",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 14,
+    "take": 2,
+    "start": 3.94,
+    "end": 7.86,
+    "expected": "Значит, что-то у вас осталось.",
+    "heard": "значит чтото у вас осталось",
+    "character_error": 0.0,
+    "word_differences": [
+      [
+        "replace",
+        "что то",
+        "чтото"
+      ]
+    ]
+  },
+  {
+    "line": 15,
+    "take": 2,
+    "start": 7.86,
+    "end": 13.18,
+    "expected": "Положи бумаги на место. Их и так десять лет ждут.",
+    "heard": "положи ба муги на место их и так десять лет ждут",
+    "character_error": 0.057,
+    "word_differences": [
+      [
+        "replace",
+        "бумаги",
+        "ба муги"
+      ]
+    ]
+  },
+  {
+    "line": 16,
+    "take": 2,
+    "start": 13.18,
+    "end": 16.61,
+    "expected": "Что им так понадобилось?",
+    "heard": "что им так понадобилось",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 17,
+    "take": 2,
+    "start": 16.61,
+    "end": 18.97,
+    "expected": "Тут подпись.",
+    "heard": "тут подпись",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 18,
+    "take": 2,
+    "start": 18.97,
+    "end": 22.93,
+    "expected": "«Меркурий». Он ещё существует?",
+    "heard": "меркурий он еще существует",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 19,
+    "take": 2,
+    "start": 22.93,
+    "end": 25.58,
+    "expected": "У кого он есть?",
+    "heard": "у кого он есть",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 20,
+    "take": 2,
+    "start": 25.58,
+    "end": 29.79,
+    "expected": "Тогда пойду посмотрю на гвоздик.",
+    "heard": "тогда пойду посмотрю на гвоздик",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 21,
+    "take": 2,
+    "start": 29.79,
+    "end": 36.16,
+    "expected": "Ты отдал ключ от квартиры пожилой женщины за пятьдесят долларов.",
+    "heard": "ты отдал ключ от квартиры пожилой женщины за пятьдесят долларов",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 22,
+    "take": 2,
+    "start": 36.16,
+    "end": 40.25,
+    "expected": "Всегда? И сколько раз это было?",
+    "heard": "всегда и сколько раз это было",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 23,
+    "take": 2,
+    "start": 40.25,
+    "end": 42.81,
+    "expected": "Что вы искали?",
+    "heard": "что вы искали",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 24,
+    "take": 2,
+    "start": 42.81,
+    "end": 51.2,
+    "expected": "«Сантехнические работы, октябрь, двести долларов». Ты, значит, сантехник.",
+    "heard": "сантехнические работы октябрь двести долларов ты значит сантехник",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 25,
+    "take": 3,
+    "start": 0.0,
+    "end": 3.06,
+    "expected": "И чего ждать?",
+    "heard": "и чего ждать",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 26,
+    "take": 3,
+    "start": 3.06,
+    "end": 6.61,
+    "expected": "И ты кому-нибудь рассказал?",
+    "heard": "и ты комунибудь рассказал",
+    "character_error": 0.0,
+    "word_differences": [
+      [
+        "replace",
+        "кому нибудь",
+        "комунибудь"
+      ]
+    ]
+  },
+  {
+    "line": 27,
+    "take": 3,
+    "start": 6.61,
+    "end": 9.37,
+    "expected": "А что вы сделали?",
+    "heard": "а что вы сделали",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 28,
+    "take": 3,
+    "start": 9.37,
+    "end": 11.72,
+    "expected": "И какая?",
+    "heard": "и какая",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 29,
+    "take": 3,
+    "start": 11.72,
+    "end": 14.87,
+    "expected": "Это коробка передач.",
+    "heard": "это коробка пиродяч",
+    "character_error": 0.2,
+    "word_differences": [
+      [
+        "replace",
+        "передач",
+        "пиродяч"
+      ]
+    ]
+  },
+  {
+    "line": 30,
+    "take": 3,
+    "start": 14.87,
+    "end": 19.95,
+    "expected": "Кого-то покрупнее. Тут щит. Это что за фирма?",
+    "heard": "когото покрупнее тут щит это что за фирма",
+    "character_error": 0.0,
+    "word_differences": [
+      [
+        "replace",
+        "кого то",
+        "когото"
+      ]
+    ]
+  },
+  {
+    "line": 31,
+    "take": 3,
+    "start": 19.95,
+    "end": 22.49,
+    "expected": "И то и другое.",
+    "heard": "и то и другое",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 32,
+    "take": 3,
+    "start": 22.49,
+    "end": 26.08,
+    "expected": "Вы из артистов или из вдов?",
+    "heard": "вы из артистов или ездов",
+    "character_error": 0.095,
+    "word_differences": [
+      [
+        "replace",
+        "из вдов",
+        "ездов"
+      ]
+    ]
+  },
+  {
+    "line": 33,
+    "take": 3,
+    "start": 26.08,
+    "end": 29.71,
+    "expected": "А кто за неё расписывается?",
+    "heard": "а кто за нее расписывается",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 34,
+    "take": 3,
+    "start": 29.71,
+    "end": 31.97,
+    "expected": "Закорючка.",
+    "heard": "закорючка",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 35,
+    "take": 3,
+    "start": 31.97,
+    "end": 37.4,
+    "expected": "Нисколько. А кому вы ещё рассказывали про крючок?",
+    "heard": "нисколько а кому вы еще рассказывали про крючок",
+    "character_error": 0.0,
+    "word_differences": []
+  },
+  {
+    "line": 36,
+    "take": 3,
+    "start": 37.4,
+    "end": 41.8,
+    "expected": "Может, она не ошиблась.",
+    "heard": "может она не ошиблась",
+    "character_error": 0.0,
+    "word_differences": []
+  }
+]

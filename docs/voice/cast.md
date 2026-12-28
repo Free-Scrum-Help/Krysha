@@ -41,3 +41,9 @@ Original fictional Russian-speaking man, Kostya, aged about thirty-eight, grew u
 ## Krysha 2 Kostya — reference identity gate (28 December, follow-up)
 
 The selected voice is now the first five lines in `kostya-reference.mp3` on dev, not the earlier B profile. No saved profile is yet approved to reproduce it. Four separately saved fictional candidates were tested using the same three scripted lines, with scores 0.62, 0.70, 0.70 and 0.68. All fall below the 0.72 rejection threshold. No candidate ID is designated as Kostya and none replaces the runtime dialogue. See [saved-profile auditions](kostya-saved-auditions.md). The approved recording is preserved.
+
+## Krysha 2 Kostya — Igor selected Candidate 1 (28 December, second follow-up)
+
+The user chose [Candidate 1](kostya-saved-1.mp3) as the new target, superseding the previous five-line target for future recording, not replacing the preserved reference or game audio.
+
+Saved Sound profile ID: `voice_6b32816901348191ba0939420ead5582` (private workspace profile, use in the owning workspace). Fictional native Russian man, central standard Russian, middle-aged; low, dense chest-focused baritone, soft grain, slight dry edge, intimate unforced delivery. This is the **selected** profile, not yet technically qualified for rollout: three independent recordings from the ID score 0.78, 0.68, 0.74 against his selected audition. See [Candidate 1 validation](kostya-c1-review.md). Do not recast or regenerate from the description.
