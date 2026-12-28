@@ -14,7 +14,7 @@ Everything in [the buildings brief](buildings.md) still goes: how to build one, 
 
 ![Plan of Red Square](red-square-plan.png)
 
-**Twelve of the thirteen are in.** Only the statue's left: it needs [a second version](#the-statue-needs-a-second-version).
+**All thirteen are in.** Only the statue has [a few things left to fix](#the-statues-in-and-what-a-third-version-would-fix), and nothing's waiting for it.
 
 | | File | What | Room: across × front to back | Real height | Triangles: always / close by |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Everything in [the buildings brief](buildings.md) still goes: how to build one, 
 | 9 | ~~`arsenalnaya.glb`~~ done | Corner Arsenal tower | 15 × 15 m | [60.2 m](https://kremlin-architectural-ensemble.kreml.ru/en-Us/architecture/view/uglovaya-arsenalnaya-bashnya-moskovskogo-kremlya) | 6,000 / 20,000 |
 | 10 | ~~`iverskaya.glb`~~ done | Resurrection Gate | 26 × 10 m | look it up | 9,000 / 30,000 |
 | 11 | ~~`kazansobor.glb`~~ done | Kazan Cathedral | 18 × 20 m | look it up | 9,000 / 30,000 |
-| 12 | `minin.glb` (second version) | Minin and Pozharsky | 6 × 6 m | look it up | 12,000 / 40,000 |
+| 12 | ~~`minin.glb`~~ done | Minin and Pozharsky | 6 × 6 m | look it up | 12,000 / 40,000 |
 | 13 | ~~`lobnoe.glb`~~ done | Lobnoye Mesto | 13 × 13 m | look it up | 4,000 / 15,000 |
 
 We'll move houses, a street and the old towers out of the way when each one arrives. The front (+Z) is the side with the red dot on the plan.
@@ -134,18 +134,20 @@ None of them needs a second version. If you've time to polish, this is what we'd
 
 The towers round the rest of the Kremlin are yours too: Senatskaya and Corner Arsenal, a bit bigger or smaller.
 
-### The statue needs a second version
+### The statue's in, and what a third version would fix
 
-The granite block's good, so keep it. The two figures look like wooden dolls, and they stand right in front of St Basil's, so they have to look like bronze people.
+![The statue in the game](minin.jpg)
 
-1. **Start from a real human shape**, not tubes and balls. A free human base mesh is fine if it's CC0 or your own: say which one in `CREDITS.md`. Right proportions first, then pose it.
-2. **Minin stands with his weight on one leg**, his body turned, one arm flung up and out towards the Kremlin, the other hand holding out the sword.
-3. **Pozharsky sits leaning back**, one hand on the sword, the other on his shield, looking up at Minin.
-4. **The cloth does most of the work.** Deep folds in Minin's tunic and in the cloak over Pozharsky's legs, 5 to 15 cm deep.
-5. Faces only need brows, noses, beards and hair as solid shapes. No drawn-on eyes, and ears flat to the head.
-6. Colour: old bronze, nearly black-brown with green in the hollows, not one flat green.
-7. The people in the panel need bodies too, or make it a shallow panel with shapes you can't quite make out.
-8. The budget goes up to 12,000 always and 40,000 close by.
+The second version's in the game. The bodies, the granite and the lettering are right. The brief asked for bronze that's nearly black-brown, and that was wrong: the real one's **green**, so the game now turns `plain` green wherever rain would get to it. Leave the colours in the file as they are.
+
+If you do a third version, start from [this photo, taken from the front](https://commons.wikimedia.org/wiki/File:Monument_to_Minin_and_Pozharsky_in_Moscow_001.jpg):
+
+1. **Minin's raised arm bends at the elbow** and reaches forward, out over the square. Ours is straight and goes out to the side.
+2. **The sword stands upright between them**, and both of them have a hand on it. Ours hangs down and it's hard to see.
+3. **Beards and hair are one solid, curly shape** joined to the face. Ours are loose lumps with a gap at the mouth.
+4. **Minin has a belt, loose trousers and a cloak down his back.** The sleeves fall in folds, not boxes.
+
+Everything else stays as it is, budgets too: 12,000 always and 40,000 close by.
 
 ## 6. And then the rest
 
@@ -156,4 +158,4 @@ In this order:
 3. The Bolshoi, Christ the Saviour and the Gorky Park gate, from [the main list](buildings.md#1-which-buildings-in-this-order).
 4. The Stalin towers, the White House, Lubyanka and New Arbat. We'll measure their plots and write them up when you get there.
 
-The statue's second version can come whenever it's ready.
+A third version of the statue can come whenever it's ready.

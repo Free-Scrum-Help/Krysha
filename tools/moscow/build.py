@@ -161,7 +161,8 @@ PLOT = {'basil': (90.3, 17.2, 32, 34, -2.516),
         'tomb': (43.02, -13.71, 24, 15, 2.197),
         'iverskaya': (22.86, -90.19, 26, 11, 0.626),
         'kazansobor': (44.31, -79.3, 18, 20, -0.945),
-        'lobnoe': (80.64, -11.67, 13, 13, -2.516)}
+        'lobnoe': (80.64, -11.67, 13, 13, -2.516),
+        'minin': (75.5, 0.13, 6, 6, -2.516)}
 for n, (x, z, w, d, t) in PLOT.items():
     m = (n, (x, z), w, d, -math.degrees(t), rect(x, z, w, d, -math.degrees(t)), 1); i = next((i for i, q in enumerate(marks) if q[0] == n), None); marks.append(m) if i is None else marks.__setitem__(i, m)
 taken = unary_union([m[5] for m in marks if m[0] in PLOT]).buffer(1); houses = [h for h in houses if not rect(h[1], h[2], P_[h[0]]['w'], P_[h[0]]['d'], -math.degrees(h[3])).intersects(taken)]
