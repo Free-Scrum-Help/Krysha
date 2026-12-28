@@ -267,7 +267,7 @@ export const MOSCOW1 = [
       if (!n) soon(1.5, () => void chat(`
         orlov: So you’re the new one. The last new one lasted till Wednesday. | А, ты новенький. Прошлый новенький дотянул до среды.
         orlov: Dyomin. Dyomin. I used to know a town with that name in it. | Дёмин. Дёмин. Знал я один город с такой фамилией.
-        me: It was the factory’s chief engineer. | Это был главный инженер завода.
+        me: It was an engineer at the factory. | Это был инженер с завода.
         orlov: Watch the road. | За дорогой смотри.`)); await road.run(M, 'Drive Orlov to the <b>Metelitsa</b>.', spot('casino'), { waves: [{ at: 90, n: 1 }, { at: 280, n: 2 }], kind: ['bumer', 'devyatka'], hp: 62, v: 19, r: 16, told: {} });
     });
     const z = spot('casino'); st.outOf(O); O.mode = 'script'; O.script = (dt) => { O.pose = 'scared'; O.speed = 0; void dt; }; await leg(async () => { S.hp = Math.max(S.hp, cap() * 0.7); const L = gang(beside(z, 0, 2.2), 4, { looks: ['guard', 'rival'], hp: 50, hit: 8, bat: 1, gun: 1 }); await beaten(L, 'They’re on the door already, and they’re wearing <b>Shchit</b> jackets.'); });

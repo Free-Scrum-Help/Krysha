@@ -39,7 +39,7 @@ export const ACT1 = [
       mum: I had nine thousand roubles in the savings bank, for a flat for you. Yesterday I went to ask. It’d buy a pair of boots. | У меня на книжке девять тысяч лежало, тебе на квартиру. Вчера пошла, спросила. Сапоги на них купить можно.
       me: Mum. What was Dad doing on the factory roof? | Мам. А что отец на крыше делал?
       mum: Clearing the snow, they said. He slipped. | Снег чистил, сказали. Поскользнулся.
-      me: What snow? It hadn’t snowed yet. | Какой снег? Снега ещё не было.
+      me: What snow? It was May. | Какой снег? Май был.
       mum: Your soup’s going cold, Kostya. | Борщ стынет, Костя.
       me: I’ll find a job. | Я работу найду.
       mum: Where, love? Go and see Zina at the kiosk. She might want some boxes lifting. | Где, сынок? Сходи к Зине в ларёк. Может, ей ящики таскать надо.`);
@@ -113,7 +113,7 @@ export const ACT1 = [
     await talk(m, `
       mason: They take the letters off. Half this row hasn’t got a name any more. | Буквы сдирают. Полряда уже без фамилий стоит.
       me: Who put this one up? Nikolai Dyomin. | А этот кто ставил? Николай Дёмин.
-      mason: I did. Black granite, three metres. That’s a boss’s stone, that is. He was a fitter. | Я ставил. Чёрный гранит, три метра. Это начальственный камень. А он слесарь был.
+      mason: I did. Black granite, three metres. That’s a boss’s stone, that is. He was only an engineer. | Я ставил. Чёрный гранит, три метра. Это начальственный камень. А он простой инженер был.
       me: Mum says the factory paid. | Мать говорит, завод заплатил.
       mason: The factory hasn’t paid for a nail since eighty-nine. A man came. Good coat. New notes. He wanted it done by Friday, and he didn’t want a receipt. | Завод с восемьдесят девятого гвоздя не купил. Человек приходил. Хорошее пальто, новые бумажки. Просил к пятнице и без квитанции.
       me: Who? | Кто?
@@ -181,7 +181,7 @@ export const ACT1 = [
   { id: 'copper', at: 7, where: 'works', hint: 'An old friend of your dad’s wants a word, at the <b>factory gates</b>.', title: 'МЕДЬ', sub: 'Copper', run: async () => {
     const F = cast('foreman', at('works', 2, 0)); await go('Find Stepanych at the factory gates.', F, 3.2);
     await talk(F, `
-      foreman: You’re Kolya’s boy. I worked next to your dad for nineteen years. | Ты Колин сын. Я с твоим отцом девятнадцать лет за одним станком стоял.
+      foreman: You’re Kolya’s boy. I worked alongside your dad for nineteen years. | Ты Колин сын. Я с твоим отцом девятнадцать лет в одном цеху проработал.
       foreman: The factory’s been shut since spring. So why do lorries go out of the gates every Thursday night? | Завод с весны стоит. А чего тогда каждый четверг по ночам фуры из ворот выходят?
       me: What’s in them? | И что в них?
       foreman: Your dad asked that. Out loud. | Твой отец тоже спросил. Вслух.
@@ -239,7 +239,7 @@ export const ACT1 = [
       lost: (n) => { boxes(n / 400); if (n < 300 && !said) { said = 1; if (!now.chat) chat('sanya: You can smell it from here. The street’s going to be very clean. | Отсюда пахнет. Улица чистая будет.'); } }, block: () => chat('sanya: They’ve put two Volgas across the road. Round, or through? | Две «Волги» поперёк поставили. В объезд или насквозь?') } }); });
     leave(true); const usd = Math.round(left * 1.6 / 10) * 10; G.gain(usd, true); up(5); S.nerve += 0.3; S.stats.boxes = left; mate('sanya'); await wait(0.6);
     await say((left > 330 ? `
-      sanya: You didn’t spill anything. Have you done this before? | Почти ничего не разбил. Ты уже возил, что ли?
+      sanya: You hardly broke anything. Have you done this before? | Почти ничего не разбил. Ты уже возил, что ли?
       me: Only eggs. | Только яйца.` : `
       sanya: That’s the first time I’ve been driven by somebody worse than the army. | Первый раз меня везёт кто-то хуже, чем в армии.`) + `
       sanya: I’ll stay, if you’ll have me. It’s quiet at home. | Я останусь, если возьмёшь. Дома тихо очень.`); G.hud.card('Sanya', `He’s with you now. ${left} boxes out of 400 got there`, 4); } },

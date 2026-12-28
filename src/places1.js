@@ -109,7 +109,7 @@ export const PLACES1 = [
     if (c === 0 && (yours('video') || (roof('video'), true)) && build('video')) { fit(G.look, G.city, 'video', built('video')); snd.play('cash'); await say('genka: Partner! I’ll get the one with the remote! | Компаньон! Возьму с пультом!'); S.soul += 1; } else await say('genka: They’ll stay green, then. The offer’s open. | Значит, будут зелёные. Предложение в силе.');
     G.hud.card('КОМПАНЬОН', 'You can put money into any place that’s yours. It makes more, and more of that is yours', 4.6); await wait(3.4);
     await talk(g, `
-      genka: That’s not why I rang, though. I got the camera the autumn your dad died. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил той осенью, когда твой отец погиб. И первым делом снял вид из своего окна.
+      genka: That’s not why I rang, though. I got the camera the spring your dad died. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил той весной, когда твой отец погиб. И первым делом снял вид из своего окна.
       genka: That’s the factory. It’s gone eleven at night. Watch the roof. | Это завод. Ночь, двенадцатый час. Смотри на крышу.
       me: There’s a light. | Там свет.
       genka: There’s a light that stays where it is, and two people who don’t. Now there’s one. And now there’s no light. | Свет стоит на месте, а двое ходят. Вот уже один. А вот и света нет.

@@ -106,7 +106,7 @@ export const PLACES2 = [
     st.walkOff(W, 0.6, 0.8, 1.7); const C2 = own('exchange', 'changer'); await go('Go back and tell the money changer.', C2, 3);
     await talk(C2, `
       changer: I’ve got something for you as well. I used to change money on the corner by the cinema, when they could shoot you for it. | У меня для тебя тоже кое-что есть. Я раньше у кинотеатра валюту менял, когда за это расстрелять могли.
-      changer: That autumn, when your father died, the factory never got its wages. They said the van had been robbed. | Той осенью, когда твой отец погиб, завод зарплату не получил. Сказали, машину ограбили.
+      changer: That spring, when your father died, the factory never got its wages. They said the van had been robbed. | Той весной, когда твой отец погиб, завод зарплату не получил. Сказали, машину ограбили.
       changer: A week later a man comes up to me with a bag of new roubles, still in the factory’s paper bands. He wants to know what a gravestone costs. | Через неделю подходит ко мне человек с сумкой новых рублей, ещё в заводских лентах. И спрашивает, почём нынче памятник.
       me: He bought it out of their wages. | Он его на их зарплату купил.
       changer: You asked everybody who paid for it. Well. Everybody did. | Ты всё спрашивал, кто за него платил. Ну вот. Все и платили.`);
