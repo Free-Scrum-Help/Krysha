@@ -2,20 +2,20 @@
 
 Igor's listened to the pilot in #28 and he likes the new voices. So everybody's getting one.
 
-There are 2,769 lines, and nobody can change voice halfway through a story, so we'll do it a whole game at a time.
+There are 3,659 lines, and nobody can change voice halfway through a story, so we'll do it a whole game at a time.
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
 | 1 | Fourteen of Kostya's lines, in one steady voice | 14 | Nothing yet. Igor listens first |
-| 2 | **All of Krysha 2. On hold: the story's being made much longer, so wait for the new script** | 338 now, a lot more later | When every one's in |
+| 2 | **All of Krysha 2. The new script's written, all 96 chapters of it. Still on hold until Igor's played it and is happy with the words** | 1,228 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
 
-Krysha 2 first because it's small and complete. Its packs all start with `m-`, and none of them are used in Krysha 1.
+Krysha 2 first because it's one story from beginning to end, and it's half the size of the other one. Its packs all start with `m-`, and none of them are used in Krysha 1.
 
 ## 1. First, Kostya
 
-He's the one you hear most: 482 lines, 112 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
+He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
 
 **Please send fourteen of his Krysha 2 lines**: the eight in `m-station`, and six more where he's angry, frightened, tired or joking. He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
@@ -36,24 +36,36 @@ The sound tool makes a new voice every time you ask, so asking line by line give
 
 | | Lines | Who they are and how they talk |
 | --- | --- | --- |
-| `me` | 112 | Kostya. See above |
-| `lavrova` | 37 | Kept his father's file for ten years. Older, educated, exact, kind underneath. She used to run an office, and you can hear it |
-| `grachyov` | 33 | The colonel. Polite, friendly, unhurried. He never raises his voice, and that's what's frightening |
-| `zhenya` | 22 | A reporter, about thirty. Quick, sharp, tired, funny |
+| `me` | 424 | Kostya. See above. He starts as nobody and ends as President, and he never learns to talk like one |
+| `lavrova` | 111 | Kept his father's file for ten years. Older, educated, exact, kind underneath. She used to run an office, and you can hear it |
+| `grachyov` | 66 | The colonel. Polite, friendly, unhurried. He never raises his voice, and that's what's frightening |
+| `arsen` | 36 | A taxi driver. Eleven are done, and they're right. Same voice for the rest |
+| `zhenya` | 36 | A reporter, about thirty. Quick, sharp, tired, funny |
+| `tanya` | 34 | A student who runs his first campaign from a kitchen. Fast, clever, sure she's right. In her last chapter she isn't |
+| `lebedev` | 33 | Shares an office with Kostya. Young, light, ironic, likes him |
+| `judge` | 30 | Sotnikova, the one judge who never took an envelope. Fifties, dry as paper. She's the funniest person in it, and never lets on |
+| `rudakov` | 30 | A militsiya major with four men and one car. Slow, deep, stubborn, a bit sad |
+| `rosa` | 29 | Rosa Karlovna, a bookkeeper, seventy or so. Precise, sing-song, delighted by other people's sums |
+| `belova` | 29 | Runs election campaigns. Brisk, amused, always thinking of the next thing |
+| `nyura` | 26 | His landlady, past eighty. Loud, bossy, sings. Done, as long as she passes the check |
+| `pilyugin` | 25 | A small, nervous man who counts everything. High, fast, frightened, proud of his sums |
+| `senka` | 20 | He's a street lad of sixteen or so at first, and in a suit by the end. Cheeky, out of breath |
 | `orlov` | 19 | One of the richest men in the country. Bored, soft, used to being listened to |
-| `lebedev` | 18 | Shares an office with Kostya. Young, light, ironic, likes him |
-| `arsen` | 17 | Eleven are done. Same voice for the other six |
-| `belova` | 14 | Runs election campaigns. Brisk, amused, always thinking of the next thing |
-| `pilyugin` | 9 | A small, nervous man who counts lorries from his window. High, fast, frightened, proud of his sums |
-| `mum` | 8 | Ten years older than in Krysha 1. Warm and dry |
-| `lad` | 7 | Several young men. The pilot's voice is right for the station. Give the others voices of their own |
-| `karelin` | 7 | A politician. Smooth, empty, a good voice he's proud of |
-| `foreman` | 7 | Stepanych, from the factory at home. Old, hoarse, slow to anger |
-| `guard` | 5 | Several people. Gruff |
-| `nyura` | 3 | Done, as long as she passes the check |
-| `porter` | 3 | A very old doorman who's seen everybody come and go |
-| `engineer` | 3 | Polite, precise, gone a bit mad from being right |
-| `clerk`, `man`, `babushka`, `worker`, `host`, `rival`, `woman` | 14 | One or two lines each. Everybody different. `host` is a television presenter |
+| `karelin` | 17 | A politician. Smooth, empty, a good voice he's proud of |
+| `mum` | 14 | Ten years older than in Krysha 1. Warm and dry |
+| `foreman` | 13 | Stepanych, from the factory at home. Old, hoarse, slow to anger |
+| `masha` | 12 | A little girl. She's six the first time and about thirteen the last. Serious, bossy, not cute |
+| `potapov` | 12 | A crooked councillor. Fat, jolly, sweating. Something happens to him near the end that he can't explain |
+| `engineer` | 11 | Polite, precise, gone a bit mad from being right |
+| `keeper` | 11 | A retired goalkeeper who's got into parliament. Huge, slow, kind, not clever, and he knows it |
+| `stroev` | 10 | Builder, and Karelin's son-in-law. About thirty, pleased with himself |
+| `host` | 9 | A television presenter |
+| `double` | 7 | An actor who's paid to be Kostya. Big, trained, terrified, loves it once he's started |
+| `yegorych`, `inspector` | 6 each | A stoker, very old, slow, warm. A telephone inspector, thin and frightened |
+| `operator`, `alina` | 5 each | She worked the Kremlin switchboard for twenty years: soft, close, perfect diction. Karelin's daughter: young, tired, polite |
+| `porter`, `typist` | 3 each | A very old doorman who's seen everybody come and go. A typist, about sixty, whispering |
+| `five` | 2 | The voice on the telephone. **It has to be `karelin`, twenty years younger, down a bad line.** People work out who it is from the voice |
+| `guard`, `worker`, `lad`, `clerk`, `rival`, `babushka`, `man`, `woman`, `drunk`, `klava`, `militsiya` | 134 | All sorts of people with a few lines each. A new voice for each scene, and nobody the same |
 
 Read the whole scene before you record any of it. `node tools/voice/lines.mjs lines.json` gives you every line in order, with the English next to it, so you can see what each one's an answer to.
 
