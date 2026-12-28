@@ -122,7 +122,7 @@ export const MOSCOW2 = [
   { id: 'm-arsen', at: 109, where: 'arsen', hint: 'Arsen’s not answering. He’s got a lock-up by the <b>Belorussky</b> end of the ring.', title: 'ГАРАЖ', sub: 'The lock-up', run: async () => {
     await morning(10); const p = spot('arsen'); await leg(async () => {
       const B = ['lad', 'track'].map((k, i) => cast(k, beside(p, i * 1.6 - 0.4, 0.6), { code: null })); B.forEach(idle); await go('The door’s off, and there’s somebody else’s radio on.', B[0], 4, { foot: true }); st.know('lad', B[0]); await st.say(`
-        lad: He’s gone from here. It’s Granit’s now. Everybody on the ring pays Granit. | Нет его тут больше. Тут теперь «Гранит». Всё кольцо теперь «Граниту» платит.
+        lad: He’s gone. Granit’s taken over. Everyone on the ring road pays Granit now. | Нет его тут больше. Тут теперь «Гранит». Всё кольцо теперь «Граниту» платит.
         me: Where is he? | Где он?
         lad: Ask in the park! | В парке спроси!`); st.loose([B[1]]); await beaten([B[1]], 'One wants a fight.'); await chase(B[0], 'And one doesn’t. <b>Catch him.</b>', { v: 5.2, lose: 130 }); });
     const T = G.folk.find((n) => n.code === 'lad'); await talk(T, `

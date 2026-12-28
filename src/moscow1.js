@@ -24,13 +24,13 @@ export const MOSCOW1 = [
     const p = spot('kazansky'), y = G.you; G.hud.hide(true); G.cutting = true; y.x = p.x; y.z = p.z; y.face = p.face; y.hold('case'); S.hour = 10.7; G.sky?.(0, 0.05, 0.25);
     const f = [Math.sin(p.face), Math.cos(p.face)]; shot(p.x + f[0] * 13 + f[1] * 5, 3.2, p.z + f[1] * 13 - f[0] * 5, p.x - f[0] * 6, 7.5, p.z - f[1] * 6, 58);
     await st.say(`
-      me: Ten years ago my father bought a ticket to this station. He died on the Thursday. The train was on the Monday. | Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.
+      me: Ten years ago, my father bought a ticket to this station. His train was due to leave on Monday. He died the Thursday before. | Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.
       me: There was a page missing from his file. Last week somebody pushed it under my door. No note, no name. | Из его дела пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени.`);
     G.shot = null; G.cutting = false; G.hud.hide(false); clue('page');
     await leg(async () => {
       y.x = p.x; y.z = p.z; y.hold('case'); const lad = cast('lad', beside(p, 1.6, 5, Math.PI), { code: null }); lad.watch = false; todo('Find somebody who knows the way.', lad); await wait(0.6);
       await st.say(`
-        lad: Need a taxi, uncle? A hotel? A girl? Let me take that bag for you. | Дядь, такси? Гостиница? Девушка? Давай сумочку донесу!
+        lad: Need a taxi, mate? A hotel? A girl? Here, let me carry that bag. | Дядь, такси? Гостиница? Девушка? Давай сумочку донесу!
         me: I can manage. | Сам донесу.
         lad: No, you can’t! | А вот и нет!`);
       y.hold(null); lad.hold('case'); snd.play('door'); await chase(lad, 'He’s got your bag, and the page is in it. <b>Catch him!</b>', { v: 5.2 });
@@ -43,7 +43,7 @@ export const MOSCOW1 = [
     const k = kerb(q), car = parkAt('semyorka', k, k.face, '#7A2B26'), A = cast('arsen', { x: k.x + (q.x - k.x) * 0.3, z: k.z + (q.z - k.z) * 0.3, face: k.face }, { look: 'genka' }); G.city.push(A, 0.5);
     await go('Somebody’s clapping. It’s the man by the red car.', A, 3.2);
     await talk(A, `
-      arsen: Bravo! Eleven years I’ve worked this square. You’re the first one who ever caught him. | Браво! Одиннадцать лет на этой площади работаю. Ты первый, кто его догнал.
+      arsen: Bravo! I’ve worked this square for eleven years. You’re the first to catch him. | Браво! Одиннадцать лет на этой площади работаю. Ты первый, кто его догнал.
       me: How much to Pyatnitskaya? | Сколько до Пятницкой?
       arsen: For you? Nothing. If you drive. They took my licence off me on Thursday. | Для тебя? Нисколько. Если сам поведёшь. У меня в четверг права отобрали.
       me: What for? | За что?
@@ -56,45 +56,45 @@ export const MOSCOW1 = [
       arsen: Actors live in that one, and generals’ widows. They haven’t spoken to each other since nineteen fifty-two. | В этой живут артисты и генеральские вдовы. С пятьдесят второго года не разговаривают.`, 90], ['christ', `
       arsen: They blew that church up, and dug a swimming pool. Then they filled in the pool, and built the church again. That’s all you need to know about Moscow. | Храм взорвали, вырыли бассейн. Потом бассейн закопали и храм построили обратно. Вот и всё, что надо знать про Москву.`, 90]]);
     await ride([A], 'Drive Arsen’s car to your room on <b>Pyatnitskaya</b>.', spot('home'), { r: 13, pickup: 'Get in the red car. You’re driving.', chat: `
-      arsen: Down there, and mind the trams. Here nobody gives way, they only look surprised. | Туда, и осторожней с трамваями. Здесь никто не уступает, все только удивляются.` }); off();
+      arsen: That way. Watch out for the trams. Nobody gives way here. They just look surprised. | Туда, и осторожней с трамваями. Здесь никто не уступает, все только удивляются.` }); off();
     const h = spot('home'), N = cast('nyura', beside(h, 0.4, -0.5), { look: 'vera' }); G.city.push(N, 0.4);
     await go('Baba Nyura’s in the doorway. She’s got the key.', N, 3);
     await talk(N, `
-      nyura: Are you from the agency, or from the militsiya? | Ты из агентства или из милиции?
+      nyura: Are you from the agency or the police? | Ты из агентства или из милиции?
       me: From the train. | С поезда.
-      nyura: Forty dollars a month. No women, no guitars. The last one was a poet, and I’m still scrubbing. | Сорок долларов в месяц. Женщин не водить, на гитаре не играть. До тебя поэт жил, так я до сих пор отмываю.
+      nyura: Forty dollars a month. No women, no guitars. The last tenant was a poet. I’m still scrubbing. | Сорок долларов в месяц. Женщин не водить, на гитаре не играть. До тебя поэт жил, так я до сих пор отмываю.
       me: I’m quiet. | Я тихий.
       nyura: That’s what the quiet ones always say. | Все тихие так говорят.`);
     S.car = 'semyorka'; S.cars = ['semyorka']; S.homes = ['mum']; S.home = 'mum';
     if (!A.gone) await talk(A, `
-      arsen: Keep the car. I can’t drive it, and it cries if it stands. When you’re rich, you’ll remember Arsen. | Машину оставь себе. Мне за руль нельзя, а она стоять не любит, плачет. Разбогатеешь — вспомни Арсена.`);
+      arsen: Keep the car. I can’t drive her, and she cries if I leave her parked too long. When you’re rich, remember Arsen. | Машину оставь себе. Мне за руль нельзя, а она стоять не любит, плачет. Разбогатеешь — вспомни Арсена.`);
   } },
 
   { id: 'm-room', at: 105, where: 'home', hint: 'It’s Monday. Read the page again, in your room on <b>Pyatnitskaya</b>.', title: 'КАБИНЕТ 412', sub: 'Room 412', run: async () => {
     await morning(9.5); await st.say(`
-      me: The appointments book. Monday, ten in the morning. Dyomin N., from the factory. Room 412, Lavrova. | Журнал приёма. Понедельник, десять утра. Дёмин Н., с завода. Кабинет 412, Лаврова.
+      me: The appointment book. Monday, ten in the morning. N. Dyomin, from the factory. Room 412. Lavrova. | Журнал приёма. Понедельник, десять утра. Дёмин Н., с завода. Кабинет 412, Лаврова.
       me: The Committee for People’s Control. Well, the people have come. | Комитет народного контроля. Что ж, народ пришёл.`);
     const k = spot('kontrol'), D = cast('guard', beside(k, 1.2, -0.6), { code: 'porter' }); await go('Go to the <b>Committee for People’s Control</b>, behind the Kremlin wall. The metro’s quicker.', D, 3.4);
     await talk(D, `
-      porter: Have you booked? The salmon’s off. | Столик заказывали? Лосося нет.
+      porter: Have you booked a table? We’re out of salmon. | Столик заказывали? Лосося нет.
       me: I’m looking for room 412. | Мне нужен кабинет четыреста двенадцать.
       porter: Lord. I haven’t heard that for years. I was on the door when it was the Committee. Then it was a bank. Then it was where a bank used to be. Now it’s fish. | Господи. Сколько лет не слышал. Я тут на дверях ещё при Комитете стоял. Потом был банк. Потом было место, где был банк. Теперь вот рыба.
       me: And Lavrova? | А Лаврова?
-      porter: Inessa Andreyevna? They put her out the same summer. She sells books on the Arbat. You’ll know her at once: she counts the change twice. | Инесса Андреевна? Её тем же летом и выставили. Книгами торгует на Арбате. Сразу узнаете: она сдачу по два раза пересчитывает.`);
+      porter: Inessa Andreyevna? They let her go that same summer. She sells books on the Arbat. You’ll know her at once. She counts your change twice. | Инесса Андреевна? Её тем же летом и выставили. Книгами торгует на Арбате. Сразу узнаете: она сдачу по два раза пересчитывает.`);
     const b = spot('books'), L = [['babushka', -3.2], ['nina', 0], ['klava', 3.2]].map(([look, x]) => cast(look, beside(b, x, 0.4), { look, code: null })); for (const n of L) { n.watch = false; n.idle = 'talk'; } L[1].idle = 'idle';
     await go('Find Lavrova on the <b>Arbat</b>. She sells books.', L[1], 5.5, { foot: true }); let c = -1; while (c !== 1) {
       c = await choose([{ icon: 'hand', title: 'The one feeding a cat', sub: 'She’s telling it about a doctor.' }, { icon: 'paper', title: 'The one adding up a column', sub: 'In pencil. She’s got a rubber behind her ear.' }, { icon: 'cash', title: 'The one shouting prices', sub: '“Pushkin, three for two!”' }]);
       if (c !== 1) await st.say('me: Excuse me, are you Lavrova? | Простите, вы Лаврова?'); if (c === 0) await talk(L[0], 'babushka: Lavrova? No, dear. This is Lavrenty. Say hello, Lavrenty. | Лаврова? Нет, милый. Это Лаврентий. Поздоровайся, Лаврентий.'); if (c === 2) await talk(L[2], 'babushka: I’m whoever you like, handsome, but you’ve got to buy the Pushkin. | Я кто угодно, красавец, только Пушкина купи.');
     } const V = st.know('lavrova', L[1]);
     await talk(V, `
-      lavrova: That’s forty-one roubles. If you’ve got the one rouble, I’ll be grateful. | Сорок один рубль. Если найдёте один рубль, буду признательна.
+      lavrova: That’s forty-one roubles. I’d be grateful if you had a one-rouble coin. | Сорок один рубль. Если найдёте один рубль, буду признательна.
       me: My name’s Dyomin. You had an appointment with my father. The fourteenth of May, nineteen ninety. | Моя фамилия Дёмин. Вы назначили встречу моему отцу. На четырнадцатое мая девяностого года.
       lavrova: He never came. I waited till six. I thought, well, another one who’s lost his nerve. | Он не пришёл. Я ждала до шести. Подумала: ну вот, ещё один испугался.
-      me: They pushed him off a roof on the Thursday. | В четверг его столкнули с крыши.
-      lavrova: On the Wednesday he rang me. It was the holiday, and I was on duty. He said, twenty-two tons a month, and not a gram of it on paper. He was so pleased to be talking to somebody who could count. | В среду он мне звонил. Был праздник, я дежурила. Сказал: двадцать две тонны в месяц, и ни грамма в бумагах. Он так радовался, что говорит с человеком, который умеет считать.
+      me: They pushed him off a roof the Thursday before his appointment. | В четверг его столкнули с крыши.
+      lavrova: He rang me the day before he died. It was a public holiday. I was on duty. He said, “Twenty-two tonnes a month, and not a gram of it on paper.” He was so pleased to be talking to somebody who could count. | В среду он мне звонил. Был праздник, я дежурила. Сказал: двадцать две тонны в месяц, и ни грамма в бумагах. Он так радовался, что говорит с человеком, который умеет считать.
       me: Who did you tell? | Кому вы об этом сказали?
       lavrova: Nobody. That’s the rule. Only the person it had to go to. | Никому. Таков порядок. Только тому, кому положено.
-      lavrova: On the Tuesday two men came and took everything out of 412. They didn’t know I take work home. | Во вторник пришли двое и вынесли из четыреста двенадцатого всё. Они не знали, что я беру работу на дом.
+      lavrova: On Tuesday two men came and cleared out Room 412. They didn’t know I take work home. | Во вторник пришли двое и вынесли из четыреста двенадцатого всё. Они не знали, что я беру работу на дом.
       me: So you’ve still got something. | Значит, что-то у вас осталось.
       lavrova: Come this evening. Ostozhenka, the door with the brass plate. And bring me the exact money next time. | Приходите вечером. Остоженка, дверь с медной табличкой. И в следующий раз, пожалуйста, без сдачи.`); clue('appointment');
   } },
@@ -115,7 +115,7 @@ export const MOSCOW1 = [
     await talk(V, `
       lavrova: I was at the neighbour’s. I heard them on the stairs. People who’ve come to read the meter don’t whisper. | Я была у соседки. Услышала их на лестнице. Кто приходит проверять счётчики, тот не шепчется.
       me: What did they want so much? | Что им так понадобилось?
-      lavrova: This one. A delivery note. Copper, twenty-two tons, received by the cooperative Mercury, Moscow. Your father sent it ahead by post. He was a careful man. | Вот это. Накладная. Медь, двадцать две тонны, получатель — кооператив «Меркурий», Москва. Ваш отец прислал её заранее, по почте. Осторожный был человек.
+      lavrova: This one. A delivery note. Twenty-two tonnes of copper. Recipient, the Mercury cooperative in Moscow. Your father posted it ahead of him. He was a careful man. | Вот это. Накладная. Медь, двадцать две тонны, получатель — кооператив «Меркурий», Москва. Ваш отец прислал её заранее, по почте. Осторожный был человек.
       me: There’s a signature. | Тут подпись.
       lavrova: There’s a squiggle. I’ve been looking at it for ten years. It isn’t the chairman’s, I checked that in ninety-one. | Тут закорючка. Я на неё десять лет смотрю. Это не подпись председателя, я ещё в девяносто первом проверила.
       me: Mercury. Does it still exist? | «Меркурий». Он ещё существует?
@@ -142,7 +142,7 @@ export const MOSCOW1 = [
       rival: I only do the meters! | Я только счётчики проверяю!
       me: What were you looking for? | Что вы искали?`);
     while ((await st.lean(R)) !== 'ok') G.hud.page('He’s thinking about it. Try again.'); await talk(R, `
-      rival: A paper about some copper! That’s all they said! Twenty-two tons, and it’d be ten years old! | Бумажку про медь! Больше ничего не сказали! Двадцать две тонны, и лет ей десять!
+      rival: A document about copper! That’s all they told me! Twenty-two tonnes! The document’s about ten years old! | Бумажку про медь! Больше ничего не сказали! Двадцать две тонны, и лет ей десять!
       me: Who said? | Кто сказал?
       rival: I don’t know! I get paid at Mercury, at the second window, with the cleaners! Look, there’s a slip! | Не знаю! Мне в «Меркурии» платят, во втором окошке, вместе с уборщицами! Вот, квиток есть!
       me: “Plumbing, October, two hundred dollars.” So you’re a plumber. | «Сантехнические работы, октябрь, двести долларов». Ты, значит, сантехник.
@@ -275,9 +275,9 @@ export const MOSCOW1 = [
     const z = spot('casino'); st.outOf(O); O.mode = 'script'; O.script = (dt) => { O.pose = 'scared'; O.speed = 0; void dt; }; await leg(async () => { S.hp = Math.max(S.hp, cap() * 0.7); const L = gang(beside(z, 0, 2.2), 4, { looks: ['guard', 'rival'], hp: 50, hit: 8, bat: 1, gun: 1 }); await beaten(L, 'They’re on the door already, and they’re wearing <b>Shchit</b> jackets.'); });
     O.pose = 'idle'; await go('Get Orlov on his feet.', O, 3); await talk(O, `
       orlov: Those were his own jackets. Did you see? His own jackets. | Это же его куртки. Ты видел? Его собственные куртки.
-      me: Twenty-two tons a month. Somebody signed for it, and it wasn’t you. | Двадцать две тонны в месяц. Кто-то за них расписался, и это не вы.
+      me: Twenty-two tonnes a month. Somebody signed for it, and it wasn’t you. | Двадцать две тонны в месяц. Кто-то за них расписался, и это не вы.
       orlov: I was twenty-six! I carried the bags! I had the cooperative, the stamp, and a very good suit. He had the pen. | Мне было двадцать шесть! Я сумки носил! У меня был кооператив, печать и очень хороший костюм. А ручка была у него.
-      me: Whose pen? | У кого?
+      me: Who had the pen? | У кого?
       orlov: Not here. Tomorrow at midnight, on Red Square. It’s the only place in Moscow where nobody shoots. It frightens the tourists. | Не здесь. Завтра в полночь, на Красной площади. Единственное место в Москве, где не стреляют. Туристов жалеют.`); G.gain(1500);
   } },
 
@@ -362,7 +362,7 @@ export const MOSCOW1 = [
     await morning(11); const h = spot('home'), N = cast('nyura', beside(h, 0.4, -0.3), { look: 'vera' }); G.city.push(N, 0.4); await go('Baba Nyura’s in the doorway, with her arms folded.', N, 3); await talk(N, `
       nyura: Two young men came about the wallpaper. They took it down, looked behind it, and stuck it back up. | Двое молодых людей приходили насчёт обоев. Сняли, посмотрели, что за ними, и обратно приклеили.
       me: Did they say where they were from? | Сказали, откуда?
-      nyura: From the wallpaper shop, they said. And they wiped their feet, both of them. The militsiya never wipes its feet. | Сказали, из обойного магазина. И ноги вытерли, оба. Милиция ног никогда не вытирает.
+      nyura: They said they were from the wallpaper shop. Both of them wiped their feet. The police never wipe their feet. | Сказали, из обойного магазина. И ноги вытерли, оба. Милиция ног никогда не вытирает.
       nyura: They’ve hung it straighter than it was. I don’t like it. | Ровнее поклеили, чем было. Не нравится мне это.`);
     const i = await choose([{ icon: 'bag', title: 'Left luggage, Kazansky station', sub: 'A locker with a number on it. You choose the number.' }, { icon: 'car', title: 'Arsen’s taxi', sub: 'Under the back seat. Nobody’s looked there since 1989.' }, { icon: 'paper', title: 'The bookstall on the Arbat', sub: 'In volume six of Pushkin. It’s letters. Nobody reads the letters.' }]), P = [['kazansky', 'the <b>station</b>', 'Locker 214. You set it to 1405, for the fourteenth of May. That’s paid for until the spring.'], ['eat3', '<b>Arsen’s taxi</b>. He’s having his lunch', 'It goes in between a glove, a jar of plum sauce, and a summons from 1991. He says it’s in good company.'], ['books', 'the <b>Arbat</b>', 'Volume six. Lavrova writes the price inside, in pencil: forty thousand roubles. That ought to do it.']][i]; S.flags.hid = P[0];
     await leg(async () => { mine(); await shake('volga', 'There’s a grey Volga at the end of the street, and it goes where you go. <b>Lose it.</b> Drive fast, turn often, or take the metro.'); }); const q = spot(P[0]); await go(`Nobody behind you. Take the note to ${P[1]}.`, q, 6); G.hud.page(P[2]); snd.play('clink'); await wait(3);
