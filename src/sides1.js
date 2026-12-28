@@ -126,7 +126,7 @@ export const KIOSK = { code: 'zina', name: 'Zina', owner: 'zina', jobs: [
       drunk: Have you got anything for the soul? | Для души есть что-нибудь?
       me: Kefir. | Кефир.
       drunk: That’s for the body. | Это для тела.`); st.walkOff(a, 0.6, 1); const b = P('girl', 'zina', 0.4, 4.6); await wait(0.6); await say(`
-      girl: One cigarette, please. No, two. I’ve met someone. | Одну сигарету, пожалуйста. Нет, две. Я не одна.`); st.walkOff(b, -0.6, 1); await wait(1); const l = gang(at('zina', 0, 9), 4, { hp: 42, hit: 7, bat: 1, stand: true }); l.forEach((n) => (n.face += Math.PI)); await say('rival: Evening. The till, please. And a chewing gum. | Вечер добрый. Кассу, пожалуйста. И жвачку.'); loose(l); await beaten(l, 'They asked for the till.'); await black(() => { S.hour = 7; }); await say(`
+      girl: One cigarette, please. No, two. I’m not by myself. | Одну сигарету, пожалуйста. Нет, две. Я не одна.`); st.walkOff(b, -0.6, 1); await wait(1); const l = gang(at('zina', 0, 9), 4, { hp: 42, hit: 7, bat: 1, stand: true }); l.forEach((n) => (n.face += Math.PI)); await say('rival: Evening. The till, please. And a chewing gum. | Вечер добрый. Кассу, пожалуйста. И жвачку.'); loose(l); await beaten(l, 'They asked for the till.'); await black(() => { S.hour = 7; }); await say(`
       zina: Anything happen? | Было чего?
       me: I sold two cigarettes. | Две сигареты продал.`); } },
   { id: 'fifty', at: 26, title: 'ЮБИЛЕЙ', sub: 'Zina’s birthday', pay: 0, soul: 1.5, open: `

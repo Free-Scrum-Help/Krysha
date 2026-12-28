@@ -21,7 +21,7 @@ export const ACT2 = [
     await leg(async () => { const J = cast('judge', beside(p, 1.5, 1)); J.hold('bag'); await follow(J, spot('school'), 'Follow her home, on foot. When she stops and looks round, <b>stand still</b>.', { metres: 150 }); S.flags.jd = [J.x, J.z, J.face]; });
     const [x, z, face] = S.flags.jd, q = { x, z, face }, J = now.bin.find((n) => n.code === 'judge') || cast('judge', q); delete S.flags.jd; scared(J); say('Two men in Shchit jackets, on her steps. You sat next to one of them at lunch. He mustn’t see your face.'); await fight(q, 3, 'Turn your collar up. <b>Don’t say a word.</b>', { looks: ['guard'], hp: 50 });
     J.mode = 'stand'; J.script = null; J.pose = J.idle = 'idle'; await go('She hasn’t run. She’s picking up her shopping.', J, 3.2, { foot: true }); await talk(J, `
-      judge: You’re bleeding on my post. | Вы мне на газеты капаете.
+      judge: You’re bleeding on my newspapers. | Вы мне на газеты капаете.
       me: Sorry. Do they come often? | Извините. Часто они приходят?
       judge: Every time I find somebody guilty who’s paid not to be. | Каждый раз, когда я признаю виновным того, кто заплатил.
       me: The other eleven take it. Why don’t you? | Остальные одиннадцать берут. А вы почему нет?

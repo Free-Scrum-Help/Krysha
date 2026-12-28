@@ -105,7 +105,7 @@ python tools/voice/listen.py lines.json voice <gigaam folder> <speaker model>.on
 ## 6. How to hand it over
 
 - **Carry on in #28.** Bring `dev` into it first: `voice/index.json` and `tools/voice/README.md` have both changed since, so they'll clash. For the index, take the one on `dev` and put your lines back in with `replace.py`.
-- Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3.
+- Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3. One of Kostya's lines in it has changed since: it's «Какой снег? Май был.» now.
 - Finish one person, check them, push them, then start the next. That way nothing gets lost.
 - Tell us when all 1,228 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
 - Then the same again for Krysha 1, in a new pull request.

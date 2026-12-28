@@ -14,8 +14,8 @@ let G; export const init = (g) => (G = g);
 export const ACT3 = [
   { id: 'm-towns', where: 'books', hint: 'Thirty-one calls, to thirty-one towns. Lavrova’s been writing letters. She’s got three addresses in Moscow for you, at the <b>bookstall</b>.', title: 'ТРИДЦАТЬ ОДИН ГОРОД', sub: 'Thirty-one towns', run: async () => {
     await act('АКТ ТРЕТИЙ', 'Two sets of books. February 2001'); await morning(10.5); const b = spot('books'); await see('lavrova', beside(b, 0.8, 0.5), 'nina', 'Lavrova’s wearing two coats and selling Chekhov.', `
-      lavrova: Thirty-one names. Twenty-eight of them had an accident. One had two. | Тридцать одна фамилия. С двадцатью восемью случился несчастный случай. С одним два раза.
-      me: And the others? | А остальные?
+      lavrova: Thirty-one names, and every one of them had an accident. One had two. | Тридцать одна фамилия, и с каждым несчастный случай. С одним два раза.
+      me: Is there anybody left to ask? | Спросить-то есть у кого?
       lavrova: A widow, a son, and a man who fell under a tram and missed. All three moved to Moscow. People do, when they want not to be found. | Вдова, сын и человек, который попал под трамвай и не попал. Все трое в Москве. Сюда едут, когда хотят, чтобы не нашли.
       me: What am I asking them? | Что мне у них спросить?
       lavrova: What they had in common. They didn’t know each other, Kostya. Somebody had a list. | Что у них общего. Они друг друга не знали, Костя. У кого-то был список.`);
@@ -33,7 +33,7 @@ export const ACT3 = [
       me: I’m not from them. My father was the thirty-first. | Я не от них. Мой отец был тридцать первый.
       yegorych: Then you’ll know. I wrote to the President. The reception room, by the Kremlin wall. There’s a box with a slot in it. | Тогда ты поймёшь. Я президенту написал. Приёмная, у кремлёвской стены. Там ящик с прорезью.
       yegorych: On the Friday I posted it. On the Tuesday there was a tram. | В пятницу опустил. Во вторник был трамвай.
-      me: They all wrote to him. All thirty-one. | Они все ему написали. Все тридцать один.
+      me: They all wrote to him. All thirty-one. So Dad did, too. He never told us. | Они все ему написали. Все тридцать один. Значит, и папа тоже. А нам не сказал.
       yegorych: Well, who else would you tell? | Ну а кому ещё скажешь?`); clue('towns');
   } },
 
@@ -74,7 +74,7 @@ export const ACT3 = [
       lebedev: They’re all for midnight. | Все на полночь.`); const c = await ask('', ['car', 'The Volga, to the airport', 'Somebody’s leaving who shouldn’t.'], ['car', 'The lorry, to the embankment', 'With a driver, no load, and no number plates.'], ['car', 'The Mercedes, to the baths', 'People have died in baths.']); if (c !== 1) await st.say('lebedev: Who goes to the river at midnight with an empty lorry? | А кто в полночь ездит к реке на пустом грузовике?');
     const e = spot('kotel'), q = beside(e, 6, 2); await leg(async (n) => { mine(); await wheels('It’s the lorry. <b>Get in.</b>', mine(), 6); st.doing('drive', null, ''); await road.run(G.car, 'Get to <b>Kotelnicheskaya</b> before midnight.', e, { secs: secs([e], c === 1 && !n ? 9.5 : 10.5), late: 'There’s a man lying by the kerb, and a briefcase in the river.', r: 26 }); const I = cast('inspector', q); I.hold('case'); I.watch = false; I.mode = 'script'; I.script = (dt) => step(I, Math.sin(q.face + 1.57), Math.cos(q.face + 1.57), 0.7, dt); const v = trip('truck', before(kerb(q), 250, spot('hospital')), kerb(q), 12, '#3A3F42'); v.keep = true; void chat('me: You! With the briefcase! Get off the road! | Эй! С портфелем! С дороги!'); await ram(v, 'There he is, walking home. And there’s the lorry. <b>Hit it before it gets to him.</b>', 'The lorry'); });
     const I = st.who('inspector'); I.mode = 'stand'; I.script = null; back(I, q); await go('He’s still holding his briefcase in front of him, like a shield.', I, 3.3); await talk(I, `
-      inspector: Was that for me? | Это было для меня?
+      inspector: Had they come for me? | Это за мной приезжали?
       me: What do you do? | Кем вы работаете?
       inspector: I’m a tax inspector. I found a bank with no customers. I thought somebody ought to know. | Налоговым инспектором. Я нашёл банк без клиентов. Подумал, кто-то должен знать.
       me: So you wrote to the President. | И написали президенту.
@@ -163,7 +163,7 @@ export const ACT3 = [
       typist: It’s all on there, letter by letter. You’ll want the same machine to read it on. A Moskva, the green one. | На ней всё, буква за буквой. Только читать надо на такой же машинке. «Москва», зелёная.`); st.know('typist', T);
     await stand(beside(b, 0, 2), [3, 4], 'They’ve found the platform. <b>Hold them off till the train goes.</b>'); snd.play('horn'); await black(async () => { await G.wait(0.8); G.hud.card('21:50', 'Berlin, by way of Minsk', 3); await G.wait(1.6); L.forEach((n) => n.remove()); }); await see('zhenya', beside(b, 1.2, 1), 'inga', 'Zhenya’s waving at a train.', `
       zhenya: Did you see her face? She looked ten years younger from the window. | Видели её лицо? Она из окна на десять лет моложе казалась.
-      me: What’s ten years times one page? | Сколько это, десять лет на одну страницу?
+      me: So that’s what one page weighs. | Вот сколько весит одна страница.
       zhenya: That’s my first line, thank you. | Спасибо, это у меня будет первая фраза.`); clue('typist');
   } },
 

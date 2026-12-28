@@ -16,7 +16,7 @@ export const ACT3 = [
     await talk(D, `
       doctor: The man from the market. Ward four. He’s been asking for you. | Тот, с рынка. Четвёртая палата. Он вас спрашивает.
       me: Which man? | Какой тот?
-      doctor: The one with the knuckles. There was a militsiya man on his door. Since lunch, there hasn’t been. | С наколками на пальцах. У двери милиционер сидел. С обеда не сидит.
+      doctor: The one with the tattoos on his knuckles. There was a militsiya man on his door. Since lunch, there hasn’t been. | С наколками на пальцах. У двери милиционер сидел. С обеда не сидит.
       sanya: Kastet. He’s alive. Give me five minutes with him. | Кастет. Живой. Дай мне с ним пять минут.`);
     const K = cast('kastet', at('hospital', -4, 1.4)); K.pose = K.idle = 'scared'; const p = at('hospital', -4, 9), men = gang({ x: p.x, z: p.z, face: Math.PI }, 4, { stand: true, hp: 48, gun: 1, bat: 1 }); men.forEach((m) => (m.watch = false)); await wait(0.8); await say(`
       kastet: Dyomin! They’re not here with oranges! | Дёмин! Они не апельсины принесли!
@@ -51,7 +51,7 @@ export const ACT3 = [
       dima: Mum, everybody goes. | Мам, да все идут.
       zina: He’s eighteen. He can’t boil an egg. And they’re not sending them to paint fences, Kostya, I’ve got a television. | Восемнадцать лет. Яйцо сварить не может. И не заборы красить их шлют, Костя, у меня телевизор есть.
       me: What do you want to do, Dima? | Дим, а ты сам чего хочешь?
-      dima: I want people to stop asking Mum. | Чтоб у меня спрашивали, а не у мамы.`);
+      dima: I want people to ask me, and not Mum. | Чтоб у меня спрашивали, а не у мамы.`);
     const c = await choose([{ icon: 'cross', title: 'Buy him a bad back', sub: 'The hospital writes the letter, the town hall stamps it. Before five.', price: '$500', off: !can(500) }, { icon: 'roof', title: 'Hide him at the gym', sub: 'Till the summer. There’s a patrol out looking for lads like him.' }, { icon: 'train', title: 'Take him to the train', sub: 'If that’s what he says he wants.' }]);
     if (c === 0) { pay(500); S.flags.dima = 'paid'; S.hour = 15.6; st.limit(150, 'The town hall’s shut. They’re coming for Dima in the morning.'); const D = cast('doctor', at('hospital', 1.4, 0)); await go('Get the letter from the hospital.', D, 3.4); if (G.car) leave(true); await say(`
         doctor: Flat feet, a bad back, and a murmur. Which would he like? | Плоскостопие, спина и шумы в сердце. Ему что больше нравится?

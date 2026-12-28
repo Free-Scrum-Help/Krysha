@@ -50,7 +50,7 @@ export const MOSCOW3 = [
       me: Nobody. I’m not allowed to write anything down. | Никто. Мне ничего записывать нельзя.` : `
       karelin: You see, he’s just like us. | Видите, он такой же, как мы.`); await black(async () => { K.remove(); H.remove(); await G.halls.leave({ quick: true }); G.shot = null; G.cutting = false; G.hud.hide(false); const o = beside(g, -0.6, 0.6); G.you.x = o.x; G.you.z = o.z; G.city.push(G.you, 0.4); G.you.y = G.city.height(G.you.x, G.you.z); }); S.flags.debate = score; B.x = beside(g, 0.8, 1).x; B.z = beside(g, 0.8, 1).z; await go('Belova’s got the numbers.', B, 3.4, { stop: false }); await talk(B, score > 3 ? `
       belova: Nineteen per cent. In one evening. They’ve already lost the recording. | Девятнадцать процентов. За один вечер. Запись они уже потеряли.` : `
-      belova: Eleven. You were careful. We can work with careful, but it’s dearer. | Одиннадцать. Вы осторожничали. С осторожным работать можно, но дороже.`);
+      belova: Eleven. You were careful, and it’s cost you four. We can work with careful, but it’s dearer. | Одиннадцать. Вы осторожничали, минус четыре. С осторожным работать можно, но дороже.`);
   } },
 
   { id: 'm-mum', at: 192, where: 'kazansky', hint: 'Mum’s seen the poster at the station at home, and she’s coming to make sure it’s you. She’s on the ten forty-two. <b>Kazansky</b>.', title: 'МАМА', sub: 'Three litres of cucumbers', run: async () => {
@@ -67,11 +67,11 @@ export const MOSCOW3 = [
     await talk(M, `
       mum: What’s on it, son? | Что на ней, сынок?
       me: Me, when I was twenty-one. | Я. В двадцать один год.
-      mum: I was there when you were twenty-one. | Я в твои двадцать один рядом была.`);
+      mum: I was there when you were twenty-one. You hit people. And the winter the bread ran out, you found a lorry of it from somewhere, and gave it out till dark. | Я в твои двадцать один рядом была. Ты людей бил. А в ту зиму, когда хлеб кончился, нашёл где-то целый грузовик и раздавал, пока не стемнело.
+      me: Nobody films the bread, Mum. | Хлеб никто не снимает, мам.`);
     const c = await choose([{ icon: 'paper', title: 'Show it yourself', sub: 'On your own poster site, with your own name on it.' }, { icon: 'cash', title: 'Buy it', sub: 'Everybody’s got a price, and he’s rung to say what it is.' }, { icon: 'fist', title: 'Go and take it', sub: 'You know how. It’s what’s on the cassette.' }]); S.flags.tape = c; mark(['honest', 'money', 'iron'][c]);
     if (c === 0) { mark('people'); await talk(M, `
-      mum: Then put the bit in with the bread. Somebody’ll have filmed the bread. | Тогда и про хлеб вставь. Кто-нибудь же снимал, как ты хлеб раздавал.
-      me: Nobody films the bread, Mum. | Хлеб никто не снимает, мам.`); await evening(20.5); G.hud.page('Eleven million people watch it. Four million write to you. Some of them are from Zavodogorsk, and those are the ones you read.'); await wait(3); return; }
+      mum: Good. Then they’ll hear it from you, and not from him. | Правильно. Пусть от тебя услышат, а не от него.`); await evening(20.5); G.hud.page('Eleven million people watch it. Four million write to you. Some of them are from Zavodogorsk, and those are the ones you read.'); await wait(3); return; }
     const w = spot('white'); await go(c === 1 ? 'He’s waiting by the <b>White House</b>, with a briefcase.' : 'The man with the cassette’s at the <b>White House</b>.', w, 14); await leg(async () => {
       const H = cast('clerk', beside(w, 0.4, 1), { code: null }); H.hold('case'); st.know('clerk', H); await go('That’s him.', H, 4, { foot: true }); if (c === 1) { await talk(H, 'clerk: Two hundred thousand. It’s for the only copy. Well, nearly the only one. | Двести тысяч. Это единственная копия. Ну, почти единственная.'); G.you.play('give', 0.7); snd.play('cash'); H.hold(null); G.hud.page('You burn it in the sink. In January there’s another one, and he wants three.'); await wait(1.5); return; }
       const g = gang(beside(w, 3, 4), 4, { looks: ['guard'], hp: 56, hit: 9, bat: 1 }); void chat('clerk: Security! It’s him! It’s him off the cassette! | Охрана! Это он! Он с кассеты!'); await beaten(g, 'His guards first.'); await chase(H, 'He’s off with it. <b>Catch him.</b>', { v: 5.4, lose: 130 }); H.hold(null); G.hud.page('You watch it once, by yourself. You’d forgotten how young everybody was.'); await wait(2); });
@@ -109,7 +109,7 @@ export const MOSCOW3 = [
     await leg(async () => { mine(); const v = trip('van', kerb(p), kerb(spot('belorussky')), 12, '#D8D4C8'); v.keep = true; await ram(v, 'Stop the first van. <b>1 of 2</b>', 'Van'); }); await leg(async () => { mine(); const to = kerb(spot(far(G.you.x, G.you.z, spot('kazansky').x, spot('kazansky').z) > 420 ? 'kazansky' : 'kotel')), on = G.city.trip(G.you, to), v = trip('van', on[Math.min(9, on.length - 4)] || kerb(G.you), to, 12.5, '#D8D4C8'); v.keep = true; await ram(v, 'Here comes the other one. <b>2 of 2</b>', 'Van'); await go('Look in the back.', v, 4, { stop: true }); snd.play('door'); });
     await st.say(`
       me: Karelin, Karelin, Karelin. And under those… Dyomin. A whole box of me. | Карелин, Карелин, Карелин. А под ними… Дёмин. Целая урна меня.
-      me: Four per cent. He’s put a bet on both of us. | Четыре процента. Он на обоих поставил.`);
+      me: Four per cent. Grachyov’s put a bet on both of us. | Четыре процента. Грачёв на обоих поставил.`);
     const c = await choose([{ icon: 'fist', title: 'Burn all of them', sub: 'His and yours.' }, { icon: 'cash', title: 'Burn his. Leave yours', sub: 'It’s going to be close.' }]); mark(c ? 'money' : 'honest', c ? 1 : 2); S.flags.ballots = c ? 'kept' : 'burnt'; const y = G.you; snd.play('glass'); G.look.burst(y.x + 2, 0.6, y.z + 2, { n: 30, col: '#FFB347', v: 3, up: 4, size: 0.2 }); await wait(2.2); const B = cast('belova', beside({ ...y, face: y.face }, 0, 5, Math.PI), { look: 'lena' }); await go('Belova’s come in a taxi, without her coat.', B, 3.4, { stop: false }); await talk(B, `
       belova: They’re announcing it at midnight. Fifty-two per cent. Not for you. | В полночь объявят. Пятьдесят два процента. Не за вас.
       me: They haven’t finished counting. | Ещё же не досчитали.
@@ -155,7 +155,7 @@ export const MOSCOW3 = [
       grachyov: You’ve dented it. That’s a state car. | Вы её помяли. Машина казённая.
       me: Nine hundred and twelve. I’ve got the book. | Девятьсот двенадцать. Книга у меня.
       grachyov: Then you’ve got the country. Congratulations. That’s all it is, you know. There isn’t anything else in the drawer. | Значит, у вас страна. Поздравляю. Это ведь она и есть. Больше в ящике ничего нет.
-      grachyov: I did remember, by the way. Nikolai Petrovich. He said on the telephone that he was bringing his good tie. | А я, кстати, вспомнил. Николай Петрович. Он сказал по телефону, что наденет хороший галстук.
+      grachyov: I did remember, by the way. Nikolai Petrovich. He said on the telephone that he’d wear his good tie. | А я, кстати, вспомнил. Николай Петрович. Он сказал по телефону, что наденет хороший галстук.
       me: You talked to him. | Вы с ним говорили.
       grachyov: He rang to ask what floor. I told him the third. | Он позвонил спросить, какой этаж. Я сказал: третий.
       me: And the page? In the autumn of two thousand, under my door? | А страница? Осенью двухтысячного, под дверью?
@@ -178,7 +178,7 @@ export const MOSCOW3 = [
     const id = c === 0 ? (t.honest > t.people * 1.25 ? 'reformer' : 'people') : c === 1 ? (t.iron >= t.money * 1.5 ? 'iron' : 'pocket') : c === 2 && straight ? 'son' : 'ghost'; await talk(V, { reformer: `
       lavrova: Then we’ll need a bigger printing press. And Zhenya. | Тогда нужна типография побольше. И Женя.`, people: `
       lavrova: They’ll shout at you. | На вас будут кричать.
-      me: I’ll stand there till the last one. | Постою, пока последний не докричит.`, iron: `
+      me: I’ll stand there till the last one’s finished. | Постою, пока последний не докричит.`, iron: `
       lavrova: He had a drawer like that. It used to stick. | У него был такой же ящик. Его заедало.`, pocket: `
       lavrova: He had a drawer like that. He never opened it himself, he had people. | У него был такой же ящик. Сам он его не открывал, у него были люди.`, son: `
       lavrova: Surname, name, patronymic. I know them, but I have to ask. | Фамилия, имя, отчество. Я знаю, но обязана спросить.
