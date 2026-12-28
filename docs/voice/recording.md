@@ -17,7 +17,7 @@ Krysha 2 first because it's one story from beginning to end, and it's half the s
 
 He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
 
-**Please send fourteen of his Krysha 2 lines**: the eight in `m-station`, which haven't changed, and these six from the new chapters, so we hear him in every mood:
+**The test was fourteen of his Krysha 2 lines, and it's done**: the eight in `m-station`, numbered 1 to 8, and these six from the new chapters, 9 to 14, so we'd hear him in every mood:
 
 | Pack | How | Line |
 | --- | --- | --- |
@@ -29,8 +29,6 @@ He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he 
 | `m-bus` | Joking, with a straight face | Тогда в нём был бы медведь. |
 
 He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
-
-Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
 
 **Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 1, 4, 5, 6 and 8 to 14. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
 
