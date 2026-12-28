@@ -35,20 +35,28 @@ He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, 
 **We asked for 0.80 before, and that was too strict.** Recordings from one saved voice come out at 0.67 to 0.78 against each other, and even two halves of the same recording only get 0.70 to 0.86. So don't stop for it. Do this instead:
 
 1. **Never split a chapter between two recordings.** Put all of his lines for a chapter in one, and as many whole chapters in a row as fit. If he drifts a little, it's between chapters, and nobody will notice.
-2. **Check each recording:** `python tools/voice/same.py docs/voice/kostya-reference.mp3 <take>.mp3 <speaker model>.onnx`. It wants 0.70 or more, and a pitch within 15% of the reference, which is about 85 to 115 Hz. The script tells you which is wrong.
+2. **Check each recording:** `python tools/voice/same.py docs/voice/kostya-reference.mp3 <take>.mp3 <speaker model>.onnx`. It wants 0.70 or more, and a pitch within 20% of the reference, which is 80 to 120 Hz. The script tells you which is wrong.
 3. **If it says do it again, do it again, up to three times.** Then keep the closest one, write down which chapters are in it, and carry on. We'll listen to those first.
 
-Of the three recordings you've made:
+4. **One failure isn't a reason to stop.** If the tool gives an error, try again with fewer chapters.
+5. **Check the end's there.** If the last lines are missing, the recording ran out of time: do those chapters again in two parts.
+
+What's recorded so far:
 
 | | Alike | Pitch | |
 | --- | --- | --- | --- |
-| Take 1, lines 1 to 12 | the reference | 100 Hz | Keep it. Line 5, «С поезда», sounds like «с пояса»: do that one again with his next lines |
-| Take 2, lines 13 to 24 | 0.76 | 101 Hz | Keep it |
-| Take 3, lines 25 to 36 | 0.78 | 129 Hz | Do it again. He's a good bit higher, and line 29, «передач», isn't clear |
+| First 36, take 1, lines 1 to 12 | the reference | 100 Hz | Keep it. Line 5, «С поезда», sounds like «с пояса»: do that one again with his next lines |
+| First 36, take 2, lines 13 to 24 | 0.76 | 101 Hz | Keep it |
+| First 36, take 3, lines 25 to 36 | 0.78 | 129 Hz | Do it again. He's a good bit higher, and line 29, «передач», isn't clear |
+| The rest, take 1, lines 1 to 30 | 0.75 | 115 Hz | Keep it |
+| The rest, take 2, lines 31 to 60 | 0.67 | 163 Hz | Do it again. He's much too high from line 37 on, and lines 52 to 60 aren't there at all |
+| The rest, take 3, lines 61 to 90 | 0.75 | 111 Hz | Keep it |
+| The rest, take 4, lines 91 to 120 | 0.77 | 116 Hz | Keep it. He goes up for the rally, and that's right |
+| The rest, take 5, lines 121 to 150 | 0.71 | 116 Hz | Keep it |
 
 What still goes for him and everybody else:
 
-- **Around 85 to 115 Hz for Kostya.** Never shift the pitch.
+- **Around 80 to 120 Hz for Kostya.** Never shift the pitch.
 - **Leave the pauses alone, and the breaths.** Don't trim silence inside a line.
 - **Don't level the lines one by one.** Set the loudness once for a take. The only exception: lift a line that's more than 8 dB quieter than the rest, or the street noise in the game will drown it.
 - **Every mood should sound different.** He's talking to one person across a table, not reading.

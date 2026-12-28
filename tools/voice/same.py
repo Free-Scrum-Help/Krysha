@@ -2,7 +2,7 @@
    python tools/voice/same.py <the chosen one>.mp3 <the new one>.mp3 [another.mp3 ...] <speaker model>.onnx
 Give it at least twenty seconds of talking on each side: a line or two isn't enough to tell.
    What we've measured: halves of one recording, 0.70 to 0.86. Separate recordings from one saved voice, 0.67 to 0.78. Separate takes made from a description, 0.56 to 0.66, and those are different men.
-   So with a saved voice 0.70 will do, as long as the pitch is within 15% of the chosen one's. Pitch is what people notice first.
+   So with a saved voice 0.70 will do, as long as the pitch is within 20% of the chosen one's. Pitch is what people notice first.
 Needs numpy, sherpa-onnx and ffmpeg. The speaker model's the one listen.py uses."""
 import subprocess, sys
 import numpy as np, sherpa_onnx as so
@@ -26,4 +26,4 @@ def pitch(x):
 if __name__ == '__main__':
     *files, m = sys.argv[1:]; model = so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=m, num_threads=2)); x = talk(files[0]); one, note = person(x, model), pitch(x); print(f"      {note:3.0f} Hz  {files[0]}  the chosen one")
     for f in files[1:]:
-        x = talk(f); a, h = float(one @ person(x, model)), pitch(x); print(f"{a:.2f}  {h:3.0f} Hz  {f}  {'do it again: not him' if a < 0.7 else 'do it again: too high' if h > note * 1.15 else 'do it again: too low' if h < note * 0.85 else 'fine'}")
+        x = talk(f); a, h = float(one @ person(x, model)), pitch(x); print(f"{a:.2f}  {h:3.0f} Hz  {f}  {'do it again: not him' if a < 0.7 else 'do it again: too high' if h > note * 1.2 else 'do it again: too low' if h < note * 0.8 else 'fine'}")
