@@ -23,8 +23,8 @@ export const pressure = ({ from = 0.55, to = 0.72, shake = 0.4, fast = 1 }) => {
 }); };
 // ── A photograph in a bath of developer. It starts off white and goes on getting darker, so take it out while you can see who's in it ── What's in the picture is whatever the camera's pointing at. It stays grey till `daylight`.
 export const daylight = () => { G.look.canvas.style.filter = ''; };
-export const develop = ({ from = 0.46, to = 0.72, fast = 1 } = {}) => { if (G.bot) return Promise.resolve('ok'); let u = 0, end = null, t = 0; return run((dt) => {
-  if (!end) { u += dt * 0.15 * fast; if (tapped() || u >= 1) { end = u < from ? 'pale' : u <= to ? 'ok' : 'black'; snd.play(end === 'ok' ? 'good' : 'bad'); } } else if ((t += dt) > 1.4) { if (end !== 'ok') daylight(); return end; }
+export const develop = ({ from = 0.46, to = 0.72, fast = 1 } = {}) => { if (G.bot) return Promise.resolve('ok'); let u = 0, end = null, t = 0; cv.classList.add('mid'); return run((dt) => {
+  if (!end) { u += dt * 0.15 * fast; if (tapped() || u >= 1) { end = u < from ? 'pale' : u <= to ? 'ok' : 'black'; snd.play(end === 'ok' ? 'good' : 'bad'); } } else if ((t += dt) > 1.4) { cv.classList.remove('mid'); if (end !== 'ok') daylight(); return end; }
   const k = clamp(u / (from + 0.05)) ** 3.2, d = clamp((u - to) / (1 - to)); G.look.canvas.style.filter = `grayscale(1) contrast(${(0.06 + k * 1.14).toFixed(2)}) brightness(${((1.98 - k * 0.88) * (1 - d * 0.93)).toFixed(2)})`; g.clearRect(0, 0, 720, 560);
   words(end ? { ok: 'That’s it', pale: 'Too soon. It’s fading', black: 'Too late. It’s black' }[end] : input.touch ? 'Tap when you can see their faces' : 'Press E when you can see their faces', 540, 34, end ? (end === 'ok' ? TAG : '#FF8A72') : PAPER);
 }); };

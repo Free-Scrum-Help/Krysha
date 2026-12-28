@@ -24,7 +24,7 @@ export const pickup = async (n, text) => {
   st.doing('drive', n, 'pickup'); todo(text, n); let t = 0; await until(() => { st.aim(n); if (!G.car && (t += G.dt) > 1) { t = 0; mine(); } if (G.car && G.car.hp <= 0) return false; return G.car && far(G.car.x, G.car.z, n.x, n.z) < 11 && Math.hypot(G.car.vx, G.car.vz) < 3; }); n.mode = 'stand'; n.script = null; await st.inside(n, G.car); return G.car;
 };
 // Somebody who was with you when it went wrong, back where they were standing
-export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); };
+export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); st.ashore(n); };
 // One lot at a time, and if they put you down you start again from that lot, not from the first
 export const wave = (make, text) => leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); await beaten(make(), text); });
 // A car that doesn't do anything but follow you, and tell somebody where you've been. Out of its sight for a few seconds, and it's lost you
@@ -96,7 +96,7 @@ export const MOSCOW2 = [
       me: What does your wife do? | Кто у вас жена?
       pilyugin: She’s a statistician. | Статистик.`); await road.run(car, 'Get Pilyugin to <b>Leningradsky station</b>. There’s a grey Volga behind you.', spot('leningradsky'), { waves: [{ at: 25, n: 1 }, { at: 170, n: 1 }], kind: 'volga', hp: 60, v: 18, r: 16 }); st.outOf(P); });
     await talk(P, `
-      pilyugin: Two hundred and sixty on paper. Four hundred in life. It’s Mercury’s seal on the difference. Write it down, would you? I’m not allowed a pencil any more. | По бумагам двести шестьдесят. В жизни четыреста. На разнице пломба «Меркурия». Запишите, а? Мне карандаш больше нельзя.`); clue('lorries');
+      pilyugin: Two hundred and sixty on paper. Four hundred in life. It’s Mercury’s seal on the difference. Write it down, would you? I’m not allowed a pencil any more. | По бумагам двести шестьдесят. В жизни четыреста. На разнице пломба «Меркурия». Запишите, а? Мне карандаш больше нельзя.`); clue('lorries2');
   } },
 
   { id: 'm-archive', at: 108, where: 'history', hint: 'Lebedev’s got a key he shouldn’t have. Meet him at night by the <b>Historical Museum</b>, on Red Square.', title: 'АРХИВ', sub: 'The archive', run: async () => {
@@ -109,6 +109,7 @@ export const MOSCOW2 = [
     while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); snd.play('door'); await black(async () => { await G.wait(0.5); await st.say(`
       me: Room 412. Shelf nine. They’ve even kept the tea stains. | Кабинет 412. Стеллаж девять. Даже пятна от чая сохранили.
       me: The switchboard log. Wednesday, the ninth of May. Victory Day, the whole building’s on holiday. Third floor, a trunk call to Zavodogorsk. A minute and a half. | Журнал телефонной станции. Среда, девятое мая. День Победы, всё здание отдыхает. Третий этаж, межгород, Заводогорск. Полторы минуты.
+      me: And just before it, one coming in. Forty seconds, from inside Moscow, on line five. | А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.
       me: And underneath, the same hand. Another town. Another minute and a half. There’s a whole page of them. | А ниже тем же почерком. Другой город. Ещё полторы минуты. Тут их целая страница.`); }); clue('log');
     await leg(async () => { const B = gang(beside(p, -2, 6), 3, { looks: ['guard'], hp: 48, hit: 8, bat: 1 }); void chat('guard: Museum’s shut! Hands out of your pockets! | Музей закрыт! Руки из карманов!'); await beaten(B, 'It had an alarm. Of course it had an alarm.'); });
     await talk(L, `
@@ -164,7 +165,7 @@ export const MOSCOW2 = [
 
   // ── Act three ──
   { id: 'm-heir', at: 149, where: 'mercury', hint: 'Three and a half years, and Orlov’s rung you himself. He’s at <b>Mercury</b>, and he’s whispering.', title: 'НАСЛЕДСТВО', sub: 'The inheritance', run: async () => {
-    await act('АКТ ТРЕТИЙ', 'Mercury. June 2004'); await morning(11); const p = spot('mercury'), O = cast('orlov', beside(p, 0.6, 0), { look: 'valentin' }); await go('Orlov’s at the side door, with one suitcase.', O, 3.2); await talk(O, `
+    await act('АКТ ЧЕТВЁРТЫЙ', 'Mercury. June 2004'); await morning(11); const p = spot('mercury'), O = cast('orlov', beside(p, 0.6, 0), { look: 'valentin' }); await go('Orlov’s at the side door, with one suitcase.', O, 3.2); await talk(O, `
       orlov: They came yesterday. Very polite. They asked if I’d ever thought about my health. | Вчера приходили. Очень вежливые. Спросили, не думал ли я о здоровье.
       me: Who? | Кто?
       orlov: His. They want Mercury. They were going to give it to somebody’s son-in-law. So I thought: no. I’ll give it to somebody he’s afraid of. | Его. Хотят «Меркурий». Собирались отдать чьему-то зятю. А я подумал: нет уж. Отдам тому, кого он боится.
@@ -180,7 +181,7 @@ export const MOSCOW2 = [
       orlov: You’re serious. You’re going to post me money. God, he’s right to be afraid of you. | Ты серьёзно. Будешь мне деньги слать. Господи, правильно он тебя боится.` : `
       orlov: One dollar. Well, I paid nothing at all, so you’re already a more honest man than me. | Один доллар. Ну, я-то вообще ничего не платил, так что ты уже честнее меня.`);
     await talk(O, `
-      orlov: You know I’ve never been past the third carriage? I always had somebody carry the bags. | Знаешь, я дальше третьего вагона никогда не ходил. За мной всегда сумки носили.`); st.walkOff(O, -Math.sin(spot('kazansky').face), -Math.cos(spot('kazansky').face), 1.8); await suit('italian', 'shestisoty'); S.flags.flat = 'kotel'; G.city.lodge(S); G.gain(20000); clue('letters');
+      orlov: You know I’ve never been past the third carriage? I always had somebody carry the bags. | Знаешь, я дальше третьего вагона никогда не ходил. За мной всегда сумки носили.`); st.walkOff(O, -Math.sin(spot('kazansky').face), -Math.cos(spot('kazansky').face), 1.8); await suit('italian', 'shestisoty'); S.flags.flat = 'kotel'; G.city.lodge(S); G.gain(20000); clue('letters2');
   }, done: () => G.hud.page('Mercury’s yours. So’s Orlov’s flat, in the tower on <b>Kotelnicheskaya</b>. That’s where you sleep now.') },
 
   { id: 'm-wages', at: 150, where: 'mercury', hint: 'There are people outside <b>Mercury</b>, banging on the pavement with helmets.', title: 'КАСКИ', sub: 'Eight months’ wages', run: async () => {
@@ -239,7 +240,7 @@ export const MOSCOW2 = [
       me: We’ve got the letters, the log and the lorries. Who do we take it to? | У нас письма, журнал, фуры. Кому нести?
       lavrova: That’s what I’ve been sitting here thinking. There’s nobody on any floor who isn’t in his book. | Вот я сижу и думаю. Ни на одном этаже нет человека, которого нет в его книге.
       me: So somebody has to go up to the last one, and turn round. | Значит, кто-то должен подняться на последний и обернуться.
-      lavrova: Kostya. That’s an election. | Костя. Это же выборы.`); clue('book'); mark('honest');
+      lavrova: Kostya. That’s an election. | Костя. Это же выборы.`); clue('book2'); mark('honest');
   } },
 ];
 void tail; void ram; void trip; void soon; void now;

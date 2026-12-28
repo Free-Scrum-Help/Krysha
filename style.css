@@ -91,3 +91,6 @@ body.touch #subs{bottom:calc(262px + var(--b))}@media(max-height:480px){body.tou
 .seek{display:flex;gap:8px;margin:10px 0}.seek input{flex:1;min-width:0;font:inherit;font-size:18px;color:#14110E;background:#F4EFDF;border:0;border-radius:4px;padding:9px 12px}.seek button,.quick button{background:#FFFFFF1F;border-radius:4px;padding:8px 14px;font-size:17px}.seek button:hover,.quick button:hover{background:#FFFFFF36}.quick{display:flex;flex-wrap:wrap;gap:8px}.file{font:inherit;font-size:17px;max-width:100%;margin:4px 0 10px}.file::file-selector-button{font:inherit;color:#14110E;background:var(--tag);border:0;border-radius:4px;padding:8px 14px;margin-right:12px;cursor:pointer}
 @media(max-width:480px){.pause nav button{font-size:16.5px;padding:9px 7px}}
 body.touch #hot{top:calc(10px + var(--t));right:calc(10px + var(--r));font-size:15px}@media(max-width:760px){#job .gauge{justify-content:end;grid-template-columns:auto 110px;font-size:14px}#job em{font-size:14px}}
+
+/* The games that need the whole middle of the screen: signatures, lorries, ribbons, photographs */
+#dial.mid{left:50%;width:min(640px,94vw,104vh)}
