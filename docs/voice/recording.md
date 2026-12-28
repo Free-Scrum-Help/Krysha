@@ -6,7 +6,7 @@ There are 3,659 lines, and nobody can change voice halfway through a story, so w
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
-| 1 | Kostya: he's candidate B. Three test lines again, and his first four chapters | 33 | Nothing yet. Igor listens first |
+| 1 | Kostya: he's candidate B. Four test lines again, and his first four chapters | 34 | Nothing yet. Igor listens first |
 | 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,228 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
@@ -30,10 +30,11 @@ He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he 
 
 He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
-**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 1, 4, 5, 6 and 8 to 14. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
+**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 4, 5, 6 and 8 to 14. Line 1 was one of them too, but its words have changed since: it's «В четверг он **погиб**» now, not «упал», because nobody could tell from it that his father died. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
 
-Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 33 next:**
+Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 34 next:**
 
+- Line 1 with its new word, said just as B said it before: «Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.»
 - Lines 2, 3 and 7 again, in B's voice, said the way A says them.
 - All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 8, 4, 6 and 12.
 

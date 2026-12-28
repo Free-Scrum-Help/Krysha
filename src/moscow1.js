@@ -24,7 +24,7 @@ export const MOSCOW1 = [
     const p = spot('kazansky'), y = G.you; G.hud.hide(true); G.cutting = true; y.x = p.x; y.z = p.z; y.face = p.face; y.hold('case'); S.hour = 10.7; G.sky?.(0, 0.05, 0.25);
     const f = [Math.sin(p.face), Math.cos(p.face)]; shot(p.x + f[0] * 13 + f[1] * 5, 3.2, p.z + f[1] * 13 - f[0] * 5, p.x - f[0] * 6, 7.5, p.z - f[1] * 6, 58);
     await st.say(`
-      me: Ten years ago my father bought a ticket to this station. He fell on the Thursday. The train was on the Monday. | Десять лет назад отец купил билет до этого вокзала. В четверг он упал. А поезд был в понедельник.
+      me: Ten years ago my father bought a ticket to this station. He died on the Thursday. The train was on the Monday. | Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.
       me: There was a page missing from his file. Last week somebody pushed it under my door. No note, no name. | Из его дела пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени.`);
     G.shot = null; G.cutting = false; G.hud.hide(false); clue('page');
     await leg(async () => {
