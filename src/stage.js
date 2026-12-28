@@ -56,7 +56,7 @@ export const crewed = (id) => S.crew.some((c) => c.id === id);
 // How long before the next person speaks: a question gets a quick answer, and trailing off gets a silence
 const beat = (l, next) => { const end = l.en.trim().at(-1); return (end === '…' || l.en.trim().endsWith('...') ? 0.85 : end === '?' ? 0.34 : end === '!' ? 0.3 : 0.42) + (next && next.who === l.who ? 0.1 : 0.16); };
 const one = async (l, held, stale, rest = 0.5) => {
-  await until(() => !G.hud.carded()); await Promise.race([voice.load(l.who, l.ru), G.wait(1.4)]); if (now.stop) throw new Fail(); if (stale?.()) return; /* somebody else has started talking in the meantime */ const n = who(l.who), s = G.hud.tell(n, l); let t = 0;
+  await until(() => !G.hud.carded()); l = { ...l, pack: now.job?.id }; await Promise.race([voice.load(l.who, l.ru, l), G.wait(1.4)]); if (now.stop) throw new Fail(); if (stale?.()) return; /* somebody else has started talking in the meantime */ const n = who(l.who), s = G.hud.tell(n, l); let t = 0;
   await until(() => { if (!held) G.talking = G.time + 0.7; t += G.dt; return t > s + rest || stale?.() || (t > 0.5 && (input.eat('use') || (!held && (input.eat('hit') || input.eat('space'))))); });
 };
 export const speaking = () => busyTalking > 0 || !!now.chat || now.clock > 0;
