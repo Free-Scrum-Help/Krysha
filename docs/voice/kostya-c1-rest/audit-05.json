@@ -1,0 +1,592 @@
+{
+  "batch": 5,
+  "source": "take-05.mp3",
+  "lines": 30,
+  "speaker_similarity": 0.669,
+  "voiced_seconds": 76.44,
+  "duration": 130.1,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 121,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Она вас ждёт?",
+      "spoken": "Она вас ждёт?",
+      "take": 5,
+      "start": 0.0,
+      "end": 3.202,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.63
+      ],
+      "uncertain_boundary": false,
+      "heard": "она вас ждет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 122,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Значит, к пятнице вернётесь.",
+      "spoken": "Значит, к пятнице вернётесь.",
+      "take": 5,
+      "start": 3.202,
+      "end": 6.761,
+      "trimmed_edge_seconds": [
+        3.872,
+        6.252
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит к пятнице вернетесь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 123,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Меня здесь нет.",
+      "spoken": "Меня здесь нет.",
+      "take": 5,
+      "start": 6.761,
+      "end": 9.514,
+      "trimmed_edge_seconds": [
+        7.381,
+        9.141
+      ],
+      "uncertain_boundary": false,
+      "heard": "меня здесь нет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 124,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Четвёртый этаж. Одна комната. Стол, лампа и чашка ужасного чая, ещё тёплого.",
+      "spoken": "Четвёртый этаж. Одна комната. Стол, лампа и чашка ужасного чая, ещё тёплого.",
+      "take": 5,
+      "start": 9.514,
+      "end": 16.782,
+      "trimmed_edge_seconds": [
+        10.244,
+        16.234
+      ],
+      "uncertain_boundary": false,
+      "heard": "четвертый этаж одна комната стол лампа и чашку ужасного чая еще теплого",
+      "character_error": 0.018,
+      "word_differences": [
+        [
+          "replace",
+          "чашка",
+          "чашку"
+        ]
+      ]
+    },
+    {
+      "id": 125,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Красная обложка. Девятьсот двенадцать фамилий. И против каждой — чем купили. Квартира. Диплом. Операция дочери.",
+      "spoken": "Красная обложка. Девятьсот двенадцать фамилий. И против каждой — чем купили. Квартира. Диплом. Операция дочери.",
+      "take": 5,
+      "start": 16.782,
+      "end": 27.189,
+      "trimmed_edge_seconds": [
+        17.452,
+        26.642
+      ],
+      "uncertain_boundary": false,
+      "heard": "красная обложка девятьсот двенадцать фамилий и против каждой чем купили квартира диплом операция дочери",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 126,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "На последней странице моя. «Про отца не спрашивать». Зачёркнуто, а ниже: «Спросить».",
+      "spoken": "На последней странице моя. «Про отца не спрашивать». Зачёркнуто, а ниже: «Спросить».",
+      "take": 5,
+      "start": 27.189,
+      "end": 34.835,
+      "trimmed_edge_seconds": [
+        27.839,
+        34.209
+      ],
+      "uncertain_boundary": false,
+      "heard": "на последней странице моя про отца не спрашивать зачеркнуто а ниже спросить",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 127,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Девятьсот двенадцать. Книга у меня.",
+      "spoken": "Девятьсот двенадцать. Книга у меня.",
+      "take": 5,
+      "start": 34.835,
+      "end": 39.208,
+      "trimmed_edge_seconds": [
+        35.575,
+        38.665
+      ],
+      "uncertain_boundary": false,
+      "heard": "девятьсот двенадцать книга у меня",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 128,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Вы с ним говорили.",
+      "spoken": "Вы с ним говорили.",
+      "take": 5,
+      "start": 39.208,
+      "end": 42.146,
+      "trimmed_edge_seconds": [
+        39.878,
+        41.638
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы с ним говорили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 129,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "А страница? Осенью двухтысячного, под дверью?",
+      "spoken": "А страница? Осенью двухтысячного, под дверью?",
+      "take": 5,
+      "start": 42.146,
+      "end": 47.226,
+      "trimmed_edge_seconds": [
+        42.776,
+        46.636
+      ],
+      "uncertain_boundary": false,
+      "heard": "а страницы осенью двухтысячного под дверюй",
+      "character_error": 0.086,
+      "word_differences": [
+        [
+          "replace",
+          "страница",
+          "страницы"
+        ],
+        [
+          "replace",
+          "дверью",
+          "дверюй"
+        ]
+      ]
+    },
+    {
+      "id": 130,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Значит, это вы меня позвали.",
+      "spoken": "Значит, это вы меня позвали.",
+      "take": 5,
+      "start": 47.226,
+      "end": 50.819,
+      "trimmed_edge_seconds": [
+        47.906,
+        50.256
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит это вы меня позвали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 131,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Вас будут судить.",
+      "spoken": "Вас будут судить.",
+      "take": 5,
+      "start": 50.819,
+      "end": 53.77,
+      "trimmed_edge_seconds": [
+        51.519,
+        53.179
+      ],
+      "uncertain_boundary": false,
+      "heard": "вас будут судить",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 132,
+      "pack": "m-book",
+      "who": "me",
+      "ru": "Вы останетесь. Мне нужен человек, который знает, где что лежит.",
+      "spoken": "Вы останетесь. Мне нужен человек, который знает, где что лежит.",
+      "take": 5,
+      "start": 53.77,
+      "end": 59.889,
+      "trimmed_edge_seconds": [
+        54.46,
+        59.31
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы останетесь мне нужен человек который знает где что лежит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 133,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Журнал, фуры, письма, трубы и красная книга. И наша.",
+      "spoken": "Журнал, фуры, пи́сьма, трубы и красная книга. И наша.",
+      "take": 5,
+      "start": 59.889,
+      "end": 65.16,
+      "trimmed_edge_seconds": [
+        60.609,
+        64.619
+      ],
+      "uncertain_boundary": false,
+      "heard": "журнал фуры письма трубы и красная книга и наша",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 134,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Знаю. Я их сам писал.",
+      "spoken": "Знаю. Я их сам писал.",
+      "take": 5,
+      "start": 65.16,
+      "end": 68.467,
+      "trimmed_edge_seconds": [
+        65.83,
+        67.85
+      ],
+      "uncertain_boundary": false,
+      "heard": "знаю я их сам писал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 135,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Напечатаем всё. И про меня тоже.",
+      "spoken": "Напечатаем всё. И про меня тоже.",
+      "take": 5,
+      "start": 68.467,
+      "end": 72.485,
+      "trimmed_edge_seconds": [
+        69.177,
+        71.927
+      ],
+      "uncertain_boundary": false,
+      "heard": "напечатаем вс и про меня тоже",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 136,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Я сам им всё расскажу.",
+      "spoken": "Я сам им всё расскажу.",
+      "take": 5,
+      "start": 72.485,
+      "end": 75.745,
+      "trimmed_edge_seconds": [
+        73.145,
+        75.075
+      ],
+      "uncertain_boundary": false,
+      "heard": "я сам им вс расскажу",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 137,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Постою, пока последний не докричит.",
+      "spoken": "Постою, пока последний не докричит.",
+      "take": 5,
+      "start": 75.745,
+      "end": 79.902,
+      "trimmed_edge_seconds": [
+        76.475,
+        79.305
+      ],
+      "uncertain_boundary": false,
+      "heard": "постою пока последний не докричит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 138,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Я хочу дать показания.",
+      "spoken": "Я хочу дать показания.",
+      "take": 5,
+      "start": 79.902,
+      "end": 83.19,
+      "trimmed_edge_seconds": [
+        80.582,
+        82.682
+      ],
+      "uncertain_boundary": false,
+      "heard": "я хочу дать показания",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 139,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Дёмин. Константин. Николаевич.",
+      "spoken": "Дёмин. Константин. Николаевич.",
+      "take": 5,
+      "start": 83.19,
+      "end": 87.558,
+      "trimmed_edge_seconds": [
+        83.82,
+        86.98
+      ],
+      "uncertain_boundary": false,
+      "heard": "дмин константин николаевич",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "демин",
+          "дмин"
+        ]
+      ]
+    },
+    {
+      "id": 140,
+      "pack": "m-monday",
+      "who": "me",
+      "ru": "Я не умею.",
+      "spoken": "Я не умею.",
+      "take": 5,
+      "start": 87.558,
+      "end": 89.829,
+      "trimmed_edge_seconds": [
+        88.218,
+        89.238
+      ],
+      "uncertain_boundary": false,
+      "heard": "я не умею",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 141,
+      "pack": "m-judge",
+      "who": "me",
+      "ru": "А судей сколько?",
+      "spoken": "А судей сколько?",
+      "take": 5,
+      "start": 89.829,
+      "end": 92.691,
+      "trimmed_edge_seconds": [
+        90.539,
+        92.159
+      ],
+      "uncertain_boundary": false,
+      "heard": "а судей сколько",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 142,
+      "pack": "m-judge",
+      "who": "me",
+      "ru": "Извините. Часто они приходят?",
+      "spoken": "Извините. Часто они приходят?",
+      "take": 5,
+      "start": 92.691,
+      "end": 96.704,
+      "trimmed_edge_seconds": [
+        93.351,
+        96.131
+      ],
+      "uncertain_boundary": false,
+      "heard": "извините часто они приходят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 143,
+      "pack": "m-judge",
+      "who": "me",
+      "ru": "Остальные одиннадцать берут. А вы почему нет?",
+      "spoken": "Остальные одиннадцать берут. А вы почему нет?",
+      "take": 5,
+      "start": 96.704,
+      "end": 101.854,
+      "trimmed_edge_seconds": [
+        97.364,
+        101.274
+      ],
+      "uncertain_boundary": false,
+      "heard": "остальные одиннадцать берут а вы почему нет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 144,
+      "pack": "m-judge",
+      "who": "me",
+      "ru": "Я с ними работаю.",
+      "spoken": "Я с ними работаю.",
+      "take": 5,
+      "start": 101.854,
+      "end": 104.693,
+      "trimmed_edge_seconds": [
+        102.574,
+        104.164
+      ],
+      "uncertain_boundary": false,
+      "heard": "я с ними работаю",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 145,
+      "pack": "m-lorries",
+      "who": "me",
+      "ru": "Каждая вторая с пломбой «Меркурия». На бумаге их нет.",
+      "spoken": "Каждая вторая с пломбой «Меркурия». На бумаге их нет.",
+      "take": 5,
+      "start": 104.693,
+      "end": 110.115,
+      "trimmed_edge_seconds": [
+        105.313,
+        109.603
+      ],
+      "uncertain_boundary": false,
+      "heard": "каждая вторая с пломбой меркурия на бумаге их нет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 146,
+      "pack": "m-lorries",
+      "who": "me",
+      "ru": "Телевизоры. Мясо. Сигареты. И на каждой коробке: «медь, лом».",
+      "spoken": "Телевизоры. Мясо. Сигареты. И на каждой коробке: «медь, лом».",
+      "take": 5,
+      "start": 110.115,
+      "end": 116.306,
+      "trimmed_edge_seconds": [
+        110.705,
+        115.735
+      ],
+      "uncertain_boundary": false,
+      "heard": "телевизоры мясо сигареты и на каждой коробке меть лом",
+      "character_error": 0.025,
+      "word_differences": [
+        [
+          "replace",
+          "медь",
+          "меть"
+        ]
+      ]
+    },
+    {
+      "id": 147,
+      "pack": "m-lorries",
+      "who": "me",
+      "ru": "Первый раз вижу медный лом с пультом.",
+      "spoken": "Первый раз вижу медный лом с пультом.",
+      "take": 5,
+      "start": 116.306,
+      "end": 120.607,
+      "trimmed_edge_seconds": [
+        116.976,
+        119.996
+      ],
+      "uncertain_boundary": false,
+      "heard": "первый раз вижу медный лом с пультом",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 148,
+      "pack": "m-lorries",
+      "who": "me",
+      "ru": "И что охраняете?",
+      "spoken": "И что охраняете?",
+      "take": 5,
+      "start": 120.607,
+      "end": 123.496,
+      "trimmed_edge_seconds": [
+        121.327,
+        122.897
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что охраняете",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 149,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "От полковника.",
+      "spoken": "От полковника.",
+      "take": 5,
+      "start": 123.496,
+      "end": 126.309,
+      "trimmed_edge_seconds": [
+        124.206,
+        125.676
+      ],
+      "uncertain_boundary": false,
+      "heard": "от полковника",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 150,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "Сегодня пятница.",
+      "spoken": "Сегодня пятница.",
+      "take": 5,
+      "start": 126.309,
+      "end": 130.1,
+      "trimmed_edge_seconds": [
+        127.009,
+        128.669
+      ],
+      "uncertain_boundary": false,
+      "heard": "сегодня пятница",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

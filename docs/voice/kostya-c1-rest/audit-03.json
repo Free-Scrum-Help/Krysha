@@ -1,0 +1,569 @@
+{
+  "batch": 3,
+  "source": "take-03.mp3",
+  "lines": 30,
+  "speaker_similarity": 0.664,
+  "voiced_seconds": 68.98,
+  "duration": 119.6,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 61,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Убивают тех, кто останавливается.",
+      "spoken": "Убивают тех, кто останавливается.",
+      "take": 3,
+      "start": 0.0,
+      "end": 4.633,
+      "trimmed_edge_seconds": [
+        0.0,
+        4.07
+      ],
+      "uncertain_boundary": false,
+      "heard": "убивают тех кто останавливается",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 62,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Крышами.",
+      "spoken": "Крышами.",
+      "take": 3,
+      "start": 4.633,
+      "end": 6.857,
+      "trimmed_edge_seconds": [
+        5.313,
+        6.373
+      ],
+      "uncertain_boundary": false,
+      "heard": "крышами",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 63,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Дайте время.",
+      "spoken": "Дайте время.",
+      "take": 3,
+      "start": 6.857,
+      "end": 9.572,
+      "trimmed_edge_seconds": [
+        7.577,
+        9.067
+      ],
+      "uncertain_boundary": false,
+      "heard": "дайте время",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 64,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Шесть лет назад я был в Заводогорске.",
+      "spoken": "Шесть лет назад я был в Заводогорске.",
+      "take": 3,
+      "start": 9.572,
+      "end": 13.789,
+      "trimmed_edge_seconds": [
+        10.252,
+        13.212
+      ],
+      "uncertain_boundary": false,
+      "heard": "шесть лет назад я был в заводогорске",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 65,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Что музей хороший.",
+      "spoken": "Что музей хороший.",
+      "take": 3,
+      "start": 13.789,
+      "end": 16.776,
+      "trimmed_edge_seconds": [
+        14.509,
+        16.219
+      ],
+      "uncertain_boundary": false,
+      "heard": "что музей хороший",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 66,
+      "pack": "m-heir",
+      "who": "me",
+      "ru": "Он меня не боится.",
+      "spoken": "Он меня не боится.",
+      "take": 3,
+      "start": 16.776,
+      "end": 19.721,
+      "trimmed_edge_seconds": [
+        17.496,
+        19.156
+      ],
+      "uncertain_boundary": false,
+      "heard": "он меня не боится",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 67,
+      "pack": "m-heir",
+      "who": "me",
+      "ru": "Что?",
+      "spoken": "Что?",
+      "take": 3,
+      "start": 19.721,
+      "end": 22.017,
+      "trimmed_edge_seconds": [
+        20.501,
+        21.471
+      ],
+      "uncertain_boundary": false,
+      "heard": "что",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 68,
+      "pack": "m-heir",
+      "who": "me",
+      "ru": "Заплачу, сколько он стоит. Частями.",
+      "spoken": "Заплачу́, сколько он сто́ит. Частями.",
+      "take": 3,
+      "start": 22.017,
+      "end": 26.422,
+      "trimmed_edge_seconds": [
+        22.767,
+        25.907
+      ],
+      "uncertain_boundary": false,
+      "heard": "заплачу сколько он стоит частями",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 69,
+      "pack": "m-wages",
+      "who": "me",
+      "ru": "Завод теперь у «Меркурия»?",
+      "spoken": "Завод теперь у «Меркурия»?",
+      "take": 3,
+      "start": 26.422,
+      "end": 29.787,
+      "trimmed_edge_seconds": [
+        27.052,
+        29.212
+      ],
+      "uncertain_boundary": false,
+      "heard": "завод теперь у меркурия",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 70,
+      "pack": "m-wages",
+      "who": "me",
+      "ru": "Третий этаж? Дёмин. Уберите людей от входа в «Меркурий».",
+      "spoken": "Третий этаж? Дёмин. Уберите людей от входа в «Меркурий».",
+      "take": 3,
+      "start": 29.787,
+      "end": 35.577,
+      "trimmed_edge_seconds": [
+        30.517,
+        35.017
+      ],
+      "uncertain_boundary": false,
+      "heard": "третий этаж дмин уберите людей от входа в меркурий",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "демин",
+          "дмин"
+        ]
+      ]
+    },
+    {
+      "id": 71,
+      "pack": "m-wages",
+      "who": "me",
+      "ru": "Им платили кастрюлями. А бил их я.",
+      "spoken": "Им платили кастрюлями. А бил их я.",
+      "take": 3,
+      "start": 35.577,
+      "end": 39.851,
+      "trimmed_edge_seconds": [
+        36.227,
+        39.317
+      ],
+      "uncertain_boundary": false,
+      "heard": "им платили кастрюлями а бил их я",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 72,
+      "pack": "m-wages",
+      "who": "me",
+      "ru": "Половина. Половина лучше, чем кастрюли.",
+      "spoken": "Половина. Половина лучше, чем кастрюли.",
+      "take": 3,
+      "start": 39.851,
+      "end": 44.485,
+      "trimmed_edge_seconds": [
+        40.471,
+        43.971
+      ],
+      "uncertain_boundary": false,
+      "heard": "половина половина лучше чем кастрюли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 73,
+      "pack": "m-wages",
+      "who": "me",
+      "ru": "Восемь месяцев, четыре тысячи человек. Тяжелее, чем я думал.",
+      "spoken": "Восемь месяцев, четыре тысячи человек. Тяжелее, чем я думал.",
+      "take": 3,
+      "start": 44.485,
+      "end": 50.69,
+      "trimmed_edge_seconds": [
+        45.075,
+        49.885
+      ],
+      "uncertain_boundary": false,
+      "heard": "восемь месяцев четыре тысячи человек тяжелее чем я думал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 74,
+      "pack": "m-print",
+      "who": "me",
+      "ru": "Впиши.",
+      "spoken": "Впиши.",
+      "take": 3,
+      "start": 50.69,
+      "end": 52.816,
+      "trimmed_edge_seconds": [
+        51.3,
+        52.22
+      ],
+      "uncertain_boundary": false,
+      "heard": "впиши",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 75,
+      "pack": "m-print",
+      "who": "me",
+      "ru": "Не печатай. Вас закроют.",
+      "spoken": "Не печатай. Вас закроют.",
+      "take": 3,
+      "start": 52.816,
+      "end": 56.558,
+      "trimmed_edge_seconds": [
+        53.546,
+        55.906
+      ],
+      "uncertain_boundary": false,
+      "heard": "не печатай вас закроют",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 76,
+      "pack": "m-print",
+      "who": "me",
+      "ru": "Ты не умеешь.",
+      "spoken": "Ты не умеешь.",
+      "take": 3,
+      "start": 56.558,
+      "end": 59.005,
+      "trimmed_edge_seconds": [
+        57.288,
+        58.488
+      ],
+      "uncertain_boundary": false,
+      "heard": "ты не умеешь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 77,
+      "pack": "m-print",
+      "who": "me",
+      "ru": "Лаврова в рамку повесит.",
+      "spoken": "Лаврова в рамку повесит.",
+      "take": 3,
+      "start": 59.005,
+      "end": 62.597,
+      "trimmed_edge_seconds": [
+        59.655,
+        61.895
+      ],
+      "uncertain_boundary": false,
+      "heard": "лаврова в рамку повесит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 78,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "Подписал?",
+      "spoken": "Подписал?",
+      "take": 3,
+      "start": 62.597,
+      "end": 64.82,
+      "trimmed_edge_seconds": [
+        63.447,
+        64.247
+      ],
+      "uncertain_boundary": false,
+      "heard": "подписал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 79,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "И сколько я стою?",
+      "spoken": "И сколько я стою?",
+      "take": 3,
+      "start": 64.82,
+      "end": 67.669,
+      "trimmed_edge_seconds": [
+        65.47,
+        67.12
+      ],
+      "uncertain_boundary": false,
+      "heard": "и сколько я стою",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 80,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "Молчи, Серёжа.",
+      "spoken": "Молчи, Серёжа.",
+      "take": 3,
+      "start": 67.669,
+      "end": 70.437,
+      "trimmed_edge_seconds": [
+        68.339,
+        69.919
+      ],
+      "uncertain_boundary": false,
+      "heard": "молчи сережа",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 81,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "Шесть. Шесть часов. Иди домой.",
+      "spoken": "Шесть. Шесть часов. Иди домой.",
+      "take": 3,
+      "start": 70.437,
+      "end": 74.554,
+      "trimmed_edge_seconds": [
+        71.097,
+        73.997
+      ],
+      "uncertain_boundary": false,
+      "heard": "шесть шесть часов иди домой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 82,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "У нас письма, журнал, фуры. Кому нести?",
+      "spoken": "У нас пи́сьма, журнал, фуры. Кому нести?",
+      "take": 3,
+      "start": 74.554,
+      "end": 78.947,
+      "trimmed_edge_seconds": [
+        75.204,
+        78.374
+      ],
+      "uncertain_boundary": false,
+      "heard": "у нас письма журнал фуры кому нести",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 83,
+      "pack": "m-comrade",
+      "who": "me",
+      "ru": "Значит, кому-то надо подняться на самый верх и всё это прекратить.",
+      "spoken": "Значит, кому-то надо подняться на самый верх и всё это прекратить.",
+      "take": 3,
+      "start": 78.947,
+      "end": 85.066,
+      "trimmed_edge_seconds": [
+        79.657,
+        84.547
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит комуто надо подняться на самый верх и все это прекратить",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кому то",
+          "комуто"
+        ]
+      ]
+    },
+    {
+      "id": 84,
+      "pack": "m-poster",
+      "who": "me",
+      "ru": "Я его возил однажды. Он сидел сзади и ни разу не посмотрел в окно.",
+      "spoken": "Я его возил однажды. Он сидел сзади и ни разу не посмотрел в окно.",
+      "take": 3,
+      "start": 85.066,
+      "end": 91.414,
+      "trimmed_edge_seconds": [
+        85.786,
+        90.866
+      ],
+      "uncertain_boundary": false,
+      "heard": "я его возил однажды он сидел сзади и ни разу не посмотрел в окно",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 85,
+      "pack": "m-poster",
+      "who": "me",
+      "ru": "А ещё у меня есть партия. «Общая крыша».",
+      "spoken": "А ещё у меня есть партия. «Общая крыша».",
+      "take": 3,
+      "start": 91.414,
+      "end": 95.821,
+      "trimmed_edge_seconds": [
+        92.064,
+        95.274
+      ],
+      "uncertain_boundary": false,
+      "heard": "а ещ у меня есть партия общая крыша",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "еще",
+          "ещ"
+        ]
+      ]
+    },
+    {
+      "id": 86,
+      "pack": "m-poster",
+      "who": "me",
+      "ru": "Два процента за клей. А сколько дают за драку, никто не сказал.",
+      "spoken": "Два процента за клей. А сколько дают за драку, никто не сказал.",
+      "take": 3,
+      "start": 95.821,
+      "end": 101.933,
+      "trimmed_edge_seconds": [
+        96.471,
+        101.351
+      ],
+      "uncertain_boundary": false,
+      "heard": "два процента за клей а сколько дают за драку никто не сказал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 87,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Он надеется, что я опоздаю.",
+      "spoken": "Он надеется, что я опоздаю.",
+      "take": 3,
+      "start": 101.933,
+      "end": 105.423,
+      "trimmed_edge_seconds": [
+        102.583,
+        104.863
+      ],
+      "uncertain_boundary": false,
+      "heard": "он надеется что я опоздаю",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 88,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "А если это правда?",
+      "spoken": "А если это правда?",
+      "take": 3,
+      "start": 105.423,
+      "end": 108.334,
+      "trimmed_edge_seconds": [
+        106.083,
+        107.763
+      ],
+      "uncertain_boundary": false,
+      "heard": "а если это правда",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 89,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "А я мог бы спросить его про девятое мая.",
+      "spoken": "А я мог бы спросить его про девятое мая.",
+      "take": 3,
+      "start": 108.334,
+      "end": 112.681,
+      "trimmed_edge_seconds": [
+        108.964,
+        112.144
+      ],
+      "uncertain_boundary": false,
+      "heard": "а я мог бы спросить его про девятое мая",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 90,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "С меди, которую украли у моего города. У меня есть накладная.",
+      "spoken": "С меди, которую украли у моего го́рода. У меня есть накладная.",
+      "take": 3,
+      "start": 112.681,
+      "end": 119.6,
+      "trimmed_edge_seconds": [
+        113.361,
+        119.6
+      ],
+      "uncertain_boundary": false,
+      "heard": "с меди которую украли у моего города у меня есть накладная",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

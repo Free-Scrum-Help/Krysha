@@ -1,0 +1,581 @@
+{
+  "batch": 1,
+  "source": "take-01.mp3",
+  "lines": 30,
+  "speaker_similarity": 0.6,
+  "voiced_seconds": 54.72,
+  "duration": 101.3,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-station",
+      "who": "me",
+      "ru": "И одна бумажка. Вот за неё я бы тебя убил.",
+      "spoken": "И одна бумажка. Вот за неё я бы тебя убил.",
+      "take": 1,
+      "start": 0.0,
+      "end": 5.102,
+      "trimmed_edge_seconds": [
+        0.0,
+        4.68
+      ],
+      "uncertain_boundary": false,
+      "heard": "и одна бумажка вот за нее я бы тебя убил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-station",
+      "who": "me",
+      "ru": "Сколько до Пятницкой?",
+      "spoken": "Сколько до Пятницкой?",
+      "take": 1,
+      "start": 5.102,
+      "end": 8.454,
+      "trimmed_edge_seconds": [
+        5.762,
+        7.882
+      ],
+      "uncertain_boundary": false,
+      "heard": "сколько до пятницкой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-station",
+      "who": "me",
+      "ru": "За что?",
+      "spoken": "За что?",
+      "take": 1,
+      "start": 8.454,
+      "end": 10.782,
+      "trimmed_edge_seconds": [
+        9.134,
+        10.244
+      ],
+      "uncertain_boundary": false,
+      "heard": "за что",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-station",
+      "who": "me",
+      "ru": "Я тихий.",
+      "spoken": "Я тихий.",
+      "take": 1,
+      "start": 10.782,
+      "end": 13.197,
+      "trimmed_edge_seconds": [
+        11.412,
+        12.622
+      ],
+      "uncertain_boundary": false,
+      "heard": "я тихий",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "Кто стоит за «Меркурием»?",
+      "spoken": "Кто стои́т за «Меркурием»?",
+      "take": 1,
+      "start": 13.197,
+      "end": 16.653,
+      "trimmed_edge_seconds": [
+        13.897,
+        16.097
+      ],
+      "uncertain_boundary": false,
+      "heard": "что стоит за меркурием",
+      "character_error": 0.059,
+      "word_differences": [
+        [
+          "replace",
+          "кто",
+          "что"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "Я знаю с чьей.",
+      "spoken": "Я знаю с чьей.",
+      "take": 1,
+      "start": 16.653,
+      "end": 19.162,
+      "trimmed_edge_seconds": [
+        17.243,
+        18.563
+      ],
+      "uncertain_boundary": false,
+      "heard": "я знаю с чьей",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "Я умею и то и другое.",
+      "spoken": "Я умею и то и другое.",
+      "take": 1,
+      "start": 19.162,
+      "end": 22.177,
+      "trimmed_edge_seconds": [
+        19.882,
+        21.712
+      ],
+      "uncertain_boundary": false,
+      "heard": "я умею и то и другое",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "Она стоять не любит.",
+      "spoken": "Она стоять не любит.",
+      "take": 1,
+      "start": 22.177,
+      "end": 25.305,
+      "trimmed_edge_seconds": [
+        22.837,
+        24.697
+      ],
+      "uncertain_boundary": false,
+      "heard": "она стоять не любит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "А почему дверь придерживает Орлов?",
+      "spoken": "А почему дверь придерживает Орлов?",
+      "take": 1,
+      "start": 25.305,
+      "end": 29.473,
+      "trimmed_edge_seconds": [
+        25.995,
+        28.905
+      ],
+      "uncertain_boundary": false,
+      "heard": "а почему дверь придерживает орлов",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-press",
+      "who": "me",
+      "ru": "Когда будет что печатать.",
+      "spoken": "Когда будет что печатать.",
+      "take": 1,
+      "start": 29.473,
+      "end": 33.051,
+      "trimmed_edge_seconds": [
+        30.143,
+        32.423
+      ],
+      "uncertain_boundary": false,
+      "heard": "когда будет что печатать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-darkroom",
+      "who": "me",
+      "ru": "Где плёнка?",
+      "spoken": "Где плёнка?",
+      "take": 1,
+      "start": 33.051,
+      "end": 35.517,
+      "trimmed_edge_seconds": [
+        33.771,
+        34.971
+      ],
+      "uncertain_boundary": false,
+      "heard": "где пленка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-darkroom",
+      "who": "me",
+      "ru": "А моя есть?",
+      "spoken": "А моя есть?",
+      "take": 1,
+      "start": 35.517,
+      "end": 37.913,
+      "trimmed_edge_seconds": [
+        36.157,
+        37.347
+      ],
+      "uncertain_boundary": false,
+      "heard": "а моя есть",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-darkroom",
+      "who": "me",
+      "ru": "Где ещё темно и не задают вопросов?",
+      "spoken": "Где ещё темно и не задают вопросов?",
+      "take": 1,
+      "start": 37.913,
+      "end": 42.01,
+      "trimmed_edge_seconds": [
+        38.573,
+        41.353
+      ],
+      "uncertain_boundary": false,
+      "heard": "где еще темно и не задает вопросов",
+      "character_error": 0.043,
+      "word_differences": [
+        [
+          "replace",
+          "задают",
+          "задает"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "pack": "m-darkroom",
+      "who": "me",
+      "ru": "Вижу.",
+      "spoken": "Вижу.",
+      "take": 1,
+      "start": 42.01,
+      "end": 44.261,
+      "trimmed_edge_seconds": [
+        42.73,
+        43.76
+      ],
+      "uncertain_boundary": false,
+      "heard": "вижу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-darkroom",
+      "who": "me",
+      "ru": "Нет. Он смотрит на номер моей машины.",
+      "spoken": "Нет. Он смотрит на номер моей машины.",
+      "take": 1,
+      "start": 44.261,
+      "end": 48.8,
+      "trimmed_edge_seconds": [
+        44.981,
+        48.221
+      ],
+      "uncertain_boundary": false,
+      "heard": "нет он смотрит на номер моей машины",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "Она про меня ничего не знает.",
+      "spoken": "Она про меня ничего не знает.",
+      "take": 1,
+      "start": 48.8,
+      "end": 52.385,
+      "trimmed_edge_seconds": [
+        49.48,
+        51.88
+      ],
+      "uncertain_boundary": false,
+      "heard": "она про меня ничего не знает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "Что вам надо?",
+      "spoken": "Что вам надо?",
+      "take": 1,
+      "start": 52.385,
+      "end": 55.019,
+      "trimmed_edge_seconds": [
+        53.095,
+        54.455
+      ],
+      "uncertain_boundary": false,
+      "heard": "что вам надо",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "А если не повезу?",
+      "spoken": "А если не повезу?",
+      "take": 1,
+      "start": 55.019,
+      "end": 57.934,
+      "trimmed_edge_seconds": [
+        55.719,
+        57.339
+      ],
+      "uncertain_boundary": false,
+      "heard": "а если не повезу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "Хорошо. Отвезу.",
+      "spoken": "Хорошо. Отвезу.",
+      "take": 1,
+      "start": 57.934,
+      "end": 60.992,
+      "trimmed_edge_seconds": [
+        58.584,
+        60.464
+      ],
+      "uncertain_boundary": false,
+      "heard": "хорошо отвезу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 20,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "Это был инженер с завода.",
+      "spoken": "Это был инженер с завода.",
+      "take": 1,
+      "start": 60.992,
+      "end": 64.256,
+      "trimmed_edge_seconds": [
+        61.672,
+        63.752
+      ],
+      "uncertain_boundary": false,
+      "heard": "это был инженер завода",
+      "character_error": 0.056,
+      "word_differences": [
+        [
+          "delete",
+          "с",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "Двадцать две тонны в месяц. Кто-то за них расписался, и это не вы.",
+      "spoken": "Двадцать две тонны в месяц. Кто-то за них расписался, и это не вы.",
+      "take": 1,
+      "start": 64.256,
+      "end": 70.547,
+      "trimmed_edge_seconds": [
+        64.856,
+        69.896
+      ],
+      "uncertain_boundary": false,
+      "heard": "двадцать две тонны в месяц ктото за них расписался и это не вы",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кто то",
+          "ктото"
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "pack": "m-shield",
+      "who": "me",
+      "ru": "У кого?",
+      "spoken": "У кого?",
+      "take": 1,
+      "start": 70.547,
+      "end": 72.818,
+      "trimmed_edge_seconds": [
+        71.287,
+        72.217
+      ],
+      "uncertain_boundary": false,
+      "heard": "у кого",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 23,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "Никто?",
+      "spoken": "Никто?",
+      "take": 1,
+      "start": 72.818,
+      "end": 75.126,
+      "trimmed_edge_seconds": [
+        73.498,
+        74.508
+      ],
+      "uncertain_boundary": false,
+      "heard": "никто",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 24,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "Ищу БМВ с одним глазом.",
+      "spoken": "Ищу БМВ с одним глазом.",
+      "take": 1,
+      "start": 75.126,
+      "end": 78.385,
+      "trimmed_edge_seconds": [
+        75.826,
+        77.836
+      ],
+      "uncertain_boundary": false,
+      "heard": "ищу бмв с одним глазом",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 25,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "Вы в меня стреляли.",
+      "spoken": "Вы в меня стреляли.",
+      "take": 1,
+      "start": 78.385,
+      "end": 81.338,
+      "trimmed_edge_seconds": [
+        79.005,
+        80.665
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы в меня стреляли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 26,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "«Дёмин К. Н. Вождение: четыре. Драка: пять. Убежал: нет. Спросил, кто платит: да. Пять с минусом».",
+      "spoken": "«Дёмин К. Н. Вождение: четыре. Драка: пять. Убежал: нет. Спросил, кто платит: да. Пять с минусом».",
+      "take": 1,
+      "start": 81.338,
+      "end": 90.364,
+      "trimmed_edge_seconds": [
+        82.078,
+        89.758
+      ],
+      "uncertain_boundary": false,
+      "heard": "дмин каин вождение четыре драка пять убежал нет спросил кто платит да пять с минусом",
+      "character_error": 0.032,
+      "word_differences": [
+        [
+          "replace",
+          "демин к н",
+          "дмин каин"
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "А минус за что?",
+      "spoken": "А минус за что?",
+      "take": 1,
+      "start": 90.364,
+      "end": 93.046,
+      "trimmed_edge_seconds": [
+        91.104,
+        92.314
+      ],
+      "uncertain_boundary": false,
+      "heard": "а минус за что",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 28,
+      "pack": "m-marks",
+      "who": "me",
+      "ru": "Кому?",
+      "spoken": "Кому?",
+      "take": 1,
+      "start": 93.046,
+      "end": 95.292,
+      "trimmed_edge_seconds": [
+        93.866,
+        94.566
+      ],
+      "uncertain_boundary": false,
+      "heard": "кому",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 29,
+      "pack": "m-oldnames",
+      "who": "me",
+      "ru": "Они вас караулят.",
+      "spoken": "Они вас караулят.",
+      "take": 1,
+      "start": 95.292,
+      "end": 98.091,
+      "trimmed_edge_seconds": [
+        96.092,
+        97.422
+      ],
+      "uncertain_boundary": false,
+      "heard": "они вас караулят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 30,
+      "pack": "m-oldnames",
+      "who": "me",
+      "ru": "По какой?",
+      "spoken": "По какой?",
+      "take": 1,
+      "start": 98.091,
+      "end": 101.3,
+      "trimmed_edge_seconds": [
+        98.861,
+        99.801
+      ],
+      "uncertain_boundary": false,
+      "heard": "по какой",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

@@ -1,0 +1,575 @@
+{
+  "batch": 4,
+  "source": "take-04.mp3",
+  "lines": 30,
+  "speaker_similarity": 0.704,
+  "voiced_seconds": 78.94,
+  "duration": 131.2,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 91,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Честным трудом заработал.",
+      "spoken": "Честным трудом заработал.",
+      "take": 4,
+      "start": 0.0,
+      "end": 4.146,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.62
+      ],
+      "uncertain_boundary": false,
+      "heard": "честным трудом заработал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 92,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Оттуда же, откуда и ваши. Но вы спросите, на что я их потратил.",
+      "spoken": "Оттуда же, откуда и ваши. Но вы спросите, на что я их потратил.",
+      "take": 4,
+      "start": 4.146,
+      "end": 10.024,
+      "trimmed_edge_seconds": [
+        4.766,
+        9.486
+      ],
+      "uncertain_boundary": false,
+      "heard": "оттуда же откуда и ваши но вы спросите на что я их потратил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 93,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Называли. А вы нам звонили.",
+      "spoken": "Называли. А вы нам звонили.",
+      "take": 4,
+      "start": 10.024,
+      "end": 13.72,
+      "trimmed_edge_seconds": [
+        10.644,
+        13.184
+      ],
+      "uncertain_boundary": false,
+      "heard": "называли а вы нам звонили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 94,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Крыша. Так меня и называли.",
+      "spoken": "Крыша. Так меня и называли.",
+      "take": 4,
+      "start": 13.72,
+      "end": 17.45,
+      "trimmed_edge_seconds": [
+        14.34,
+        16.91
+      ],
+      "uncertain_boundary": false,
+      "heard": "крыша так меня и называли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 95,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Не понимаю, о чём он говорит.",
+      "spoken": "Не понимаю, о чём он говорит.",
+      "take": 4,
+      "start": 17.45,
+      "end": 21.014,
+      "trimmed_edge_seconds": [
+        18.08,
+        20.47
+      ],
+      "uncertain_boundary": false,
+      "heard": "не понимаю о чем он говорит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 96,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Выплачу людям всё, что им должны. До последнего человека.",
+      "spoken": "Выплачу людям всё, что им должны. До последнего человека.",
+      "take": 4,
+      "start": 21.014,
+      "end": 26.851,
+      "trimmed_edge_seconds": [
+        21.704,
+        26.274
+      ],
+      "uncertain_boundary": false,
+      "heard": "выплачу людям вс что им должны до последнего человека",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 97,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Есть одна красная книга. Я найду всех, кто в неё записан.",
+      "spoken": "Есть одна красная книга. Я найду всех, кто в неё записан.",
+      "take": 4,
+      "start": 26.851,
+      "end": 32.516,
+      "trimmed_edge_seconds": [
+        27.521,
+        31.971
+      ],
+      "uncertain_boundary": false,
+      "heard": "есть одна красная книга я найду всех кто в нее записан",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 98,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Открою архив под музеем. Стеллаж девять.",
+      "spoken": "Открою архив под музеем. Стеллаж девять.",
+      "take": 4,
+      "start": 32.516,
+      "end": 37.145,
+      "trimmed_edge_seconds": [
+        33.186,
+        36.546
+      ],
+      "uncertain_boundary": false,
+      "heard": "открою архив под музеем стеллаж девять",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 99,
+      "pack": "m-debate",
+      "who": "me",
+      "ru": "Никто. Мне ничего записывать нельзя.",
+      "spoken": "Никто. Мне ничего записывать нельзя.",
+      "take": 4,
+      "start": 37.145,
+      "end": 41.821,
+      "trimmed_edge_seconds": [
+        37.845,
+        41.235
+      ],
+      "uncertain_boundary": false,
+      "heard": "никто мне ничего записывать нельзя",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 100,
+      "pack": "m-mum",
+      "who": "me",
+      "ru": "Это клей, мам.",
+      "spoken": "Это клей, мам.",
+      "take": 4,
+      "start": 41.821,
+      "end": 44.486,
+      "trimmed_edge_seconds": [
+        42.521,
+        43.851
+      ],
+      "uncertain_boundary": false,
+      "heard": "это клей мам",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 101,
+      "pack": "m-mum",
+      "who": "me",
+      "ru": "Что он сказал, когда уходил? В тот четверг?",
+      "spoken": "Что он сказал, когда уходил? В тот четверг?",
+      "take": 4,
+      "start": 44.486,
+      "end": 49.029,
+      "trimmed_edge_seconds": [
+        45.256,
+        48.476
+      ],
+      "uncertain_boundary": false,
+      "heard": "что он сказал когда уходил в тот четверг",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 102,
+      "pack": "m-mum",
+      "who": "me",
+      "ru": "Я. Мне там двадцать один.",
+      "spoken": "Я. Мне там двадцать один.",
+      "take": 4,
+      "start": 49.029,
+      "end": 52.771,
+      "trimmed_edge_seconds": [
+        49.739,
+        52.079
+      ],
+      "uncertain_boundary": false,
+      "heard": "я мне там двадцать один",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 103,
+      "pack": "m-mum",
+      "who": "me",
+      "ru": "Хлеб никто не снимает, мам.",
+      "spoken": "Хлеб никто не снимает, мам.",
+      "take": 4,
+      "start": 52.771,
+      "end": 56.241,
+      "trimmed_edge_seconds": [
+        53.551,
+        55.621
+      ],
+      "uncertain_boundary": false,
+      "heard": "хлеб никто не снимает мам",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 104,
+      "pack": "m-mum",
+      "who": "me",
+      "ru": "Тогда я сам её покажу.",
+      "spoken": "Тогда я сам её покажу.",
+      "take": 4,
+      "start": 56.241,
+      "end": 59.364,
+      "trimmed_edge_seconds": [
+        56.971,
+        58.811
+      ],
+      "uncertain_boundary": false,
+      "heard": "тогда я сам е покажу",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "ее",
+          "е"
+        ]
+      ]
+    },
+    {
+      "id": 105,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Если я спрячусь, он победит.",
+      "spoken": "Если я спрячусь, он победит.",
+      "take": 4,
+      "start": 59.364,
+      "end": 62.966,
+      "trimmed_edge_seconds": [
+        60.034,
+        62.344
+      ],
+      "uncertain_boundary": false,
+      "heard": "если я спрячусь он победит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 106,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Мне велели говорить про рост. А я хочу про зарплату.",
+      "spoken": "Мне велели говорить про рост. А я хочу про зарплату.",
+      "take": 4,
+      "start": 62.966,
+      "end": 68.322,
+      "trimmed_edge_seconds": [
+        63.666,
+        67.766
+      ],
+      "uncertain_boundary": false,
+      "heard": "мне велели говорить про рост а я хочу про зарплату",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 107,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Мой отец был инженером. Он считал, сколько пришло и сколько ушло!",
+      "spoken": "Мой отец был инженером. Он считал, сколько пришло и сколько ушло!",
+      "take": 4,
+      "start": 68.322,
+      "end": 74.778,
+      "trimmed_edge_seconds": [
+        68.972,
+        74.142
+      ],
+      "uncertain_boundary": false,
+      "heard": "мой отец был инженером он считал сколько пришло и сколько ушло",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 108,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Кто придумал?",
+      "spoken": "Кто придумал?",
+      "take": 4,
+      "start": 74.778,
+      "end": 77.448,
+      "trimmed_edge_seconds": [
+        75.498,
+        76.828
+      ],
+      "uncertain_boundary": false,
+      "heard": "кто придумал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 109,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Вы же за Карелина.",
+      "spoken": "Вы же за Карелина.",
+      "take": 4,
+      "start": 77.448,
+      "end": 80.331,
+      "trimmed_edge_seconds": [
+        78.168,
+        79.708
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы же за карелина",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 110,
+      "pack": "m-rally",
+      "who": "me",
+      "ru": "Патроны были холостые! Никто в меня не стрелял! Это был спектакль!",
+      "spoken": "Патроны были холостые! Никто в меня не стрелял! Это был спектакль!",
+      "take": 4,
+      "start": 80.331,
+      "end": 87.183,
+      "trimmed_edge_seconds": [
+        81.051,
+        86.341
+      ],
+      "uncertain_boundary": false,
+      "heard": "патроны были холостые никто в меня не стрелял это был спектакль",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 111,
+      "pack": "m-ballots",
+      "who": "me",
+      "ru": "Куда?",
+      "spoken": "Куда?",
+      "take": 4,
+      "start": 87.183,
+      "end": 89.273,
+      "trimmed_edge_seconds": [
+        88.103,
+        88.653
+      ],
+      "uncertain_boundary": false,
+      "heard": "куда",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 112,
+      "pack": "m-ballots",
+      "who": "me",
+      "ru": "Карелин, Карелин, Карелин. А под ними… Дёмин. Целая урна меня.",
+      "spoken": "Карелин, Карелин, Карелин. А под ними… Дёмин. Целая урна меня.",
+      "take": 4,
+      "start": 89.273,
+      "end": 95.533,
+      "trimmed_edge_seconds": [
+        89.973,
+        94.953
+      ],
+      "uncertain_boundary": false,
+      "heard": "карелин карелин карелин а под ними дмин целая урна меня",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "демин",
+          "дмин"
+        ]
+      ]
+    },
+    {
+      "id": 113,
+      "pack": "m-ballots",
+      "who": "me",
+      "ru": "Четыре процента. Грачёв на обоих поставил.",
+      "spoken": "Четыре процента. Грачёв на обоих поставил.",
+      "take": 4,
+      "start": 95.533,
+      "end": 100.479,
+      "trimmed_edge_seconds": [
+        96.203,
+        99.833
+      ],
+      "uncertain_boundary": false,
+      "heard": "четыре процента грачев на обоих поставил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 114,
+      "pack": "m-ballots",
+      "who": "me",
+      "ru": "Ещё же не досчитали.",
+      "spoken": "Ещё же не досчитали.",
+      "take": 4,
+      "start": 100.479,
+      "end": 103.671,
+      "trimmed_edge_seconds": [
+        101.209,
+        102.929
+      ],
+      "uncertain_boundary": false,
+      "heard": "еще же не досчитали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 115,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Что за звонок?",
+      "spoken": "Что за звонок?",
+      "take": 4,
+      "start": 103.671,
+      "end": 106.432,
+      "trimmed_edge_seconds": [
+        104.481,
+        105.661
+      ],
+      "uncertain_boundary": false,
+      "heard": "что за звонок",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 116,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "В понедельник.",
+      "spoken": "В понедельник.",
+      "take": 4,
+      "start": 106.432,
+      "end": 108.99,
+      "trimmed_edge_seconds": [
+        107.162,
+        108.442
+      ],
+      "uncertain_boundary": false,
+      "heard": "в понедельник",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 117,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Четыре гудка. Мужчина говорит: «Слушаю». И правда слушает. Так слушает, что мне слышно его часы.",
+      "spoken": "Четыре гудка. Мужчина говорит: «Слушаю». И правда слушает. Так слушает, что мне слышно его часы.",
+      "take": 4,
+      "start": 108.99,
+      "end": 117.598,
+      "trimmed_edge_seconds": [
+        109.63,
+        117.07
+      ],
+      "uncertain_boundary": false,
+      "heard": "четыре гудка мужчина говорит слушаю и правда слушает так слушает что мне слышно его часы",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 118,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Я положил трубку. Полторы минуты. Вот, значит, и всё.",
+      "spoken": "Я положил трубку. Полторы минуты. Вот, значит, и всё.",
+      "take": 4,
+      "start": 117.598,
+      "end": 123.108,
+      "trimmed_edge_seconds": [
+        118.208,
+        122.598
+      ],
+      "uncertain_boundary": false,
+      "heard": "я положил трубку полторы минуты вот значит и вс",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 119,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Я никому звонить не буду.",
+      "spoken": "Я никому звонить не буду.",
+      "take": 4,
+      "start": 123.108,
+      "end": 126.512,
+      "trimmed_edge_seconds": [
+        123.718,
+        125.968
+      ],
+      "uncertain_boundary": false,
+      "heard": "я никому звонить не буду",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 120,
+      "pack": "m-phone",
+      "who": "me",
+      "ru": "Мне говорили. Сколько труб?",
+      "spoken": "Мне говорили. Сколько труб?",
+      "take": 4,
+      "start": 126.512,
+      "end": 131.2,
+      "trimmed_edge_seconds": [
+        127.172,
+        129.682
+      ],
+      "uncertain_boundary": false,
+      "heard": "мне говорили сколько труб",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}
