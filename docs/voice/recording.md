@@ -28,7 +28,7 @@ He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he 
 | `m-lastnight` | Tired out, twenty-one years later | Он купил билет до этой улицы. Я от вокзала сюда двадцать один год шёл. |
 | `m-bus` | Joking, with a straight face | Тогда в нём был бы медведь. |
 
- He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
+He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
 Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
 
@@ -100,7 +100,7 @@ python tools/voice/listen.py lines.json voice <gigaam folder> <speaker model>.on
 
 `listen.py` is new. It checks the words, that each person's one person all the way through, how fast they talk, and that no two people sound the same. The top of the file says where to get what it needs. On the recordings in the game now it finds eleven lines to look at out of 1,228. On the pilot it finds Kostya.
 
-**Everybody has to come out at 0.55 or more, and the first six in that table at 0.65 or more.** A shout or a whisper can come out lower and still be right. If you've listened and it's right, say which ones in the pull request.
+**Everybody has to come out at 0.55 or more, and the first six people in the table in part 3 at 0.65 or more.** A shout or a whisper can come out lower and still be right. If you've listened and it's right, say which ones in the pull request.
 
 ## 6. How to hand it over
 
