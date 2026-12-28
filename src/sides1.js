@@ -56,7 +56,7 @@ export const YARD = { code: 'vera', name: 'Baba Vera', spot: ['home', 6.4, 2.6],
       vera: My Fyodor drove like this. | Мой Фёдор тоже так ездил.
       klava: Your Fyodor’s in the ground. | Твой Фёдор в земле лежит.
       vera: That’s what I’m saying. | Вот и я про то.` }); await say(`
-      vera: Take a bucket. Go on. You’re all bones. | Возьми ведро. Бери-бери. Одни кости.
+      vera: Take a bucket. Go on. You’re all bones. | Возьми ведро картошки. Бери, бери. Кожа да кости.
       klava: Not that bucket. That’s my good bucket. | Не это ведро. Это моё хорошее.`); S.hp = Math.max(S.hp, 100); } },
   { id: 'post', at: 10, title: 'ПОЧТАЛЬОН', sub: 'The postman', pay: 4, open: `
       vera: There’s been no post for nine days. | Девять дней почты нет.
@@ -101,7 +101,7 @@ export const KIOSK = { code: 'zina', name: 'Zina', owner: 'zina', jobs: [
       zina: Two out of three. That’s better than the state bank. | Двое из трёх. Это лучше, чем сбербанк.
       zina: Cross him out. I’ve got enough saucepans. | Этого вычеркни. Кастрюль у меня хватает.`); S.soul += 0.5; } },
   { id: 'inspector', at: 6, title: 'САНЭПИДНАДЗОР', sub: 'The inspector', pay: 10, name: 1, open: `
-      zina: There’s an inspector going round. He finds a mouse in every kiosk, and he goes away when you pay him. | Тут инспектор ходит. В каждом ларьке мышь находит. Заплатишь, уходит.
+      zina: There’s an inspector going round. He finds a mouse in every kiosk, and he goes away when you pay him. | Тут инспектор ходит. В каждом ларьке мышь находит. Заплатишь — уходит.
       zina: It’s always the same mouse, Kostya. | Мышь одна и та же, Костя.`, run: async () => { const n = P('clerk', 'shashlik', 4, 3); n.hold('case'); await go('He’s doing the shashlik grill now.', n, 3.6); await say(`
       me: Can I see your papers? | Документы можно?
       clerk: Can I see yours? | А ваши?`); const r = await lean(n, { width: 0.2 }); if (r === 'ok') await say('clerk: Take the case. The mouse is in the side pocket. Her name’s Masha. | Забирайте чемодан. Мышь в боковом кармане. Машей зовут.'); else { await st.chase(n, 'He’s run for it!', { v: 5.3 }); await say('clerk: I used to be a real inspector! They shut us down! | Я раньше настоящий был! Нас сократили!'); } n.hold(null); free(n); await go('Tell Zina.', at('zina'), 3.4); await say(`
@@ -126,7 +126,7 @@ export const KIOSK = { code: 'zina', name: 'Zina', owner: 'zina', jobs: [
       drunk: Have you got anything for the soul? | Для души есть что-нибудь?
       me: Kefir. | Кефир.
       drunk: That’s for the body. | Это для тела.`); st.walkOff(a, 0.6, 1); const b = P('girl', 'zina', 0.4, 4.6); await wait(0.6); await say(`
-      girl: One cigarette, please. No, two. I’ve met someone. | Одну сигарету, пожалуйста. Нет, две. Я не одна.`); st.walkOff(b, -0.6, 1); await wait(1); const l = gang(at('zina', 0, 9), 4, { hp: 42, hit: 7, bat: 1, stand: true }); l.forEach((n) => (n.face += Math.PI)); await say('rival: Evening. The till, please. And a chewing gum. | Вечер добрый. Кассу, пожалуйста. И жвачку.'); loose(l); await beaten(l, 'They asked for the till.'); await black(() => { S.hour = 7; }); await say(`
+      girl: One cigarette, please. No, two. I’m not by myself. | Одну сигарету, пожалуйста. Нет, две. Я не одна.`); st.walkOff(b, -0.6, 1); await wait(1); const l = gang(at('zina', 0, 9), 4, { hp: 42, hit: 7, bat: 1, stand: true }); l.forEach((n) => (n.face += Math.PI)); await say('rival: Evening. The till, please. And a chewing gum. | Вечер добрый. Кассу, пожалуйста. И жвачку.'); loose(l); await beaten(l, 'They asked for the till.'); await black(() => { S.hour = 7; }); await say(`
       zina: Anything happen? | Было чего?
       me: I sold two cigarettes. | Две сигареты продал.`); } },
   { id: 'fifty', at: 26, title: 'ЮБИЛЕЙ', sub: 'Zina’s birthday', pay: 0, soul: 1.5, open: `
@@ -161,7 +161,7 @@ export const WORKSHOP = { code: 'slava', name: 'Uncle Slava', owner: 'tyres', jo
   { id: 'bet', at: 8, title: 'СПОР', sub: 'The bet', pay: 60, open: `
       slava: I’ve bet the sauna man that you can get round the middle of town in under a minute and a half. | Я с банщиком поспорил, что ты вокруг центра за полторы минуты объедешь.
       me: Can I? | А я могу?
-      slava: I’ve put my welder on it. | Я сварку поставил.`, run: async () => { await st.wheels('Get to the start, by the bathhouse, in something quick.', { x: 100, z: 0 }); G.hud.card('ПОШЁЛ!', '', 1.2); snd.play('horn'); await st.race([[4, 2], [3, 2], [2, 2], [2, 3], [2, 4], [3, 4], [4, 4], [4, 3]], 'Round the middle of town.', { secs: 92, late: 'A minute and thirty-three. He’s carrying the welder out now.' }); up(1); await say('me: Tell him he can keep the welder. | Скажи, сварку пусть себе оставит.'); G.hud.page('Slava: “He never had a welder. I had the welder. We’ve won his steam room.”'); S.hp = Math.max(S.hp, 100); } },
+      slava: I’ve put my welder on it. | Я сварочный аппарат поставил.`, run: async () => { await st.wheels('Get to the start, by the bathhouse, in something quick.', { x: 100, z: 0 }); G.hud.card('ПОШЁЛ!', '', 1.2); snd.play('horn'); await st.race([[4, 2], [3, 2], [2, 2], [2, 3], [2, 4], [3, 4], [4, 4], [4, 3]], 'Round the middle of town.', { secs: 92, late: 'A minute and thirty-three. He’s carrying the welder out now.' }); up(1); await say('me: Tell him he can keep the welder. | Скажи, аппарат пусть себе оставит.'); G.hud.page('Slava: “He never had a welder. I had the welder. We’ve won his steam room.”'); S.hp = Math.max(S.hp, 100); } },
   { id: 'nightrace', at: 12, title: 'НОЧНАЯ ГОНКА', sub: 'The night race', pay: 150, name: 3, open: `
       slava: They race on Fridays. From the works to the park. There’s a lad with a cherry Devyatka who’s never lost. | По пятницам гоняются. От завода до парка. Там один на вишнёвой девятке, ни разу не проиграл.
       slava: His dad’s the prosecutor. That’s why nobody’s beaten him. | У него папа прокурор. Потому и не проиграл.`, run: async () => { await evening(23); await st.wheels('The start’s at the crossroads by the works. Bring a car.', { x: -100, z: -100 }); const y = G.car, r = G.garage.make('devyatka', y.x + Math.cos(y.face) * 4, y.z - Math.sin(y.face) * 4, y.face, '#5E1220'); r.lent = true; now.bin.push({ remove: () => { r.lent = false; } }); await say('lad: You brought that? To a race? | Ты на этом приехал? На гонку?'); G.hud.card('ПОШЁЛ!', '', 1.2); snd.play('horn'); G.lawless = true; await st.race([[3, 2], [3, 3], [4, 3], [4, 4], [5, 4], [5, 5], [4, 5], [4, 6]], 'Beat him to the park.', { rival: r, v: 20 }); G.lawless = false; await say('lad: My dad’s going to hear about this! | Отец об этом узнает!'); await say('me: Tell him I said hello. | Привет передай.'); } },
@@ -199,7 +199,7 @@ export const WORKSHOP = { code: 'slava', name: 'Uncle Slava', owner: 'tyres', jo
   { id: 'reunion', at: 46, title: 'ВСТРЕЧА ВЫПУСКНИКОВ', sub: 'The school reunion', pay: 0, soul: 1, name: 4, open: `
       slava: It’s thirty years since we left school. And Lena Sokolova’s coming. | Тридцать лет, как школу кончили. И Ленка Соколова придёт.
       slava: There’s a Shestisoty in for a wash. Black. If I turned up in that. One hour, Kostya. One. | Там шестисотый на мойку пригнали. Чёрный. Вот если б я на нём приехал. На один час, Костя. На один.`, run: async () => { const c = st.parkAt('shestisoty', at('sauna', -10, 8), 1.57, '#0D0E10'), s = P('slava', 'tyres', 3, 6); await st.fetch1(c, 'Get in the Shestisoty by the bathhouse. You’re borrowing it.', at('tyres', 0, 6), 'Pick up Slava. If there’s a scratch on it, we’re both dead.', { r: 9, fit: 0.8, late: 'There’s a dent in it the size of Slava’s future.' }); await st.ride([s], 'Take him to the Café Swallow. Pull up slowly, so they can see.', at('cafe', 0, 7), { r: 11, pickup: 'Tell Slava to get in the back.', chat: `
-      slava: I’ve put my wedding suit on. It’s from the wedding. | Я костюм свадебный надел. Он со свадьбы.
+      slava: I’ve put my wedding suit on. It’s from the wedding. | Я костюм надел. Он у меня ещё со свадьбы.
       me: What’ll you tell her you do? | А что скажешь, кем работаешь?
       slava: Metal. I’ll say I’m in metal. | По металлу. Скажу, что по металлу.` }); const L = P('lyuda', 'cafe', 2, 5); await talk(L, `
       slava: Lena! | Ленка!

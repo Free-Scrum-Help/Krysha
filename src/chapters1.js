@@ -36,10 +36,10 @@ export const ACT1 = [
     await talk(M, `
       mum: Oh, look at you. You’re so thin. | Ой, ты посмотри на себя. Худой какой!
       me: I’m the same as I was, Mum. | Какой был, такой и есть, мам.
-      mum: I had nine thousand roubles in the savings bank, for a flat for you. Yesterday I went to ask. It’d buy a pair of boots. | У меня на книжке девять тысяч лежало, тебе на квартиру. Вчера пошла, спросила. Сапоги на них купить можно.
+      mum: I had nine thousand roubles in the savings bank, for a flat for you. Yesterday I went to ask. It’d buy a pair of boots. | У меня на книжке девять тысяч лежало, тебе на квартиру. Вчера пошла, спросила. Теперь на них только сапоги купить можно.
       me: Mum. What was Dad doing on the factory roof? | Мам. А что отец на крыше делал?
       mum: Clearing the snow, they said. He slipped. | Снег чистил, сказали. Поскользнулся.
-      me: What snow? It hadn’t snowed yet. | Какой снег? Снега ещё не было.
+      me: What snow? It was May. | Какой снег? Май был.
       mum: Your soup’s going cold, Kostya. | Борщ стынет, Костя.
       me: I’ll find a job. | Я работу найду.
       mum: Where, love? Go and see Zina at the kiosk. She might want some boxes lifting. | Где, сынок? Сходи к Зине в ларёк. Может, ей ящики таскать надо.`);
@@ -85,20 +85,20 @@ export const ACT1 = [
 
   { id: 'roof', at: 2, where: 'home', hint: 'Lyokha’s had an idea. He’s outside <b>your flat</b>.', title: 'ПОД КРЫШЕЙ', sub: 'Who’s your roof?', run: async () => {
     mate('lyokha'); await say(`
-      lyokha: Right. The station pies, the all-night kiosk, the flowers, the video place. None of them have got anybody. | Так. Пирожки на вокзале, ночной ларёк, цветы, видеосалон. Ни у кого никого нет.
-      lyokha: You ask who their roof is. If they haven’t got one, that’s you. | Спрашиваешь: кто крыша? Если никого, значит, ты.
+      lyokha: Right. The station pies, the all-night kiosk, the flowers, the video place. None of them have got anybody. | Так. Пирожки на вокзале, ночной ларёк, цветы, видеосалон. Крыши ни у кого нет.
+      lyokha: You ask who their roof is. If they haven’t got one, that’s you. | Спрашиваешь: кто у вас крыша? Если никто, значит, ты.
       lyokha: And leave the flowers to me. No reason. | А цветы я на себя беру. Просто так.`);
     const all = ['station', 'estate', 'flowers', 'video'], need = Math.min(2, 4 - all.filter((k) => S.roofs[k]?.by === 'you').length); let got = 0, was = -1; const off = G.on('roof', () => got++);
     try { const next = () => all.filter((k) => S.roofs[k]?.by !== 'you').map((k) => G.city.spots[k]).sort((a, b) => far(a.x, a.z, G.you.x, G.you.z) - far(b.x, b.z, G.you.x, G.you.z))[0]; await until(() => { if (got !== was) { was = got; G.hud.job(`Become the roof for two businesses. <b>${got} of ${need}</b>`); } const n = next(); if (n && !G.mark?.fare) aim(n); return got >= need; }); } finally { off(); }
     await wait(4); mate('lyokha'); mate('tolik'); await say(`
-      lyokha: They’ll send the envelopes round in the mornings. Or go yourself. People like to see a face. | По утрам конверты сами принесут. А можешь и зайти. Людям приятно видеть лицо.
+      lyokha: They’ll send the envelopes round in the mornings. Or go yourself. People like to see a face. | По утрам конверты сами принесут. А можешь и зайти. Людям приятно видеть знакомое лицо.
       tolik: I just stood there. | Я просто стоял.
       lyokha: You stood there beautifully. | Ты прекрасно стоял.`); } },
 
   { id: 'stone', at: 3, where: 'home', hint: 'Mum’s asked you to take some flowers to the <b>cemetery</b>. She’s got them at home.', title: 'КАМЕНЬ', sub: 'The stone', run: async () => {
     const M = cast('mum', at('home', 0, 0.4)); await go('Get the flowers from Mum.', M, 3);
     await talk(M, `
-      mum: Take these to your dad. I went on Saturday, but he liked it when there were a lot. | Отвези отцу. Я в субботу была, но он любил, когда много.
+      mum: Take your dad some flowers. I took some on Saturday, but he liked a lot of them. | Отвези отцу цветы. Я в субботу носила, но он любил, когда их много.
       mum: You’ll see the stone. Don’t be cross. | Там камень увидишь. Ты только не ругайся.
       me: Why would I be cross? | А чего мне ругаться?
       mum: Just don’t be. | Просто не ругайся.`);
@@ -113,7 +113,7 @@ export const ACT1 = [
     await talk(m, `
       mason: They take the letters off. Half this row hasn’t got a name any more. | Буквы сдирают. Полряда уже без фамилий стоит.
       me: Who put this one up? Nikolai Dyomin. | А этот кто ставил? Николай Дёмин.
-      mason: I did. Black granite, three metres. That’s a boss’s stone, that is. He was a fitter. | Я ставил. Чёрный гранит, три метра. Это начальственный камень. А он слесарь был.
+      mason: I did. Black granite, three metres. That’s a boss’s stone, that is. He was only an engineer. | Я ставил. Чёрный гранит, три метра. Такие только начальству ставят. А он простой инженер был.
       me: Mum says the factory paid. | Мать говорит, завод заплатил.
       mason: The factory hasn’t paid for a nail since eighty-nine. A man came. Good coat. New notes. He wanted it done by Friday, and he didn’t want a receipt. | Завод с восемьдесят девятого гвоздя не купил. Человек приходил. Хорошее пальто, новые бумажки. Просил к пятнице и без квитанции.
       me: Who? | Кто?
@@ -122,12 +122,12 @@ export const ACT1 = [
     await talk(W, `
       worker: It’s twelve roubles a kilo! Everybody’s doing it! | Двенадцать рублей кило! Все так делают!
       me: Then everybody can put them back. | Вот все и вернут.`); st.walkOff(W, 1, 0.5, 3); snd.play('clank'); await st.carry('bag', 'Take the letters back to the mason.', { x: s.x + 9, z: s.z + 6 }, { r: 5 }); const m2 = st.who('mason') || m; await talk(m2, `
-      mason: That’s an I. That’s Petrov’s O. That one’s upside down, it’s an M. | Это «И». Это «О» петровская. А эта вверх ногами, это «М».
+      mason: That’s an I. That’s Petrov’s O. That one’s upside down, it’s an M. | Это «И». Это «О», от Петрова. А эта вверх ногами, это «М».
       me: How do you know whose is whose? | А как вы знаете, где чьё?
       mason: These I know. It’s the living ones I get mixed up. | Этих я знаю. Это живых я путаю.`); S.soul += 1;
     mate('lyokha'); await say(`
       lyokha: Nobody buys a stranger a stone like that. | Чужому человеку такой камень не ставят.
-      me: No. Only if you owe him one. | Нет. Только если должен.`); S.soul += 1; up(1); st.clue('stone'); } },
+      me: No. Only if you owe him one. | Нет. Только если ты ему должен.`); S.soul += 1; up(1); st.clue('stone'); } },
 
   { id: 'strelka', at: 5, where: 'zina', hint: 'Zina sounds frightened. Go to the <b>kiosk</b>.', title: 'СТРЕЛКА', sub: 'The meeting', run: async () => {
     const z = Z(); await go('Zina needs to see you.', at('zina'), 3);
@@ -141,7 +141,7 @@ export const ACT1 = [
     await talk(K, `
       kastet: So you’re the roof. I thought you’d be taller. | Так это ты крыша? Я думал, повыше будешь.
       me: I thought you’d be more people. | А я думал, вас побольше будет.
-      kastet: I’m Kastet. This town’s got a Centre, and the Centre’s got everything in it. That includes your auntie with the chewing gum. | Я Кастет. В этом городе есть Центр, и всё, что в городе, оно под Центром. И тётка твоя с жвачкой тоже.`);
+      kastet: I’m Kastet. This town’s got a Centre, and the Centre’s got everything in it. That includes your auntie with the chewing gum. | Я Кастет. В этом городе есть Центр, и всё, что в городе, — под Центром. И тётка твоя со жвачкой тоже.`);
     const c = await choose([{ icon: 'eye', title: 'Stare him down', sub: 'If it works, nobody gets hurt.' }, { icon: 'fist', title: 'Hit him first', sub: 'He’s in the middle of a sentence.' }]); K.safe = false; let won = false;
     if (c === 0) { await say('me: She pays me. So you’d have to take it off me. | Она мне платит. Так что забирать придётся у меня.'); const r = await lean(K, { from: 0.6, width: 0.16 + backing(), shake: 0.7 });
       if (r === 'ok') { won = true; S.nerve += 0.6; await say(`
@@ -163,7 +163,7 @@ export const ACT1 = [
         palych: And seeing as you’re one of us: there’s a bag on that seat. That’s the pot. The mothers are waiting for it at the station yard. | И раз уж ты с нами: вон на сиденье сумка. Это общак. Матери его ждут, у станции.
         kastet: I’d take it, only I’ve had my licence taken off me. | Я б сам отвёз, да у меня права отобрали.`); up(3); free(P); G.after(15, () => P.remove()); st.soon(12, () => { G.crime(1.7, you().x, you().z, true); chat(`
         lyokha: Kostya, there’s a patrol behind us. Why’s there a patrol? | Костян, сзади патруль. Откуда патруль?
-        me: Because there’s a bag. | Оттуда, что сумка.
+        me: Because there’s a bag. | Из-за сумки.
         lyokha: Not to the mothers! Lose them first! | Только не к матерям! Сначала оторвись!`); }); const D = at('depot', 0, 2), Q = ['woman', 'babushka', 'babushka', 'woman'].map((l, i) => cast(l, at('depot', -2.4 + i * 1.5, -1.6 + (i % 2) * 0.7), { code: i === 1 ? 'babushka' : i ? null : 'woman' })); await st.carry('bag', 'Take the bag to the mothers, at the station yard. It’s the other end of town.', D, { r: 5 });
       if (S.heat > 0.5) { todo('Not with them behind you. Lose the militsiya first.', null); await until(() => S.heat < 0.5); await st.carry('bag', 'Now take it to the mothers.', D, { r: 5 }); } await talk(Q[1], `
         woman: Is that from Viktor Palych? He never forgets us. | Это от Виктора Палыча? Он нас не забывает.
@@ -181,8 +181,8 @@ export const ACT1 = [
   { id: 'copper', at: 7, where: 'works', hint: 'An old friend of your dad’s wants a word, at the <b>factory gates</b>.', title: 'МЕДЬ', sub: 'Copper', run: async () => {
     const F = cast('foreman', at('works', 2, 0)); await go('Find Stepanych at the factory gates.', F, 3.2);
     await talk(F, `
-      foreman: You’re Kolya’s boy. I worked next to your dad for nineteen years. | Ты Колин сын. Я с твоим отцом девятнадцать лет за одним станком стоял.
-      foreman: The factory’s been shut since spring. So why do lorries go out of the gates every Thursday night? | Завод с весны стоит. А чего тогда каждый четверг по ночам фуры из ворот выходят?
+      foreman: You’re Kolya’s boy. I worked alongside your dad for nineteen years. | Ты Колин сын. Я с твоим отцом девятнадцать лет в одном цеху проработал.
+      foreman: The factory’s been shut since spring. So why do lorries go out of the gates every Thursday night? | Завод с весны стоит. А чего ж тогда каждый четверг ночью фуры из ворот выезжают?
       me: What’s in them? | И что в них?
       foreman: Your dad asked that. Out loud. | Твой отец тоже спросил. Вслух.
       foreman: I’ve got a wife and a bad heart. You’ve got a car. | У меня жена и сердце. А у тебя машина.`);
@@ -234,12 +234,12 @@ export const ACT1 = [
     loose(men); men.forEach((n) => (n.safe = false)); await beaten(men, 'Get them away from the lorry.'); await wait(0.6);
     const left = await st.leg(async (n) => { if (n) { if (!t.gone) G.garage.remove(t); t = st.parkAt('truck', F, F.face + 1.57, '#4B6E4F'); boxes = stow(t); t.hp = 640; }
     todo('Get in the lorry.', t); st.doing('getin', t); await until(() => { aim(t); return G.car === t; }); q.wait = 9; await until(() => { aim(t); return q.inCar === t || q.gone || q.down; });
-    st.soon(1.2, () => chat('sanya: Every hole in the road is a box. Mind the holes, and mind the Devyatkas. | Каждая яма это ящик. Объезжай ямы. И девятки.')); let said = 0;
+    st.soon(1.2, () => chat('sanya: Every hole in the road is a box. Mind the holes, and mind the Devyatkas. | Каждая яма — минус ящик. Объезжай ямы. И девятки.')); let said = 0;
     return drive(t, 'Get the lorry to the market. Don’t shake it about, and don’t let them stop you.', { x: -150, z: 3 }, { r: 17, waves: [{ at: 60, n: 1 }, { at: 230, n: 2, gap: 7 }], block: 330, gunner: q, cargo: { name: 'Boxes', n: 400, least: 120, per: 70, why: 'There’s more glass on the road than there is in the lorry.' }, finished: 'The lorry’s finished, and so is the spirit.', told: {
-      lost: (n) => { boxes(n / 400); if (n < 300 && !said) { said = 1; if (!now.chat) chat('sanya: You can smell it from here. The street’s going to be very clean. | Отсюда пахнет. Улица чистая будет.'); } }, block: () => chat('sanya: They’ve put two Volgas across the road. Round, or through? | Две «Волги» поперёк поставили. В объезд или насквозь?') } }); });
+      lost: (n) => { boxes(n / 400); if (n < 300 && !said) { said = 1; if (!now.chat) chat('sanya: You can smell it from here. The street’s going to be very clean. | Аж отсюда пахнет. Зато улица чистая будет.'); } }, block: () => chat('sanya: They’ve put two Volgas across the road. Round, or through? | Две «Волги» поперёк поставили. В объезд или насквозь?') } }); });
     leave(true); const usd = Math.round(left * 1.6 / 10) * 10; G.gain(usd, true); up(5); S.nerve += 0.3; S.stats.boxes = left; mate('sanya'); await wait(0.6);
     await say((left > 330 ? `
-      sanya: You didn’t spill anything. Have you done this before? | Почти ничего не разбил. Ты уже возил, что ли?
+      sanya: You hardly broke anything. Have you done this before? | Почти ничего не разбил. Ты уже возил, что ли?
       me: Only eggs. | Только яйца.` : `
       sanya: That’s the first time I’ve been driven by somebody worse than the army. | Первый раз меня везёт кто-то хуже, чем в армии.`) + `
       sanya: I’ll stay, if you’ll have me. It’s quiet at home. | Я останусь, если возьмёшь. Дома тихо очень.`); G.hud.card('Sanya', `He’s with you now. ${left} boxes out of 400 got there`, 4); } },

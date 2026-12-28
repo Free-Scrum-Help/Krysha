@@ -106,10 +106,10 @@ export const PLACES1 = [
       me: And who do I have to hit? | А бить кого?
       genka: Nobody! That’s the beauty of it. | Никого! В этом вся прелесть.`);
     const price = TRADE.video.cash * COST[0], c = built('video') ? 1 : await choose([{ icon: 'cash', title: 'Go in with him', sub: 'A colour television, with a remote. Nobody gets hurt.', price: dollars(price), off: !can(price) }, { icon: 'no', title: 'Not this time', sub: 'He’ll ask again. He asks everybody.' }]);
-    if (c === 0 && (yours('video') || (roof('video'), true)) && build('video')) { fit(G.look, G.city, 'video', built('video')); snd.play('cash'); await say('genka: Partner! I’ll get the one with the remote! | Компаньон! Возьму с пультом!'); S.soul += 1; } else await say('genka: They’ll stay green, then. The offer’s open. | Значит, будут зелёные. Предложение в силе.');
+    if (c === 0 && (yours('video') || (roof('video'), true)) && build('video')) { fit(G.look, G.city, 'video', built('video')); snd.play('cash'); await say('me: I’m in. Get a colour one. | Я в деле. Бери цветной.\ngenka: Partner! I’ll get the one with the remote! | Компаньон! Возьму с пультом!'); S.soul += 1; } else if (!built('video')) await say('me: Not this time. | Не в этот раз.\ngenka: They’ll stay green, then. The offer’s open. | Значит, будут зелёные. Предложение в силе.');
     G.hud.card('КОМПАНЬОН', 'You can put money into any place that’s yours. It makes more, and more of that is yours', 4.6); await wait(3.4);
     await talk(g, `
-      genka: That’s not why I rang, though. I got the camera the autumn your dad died. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил той осенью, когда твой отец погиб. И первым делом снял вид из своего окна.
+      genka: That’s not why I rang, though. I got the camera the spring your dad died. The first thing I ever filmed was out of my own window. | Но я не за этим звал. Камеру я купил той весной, когда твой отец погиб. И первым делом снял вид из своего окна.
       genka: That’s the factory. It’s gone eleven at night. Watch the roof. | Это завод. Ночь, двенадцатый час. Смотри на крышу.
       me: There’s a light. | Там свет.
       genka: There’s a light that stays where it is, and two people who don’t. Now there’s one. And now there’s no light. | Свет стоит на месте, а двое ходят. Вот уже один. А вот и света нет.
@@ -215,7 +215,7 @@ export const PLACES1 = [
       sveta: That’s my bookmark. Look. Once a year, always the same day. White ones, to Dyomin. | Это закладка. Смотри. Раз в год, всегда в один день. Белые, Дёмину.
       me: That’s the day he fell. Who orders them? | В этот день он упал. Кто заказывает?
       sveta: He never says. He’s got lovely manners, and he pays too much. He asked me once whether they mind the cold. | Не говорит. Вежливый такой, и всегда переплачивает. Спросил один раз, не мёрзнут ли они.
-      sveta: And there’s one here for later. A big one. It’s been paid for. They’ve left the name blank. | И вот ещё один, на потом. Большой. Уже оплачен. А имя пустое.
+      sveta: And there’s one here for later. A big one. It’s been paid for. They’ve left the name blank. | И вот ещё один, на потом. Большой. Уже оплачен. А имени нет.
       lyokha: Who orders a wreath before anybody’s died? | Кто же венок заранее заказывает?
       sveta: Not him. The other one. With the knuckles. | Это не он. Это другой. С кастетом.`);
     const c = await choose([{ icon: 'paper', title: 'Tear out two pages, and give them the rest', sub: 'Your dad’s, and the one with no name. They can have their Mondays back.' }, { icon: 'fist', title: 'Keep all of it', sub: 'They’ll come back for it. You’ll be here.' }]);
