@@ -14,3 +14,4 @@ python tools/voice/pack.py lines.json <that folder>
 - `breathe.py` finds where each sentence ends and leaves a proper pause there, because the voice runs them together.
 - `pack.py` puts each chapter's lines into one file in `voice/`, and writes `voice/index.json`.
 - `listen.py` checks recordings that came from anywhere: the words, whether each person sounds like one person all the way through, how fast they talk, and whether two people sound the same. Run it on every batch of new voices. [What we're recording next](../../docs/voice/recording.md).
+- `same.py` says whether a new recording is the same person as one that's already been chosen. Kostya's is `docs/voice/kostya-reference.mp3`.
