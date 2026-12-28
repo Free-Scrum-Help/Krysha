@@ -6,8 +6,8 @@ There are 3,727 lines, and nobody can change voice halfway through a story, so w
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
-| 1 | Kostya: a saved voice, as close as you can get to `kostya-reference.mp3`, and 36 lines in it | 36 | Nothing yet. Igor listens first |
-| 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,277 | When every one's in |
+| 1 | ~~Kostya's voice~~ Igor's picked it: Candidate 1 | 36 | With step 2 |
+| 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, and Igor's said go.** | 1,277 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,049 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
 
@@ -15,7 +15,7 @@ Krysha 2 first because it's one story from beginning to end, and it's half the s
 
 ## 1. First, Kostya
 
-He's the one you hear most: 861 lines, 472 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
+He's the one you hear most: 861 lines, 472 of them in Krysha 2. In the pilot he wasn't one person. His voice went from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sounded like a boy, some like a man of fifty. He was also slow: 9 letters a second, where 11 to 14 is normal talk.
 
 **The test was fourteen of his Krysha 2 lines, and it's done**: the eight in `m-station`, numbered 1 to 8, and these six from the new chapters, 9 to 14, so we'd hear him in every mood:
 
@@ -30,18 +30,25 @@ He's the one you hear most: 861 lines, 472 of them in Krysha 2. In the pilot he 
 
 He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
-**Igor's picked, 28 December: Kostya is the man in [`kostya-reference.mp3`](kostya-reference.mp3).** That's the first five lines of the 36-line recording. The other 31 came from a second take, and they're somebody else, and so is the B he liked before. Three takes from one description gave us three men.
+**Igor's picked, 28 December: Kostya is Candidate 1**, the saved voice whose ID is in `cast.md`. He's listened to it, and he's said to make the rest. [`kostya-reference.mp3`](kostya-reference.mp3) is now the first of the three recordings made with it, because it's the longest: check everything against that one.
 
-**So don't make him from a description again. Save him once, and use the saved voice for every line.** Part 2 says how. Then record these 36 again, all of them, in the saved voice:
+**We asked for 0.80 before, and that was too strict.** Recordings from one saved voice come out at 0.67 to 0.78 against each other, and even two halves of the same recording only get 0.70 to 0.86. So don't stop for it. Do this instead:
 
-- Lines 1, 13, 2, 3 and 7 of the test, in that order: the five in the reference. Say them the way they're said there.
-- All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 9, 4, 6 and 12.
+1. **Never split a chapter between two recordings.** Put all of his lines for a chapter in one, and as many whole chapters in a row as fit. If he drifts a little, it's between chapters, and nobody will notice.
+2. **Check each recording:** `python tools/voice/same.py docs/voice/kostya-reference.mp3 <take>.mp3 <speaker model>.onnx`. It wants 0.70 or more, and a pitch within 15% of the reference, which is about 85 to 115 Hz. The script tells you which is wrong.
+3. **If it says do it again, do it again, up to three times.** Then keep the closest one, write down which chapters are in it, and carry on. We'll listen to those first.
 
-Do them in **three separate recordings** on purpose, so we can see that he's the same man in all three. Check each one: `python tools/voice/same.py docs/voice/kostya-reference.mp3 <take>.mp3 <speaker model>.onnx`. It should say 0.8 or more, and so should the three against each other. Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. The nine B lines he liked before (4, 5, 6, 8 to 12 and 14) get recorded again with the rest of his part.
+Of the three recordings you've made:
+
+| | Alike | Pitch | |
+| --- | --- | --- | --- |
+| Take 1, lines 1 to 12 | the reference | 100 Hz | Keep it. Line 5, «С поезда», sounds like «с пояса»: do that one again with his next lines |
+| Take 2, lines 13 to 24 | 0.76 | 101 Hz | Keep it |
+| Take 3, lines 25 to 36 | 0.78 | 129 Hz | Do it again. He's a good bit higher, and line 29, «передач», isn't clear |
 
 What still goes for him and everybody else:
 
-- **Around 95 to 120 Hz for Kostya.** Never shift the pitch.
+- **Around 85 to 115 Hz for Kostya.** Never shift the pitch.
 - **Leave the pauses alone, and the breaths.** Don't trim silence inside a line.
 - **Don't level the lines one by one.** Set the loudness once for a take. The only exception: lift a line that's more than 8 dB quieter than the rest, or the street noise in the game will drown it.
 - **Every mood should sound different.** He's talking to one person across a table, not reading.
@@ -54,10 +61,9 @@ Arsen's how it should be. He's the same man in all eleven lines, and he still so
 
 The sound tool makes a new voice every time you describe one, even if the description's word for word the same. So:
 
-- **Save each person's voice once, and use it by its ID.** Other people who've used the Codex Sound plugin say it can create a voice, list the saved ones, and take a `voice_id` when it speaks (`sound.create_voice`, `sound.list_voices`, `sound.get_voice`). We haven't tried it ourselves, so look at what your tool really offers. Write the ID in `docs/voice/cast.md` next to the description. If it asks for permission to save a voice in the account, ask Igor.
-- **Or carry on from a take you've got.** The tool also saves a `.dat` file next to each recording, so it can be continued. If you've still got the one for a take Igor's picked, that's the best way of all: it's him. Try it, and check with `same.py`.
-- **If you can't do either, stop and say so in the pull request.** Don't send another take made from a description.
-- **Check every take with `same.py`** against the first one Igor said yes to.
+- **Save each person's voice once, and use it by its ID.** Write the ID in `docs/voice/cast.md` next to the description. If it asks for permission to save a voice in the account, ask Igor.
+- **If you can't save a voice, stop and say so in the pull request.** Don't send another take made from a description.
+- **Check every take with `same.py`** against that person's first good recording. The three rules for Kostya in part 1 go for everybody.
 - **Record one character at a time, in long takes.** Give it as many of their lines as fit in one recording, one after another, with a second of silence between them. Then cut it up at the silences.
 - **Keep everybody's description and voice ID in one file**, `docs/voice/cast.md`, so step 3 can use them too.
 - **Check the take before you cut it.** A voice can change partway through. If it has, do the whole take again.
