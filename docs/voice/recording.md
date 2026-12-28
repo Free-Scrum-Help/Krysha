@@ -32,6 +32,13 @@ He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, 
 
 Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
 
+**Second try, 28 December.** Igor's heard the first fourteen. The words are right and it's one man, but he wants him **a bit deeper and a bit more human**. So the same fourteen lines again, twice, with two different voices to choose from: `docs/voice/kostya-a.mp3` and `docs/voice/kostya-b.mp3`.
+
+- **Older and deeper.** The description in `cast.md` is of a man of twenty in 1992. That's Krysha 1. In Krysha 2 he's twenty-eight when he gets off the train and about forty at the end. Aim for 95 to 120 Hz on every line, where the first try was mostly about 160. Find a deeper voice, don't shift the pitch.
+- **Leave his pauses alone, and his breaths.** Don't trim silence inside a line.
+- **Let him be loud and quiet.** Don't level the lines one by one.
+- **Every mood should sound different.** He's talking to one person across a table, not reading.
+
 Arsen's how it should be. He's the same man in all eleven lines, and he still sounds alive.
 
 ## 2. How to keep somebody the same person
@@ -84,7 +91,8 @@ Read the whole scene before you record any of it. `node tools/voice/lines.mjs li
 
 - **Say exactly what's written**, nothing before it and nothing after. Numbers are written as numbers: «Кабинет 412» is said «четыреста двенадцать».
 - **Get the stress right.** We can't check it with a program. The words that went wrong last time are listed under `STRESS` in [`tools/voice/speak.py`](../../tools/voice/speak.py). If you aren't sure about one, say so in the pull request and Igor will listen to it.
-- 11 to 14 letters a second for ordinary talk. Slower only where the scene asks for it.
+- 11 to 14 letters a second for ordinary talk, not counting the pauses. Slower where the scene asks for it. Never cut a pause to get there.
+- Trim the silence before and after a line, never inside it. Set the loudness once for a person's whole take, not line by line.
 - Voice only: no music, no room, no street. The game adds those.
 - Mono MP3, 24 kHz, as loud as the pilot. No more than a tenth of a second of silence at the start, and two tenths at the end.
 - Nobody real. Don't describe a voice by naming an actor or a politician.
