@@ -34,16 +34,16 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       ryzhy: He keeps his chair. | Стул за ним.` : `
       ryzhy: Does Lyokha still hit people? | А Лёха всё дерётся?
       me: These days he gets paid for it. | Теперь ему за это платят.`); await say(`
-      ryzhy: I’ve seen it, Kostya. It’s in Sochi, on the front. There’s a board on the door: for sale. Eight thousand dollars. | Я его видел, Костян. В Сочи, на набережной. На двери табличка: продаётся. Восемь тысяч долларов.
+      ryzhy: I’ve seen it, Kostya. It’s in Sochi, on the front. There’s a board on the door: for sale. Eight thousand dollars. | Я это кафе видел, Костян. В Сочи, на набережной. На двери табличка: продаётся. Восемь тысяч долларов.
       me: And how much have you got? | А у тебя сколько?
       ryzhy: I’ve got a photograph. | У меня есть фотография.
       ryzhy: Come on. We need Marat. He cuts keys, up at the garages. For people who’ve lost theirs, and for people who haven’t. | Пошли. Нужен Марат. Он в гаражах ключи точит. Тем, кто потерял, и тем, кто не терял.`);
     const p = at('bar', 1.2, 0.6); const P = await swap(R, 'ryzhy', p), g = at('garage', 0, 0), M = cast('marat', { ...at('garage', -1.6, -2.6), face: 0 }), L = gang({ ...at('garage', 1.2, -0.6), face: Math.PI }, S.job > 14 ? 4 : 3, { stand: true, hp: 44, bat: 1 }); M.pose = M.idle = 'scared'; await go('Take Ryzhy to see Marat, at the garages in the north.', g, 8); out(); await say(`
-      rival: The lathe’s for this month. The drill’s for next month. | Станок за этот месяц. Дрель за следующий.
+      rival: The lathe’s for this month. The drill’s for next month. | Станок — за этот месяц. Дрель — за следующий.
       marat: It’s only the third. | Сегодня только третье число.
       rival: That’s why it’s only a drill. | Поэтому только дрель.`); loose(L); await beaten(L, 'They’re taking Marat’s tools. Put them back.'); await wait(1); M.pose = M.idle = 'arms'; await talk(M, `
       marat: You’ve broken my door. | Вы мне дверь сломали.
-      ryzhy: The door was them. We only broke them. | Дверь это они. А мы их.
+      ryzhy: The door was them. We only broke them. | Дверь — это они. А мы — их.
       marat: I know what you’ve come for. You’re holding the photograph upside down. | Я знаю, зачем вы пришли. Ты фотографию вверх ногами держишь.
       me: Can you still open a safe? | Сейф ещё открыть сможешь?
       marat: My dad made them, at Factory Number Four. When I was six, he gave me one for my birthday. Locked. With the present inside. | Отец их делал, на четвёртом заводе. Мне на шесть лет сейф подарил. Закрытый. С подарком внутри.
@@ -109,7 +109,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       ryzhy: And in the suitcase there are seven thousand dollars, and a guidebook to Vienna. | А в чемодане семь тысяч долларов и путеводитель по Вене.
       marat: The suitcase is his. The rest isn’t. | Чемодан его. Остальное нет.
       inga: There’ll be a queue at eight o’clock, Kostya. I know all of them. I know what each of them’s saving for. | В восемь будет очередь, Костя. Я их всех знаю. И на что каждый копит, знаю.`);
-    const pick1 = await choose([{ icon: 'hand', title: 'Give it all back in the morning', sub: 'You keep the suitcase. That’s only fair.', price: `+${dollars(1800)}` }, { icon: 'cash', title: 'Give them half', sub: 'They’d have got nothing. Half’s more than nothing.', price: `+${dollars(6000)}` }, { icon: 'bag', title: 'Keep it', sub: 'There’s a café by the sea in there. There are eleven.', price: `+${dollars(13000)}` }]); S.flags.bank = ['back', 'half', 'kept'][pick1]; const mine1 = S.bank || 0; S.bank = 0; if (mine1) G.gain(mine1); G.gain([1800, 6000, 13000][pick1], true); S.soul += [4, -1, -5][pick1];
+    const pick1 = await choose([{ icon: 'hand', title: 'Give it all back in the morning', sub: 'You keep the suitcase. That’s only fair.', price: `+${dollars(1800)}` }, { icon: 'cash', title: 'Give them half', sub: 'They’d have got nothing. Half’s more than nothing.', price: `+${dollars(6000)}` }, { icon: 'bag', title: 'Keep it', sub: 'There’s a café by the sea in there. There are eleven.', price: `+${dollars(13000)}` }]); S.flags.bank = ['back', 'half', 'kept'][pick1]; const mine1 = S.bank || 0; S.bank = 0; if (mine1) G.gain(mine1); G.gain([1800, 6000, 13000][pick1], true); S.soul += [4, -1, -5][pick1]; await say(['me: In the morning we give it all back. | Утром всё вернём.', 'me: We’ll give them half. | Половину отдадим.', 'me: We’re keeping it. | Оставим себе.'][pick1]);
     if (pick1 === 2) { await say(`
       inga: I see. | Понятно.
       inga: You know, Lyokha would have given it back. He wouldn’t have understood the question. | Знаешь, Лёха бы вернул. Он бы даже вопроса не понял.
@@ -151,6 +151,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       ryzhy: I can go now. If I’m not here, maybe they won’t either. | Я могу уйти. Не будет меня, может, и они не придут.
       ryzhy: I’m good at missing things. Trains, mostly. | Я вообще хорошо опаздываю. На поезда, в основном.`); const c = await choose([{ icon: 'hand', title: '“You’re one of five.”', sub: 'Stay where you are.' }, { icon: 'fist', title: '“Then earn it.”', sub: 'He goes in front.' }, { icon: 'no', title: '“Go.”', sub: 'You’ll manage with four chairs.' }]);
     if (c === 2) { S.soul -= 1; await say(`
+      me: Go. | Иди.
       ryzhy: Right. Fair enough. | Ладно. Справедливо.`); st.walkOff(R, 0.9, 0.7, 2.6); } else await say(c === 0 ? `
       me: You’re one of five. Nobody’s taking the chair away. | Ты один из пяти. Стул у тебя никто не забирает.
       ryzhy: It’s dusty here. | Пыльно тут.` : `
@@ -169,7 +170,8 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       marat: They won’t let the chairs into the carriage. I told the guard it was a museum. | Стулья в вагон не пускают. Я проводнице сказал, что это музей.
       ryzhy: Eight thousand, Kostya. We’ve got five and a bit. He says we can pay the rest in cabbage pies. | Восемь тысяч, Костян. У нас пять с хвостиком. Он говорит, остальное можно пирожками.
       inga: I’ve bought four tickets. I know you’re not coming. I wanted to see you not take it. | Я четыре билета купила. Я знаю, что ты не поедешь. Хотела посмотреть, как ты его не возьмёшь.`); const c = await choose([{ icon: 'cash', title: 'Put in the rest', sub: 'It’ll be a quarter yours. They’ll send you your share, if anybody ever buys a coffee.', price: dollars(2500), off: !can(2500) }, { icon: 'hand', title: 'Carry the chairs', sub: 'You haven’t got the money, or you’ve got it, and you’d rather not say.' }]); if (c === 0) { pay(2500); S.flags.cafe = true; await say(`
-      ryzhy: That’s it, then. It’s ours. I’ve got to sit down. | Всё. Он наш. Мне надо сесть.
+      me: I’ll put in the rest. | Остальное добавлю я.
+      ryzhy: That’s it, then. It’s ours. I’ve got to sit down. | Всё. Кафе наше. Мне надо сесть.
       marat: Not on those. They’re for the café. | Только не на эти. Эти для кафе.`); } else S.flags.cafe = 'pies';
     await st.carry('case', 'Take the last of the bags round to the platform.', at('platform', 0, 2), { r: 3.4 }); await black(() => { S.hour = 19.6; const q = at('platform', 0, 2); for (const [n, x, z] of [[M, -1.2, -1.3], [R, 0, -1.6], [I, 1.1, -1.3]]) { const w = { x: q.x + x, z: q.z + z }; n.x = w.x; n.z = w.z; n.y = G.city.height(w.x, w.z); n.face = 0; } G.you.x = q.x; G.you.z = q.z + 0.6; }); await talk(R, `
       ryzhy: One chair’s yours. One’s Lyokha’s. We’ll tell people they’re taken. | Один стул твой. Один Лёхин. Будем говорить, что занято.

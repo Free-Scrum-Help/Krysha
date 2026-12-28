@@ -16,7 +16,7 @@ export const ACT3 = [
     await act('АКТ ТРЕТИЙ', 'Two sets of books. February 2001'); await morning(10.5); const b = spot('books'); await see('lavrova', beside(b, 0.8, 0.5), 'nina', 'Lavrova’s wearing two coats and selling Chekhov.', `
       lavrova: Thirty-one names, and every one of them had an accident. One had two. | Тридцать одна фамилия, и с каждым несчастный случай. С одним два раза.
       me: Is there anybody left to ask? | Спросить-то есть у кого?
-      lavrova: A widow, a son, and a man who fell under a tram and missed. All three moved to Moscow. People do, when they want not to be found. | Вдова, сын и человек, который попал под трамвай и не попал. Все трое в Москве. Сюда едут, когда хотят, чтобы не нашли.
+      lavrova: A widow, a son, and a man who fell under a tram and lived. All three moved to Moscow. People do, when they want not to be found. | Вдова, сын и человек, который попал под трамвай и выжил. Все трое в Москве. Сюда едут, когда хотят, чтобы не нашли.
       me: What am I asking them? | Что мне у них спросить?
       lavrova: What they had in common. They didn’t know each other, Kostya. Somebody had a list. | Что у них общего. Они друг друга не знали, Костя. У кого-то был список.`);
     const w = spot('m2'), W = await see('woman', beside(w, 1.4, 1), '', 'The widow first. She sells flowers at <b>Tretyakovskaya</b>.', `
@@ -30,7 +30,7 @@ export const ACT3 = [
       me: To the top of what? | На самый верх чего?
       lad: Of everything! | Всего!`);
     const c = spot('christ'), E = cast('yegorych', beside(c, 3, 1)); await go('And the one the tram missed. He looks after the boiler at <b>Christ the Saviour</b>.', E, 6); await leg(async (n) => { if (n) back(E, beside(c, 3, 1)); void chat('yegorych: Not again! I don’t know anything! I’ve forgotten how to write! | Опять! Ничего не знаю! Я писать разучился!'); await chase(E, 'He’s seen the suit, and he’s off. <b>Catch him.</b>', { v: 4.9 }); }); await talk(E, `
-      me: I’m not from them. My father was the thirty-first. | Я не от них. Мой отец был тридцать первый.
+      me: I’m not from them. My father was the thirty-first. | Я не от них. Мой отец был тридцать первым.
       yegorych: Then you’ll know. I wrote to the President. The reception room, by the Kremlin wall. There’s a box with a slot in it. | Тогда ты поймёшь. Я президенту написал. Приёмная, у кремлёвской стены. Там ящик с прорезью.
       yegorych: On the Friday I posted it. On the Tuesday there was a tram. | В пятницу опустил. Во вторник был трамвай.
       me: They all wrote to him. All thirty-one. So Dad did, too. He never told us. | Они все ему написали. Все тридцать один. Значит, и папа тоже. А нам не сказал.
@@ -49,10 +49,10 @@ export const ACT3 = [
       grachyov: Your landlady’s roof leaks? | У вашей хозяйки крыша течёт?
       me: I wanted to see how good the post is. | Хотел проверить, как почта работает.
       grachyov: Four hours. It used to take nine days. Nobody ever writes in to thank us for that. | Четыре часа. Раньше шло девять дней. И никто не напишет, не поблагодарит.
-      grachyov: Three thousand a week, and they all say the same. He doesn’t know. If only somebody would tell him. | Три тысячи в неделю, и все пишут одно. Он не знает. Вот бы ему кто-нибудь сказал.
+      grachyov: Three thousand a week, and they all say the same. He doesn’t know. If only somebody would tell him. | Три тысячи в неделю, и все пишут одно: он не знает, вот бы ему кто-нибудь сказал.
       me: And does he know? | А он знает?
       grachyov: How would he? They all come to me. | Откуда? Они же все приходят ко мне.
-      grachyov: I’ll have somebody see to the roof. | С крышей я распоряжусь.`); clue('post');
+      grachyov: I’ll have somebody see to the roof. | Насчёт крыши я распоряжусь.`); clue('post');
   } },
 
   { id: 'm-fourth', where: 'shchit', hint: 'You’re on the fourth floor now, and nobody’s told you how to get there. The Colonel goes home at eleven. Go round the back of <b>Shchit</b>.', title: 'КНОПКИ НЕТ', sub: 'No button for the fourth', run: async () => {
@@ -63,7 +63,7 @@ export const ACT3 = [
       me: It’s ringing. | Звонит.
       five: Is it done? | Сделано?
       me: I didn’t say anything. I breathed the way he does. | Я ничего не сказал. Подышал, как он.
-      five: Well, ring me when it is. Tonight, remember. I’ve got people for breakfast. | Ну, позвоните, когда будет. Сегодня, не забудьте. У меня люди к завтраку.`); }); clue('voice');
+      five: Well, ring me when it is. Tonight, remember. I’ve got people for breakfast. | Ну, позвоните, когда будет сделано. Сегодня, не забудьте. У меня люди к завтраку.`); }); clue('voice');
     const f = beside(p, -12, 1); await leg(async () => { limit(30, 'He got back to the front door first. “Working late?” says the Colonel. “How conscientious.”'); await go('There’s a car stopping outside. He’s come back for his gloves. <b>Be somewhere else.</b>', f, 4, { foot: true }); noLimit(); });
   } },
 
@@ -87,7 +87,7 @@ export const ACT3 = [
       me: I need a room. Not for me. For somebody who isn’t here. | Мне нужна комната. Не мне. Человеку, которого тут нет.
       nyura: Does he play the guitar? | На гитаре играет?
       me: He’s a tax inspector. | Он налоговый инспектор.
-      nyura: God help us. Behind the wardrobe, then. But the light’s gone, the ladder’s been stolen, and I’m out of herring. | Господи. Тогда за шкаф. Только свет перегорел, лестницу украли, и селёдка кончилась.`);
+      nyura: God help us. Behind the wardrobe, then. But the light’s gone, the ladder’s been stolen, and I’m out of herring. | Господи. Тогда поселим за шкафом. Только лампочка перегорела, лестницу украли, и селёдка кончилась.`);
     const f = spot('eat1'); await go('Herring first. The shop’s <b>round the corner</b>.', f, 3, { foot: true }); snd.play('cash'); say('Two tins, and a light bulb. You get change in chewing gum.'); await leg(async () => { const g = st.gang(beside(f, 5, 1), 2, { looks: ['lad', 'worker'], hp: 48, hit: 7, stand: true }); void chat('worker: This ladder? We found it! | Эта лестница? Мы её нашли!'); await wait(1.4); st.loose(g); await beaten(g, 'And there’s her ladder, going down the street between two men.'); });
     await go('Take it all back to <b>Nyura</b>.', N, 3.2); await talk(N, `
       nyura: You’ve brought the right herring. The last one brought sprats. | Селёдку правильную принёс. Прошлый кильку притащил.
@@ -109,12 +109,12 @@ export const ACT3 = [
       lebedev: Pilyugin. They found him at a station, counting trains. He’s got a chair and some tea. | Пилюгин. Нашли на вокзале, поезда считал. У него стул и чай.`); await st.say(`
       me: How do we get him out? | Как его вытащить?
       lebedev: With a release form. It only needs a signature, and I’m no good at other people’s. | По форме на выдачу. Нужна только подпись, а я чужие не умею.
-      lebedev: I took four forms off his desk. One of them he really signed. The others are his secretary, practising. | Я взял у него со стола четыре бланка. Один он правда подписал. Остальные секретарша тренировалась.`); while ((await match({ seed: 8, title: 'This is Grachyov’s hand. Which form did he sign?', names: ['Form 1', 'Form 2', 'Form 3', 'Form 4'] })) !== 'right') await st.say('lebedev: Look again. He never lifts the pen. | Посмотри ещё раз. Он ручку от бумаги не отрывает.');
+      lebedev: I took four forms off his desk. One of them he really signed. The others are his secretary, practising. | Я взял у него со стола четыре бланка. Один он правда подписал. На остальных секретарша тренировалась.`); while ((await match({ seed: 8, title: 'This is Grachyov’s hand. Which form did he sign?', names: ['Form 1', 'Form 2', 'Form 3', 'Form 4'] })) !== 'right') await st.say('lebedev: Look again. He never lifts the pen. | Посмотри ещё раз. Он ручку от бумаги не отрывает.');
     const d = beside(p, 8, 0.4); G.city.push(d, 0.6); await go('Give it to the man on the <b>side door</b>, and look bored.', d, 2.4, { foot: true }); snd.play('door'); const P = cast('pilyugin', beside(p, 9.4, 0.6), { look: 'teacher' }); await talk(P, `
       pilyugin: Seventeen. | Семнадцать.
       me: Seventeen what? | Чего семнадцать?
       pilyugin: Steps. And a hundred and four cars came in by that gate while I was down there. I’ve got them all. Shall I say them now? | Ступенек. А через эти ворота заехало сто четыре машины, пока я там сидел. Я все помню. Сказать?
-      me: Later. Walk slowly. We’re both very bored. | Потом. Идите медленно. Нам обоим очень скучно.`); const c = mine(); if (G.car) G.leave(true); const k = kerb(beside(p, 30, 0)); Object.assign(c, { x: k.x, z: k.z, face: k.face, vx: 0, vz: 0 });
+      me: Later. Walk slowly. We’re both very bored. | Потом. Идите медленно. Делайте вид, что нам обоим очень скучно.`); const c = mine(); if (G.car) G.leave(true); const k = kerb(beside(p, 30, 0)); Object.assign(c, { x: k.x, z: k.z, face: k.face, vx: 0, vz: 0 });
     await leg(async (n) => { if (n) back(P, beside(p, 9.4, 0.6)); const W = [cast('guard', beside(p, 17, 2, -1.57), { code: null }), cast('guard', beside(p, 24, 1, -1.57), { code: null })]; W.forEach((q) => { q.watch = true; }); const off = st.each(() => { if (G.you.speed > 4.6 && W.some((q) => far(q.x, q.z, G.you.x, G.you.z) < 16)) st.flop('You hurried. Nobody hurries out of there with a prisoner.'); }); await st.lead(P, 'Walk him to your car. <b>Don’t run.</b>', c, { v: 1.8, r: 5 }); off(); });
     await leg(async (n) => { if (n) back(P, beside({ ...k }, 2.2, 0)); await pickup(P, 'Get him in the car.'); if (!n) void chat(`
         pilyugin: Lamp posts are very calming, I find. Eleven. Twelve. | Фонари, знаете, очень успокаивают. Одиннадцать. Двенадцать.
@@ -126,7 +126,7 @@ export const ACT3 = [
     await evening(17.5); const p = spot('ukraina'), K = await see('karelin', beside(p, 0.8, 0.5), 'changer', 'The father of the bride’s on the steps.', `
       karelin: Captain. I said I’d remember you. | Капитан. Я же говорил, что запомню.
       karelin: My daughter, Alina. And Denis. He builds things. | Моя дочь Алина. И Денис. Он строит.
-      stroev: I knock things down first. That’s where the money is. | Сначала сношу. Деньги как раз там.
+      stroev: I knock things down first. That’s where the money is. | Сначала сношу. На этом все деньги и делаются.
       alina: He’s joking. | Он шутит.
       karelin: Nobody gets in who isn’t on the list. | Кого нет в списке, не пускать.`); leave(K); const L = crowd(beside(p, 1, 1), 5, { looks: ['man', 'woman', 'clerk', 'girl', 'rival'], wide: 26, deep: 3 }); L[4].idle = 'idle'; await st.find(L, L[4], 'One of the guests hasn’t taken his hat off, and he’s got a lump under his arm. <b>Which one isn’t on the list?</b>', p); await leg(async () => { const g = st.gang(beside(p, 4, 2), 3, { looks: ['rival', 'lad'], hp: 54, hit: 9, bat: 1 }); void chat('rival: I’m from the groom’s side! | Я со стороны жениха!'); await beaten(g, 'He’s brought two more from the groom’s side.'); });
     await later(20, '20:00', 'The ninth toast'); await st.say(`
@@ -152,13 +152,13 @@ export const ACT3 = [
 
   { id: 'm-typist', where: 'paper', hint: 'Zhenya’s found somebody who used to type for the Kremlin, and she’s leaving Moscow tonight. Get to <b>Stolitsa</b>.', title: 'МАШИНИСТКА', sub: 'The typist', run: async () => {
     await evening(20.8); const p = spot('paper'), b = spot('belorussky'), Z = await see('zhenya', beside(p, 0.8, 0), 'inga', 'Zhenya’s already got her coat on.', `
-      zhenya: Twenty years in the President’s office, on the machine by the window. She typed one page she can’t forget. | Двадцать лет в канцелярии президента, за машинкой у окна. Одну страницу она забыть не может.
+      zhenya: Twenty years in the President’s office, on the machine by the window. She typed one page she can’t forget. | Двадцать лет просидела в канцелярии президента, за машинкой у окна. И одну страницу забыть не может.
       me: What’s on it? | И что на ней?
       zhenya: She wouldn’t say on the telephone. She said, “They listen, dear, I used to type that up as well.” | По телефону не сказала. «Они слушают, деточка, я это тоже печатала».
-      zhenya: The twenty-one fifty, from Belorussky. We’re not the only ones who’ve been told. | В двадцать один пятьдесят, с Белорусского. И знаем об этом не только мы.`);
+      zhenya: She’s leaving at nine fifty, from Belorussky. And we’re not the only ones who know. | Она уезжает в двадцать один пятьдесят, с Белорусского. И знаем об этом не только мы.`);
     await drive(Z, beside(p, 0.8, 0), 'Get to <b>Belorussky</b> before the train goes.', b, { secs: secs([b], 9), late: 'You can see its red lights, a long way off.', waves: [{ at: 60, n: 1 }, { at: 330, n: 1 }] }); const L = [['woman', -9], ['typist', -3], ['sveta', 3], ['raisa', 9]].map(([k, x]) => { const n = cast(k, beside(b, x, 1.4), { code: null, look: k }); G.city.push(n, 0.5); n.hold('case'); return n; }); const T = st.know('typist', L[1]); await st.find(L, T, 'Four women with suitcases. One of them’s <b>drumming on hers with all ten fingers</b>.', b); await talk(T, `
       typist: You’ve got two minutes, and so have I. | У вас две минуты, и у меня тоже.
-      typist: Decree Number Five. One copy, no file, and they took the carbon paper away. But nobody ever asks about the ribbon. | Указ номер пять. Один экземпляр, без дела, и копирку забрали. А про ленту никто никогда не спрашивает.
+      typist: Decree Number Five. One copy, no file, and they took the carbon paper away. But nobody ever asks about the ribbon. | Указ номер пять. Один экземпляр, нигде не подшит, и копирку забрали. А про ленту никто никогда не спрашивает.
       me: You kept the ribbon. | Вы сохранили ленту.
       typist: It’s all on there, letter by letter. You’ll want the same machine to read it on. A Moskva, the green one. | На ней всё, буква за буквой. Только читать надо на такой же машинке. «Москва», зелёная.`); st.know('typist', T);
     await stand(beside(b, 0, 2), [3, 4], 'They’ve found the platform. <b>Hold them off till the train goes.</b>'); snd.play('horn'); await black(async () => { await G.wait(0.8); G.hud.card('21:50', 'Berlin, by way of Minsk', 3); await G.wait(1.6); L.forEach((n) => n.remove()); }); await see('zhenya', beside(b, 1.2, 1), 'inga', 'Zhenya’s waving at a train.', `
@@ -200,7 +200,7 @@ export const ACT3 = [
       grachyov: That I run the country. It’s flattering, and it’s badly typed. | Что я управляю страной. Лестно. И напечатано плохо.
       grachyov: One from the Prosecutor. One from a deputy. They came round with them before breakfast. | Одно от прокурора. Одно от депутата. Ещё до завтрака принесли.
       grachyov: It was somebody on the third floor. I’ve had to look at everybody. I’ve looked at you twice. | Кто-то с третьего этажа. Пришлось на всех посмотреть. На вас дважды.
-      grachyov: I’d like you out of the building for a while. Orlov’s getting careless. Go and sit in his waiting room, and tell me who comes. | Побудьте пока не в здании. Орлов стал неаккуратен. Посидите у него в приёмной и рассказывайте, кто ходит.`); await st.say(`
+      grachyov: I’d like you out of the building for a while. Orlov’s getting careless. Go and sit in his waiting room, and tell me who comes. | Вам пока лучше побыть вне этого здания. Орлов стал неаккуратен. Посидите у него в приёмной и рассказывайте, кто к нему ходит.`); await st.say(`
       me: Two copies. He said two. | Два экземпляра. Он сказал: два.
       me: So there’s one person in Moscow I can give it to. And one judge isn’t enough. | Значит, в Москве есть один человек, которому это можно отдать. А одного судьи мало.`); mark('honest', 2); clue('copies');
   } },

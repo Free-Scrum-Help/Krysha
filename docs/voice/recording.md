@@ -2,20 +2,20 @@
 
 Igor's listened to the pilot in #28 and he likes the new voices. So everybody's getting one.
 
-There are 3,659 lines, and nobody can change voice halfway through a story, so we'll do it a whole game at a time.
+There are 3,727 lines, and nobody can change voice halfway through a story, so we'll do it a whole game at a time.
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
-| 1 | Kostya: he's candidate B. Four test lines again, and his first four chapters | 34 | Nothing yet. Igor listens first |
-| 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,228 | When every one's in |
-| 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
+| 1 | Kostya: he's candidate B. Five test lines again, and his first four chapters | 36 | Nothing yet. Igor listens first |
+| 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,277 | When every one's in |
+| 3 | Krysha 1: the main story and Katya's | 1,049 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
 
 Krysha 2 first because it's one story from beginning to end, and it's half the size of the other one. Its packs all start with `m-`, and none of them are used in Krysha 1.
 
 ## 1. First, Kostya
 
-He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
+He's the one you hear most: 861 lines, 472 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
 
 **The test was fourteen of his Krysha 2 lines, and it's done**: the eight in `m-station`, numbered 1 to 8, and these six from the new chapters, 9 to 14, so we'd hear him in every mood:
 
@@ -25,18 +25,18 @@ He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he 
 | `m-motorcade` | Nearly whispering, with a gun in his pocket | Десять метров. Он ко мне спиной. Отсчитывает мелочь за свечку. |
 | `m-tell` | Owning up to something, on live television | Я ударил человека по имени Геннадий, потому что он не заплатил. Ему был сорок один. Я к нему потом ездил. Он мне чаю налил. |
 | `m-pipes` | It's just dawned on him, and it's his own fault | Указ номер пять. Его никто не отменил. Пятая линия три года звонит в моей приёмной, а я ни разу не спросил зачем. |
-| `m-lastnight` | Tired out, twenty-one years later | Он купил билет до этой улицы. Я от вокзала сюда двадцать один год шёл. |
+| `m-lastnight` | Tired out, twenty-one years later | Он купил билет сюда. А дошёл я. Через двадцать один год. |
 | `m-bus` | Joking, with a straight face | Тогда в нём был бы медведь. |
 
 He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
-**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 4, 5, 6 and 8 to 14. Line 1 was one of them too, but its words have changed since: it's «В четверг он **погиб**» now, not «упал», because nobody could tell from it that his father died. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
+**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 4, 5, 6, 8 to 12 and 14. Lines 1 and 13 were two of them, but their words have changed since. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
 
-Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 34 next:**
+Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 36 next:**
 
-- Line 1 with its new word, said just as B said it before: «Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.»
+- Lines 1 and 13 with their new words, said just as B said them before: «Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.» and «Он купил билет сюда. А дошёл я. Через двадцать один год.»
 - Lines 2, 3 and 7 again, in B's voice, said the way A says them.
-- All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 8, 4, 6 and 12.
+- All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 9, 4, 6 and 12.
 
 Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. What we learned from the first tries still goes for him and everybody else:
 
@@ -46,6 +46,8 @@ Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. Wh
 - **Every mood should sound different.** He's talking to one person across a table, not reading.
 
 Arsen's how it should be. He's the same man in all eleven lines, and he still sounds alive.
+
+**The words changed on 28 December.** Every line's been read again by eye for its Russian: about 260 were reworded, and Kostya now says his choices out loud, so there are 68 more lines than there were. Run `node tools/voice/lines.mjs lines.json` again before you record anything, and don't work from an old list.
 
 ## 2. How to keep somebody the same person
 
@@ -60,7 +62,7 @@ The sound tool makes a new voice every time you ask, so asking line by line give
 
 | | Lines | Who they are and how they talk |
 | --- | --- | --- |
-| `me` | 424 | Kostya. See above. He starts as nobody and ends as President, and he never learns to talk like one |
+| `me` | 472 | Kostya. See above. He starts as nobody and ends as President, and he never learns to talk like one |
 | `lavrova` | 111 | Kept his father's file for ten years. Older, educated, exact, kind underneath. She used to run an office, and you can hear it |
 | `grachyov` | 66 | The colonel. Polite, friendly, unhurried. He never raises his voice, and that's what's frightening |
 | `arsen` | 36 | A taxi driver. Eleven are done, and they're right. Same voice for the rest |
@@ -89,14 +91,14 @@ The sound tool makes a new voice every time you ask, so asking line by line give
 | `operator`, `alina` | 5 each | She worked the Kremlin switchboard for twenty years: soft, close, perfect diction. Karelin's daughter: young, tired, polite |
 | `porter`, `typist` | 3 each | A very old doorman who's seen everybody come and go. A typist, about sixty, whispering |
 | `five` | 2 | The voice on the telephone. **It has to be `karelin`, twenty years younger, down a bad line.** People work out who it is from the voice |
-| `guard`, `worker`, `lad`, `clerk`, `rival`, `babushka`, `man`, `woman`, `drunk`, `klava`, `militsiya` | 134 | All sorts of people with a few lines each. A new voice for each scene, and nobody the same |
+| `guard`, `worker`, `lad`, `clerk`, `rival`, `babushka`, `man`, `woman`, `drunk`, `klava`, `militsiya` | 135 | All sorts of people with a few lines each. A new voice for each scene, and nobody the same |
 
 Read the whole scene before you record any of it. `node tools/voice/lines.mjs lines.json` gives you every line in order, with the English next to it, so you can see what each one's an answer to.
 
 ## 4. The rules
 
 - **Say exactly what's written**, nothing before it and nothing after. Numbers are written as numbers: «Кабинет 412» is said «четыреста двенадцать».
-- **Get the stress right.** We can't check it with a program. The words that went wrong last time are listed under `STRESS` in [`tools/voice/speak.py`](../../tools/voice/speak.py). If you aren't sure about one, say so in the pull request and Igor will listen to it.
+- **Get the stress right.** We can't check it with a program, and one wrong stress turns a good sentence into nonsense: «кабель сто́ит» is what it costs, «кабель стои́т» is a cable standing up. Every word that can go two ways has its right stress written down under `STRESS` in [`tools/voice/speak.py`](../../tools/voice/speak.py). Go by that list. If you aren't sure about a word that isn't on it, say so in the pull request and Igor will listen to it.
 - 11 to 14 letters a second for ordinary talk, not counting the pauses. Slower where the scene asks for it. Never cut a pause to get there.
 - Trim the silence before and after a line, never inside it. Set the loudness once for a person's whole take, not line by line.
 - Voice only: no music, no room, no street. The game adds those.
@@ -121,5 +123,5 @@ python tools/voice/listen.py lines.json voice <gigaam folder> <speaker model>.on
 - **Carry on in #28.** Bring `dev` into it first: `voice/index.json` and `tools/voice/README.md` have both changed since, so they'll clash. For the index, take the one on `dev` and put your lines back in with `replace.py`.
 - Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3. One of Kostya's lines in it has changed since: it's «Какой снег? Май был.» now.
 - Finish one person, check them, push them, then start the next. That way nothing gets lost.
-- Tell us when all 1,228 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
+- Tell us when all 1,277 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
 - Then the same again for Krysha 1, in a new pull request.

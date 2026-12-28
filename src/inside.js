@@ -59,7 +59,7 @@ const treat = async (n) => {
 const wrestle = async (n) => {
   if (!told('zhora')) await chin(n, `
       zhora: Zhora. Regional champion, nineteen eighty-four. Left arm. The right one was for the judges. | Жора. Чемпион области, восемьдесят четвёртый год. Левая рука. Правая была для судей.
-      zhora: Put your elbow there. No. The other thing’s your elbow. | Локоть сюда ставь. Нет. Локоть это другое.`);
+      zhora: Put your elbow there. No. The other thing’s your elbow. | Локоть сюда ставь. Нет. Локоть — это другое.`);
   const wins = seen('wrestled'), L = [10, 40, 150]; const c = await G.hud.ask(L.map((v, i) => ({ icon: 'fist', title: ['For the practice', 'For the money', 'For the honour'][i], sub: ['He’ll use half his arm.', 'He’ll use most of it.', 'He’ll take his watch off.'][i], price: dollars(v), off: !can(v) }))); if (c < 0) return; pay(L[c]); st.faceOff(n); let r; try { r = await arm({ strong: [0.52, 0.66, 0.82][c] + Math.min(0.12, wins * 0.012), name: 'Zhora' }); } finally { st.faceOff(n, false); G.arm(); }
   if (r === 'won') { told('wrestled'); G.gain(L[c] * 2); S.muscle = Math.min(10, S.muscle + 0.04 * (c + 1)); up(c); n.play('shout', 1); line(n, wins === 4 ? 'zhora: That’s it. From now on I’m telling people I taught you. | Всё. Буду всем говорить, что это я тебя учил.' : wins % 2 ? 'zhora: My mother would be ashamed of one of us. | Маме было бы стыдно за одного из нас.' : 'zhora: Again. That was the draught. | Ещё раз. Это сквозняк был.'); } else { snd.play('bad'); line(n, 'zhora: Don’t cry. Everybody loses to Zhora. The deputy mayor lost to Zhora. | Не плачь. Жоре все проигрывают. Заместитель мэра проиграл.'); }
 };
