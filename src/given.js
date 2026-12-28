@@ -2,8 +2,8 @@
 import * as T from '../vendor/three.js';
 import { shape } from './assets.js';
 import { rnd } from './dice.js';
-// The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; open: people walk through it, so footpaths needn't go round; dial: how high the middle of its clock is; steps: x, z, width, depth, height, highest first, for a file that came without them
-export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 }, basil: {}, gum: {}, history: {}, tomb: {}, iverskaya: { open: true }, kazansobor: {}, lobnoe: {}, wall: {}, spasskaya: { dial: 39.3 }, nikolskaya: {}, senatskaya: {}, arsenalnaya: {} };
+// The ones that have arrived. Each takes the place of the one we built in code. x, z: how far to move it along and forward, if it's too close to a house or the road; open: people walk through it, so footpaths needn't go round; dial: how high the middle of its clock is; steps: x, z, width, depth, height, highest first, for a file that came without them; rust: the green that old bronze goes, wherever the rain gets to it
+export const GIVEN = { belorussky: { z: 2.4, steps: [[0, 6.65, 10.14, 2.1, 0.42], [0, 6.85, 10.48, 2.5, 0.28], [0, 7.05, 10.8, 2.94, 0.14]] }, kazansky: { z: -8 }, yaroslavsky: { x: -3, z: -4 }, basil: {}, gum: {}, history: {}, tomb: {}, iverskaya: { open: true }, kazansobor: {}, lobnoe: {}, minin: { rust: [0.052, 0.135, 0.098] }, wall: {}, spasskaya: { dial: 39.3 }, nikolskaya: {}, senatskaya: {}, arsenalnaya: {} };
 const kept = {}; export const prepareGiven = async (names = Object.keys(GIVEN)) => { await Promise.all(names.map(async (n) => { kept[n] = await shape('b-' + n); })); };
 export const has = (n) => !!kept[n];
 // Unpacked once, however many times it's used
@@ -12,7 +12,7 @@ const opened = {}, open = (n, k) => { if (opened[n]?.[k]) return opened[n][k]; c
 export const given = (C, n, { size: Z = [1, 1, 1], bump = true } = {}) => {
   const d = kept[n], big = Z.some((v) => v !== 1); for (const k in d.parts) {
     const near = k.startsWith('near.'), key = near ? k.slice(5) : k, m = near ? C.fine : C.m, { P: P0, N, K } = open(n, k), P = big ? P0.map((v) => v.map((q, j) => q * Z[j])) : P0;
-    if (key !== 'glass') { m.add(key, P, N, d.a[k + '.tri'], K); continue; }
+    if (key !== 'glass') { m.add(key, P, N, d.a[k + '.tri'], key === 'plain' && GIVEN[n].rust ? K.map((c, i) => { const f = 0.62 + 0.3 * N[i][1], s = 0.55 + 7 * c[1]; return c.map((v, j) => v * (1 - f) + GIVEN[n].rust[j] * f * s); }) : K); continue; }
     // Each flat sheet of glass gets a room behind it, and somebody who turns the light on
     const t = d.a[k + '.tri'], up = P.map((_, i) => i), top = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let i = 0; i < t.length; i += 3) { up[top(t[i])] = top(t[i + 1]); up[top(t[i + 1])] = top(t[i + 2]); } const sheets = {}; P.forEach((v, i) => (sheets[top(i)] ||= []).push(i));
     const U = [], R = []; for (const L of Object.values(sheets)) { const [a, , b] = N[L[0]], along = (i) => P[i][0] * b - P[i][2] * a, x0 = Math.min(...L.map(along)), x1 = Math.max(...L.map(along)), y0 = Math.min(...L.map((i) => P[i][1])), y1 = Math.max(...L.map((i) => P[i][1])), r = [12 + Math.floor(rnd(4)), Math.floor(rnd(255)), Math.floor(rnd(255)), 0]; for (const i of L) { U[i] = [(along(i) - x0) / (x1 - x0 || 1), (P[i][1] - y0) / (y1 - y0 || 1)]; R[i] = r; } }
