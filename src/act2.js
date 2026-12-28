@@ -42,7 +42,7 @@ export const ACT2 = [
       me: Televisions. Meat. Cigarettes. Every box says “copper, scrap”. | Телевизоры. Мясо. Сигареты. И на каждой коробке: «медь, лом».
       me: It’s the first scrap copper I’ve seen with a remote control. | Первый раз вижу медный лом с пультом.`); }); clue('scrap');
     void chat(`
-      militsiya: Stop! This is a militsiya post! | Стоять! Это пост милиции!
+      militsiya: Stop! This is a police checkpoint! | Стоять! Это пост милиции!
       me: Guarding what? | И что охраняете?
       militsiya: We don’t get told! We get petrol! | Нам не говорят! Нам бензин дают!`); await leg(async () => { mine(); await wheels('Time to go. <b>Get to your car.</b>', mine(), 6); await road.run(G.car, 'Lose them. Get back to <b>Shchit</b>, where nobody’ll look for you.', spot('shchit'), { waves: [{ at: 30, n: 1 }, { at: 260, n: 1 }, { at: 620, n: 1 }], kind: ['bobik'], hp: 80, v: 18.5, r: 16 }); }); mark('honest');
   } },
@@ -116,7 +116,7 @@ export const ACT2 = [
       rosa: The grey book’s in there. I haven’t told you that. And I haven’t told you that the guards change at midnight. | Серая книга там. Я вам этого не говорила. И что охрана меняется в полночь, тоже не говорила.`);
     await later(23.8); const d = beside(p, 6, -1); G.city.push(d, 0.7); const dr = shut(d); await leg(async () => { const W = [cast('guard', beside(p, -5, 1.2, 1.57), { code: null }), cast('guard', beside(p, 9, 1.6, -1.57), { code: null })]; W[0].to = beside(p, 3, 1.3); W[1].to = beside(p, 1, 2); if (!(await st.sneak(d, W, 'Midnight. Two of them, and one’s telling the other about his operation. <b>Get to the side door.</b>', { sight: 6.5 }))) await beaten(W, 'Finish it before somebody rings.'); }); while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); dr.open(); await wait(0.7); let o; do { o = await dial({ n: 3, tip: 'The safe’s older than the bank. Listen for the jump' }); if (o !== 'open') say('It’s slipped. Start again, and breathe out.'); } while (o !== 'open');
     await black(async () => { await G.wait(0.4); }); await paper(['#VESTA BANK. THE GREY BOOK', '', 'Judges, 11  . . . . . roof repairs', 'Petrol, militsiya . . roof repairs', 'Television  . . . . . roof repairs', 'Copper, scrap . . . . roof repairs', 'Granit  . . . . . . . roof repairs', '', 'Paid from: one account', 'In the name of: ROOF REPAIRS', 'Address: Kudrinskaya Square 1']); await st.say(`
-      me: Judges, militsiya, television, lorries. It’s all one account. | Судьи, милиция, телевизор, фуры. Всё с одного счёта.
+      me: Judges, police, television, lorries. All paid for out of the same account. | Судьи, милиция, телевизор, фуры. Всё с одного счёта.
       me: “Roof repairs.” There must be some roof. | «Ремонт крыши». Вот это, наверное, крыша.`); await fight(beside(p, 2, 2), 4, 'The new shift’s come early.', { looks: ['guard'], hp: 54 }); await leg(async () => { mine(); await wheels('More of them. <b>Get to your car.</b>', mine(), 6); await road.run(G.car, 'Get away from the bank. <b>Lavrova’s</b>.', spot('lavrova'), { waves: [{ at: 60, n: 1 }, { at: 420, n: 2 }], kind: ['bumer'], hp: 64, v: 20, r: 16 }); });
     clue('repairs');
   } },

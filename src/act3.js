@@ -92,12 +92,12 @@ export const ACT3 = [
     const f = spot('eat1'); await go('Herring first. The shop’s <b>round the corner</b>.', f, 3, { foot: true }); snd.play('cash'); say('Two tins, and a light bulb. You get change in chewing gum.'); await leg(async () => { const g = st.gang(beside(f, 5, 1), 2, { looks: ['lad', 'worker'], hp: 48, hit: 7, stand: true }); void chat('worker: This ladder? We found it! | Эта лестница? Мы её нашли!'); await wait(1.4); st.loose(g); await beaten(g, 'And there’s her ladder, going down the street between two men.'); });
     await go('Take it all back to <b>Nyura</b>.', N, 3.2); await talk(N, `
       nyura: You’ve brought the right herring. The last one brought sprats. | Селёдку правильную принёс. Прошлый кильку притащил.
-      nyura: How many of these people have you got, that aren’t there? | И сколько у тебя таких, которых нет?
+      nyura: How many people have you got who don’t officially exist? | И сколько у тебя таких, которых нет?
       me: Two, so far. There’s a woman as well, with a statistics degree. | Пока двое. Ещё женщина, статистик.
       nyura: Then you’d better get another tin. | Тогда бери ещё банку.`); const s = spot('leningradsky'), q = beside(s, 2.4, 1.4), P = cast('woman', q, { code: null }), I = cast('inspector', beside(q, 1.4, 0)); P.hold('case'); await go('Pilyugin’s wife’s been sitting in the waiting room at <b>Leningradsky</b> for two days. The inspector’s with her.', P, 7);
     await leg(async (n) => { if (n) { back(P, q); back(I, beside(q, 1.4, 0)); } await pickup(P, 'Get them in. Quietly.'); await pickup(I, 'Get them in. Quietly.'); if (!n) void chat(`
         inspector: Is it far? | Далеко?
-        me: No. But there are militsiya all the way down the ring today, looking for somebody dead. | Нет. Но сегодня по всему кольцу милиция. Ищут покойника.`); await calmly('Take them to <b>Nyura’s</b>. Drive like a man with nothing in the back.', p); st.outOf(P); st.outOf(I); });
+        me: No. But the police are all along the ring road today, looking for a dead man. | Нет. Но сегодня по всему кольцу милиция. Ищут покойника.`); await calmly('Take them to <b>Nyura’s</b>. Drive like a man with nothing in the back.', p); st.outOf(P); st.outOf(I); });
     await talk(N, `
       nyura: Wipe your feet. The wardrobe’s on wheels. If I start singing, you stop breathing. | Ноги вытирайте. Шкаф на колёсиках. Если я запою, вы не дышите.
       inspector: What will you be singing? | А что вы будете петь?
