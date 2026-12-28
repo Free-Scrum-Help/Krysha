@@ -47,3 +47,10 @@ audition has been installed in the game. Stop here until Igor approves.
 
 Full repository validation on the updated PR branch: `tools/test-voices.mjs`
 with all 253 actual voice packs present reports **All 3659 lines have a voice.**
+
+## Revised older Kostya auditions — 28 December (approval on hold)
+
+The first audition is superseded. [A/B review](kostya-options.md) includes both
+new 14-line performances and the latest measurements. The former 136-line
+work-in-progress is not approved, not installed and not part of this delivery.
+Do not start the full cast recording until Igor selects an audition.

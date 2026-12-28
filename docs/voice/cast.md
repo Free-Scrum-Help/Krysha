@@ -25,3 +25,15 @@ Original fictional Russian-speaking woman in her late forties, Kostya’s mother
 ## `me`
 
 Original fictional Russian-speaking man, Kostya, a 20-year-old recently returned from army service in 1992. Native central Russian pronunciation, naturally reduced unstressed vowels and soft consonants, restrained low-middle baritone, slightly dry, unshowy, guarded but human. Everyday conversational Russian, not a stage announcer or caricature. Moderate pace, subtle natural pauses, clear dry close-mic voice.
+
+## `me` — Krysha 2 alternatives, pending selection (28 December)
+
+The original younger profile above is retained for Part 1 only. These are two distinct fictional candidate profiles for the older Kostya; do not use either in production before Igor chooses.
+
+### Candidate A
+
+Original fictional Russian-speaking man, Kostya, in his mid-thirties, from a factory town. Native central Russian everyday pronunciation with reduced unstressed vowels. Deep, low chest baritone, comfortable spoken middle around 100–110 Hz, warm but slightly rough, a bit tired. Dry and quiet, never performs. He talks to one person across a kitchen table, not reading or announcing. He thinks before answering, breathes, lets statements settle down at the end. Unforced, conversational, fully intelligible, not a theatrical bass. Close dry microphone.
+
+### Candidate B
+
+Original fictional Russian-speaking man, Kostya, aged about thirty-eight, grew up in an ordinary Russian industrial town. Native Russian conversational stress, unforced vowel reduction, low dark baritone with a slightly dry grain and a compact chest resonance, habitual speaking pitch around 95–115 Hz. More weathered, matter-of-fact and spare than a polished narrator. Real small breaths, varying pauses and slight changes of volume; questions lift only at the end, statements settle. One familiar listener at a kitchen table, no acting, no announcer voice, no artificial pitch processing. Close dry microphone.
