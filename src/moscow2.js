@@ -73,7 +73,7 @@ export const MOSCOW2 = [
     await morning(10); const p = spot('shchit'), L = cast('lebedev', beside(p, 0.8, 0), { look: 'edik' }); await go('Talk to Lebedev.', L, 3.2); await talk(L, `
       lebedev: Pilyugin. Customs. He counted the lorries going through his gate, and then he told his wife how many. | Пилюгин. Таможня. Посчитал фуры через свои ворота, а потом рассказал жене сколько.
       me: And how many? | И сколько?
-      lebedev: One and a half times more than there are. He’s hiding out on the Estate, past the three stations. The Colonel wants him brought in for a chat. | В полтора раза больше, чем есть. Прячется на окраине, за тремя вокзалами. Полковник хочет, чтобы его привезли поговорить.
+      lebedev: One and a half times more than there are. He’s hiding out on the Estate, past the three stations. The Colonel wants him brought in for a chat. | В полтора раза больше, чем есть. Прячется в посёлке, за тремя вокзалами. Полковник хочет, чтобы его привезли поговорить.
       me: Have you seen anybody come out of one of those chats? | А ты видел, чтобы кто-нибудь с таких разговоров вышел?
       lebedev: I go home at six. | Я в шесть ухожу домой.`);
     G.mycar(); const e = spot('estate'); await go('Find Pilyugin on the <b>Estate</b>. Lebedev’ll wait by the phone.', e, 14);

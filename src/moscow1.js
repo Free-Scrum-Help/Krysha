@@ -73,7 +73,7 @@ export const MOSCOW1 = [
   { id: 'm-room', at: 105, where: 'home', hint: 'It’s Monday. Read the page again, in your room on <b>Pyatnitskaya</b>.', title: 'КАБИНЕТ 412', sub: 'Room 412', run: async () => {
     await morning(9.5); await st.say(`
       me: The appointments book. Monday, ten in the morning. Dyomin N., from the factory. Room 412, Lavrova. | Журнал приёма. Понедельник, десять утра. Дёмин Н., с завода. Кабинет 412, Лаврова.
-      me: The Committee for People’s Control. Well, I’m a person. | Комитет народного контроля. Что ж, народ пришёл.`);
+      me: The Committee for People’s Control. Well, the people have come. | Комитет народного контроля. Что ж, народ пришёл.`);
     const k = spot('kontrol'), D = cast('guard', beside(k, 1.2, -0.6), { code: 'porter' }); await go('Go to the <b>Committee for People’s Control</b>, behind the Kremlin wall. The metro’s quicker.', D, 3.4);
     await talk(D, `
       porter: Have you booked? The salmon’s off. | Столик заказывали? Лосося нет.
@@ -89,7 +89,7 @@ export const MOSCOW1 = [
     await talk(V, `
       lavrova: That’s forty-one roubles. If you’ve got the one rouble, I’ll be grateful. | Сорок один рубль. Если найдёте один рубль, буду признательна.
       me: My name’s Dyomin. You had an appointment with my father. The fourteenth of May, nineteen ninety. | Моя фамилия Дёмин. У вас с моим отцом была встреча. Четырнадцатое мая девяностого года.
-      lavrova: He was late. I waited till six. I thought, well, another one who’s lost his nerve. | Он не пришёл. Я ждала до шести. Подумала: ну вот, ещё один испугался.
+      lavrova: He never came. I waited till six. I thought, well, another one who’s lost his nerve. | Он не пришёл. Я ждала до шести. Подумала: ну вот, ещё один испугался.
       me: They pushed him off a roof on the Thursday. | В четверг его столкнули с крыши.
       lavrova: On the Wednesday he rang me. It was the holiday, and I was on duty. He said, twenty-two tons a month, and not a gram of it on paper. He was so pleased to be talking to somebody who could count. | В среду он мне звонил. Был праздник, я дежурила. Сказал: двадцать две тонны в месяц, и ни грамма в бумагах. Он так радовался, что говорит с человеком, который умеет считать.
       me: Who did you tell? | Кому вы об этом сказали?
@@ -259,7 +259,7 @@ export const MOSCOW1 = [
       grachyov: Tonight somebody’s going to try to kill Herman Orlov. I’d rather they didn’t. My own men, I’m afraid, are the ones I’m not sure of. | Сегодня вечером Германа Орлова попробуют убить. Мне бы этого не хотелось. А в своих людях я, увы, не уверен.
       grachyov: Drive him to the Metelitsa. Bring him out alive. After that we’ll talk about who you are. | Отвезите его в «Метелицу». Чтобы вышел живым. А потом поговорим о том, кто вы такой.`);
     const c = await choose([{ icon: 'hand', title: '“All right.”', sub: 'The nearer you are, the more you see.' }, { icon: 'fist', title: '“And if I don’t?”', sub: 'He’s been hoping you’d ask.' }]); S.flags.grach = c ? 'asked' : 'yes'; await talk(R, c ? `
-      grachyov: Then you’ll go home on the ten past nine, and you’ll never find out what the squiggle says. Yes, I know about the squiggle. | Тогда поедете домой в девять десять и никогда не узнаете, чья закорючка. Да, про закорючку я знаю.` : `
+      grachyov: Then you’ll go home on the ten past nine, and you’ll never find out whose squiggle it is. Yes, I know about the squiggle. | Тогда поедете домой в девять десять и никогда не узнаете, чья закорючка. Да, про закорючку я знаю.` : `
       grachyov: Good. Clever people ask questions. Very clever people do it later. | Хорошо. Умные задают вопросы. Очень умные задают их потом.`);
     B.forEach((n) => n.remove()); R.remove(); const m = spot('mercury'), O = cast('orlov', beside(m, 0.6, 0.4), { look: 'valentin' }); G.mycar(); await go('Pick Orlov up from <b>Mercury</b>.', O, 12);
     await leg(async (n) => {
@@ -353,7 +353,7 @@ export const MOSCOW1 = [
     await talk(V, `
       lavrova: You’re really going to work for him? | Вы правда пойдёте к нему работать?
       me: My father came to the front door with a folder. I’m going in at the bottom, and I’ll count every floor. | Отец шёл в парадную дверь с папкой. А я зайду с самого низа и посчитаю каждый этаж.
-      lavrova: Then take a pencil, Kostya. Not a pen. With a pencil you can still change your mind. | Тогда возьмите карандаш, Костя. Не ручку. Карандаш ещё можно стереть.`);
+      lavrova: Then take a pencil, Kostya. Not a pen. You can still rub pencil out. | Тогда возьмите карандаш, Костя. Не ручку. Карандаш ещё можно стереть.`);
   }, done: () => { S.flags.act1 = true; } },
 
   { id: 'm-sunday', at: 106, where: 'home', hint: 'Tomorrow you start work for him, and he’ll go through your things. You’ve still got the delivery note. Go <b>home</b>, and think of somewhere to put it.', title: 'ВОСКРЕСЕНЬЕ', sub: 'Sunday', run: async () => {

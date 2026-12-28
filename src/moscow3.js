@@ -155,7 +155,7 @@ export const MOSCOW3 = [
       grachyov: You’ve dented it. That’s a state car. | Вы её помяли. Машина казённая.
       me: Nine hundred and twelve. I’ve got the book. | Девятьсот двенадцать. Книга у меня.
       grachyov: Then you’ve got the country. Congratulations. That’s all it is, you know. There isn’t anything else in the drawer. | Значит, у вас страна. Поздравляю. Это ведь она и есть. Больше в ящике ничего нет.
-      grachyov: I did remember, by the way. Nikolai Petrovich. He said on the telephone that he was bringing his good tie. | А я, кстати, вспомнил. Николай Петрович. Он сказал по телефону, что наденет хороший галстук.
+      grachyov: I did remember, by the way. Nikolai Petrovich. He said on the telephone that he’d wear his good tie. | А я, кстати, вспомнил. Николай Петрович. Он сказал по телефону, что наденет хороший галстук.
       me: You talked to him. | Вы с ним говорили.
       grachyov: He rang to ask what floor. I told him the third. | Он позвонил спросить, какой этаж. Я сказал: третий.
       me: And the page? In the autumn of two thousand, under my door? | А страница? Осенью двухтысячного, под дверью?
@@ -178,7 +178,7 @@ export const MOSCOW3 = [
     const id = c === 0 ? (t.honest > t.people * 1.25 ? 'reformer' : 'people') : c === 1 ? (t.iron >= t.money * 1.5 ? 'iron' : 'pocket') : c === 2 && straight ? 'son' : 'ghost'; await talk(V, { reformer: `
       lavrova: Then we’ll need a bigger printing press. And Zhenya. | Тогда нужна типография побольше. И Женя.`, people: `
       lavrova: They’ll shout at you. | На вас будут кричать.
-      me: I’ll stand there till the last one. | Постою, пока последний не докричит.`, iron: `
+      me: I’ll stand there till the last one’s finished. | Постою, пока последний не докричит.`, iron: `
       lavrova: He had a drawer like that. It used to stick. | У него был такой же ящик. Его заедало.`, pocket: `
       lavrova: He had a drawer like that. He never opened it himself, he had people. | У него был такой же ящик. Сам он его не открывал, у него были люди.`, son: `
       lavrova: Surname, name, patronymic. I know them, but I have to ask. | Фамилия, имя, отчество. Я знаю, но обязана спросить.
