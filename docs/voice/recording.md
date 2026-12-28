@@ -6,7 +6,7 @@ There are 3,659 lines, and nobody can change voice halfway through a story, so w
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
-| 1 | Fourteen of Kostya's lines, in one steady voice | 14 | Nothing yet. Igor listens first |
+| 1 | Kostya: he's candidate B. Three test lines again, and his first four chapters | 33 | Nothing yet. Igor listens first |
 | 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,228 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
@@ -32,11 +32,18 @@ He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, 
 
 Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
 
-**Second try, 28 December.** Igor's heard the first fourteen. The words are right and it's one man, but he wants him **a bit deeper and a bit more human**. So the same fourteen lines again, twice, with two different voices to choose from: `docs/voice/kostya-a.mp3` and `docs/voice/kostya-b.mp3`.
+**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 1, 4, 5, 6 and 8 to 14. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
 
-- **Older and deeper.** The description in `cast.md` is of a man of twenty in 1992. That's Krysha 1. In Krysha 2 he's twenty-eight when he gets off the train and about forty at the end. Aim for 95 to 120 Hz on every line, where the first try was mostly about 160. Find a deeper voice, don't shift the pitch.
-- **Leave his pauses alone, and his breaths.** Don't trim silence inside a line.
-- **Let him be loud and quiet.** Don't level the lines one by one.
+Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 33 next:**
+
+- Lines 2, 3 and 7 again, in B's voice, said the way A says them.
+- All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 8, 4, 6 and 12.
+
+Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. What we learned from the first tries still goes for him and everybody else:
+
+- **Around 95 to 120 Hz for Kostya.** Never shift the pitch.
+- **Leave the pauses alone, and the breaths.** Don't trim silence inside a line.
+- **Don't level the lines one by one.** Set the loudness once for a take. The only exception: lift a line that's more than 8 dB quieter than the rest, or the street noise in the game will drown it.
 - **Every mood should sound different.** He's talking to one person across a table, not reading.
 
 Arsen's how it should be. He's the same man in all eleven lines, and he still sounds alive.
