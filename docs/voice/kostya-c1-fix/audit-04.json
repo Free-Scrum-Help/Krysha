@@ -1,0 +1,315 @@
+{
+  "batch": 4,
+  "source": "take-04.mp3",
+  "lines": 16,
+  "speaker_similarity": 0.786,
+  "pitch_hz": 112.3,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 54.94,
+  "duration": 87.5,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-daughter",
+      "who": "me",
+      "ru": "Почему ко мне?",
+      "spoken": "Почему ко мне?",
+      "take": 4,
+      "start": 0.0,
+      "end": 3.354,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.76
+      ],
+      "uncertain_boundary": false,
+      "heard": "почему ко мне",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-daughter",
+      "who": "me",
+      "ru": "Мальчик спит на коробке с бумагами. Она его туда положила, чтобы никто под ним не искал.",
+      "spoken": "Мальчик спит на коробке с бумагами. Она его туда положила, чтобы никто под ним не искал.",
+      "take": 4,
+      "start": 3.354,
+      "end": 11.489,
+      "trimmed_edge_seconds": [
+        4.064,
+        10.954
+      ],
+      "uncertain_boundary": false,
+      "heard": "мальчик спит на коробке с бумагами она его туда положила чтобы никто под ним не искал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-daughter",
+      "who": "me",
+      "ru": "Между счетами фотография. Девяностый год. Молодой человек за столом, очень собой доволен.",
+      "spoken": "Между счетами фотография. Девяностый год. Молодой человек за столом, очень собой доволен.",
+      "take": 4,
+      "start": 11.489,
+      "end": 20.356,
+      "trimmed_edge_seconds": [
+        12.169,
+        19.759
+      ],
+      "uncertain_boundary": false,
+      "heard": "между счетами фотография девяностый год молодой человек за столом очень собой доволен",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-daughter",
+      "who": "me",
+      "ru": "За ним окно, в окне красная звезда. А под рукой телефон без диска, с пятёркой.",
+      "spoken": "За ним окно, в окне красная звезда. А под рукой телефон без диска, с пятёркой.",
+      "take": 4,
+      "start": 20.356,
+      "end": 27.741,
+      "trimmed_edge_seconds": [
+        20.826,
+        27.136
+      ],
+      "uncertain_boundary": false,
+      "heard": "за ним окно в окне красная звезда а под рукой телефон без диска с пятеркой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-daughter",
+      "who": "me",
+      "ru": "Антон. А. К.",
+      "spoken": "Антон. А. К.",
+      "take": 4,
+      "start": 27.741,
+      "end": 30.759,
+      "trimmed_edge_seconds": [
+        28.421,
+        30.221
+      ],
+      "uncertain_boundary": false,
+      "heard": "антон ака",
+      "character_error": 0.143,
+      "word_differences": [
+        [
+          "replace",
+          "а к",
+          "ака"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "Кто ещё о ней вспомнил?",
+      "spoken": "Кто ещё о ней вспомнил?",
+      "take": 4,
+      "start": 30.759,
+      "end": 34.204,
+      "trimmed_edge_seconds": [
+        31.449,
+        33.639
+      ],
+      "uncertain_boundary": false,
+      "heard": "кто еще о ней вспомнил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "Доброе утро.",
+      "spoken": "Доброе утро.",
+      "take": 4,
+      "start": 34.204,
+      "end": 37.073,
+      "trimmed_edge_seconds": [
+        34.824,
+        37.004
+      ],
+      "uncertain_boundary": false,
+      "heard": "доброе утро",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "Послушаете для меня одного человека?",
+      "spoken": "Послушаете для меня одного человека?",
+      "take": 4,
+      "start": 37.073,
+      "end": 41.853,
+      "trimmed_edge_seconds": [
+        37.793,
+        41.083
+      ],
+      "uncertain_boundary": false,
+      "heard": "послушаете для меня одного человека",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "Вы это помните?",
+      "spoken": "Вы это помните?",
+      "take": 4,
+      "start": 41.853,
+      "end": 44.545,
+      "trimmed_edge_seconds": [
+        42.023,
+        44.313
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы это помните",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "Карелин позвонил Грачёву. Грачёв позвонил на завод.",
+      "spoken": "Карелин позвонил Грачёву. Грачёв позвонил на завод.",
+      "take": 4,
+      "start": 44.545,
+      "end": 50.432,
+      "trimmed_edge_seconds": [
+        45.205,
+        49.935
+      ],
+      "uncertain_boundary": false,
+      "heard": "карелин позвонил грачеву грачев позвонил на завод",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-operator",
+      "who": "me",
+      "ru": "А в две тысячи первом я провёз Карелина через засаду. И гордился, что хорошо вожу.",
+      "spoken": "А в две тысячи первом я провёз Карелина через засаду. И гордился, что хорошо вожу.",
+      "take": 4,
+      "start": 50.432,
+      "end": 58.198,
+      "trimmed_edge_seconds": [
+        51.022,
+        57.632
+      ],
+      "uncertain_boundary": false,
+      "heard": "а в две тысячи первом я провез карелина через засаду и гордился что хорошо вожу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-motorcade",
+      "who": "me",
+      "ru": "Одиннадцать вечера, от Белого дома до Котельнической. Три машины. Он сидит во второй, справа.",
+      "spoken": "Одиннадцать ве́чера, от Белого дома до Котельнической. Три машины. Он сидит во второй, справа.",
+      "take": 4,
+      "start": 58.198,
+      "end": 67.142,
+      "trimmed_edge_seconds": [
+        58.848,
+        66.558
+      ],
+      "uncertain_boundary": false,
+      "heard": "одиннадцать вечера от белого дома до котельнической три машины он сидит во второй справа",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-motorcade",
+      "who": "me",
+      "ru": "Я этот маршрут сам составлял.",
+      "spoken": "Я этот маршрут сам составлял.",
+      "take": 4,
+      "start": 67.142,
+      "end": 71.113,
+      "trimmed_edge_seconds": [
+        67.812,
+        70.512
+      ],
+      "uncertain_boundary": false,
+      "heard": "я этот маршрут сам составлял",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-motorcade",
+      "who": "me",
+      "ru": "Десять метров. Он ко мне спиной. Отсчитывает мелочь за свечку.",
+      "spoken": "Десять метров. Он ко мне спиной. Отсчитывает мелочь за свечку.",
+      "take": 4,
+      "start": 71.113,
+      "end": 77.815,
+      "trimmed_edge_seconds": [
+        71.803,
+        77.263
+      ],
+      "uncertain_boundary": false,
+      "heard": "десять метров он ко мне спиной отсчитывает эдмилочь за свечку",
+      "character_error": 0.068,
+      "word_differences": [
+        [
+          "replace",
+          "мелочь",
+          "эдмилочь"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "pack": "m-motorcade",
+      "who": "me",
+      "ru": "Он сказал: «Сделано?» Больше ничего.",
+      "spoken": "Он сказал: «Сделано?» Больше ничего.",
+      "take": 4,
+      "start": 77.815,
+      "end": 82.366,
+      "trimmed_edge_seconds": [
+        78.465,
+        81.755
+      ],
+      "uncertain_boundary": false,
+      "heard": "он сказал сделано больше ничего",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-motorcade",
+      "who": "me",
+      "ru": "Утром просто был бы другой.",
+      "spoken": "Утром просто был бы другой.",
+      "take": 4,
+      "start": 82.366,
+      "end": 87.5,
+      "trimmed_edge_seconds": [
+        83.076,
+        85.546
+      ],
+      "uncertain_boundary": false,
+      "heard": "утром просто был бы другой",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "batch": 3,
+  "source": "take-03.mp3",
+  "lines": 19,
+  "speaker_similarity": 0.745,
+  "pitch_hz": 125.0,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 42.08,
+  "duration": 76.9,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-polling",
+      "who": "me",
+      "ru": "В восемь вечера её увезут. Надо, чтобы доехала та же самая.",
+      "spoken": "В восемь ве́чера её увезут. Надо, чтобы доехала та же самая.",
+      "take": 3,
+      "start": 0.0,
+      "end": 6.751,
+      "trimmed_edge_seconds": [
+        0.0,
+        6.11
+      ],
+      "uncertain_boundary": false,
+      "heard": "в восемь вечера ее увезут надо чтобы доехала та же самая",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-polling",
+      "who": "me",
+      "ru": "Двести двенадцать.",
+      "spoken": "Двести двенадцать.",
+      "take": 3,
+      "start": 6.751,
+      "end": 9.967,
+      "trimmed_edge_seconds": [
+        7.331,
+        9.401
+      ],
+      "uncertain_boundary": false,
+      "heard": "двести двенадцать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-slides",
+      "who": "me",
+      "ru": "И где она?",
+      "spoken": "И где она?",
+      "take": 3,
+      "start": 9.967,
+      "end": 12.511,
+      "trimmed_edge_seconds": [
+        10.687,
+        11.837
+      ],
+      "uncertain_boundary": false,
+      "heard": "и где она",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-slides",
+      "who": "me",
+      "ru": "Шесть горок. В ряд. Они у него вокруг бассейна стоят.",
+      "spoken": "Шесть горок. В ряд. Они у него вокруг бассейна стоя́т.",
+      "take": 3,
+      "start": 12.511,
+      "end": 18.46,
+      "trimmed_edge_seconds": [
+        13.281,
+        17.821
+      ],
+      "uncertain_boundary": false,
+      "heard": "шесть горок в ряд они у него вокруг бассейна стоят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-slides",
+      "who": "me",
+      "ru": "Давай ты первая.",
+      "spoken": "Давай ты первая.",
+      "take": 3,
+      "start": 18.46,
+      "end": 21.476,
+      "trimmed_edge_seconds": [
+        19.21,
+        20.8
+      ],
+      "uncertain_boundary": false,
+      "heard": "давай ты первая",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-view",
+      "who": "me",
+      "ru": "У меня есть квартира.",
+      "spoken": "У меня есть квартира.",
+      "take": 3,
+      "start": 21.476,
+      "end": 24.841,
+      "trimmed_edge_seconds": [
+        22.236,
+        24.156
+      ],
+      "uncertain_boundary": false,
+      "heard": "у меня есть квартира",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-view",
+      "who": "me",
+      "ru": "Ключи заберите. Кто вам платит?",
+      "spoken": "Ключи заберите. Кто вам платит?",
+      "take": 3,
+      "start": 24.841,
+      "end": 29.084,
+      "trimmed_edge_seconds": [
+        25.601,
+        28.491
+      ],
+      "uncertain_boundary": false,
+      "heard": "ключи заберите кто вам платит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-view",
+      "who": "me",
+      "ru": "Щедро. А кто решает, какие дома сносить?",
+      "spoken": "Щедро. А кто решает, какие дома́ сносить?",
+      "take": 3,
+      "start": 29.084,
+      "end": 33.85,
+      "trimmed_edge_seconds": [
+        29.764,
+        33.354
+      ],
+      "uncertain_boundary": false,
+      "heard": "щедро а кто решает какие дома сносить",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-view",
+      "who": "me",
+      "ru": "Значит, один дом спасли.",
+      "spoken": "Значит, один дом спасли.",
+      "take": 3,
+      "start": 33.85,
+      "end": 37.572,
+      "trimmed_edge_seconds": [
+        34.59,
+        37.01
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит один дом спасли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-yards",
+      "who": "me",
+      "ru": "Чего они хотят?",
+      "spoken": "Чего они хотят?",
+      "take": 3,
+      "start": 37.572,
+      "end": 40.377,
+      "trimmed_edge_seconds": [
+        38.222,
+        39.872
+      ],
+      "uncertain_boundary": false,
+      "heard": "чего они хотят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-yards",
+      "who": "me",
+      "ru": "Я старший по дому.",
+      "spoken": "Я старший по дому.",
+      "take": 3,
+      "start": 40.377,
+      "end": 43.512,
+      "trimmed_edge_seconds": [
+        41.067,
+        42.927
+      ],
+      "uncertain_boundary": false,
+      "heard": "я старший по дому",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-yards",
+      "who": "me",
+      "ru": "Крышами занимался.",
+      "spoken": "Крышами занимался.",
+      "take": 3,
+      "start": 43.512,
+      "end": 46.879,
+      "trimmed_edge_seconds": [
+        44.202,
+        46.222
+      ],
+      "uncertain_boundary": false,
+      "heard": "крышами занимался",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-yards",
+      "who": "me",
+      "ru": "Вот и хорошо. Значит, не украдут.",
+      "spoken": "Вот и хорошо. Значит, не украдут.",
+      "take": 3,
+      "start": 46.879,
+      "end": 51.197,
+      "trimmed_edge_seconds": [
+        47.629,
+        50.559
+      ],
+      "uncertain_boundary": false,
+      "heard": "вот и хорошо значит не украдут",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-cold",
+      "who": "me",
+      "ru": "Сколько у нас времени?",
+      "spoken": "Сколько у нас времени?",
+      "take": 3,
+      "start": 51.197,
+      "end": 54.655,
+      "trimmed_edge_seconds": [
+        51.977,
+        53.977
+      ],
+      "uncertain_boundary": false,
+      "heard": "сколько у нас времени",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-cold",
+      "who": "me",
+      "ru": "Я районный депутат. Трубу починить могу. До рубильника не дотянусь.",
+      "spoken": "Я районный депутат. Трубу починить могу. До рубильника не дотянусь.",
+      "take": 3,
+      "start": 54.655,
+      "end": 61.871,
+      "trimmed_edge_seconds": [
+        55.445,
+        61.295
+      ],
+      "uncertain_boundary": false,
+      "heard": "я районный депутат трубу починить могу до рубильника не дотянусь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-cold",
+      "who": "me",
+      "ru": "В Палате. Кто-то проголосовал, чтобы он стоял там.",
+      "spoken": "В Палате. Кто-то проголосовал, чтобы он стоял там.",
+      "take": 3,
+      "start": 61.871,
+      "end": 67.244,
+      "trimmed_edge_seconds": [
+        62.511,
+        66.671
+      ],
+      "uncertain_boundary": false,
+      "heard": "в палате ктото проголосовал чтобы он стоял там",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кто то",
+          "ктото"
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "pack": "m-stations",
+      "who": "me",
+      "ru": "А кто ещё знает?",
+      "spoken": "А кто ещё знает?",
+      "take": 3,
+      "start": 67.244,
+      "end": 70.244,
+      "trimmed_edge_seconds": [
+        67.964,
+        69.614
+      ],
+      "uncertain_boundary": false,
+      "heard": "а кто еще знает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-stations",
+      "who": "me",
+      "ru": "Почти.",
+      "spoken": "Почти.",
+      "take": 3,
+      "start": 70.244,
+      "end": 72.716,
+      "trimmed_edge_seconds": [
+        70.944,
+        72.294
+      ],
+      "uncertain_boundary": false,
+      "heard": "почти",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-stations",
+      "who": "me",
+      "ru": "И что теперь?",
+      "spoken": "И что теперь?",
+      "take": 3,
+      "start": 72.716,
+      "end": 76.9,
+      "trimmed_edge_seconds": [
+        73.386,
+        76.9
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что теперь",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

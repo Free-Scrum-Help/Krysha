@@ -1,0 +1,410 @@
+{
+  "batch": 5,
+  "source": "take-05.mp3",
+  "lines": 20,
+  "speaker_similarity": 0.668,
+  "pitch_hz": 100.9,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 45.84,
+  "duration": 86.4,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-bus",
+      "who": "me",
+      "ru": "А тормозит?",
+      "spoken": "А тормозит?",
+      "take": 5,
+      "start": 0.0,
+      "end": 3.189,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.56
+      ],
+      "uncertain_boundary": false,
+      "heard": "а тормозит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-bus",
+      "who": "me",
+      "ru": "Починишь?",
+      "spoken": "Починишь?",
+      "take": 5,
+      "start": 3.189,
+      "end": 5.815,
+      "trimmed_edge_seconds": [
+        3.999,
+        5.189
+      ],
+      "uncertain_boundary": false,
+      "heard": "починишь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-bus",
+      "who": "me",
+      "ru": "Тогда в нём был бы медведь.",
+      "spoken": "Тогда в нём был бы медведь.",
+      "take": 5,
+      "start": 5.815,
+      "end": 9.537,
+      "trimmed_edge_seconds": [
+        6.525,
+        8.945
+      ],
+      "uncertain_boundary": false,
+      "heard": "тогда в нм был бы медведь",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "нем",
+          "нм"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "pack": "m-bus",
+      "who": "me",
+      "ru": "Когда это?",
+      "spoken": "Когда это?",
+      "take": 5,
+      "start": 9.537,
+      "end": 12.11,
+      "trimmed_edge_seconds": [
+        10.247,
+        11.487
+      ],
+      "uncertain_boundary": false,
+      "heard": "когда это",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-double",
+      "who": "me",
+      "ru": "Он хоть хороший?",
+      "spoken": "Он хоть хороший?",
+      "take": 5,
+      "start": 12.11,
+      "end": 15.202,
+      "trimmed_edge_seconds": [
+        12.83,
+        14.46
+      ],
+      "uncertain_boundary": false,
+      "heard": "он хоть хороший",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-double",
+      "who": "me",
+      "ru": "Кто дал?",
+      "spoken": "Кто дал?",
+      "take": 5,
+      "start": 15.202,
+      "end": 17.464,
+      "trimmed_edge_seconds": [
+        15.922,
+        16.932
+      ],
+      "uncertain_boundary": false,
+      "heard": "кто дал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-double",
+      "who": "me",
+      "ru": "Там весь зал ещё сидит. Идите и расскажите.",
+      "spoken": "Там весь зал ещё сидит. Идите и расскажите.",
+      "take": 5,
+      "start": 17.464,
+      "end": 22.705,
+      "trimmed_edge_seconds": [
+        18.084,
+        22.084
+      ],
+      "uncertain_boundary": false,
+      "heard": "там весь зал еще сидит идите и расскажите",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-double",
+      "who": "me",
+      "ru": "Лучшей роли у вас не будет.",
+      "spoken": "Лучшей роли у вас не будет.",
+      "take": 5,
+      "start": 22.705,
+      "end": 26.36,
+      "trimmed_edge_seconds": [
+        23.465,
+        25.875
+      ],
+      "uncertain_boundary": false,
+      "heard": "лучшей роли у вас не будет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Он встал. И назвал меня словом, которого я не знал.",
+      "spoken": "Он встал. И назвал меня словом, которого я не знал.",
+      "take": 5,
+      "start": 26.36,
+      "end": 31.834,
+      "trimmed_edge_seconds": [
+        27.02,
+        31.33
+      ],
+      "uncertain_boundary": false,
+      "heard": "он встал и назвал меня словом которого я не знал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Это правда. Вся.",
+      "spoken": "Это правда. Вся.",
+      "take": 5,
+      "start": 31.834,
+      "end": 35.339,
+      "trimmed_edge_seconds": [
+        32.454,
+        34.494
+      ],
+      "uncertain_boundary": false,
+      "heard": "это правда вся",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "А что на остальном?",
+      "spoken": "А что на остальном?",
+      "take": 5,
+      "start": 35.339,
+      "end": 38.504,
+      "trimmed_edge_seconds": [
+        36.309,
+        37.709
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что на остальном",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Хлеб никто не снимает.",
+      "spoken": "Хлеб никто не снимает.",
+      "take": 5,
+      "start": 38.504,
+      "end": 41.744,
+      "trimmed_edge_seconds": [
+        39.324,
+        41.184
+      ],
+      "uncertain_boundary": false,
+      "heard": "хлеб никто не снимает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Знаю. Я кассету принёс. Там бита. Хочу, чтобы вы услышали это от меня.",
+      "spoken": "Знаю. Я кассету принёс. Там бита. Хочу, чтобы вы услышали это от меня.",
+      "take": 5,
+      "start": 41.744,
+      "end": 49.052,
+      "trimmed_edge_seconds": [
+        42.494,
+        48.464
+      ],
+      "uncertain_boundary": false,
+      "heard": "знаю я кассету принс там бито хочу чтобы вы услышали это от меня",
+      "character_error": 0.02,
+      "word_differences": [
+        [
+          "replace",
+          "принес",
+          "принс"
+        ],
+        [
+          "replace",
+          "бита",
+          "бито"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Я ударил человека по имени Геннадий, потому что он не заплатил. Ему был сорок один. Я к нему потом ездил. Он мне чаю налил.",
+      "spoken": "Я ударил человека по имени Геннадий, потому что он не заплатил. Ему был сорок один. Я к нему потом ездил. Он мне чаю налил.",
+      "take": 5,
+      "start": 49.052,
+      "end": 59.925,
+      "trimmed_edge_seconds": [
+        49.782,
+        59.372
+      ],
+      "uncertain_boundary": false,
+      "heard": "я ударил человека по имени геннадий потому что он мне заплатил ему был сорок один я к нему потом ездил он мне чаю налил",
+      "character_error": 0.012,
+      "word_differences": [
+        [
+          "replace",
+          "не",
+          "мне"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "Я не прошу забыть. Я хочу, чтобы вы знали.",
+      "spoken": "Я не прошу забыть. Я хочу, чтобы вы знали.",
+      "take": 5,
+      "start": 59.925,
+      "end": 64.768,
+      "trimmed_edge_seconds": [
+        60.575,
+        64.235
+      ],
+      "uncertain_boundary": false,
+      "heard": "я не прошу забыть я хочу чтобы вы знали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-tell",
+      "who": "me",
+      "ru": "В нашем городе было два вида работы: завод и вот это. Завод стоял.",
+      "spoken": "В нашем городе было два вида работы: завод и вот это. Завод стоял.",
+      "take": 5,
+      "start": 64.768,
+      "end": 71.324,
+      "trimmed_edge_seconds": [
+        65.508,
+        70.748
+      ],
+      "uncertain_boundary": false,
+      "heard": "в нашем городе было два вида работы завод и вот это завод стоял",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-taxis",
+      "who": "me",
+      "ru": "Ничего не слышу.",
+      "spoken": "Ничего не слышу.",
+      "take": 5,
+      "start": 71.324,
+      "end": 74.323,
+      "trimmed_edge_seconds": [
+        71.994,
+        73.834
+      ],
+      "uncertain_boundary": false,
+      "heard": "ничего не слышу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-taxis",
+      "who": "me",
+      "ru": "А потом разъехалось, чтобы скорую пропустить.",
+      "spoken": "А потом разъехалось, чтобы скорую пропустить.",
+      "take": 5,
+      "start": 74.323,
+      "end": 79.469,
+      "trimmed_edge_seconds": [
+        75.033,
+        78.963
+      ],
+      "uncertain_boundary": false,
+      "heard": "а потом разъехалась чтобы скорую пропустить",
+      "character_error": 0.027,
+      "word_differences": [
+        [
+          "replace",
+          "разъехалось",
+          "разъехалась"
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "pack": "m-taxis",
+      "who": "me",
+      "ru": "Урны.",
+      "spoken": "Урны.",
+      "take": 5,
+      "start": 79.469,
+      "end": 81.974,
+      "trimmed_edge_seconds": [
+        80.219,
+        81.559
+      ],
+      "uncertain_boundary": false,
+      "heard": "урный",
+      "character_error": 0.25,
+      "word_differences": [
+        [
+          "replace",
+          "урны",
+          "урный"
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "pack": "m-pencils",
+      "who": "me",
+      "ru": "И этого хватит?",
+      "spoken": "И этого хватит?",
+      "take": 5,
+      "start": 81.974,
+      "end": 86.4,
+      "trimmed_edge_seconds": [
+        82.724,
+        84.534
+      ],
+      "uncertain_boundary": false,
+      "heard": "и этого хватит",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}
