@@ -27,7 +27,7 @@ export const MOSCOW3 = [
     await st.say('me: Two per cent for the glue. Nobody’s said what you get for the fighting. | Два процента за клей. А сколько дают за драку, никто не сказал.');
   } },
 
-  { id: 'm-debate', at: 191, where: 'slab', hint: 'There’s a debate tonight, live. Belova’s waiting on <b>New Arbat</b>.', title: 'ДЕБАТЫ', sub: 'Live, at nine', run: async () => {
+  { id: 'm-debate', at: 191, where: 'slab', hint: 'They’re laughing at the wrong one of you now, so Karelin’s got to debate you. It’s tonight, live. Belova’s waiting on <b>New Arbat</b>.', title: 'ДЕБАТЫ', sub: 'Live, at nine', run: async () => {
     await evening(20); const p = spot('slab'), B = cast('belova', beside(p, 0.6, 0), { look: 'lena' }); await go('Belova’s looking at her watch.', B, 3.2); await talk(B, `
       belova: They’ve moved it. It’s in a casino now, at Red Gates. They say the lighting’s better. We were told four minutes ago. | Они всё перенесли. Теперь это в казино, у Красных Ворот. Говорят, там свет лучше. Нам сказали четыре минуты назад.
       me: He’s hoping I’ll be late. | Он надеется, что я опоздаю.
@@ -53,7 +53,7 @@ export const MOSCOW3 = [
       belova: Eleven. You were careful. We can work with careful, but it’s dearer. | Одиннадцать. Вы осторожничали. С осторожным работать можно, но дороже.`);
   } },
 
-  { id: 'm-mum', at: 192, where: 'kazansky', hint: 'Mum’s on the ten forty-two. Meet her at <b>Kazansky station</b>.', title: 'МАМА', sub: 'Three litres of cucumbers', run: async () => {
+  { id: 'm-mum', at: 192, where: 'kazansky', hint: 'Mum’s seen the poster at the station at home, and she’s coming to make sure it’s you. She’s on the ten forty-two. <b>Kazansky</b>.', title: 'МАМА', sub: 'Three litres of cucumbers', run: async () => {
     await morning(10.6); const p = spot('kazansky'), M = cast('mum', beside(p, 0.6, 1)); await go('She’s the one with all the bags.', M, 3.2); await talk(M, `
       mum: You’re thinner than on the wall. | Ты худее, чем на стене.
       me: That’s the glue, Mum. | Это клей, мам.
@@ -142,7 +142,7 @@ export const MOSCOW3 = [
       lavrova: The man with the folder. I waited till six for the last one. | Человек с папкой. Прошлого я ждала до шести.`); clue('pipes');
   } },
 
-  { id: 'm-book', at: 240, where: 'shchit', hint: 'The red book’s on the fourth floor at <b>Shchit</b>. There still isn’t a button.', title: 'ДЕВЯТЬСОТ', sub: 'Nine hundred', run: async () => {
+  { id: 'm-book', at: 240, where: 'shchit', hint: 'You’ve cancelled Number Five, in writing. Now you want everybody it ever paid. They’re all in one red book, on the fourth floor at <b>Shchit</b>. There still isn’t a button.', title: 'ДЕВЯТЬСОТ', sub: 'Nine hundred', run: async () => {
     await evening(22); const p = spot('shchit'); void chat(`
         guard: Mr President? | Господин президент?
         me: I’m not here. | Меня здесь нет.

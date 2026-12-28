@@ -139,7 +139,7 @@ export const MOSCOW2 = [
       arsen: That’s right. You remember that one. | Правильно. Вот этого и не забывай.`);
   } },
 
-  { id: 'm-convoy', at: 110, where: 'white', hint: 'There’s a deputy minister who needs driving. Go to the <b>White House</b>, on the embankment.', title: 'СОПРОВОЖДЕНИЕ', sub: 'The passenger', run: async () => {
+  { id: 'm-convoy', at: 110, where: 'white', hint: 'Grachyov wants somebody delivered alive. He’s a deputy minister called Karelin, he’s going up in the world, and somebody’d rather he didn’t. The <b>White House</b>, on the embankment.', title: 'СОПРОВОЖДЕНИЕ', sub: 'The passenger', run: async () => {
     await evening(18.5); const p = spot('white'), R = cast('grachyov', beside(p, -1, 0), { look: 'director' }), K = cast('karelin', beside(p, 1, 0.4), { look: 'changer' }); idle(K); await go('The Colonel’s with a man in a very long scarf.', R, 3.2);
     await talk(R, `
       grachyov: Anton Karelin. Deputy minister, for another month. Then minister. Unless he doesn’t get to Belorussky. | Антон Карелин. Замминистра, ещё месяц. Потом министр. Если доедет до Белорусского.
@@ -200,7 +200,7 @@ export const MOSCOW2 = [
       foreman: You’ve been standing here for two hours, you know that? Till the last one. | Ты уже два часа тут стоишь, заметил? Пока последнему не выдали.`);
   } },
 
-  { id: 'm-print', at: 151, where: 'paper', hint: 'Zhenya’s printing something tonight. She wants a driver. Go to <b>Stolitsa</b>.', title: 'ТИРАЖ', sub: 'The print run', run: async () => {
+  { id: 'm-print', at: 151, where: 'paper', hint: 'You won in court, and by the morning there wasn’t a court. There’s still the newspaper. Zhenya’s printing tonight, and she needs a driver. <b>Stolitsa</b>.', title: 'ТИРАЖ', sub: 'The print run', run: async () => {
     await evening(22.5); const p = spot('paper'), Z = cast('zhenya', beside(p, 0.8, 0), { look: 'inga' }); await go('Find Zhenya.', Z, 3.2); await talk(Z, `
       zhenya: Four years, Kostya. Lorries, judges, copper. It’s eight pages, and I’ve left your name out. | Четыре года, Костя. Фуры, судьи, медь. Восемь полос, и твоей фамилии там нет.
       me: Put it in. | Впиши.
