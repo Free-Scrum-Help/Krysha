@@ -1,12 +1,12 @@
 # Krysha 2 voice review (draft)
 
-See [the developer recording brief](recording.md). The expanded Part 2 has 1,228
+See [the developer recording brief](recording.md). The expanded Part 2 has 1,277
 lines in 96 chapters. The PR is not ready to merge until each role's entire
 part is reviewed. All Part 1 voice data is restored from dev; original Part 1
 pilot takes are preserved in [the first PR commit](https://github.com/Free-Scrum-Help/Krysha/tree/15ee3ab4b53951fe3f3d2af4708fcd3dbb4387fd/docs/voice)
 for later work in a separate PR.
 
-The original Moscow arrival pilot remains exactly 25 dialogue clips in the
+The original Moscow arrival pilot remains 20 of the original 25 dialogue clips in the
 `m-station` pack. The updated dev index was used as the source for replacement;
 only that pack's index entry changes. No other part of the game is changed.
 
@@ -46,7 +46,7 @@ Please review those and the voice identity across emotions. Nothing from this
 audition has been installed in the game. Stop here until Igor approves.
 
 Full repository validation on the updated PR branch: `tools/test-voices.mjs`
-with all 253 actual voice packs present reports **All 3659 lines have a voice.**
+with all 253 actual voice packs present reports **All 3727 lines have a voice.**
 
 ## Revised older Kostya auditions — 28 December (approval on hold)
 
@@ -54,3 +54,7 @@ The first audition is superseded. [A/B review](kostya-options.md) includes both
 new 14-line performances and the latest measurements. The former 136-line
 work-in-progress is not approved, not installed and not part of this delivery.
 Do not start the full cast recording until Igor selects an audition.
+
+## Final script sync — 28 December
+
+Baseline: dev c404372e1e3ea0c924550732739c7312bb00ff0c. All dev speech packs and index were retained, then the 20 exact-text matching station pilot recordings reapplied with replace.py. Five changed lines retain the latest dev recordings. The older Moscow opening MP3s and pilot metrics are historical comparisons, not recordings of the final script. The old cast-coverage report is historical. B is Igor’s preferred Kostya profile, with A as delivery reference only. The nine accepted B lines remain unchanged in the historical B audition. The next audition must be approved before the full 1,277-line rollout.

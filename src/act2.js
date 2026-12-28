@@ -17,11 +17,11 @@ export const ACT2 = [
     await evening(17.6); const p = spot('court'); await see('lavrova', beside(p, -3, 0.8), 'nina', 'Lavrova’s by the steps, pretending to read the notices.', `
       lavrova: Eleven people have come out of that door this week in a new coat. I counted. | Из этой двери на этой неделе вышли одиннадцать человек в новых пальто. Я считала.
       me: And how many judges are there? | А судей сколько?
-      lavrova: Twelve. That’s her now. In the old one, with a tram pass. | Двенадцать. Вон она. В старом, с проездным.`);
+      lavrova: Twelve. That’s the twelfth. In the old one, with a tram pass. | Двенадцать. Вон двенадцатая. В старом, с проездным.`);
     await leg(async () => { const J = cast('judge', beside(p, 1.5, 1)); J.hold('bag'); await follow(J, spot('school'), 'Follow her home, on foot. When she stops and looks round, <b>stand still</b>.', { metres: 150 }); S.flags.jd = [J.x, J.z, J.face]; });
     const [x, z, face] = S.flags.jd, q = { x, z, face }, J = now.bin.find((n) => n.code === 'judge') || cast('judge', q); delete S.flags.jd; scared(J); say('Two men in Shchit jackets, on her steps. You sat next to one of them at lunch. He mustn’t see your face.'); await fight(q, 3, 'Turn your collar up. <b>Don’t say a word.</b>', { looks: ['guard'], hp: 50 });
     J.mode = 'stand'; J.script = null; J.pose = J.idle = 'idle'; await go('She hasn’t run. She’s picking up her shopping.', J, 3.2, { foot: true }); await talk(J, `
-      judge: You’re bleeding on my newspapers. | Вы мне на газеты капаете.
+      judge: You’re bleeding on my newspapers. | Вы мне кровью на газеты капаете.
       me: Sorry. Do they come often? | Извините. Часто они приходят?
       judge: Every time I find somebody guilty who’s paid not to be. | Каждый раз, когда я признаю виновным того, кто заплатил.
       me: The other eleven take it. Why don’t you? | Остальные одиннадцать берут. А вы почему нет?
@@ -50,33 +50,33 @@ export const ACT2 = [
     await evening(20.5); const p = spot('militsiya'), R = await see('rudakov', beside(p, 0.8, 0.4), '', 'The major’s on the steps, drinking tea out of a jam jar.', `
       me: From the Colonel. | От полковника.
       rudakov: Put it in the glove box. I don’t like to touch it before supper. | Положите в бардачок. Я до ужина такое в руки не беру.
-      rudakov: It’s petrol, you know. I’ve got four men, one car, and two hundred thousand people. The state gives me enough to get to Thursday. | Это же бензин. У меня четверо, одна машина и двести тысяч населения. Государство даёт до четверга.
+      rudakov: It’s for petrol, you know. I’ve got four men, one car, and two hundred thousand people. What the state gives me runs out by Thursday. | Это же на бензин. У меня четверо, одна машина и двести тысяч населения. Что даёт государство, кончается к четвергу.
       me: It’s Friday. | Сегодня пятница.
       rudakov: Exactly. And the car’s out. Is that Volga yours? | Вот именно. И машина на выезде. «Волга» ваша?
       me: It’s the Colonel’s. | Полковника.
       rudakov: Then you’re on duty. Get in. | Значит, вы на дежурстве. Поехали.`);
     await drive(R, beside(p, 0.8, 0.4), 'Somebody’s robbing the all-night shop on <b>Tverskaya</b>. Get there before they’ve finished.', spot('eat2'), { secs: secs([spot('eat2')], 7) + 25, late: 'They’ve finished. They even shut the door behind them.', talk: `
       me: Two of your men are guarding a warehouse on the Estate. | Двое ваших охраняют склад в посёлке.
-      rudakov: That’s what the petrol’s for. I don’t ask what’s in it. If I ask, I’ll be doing my rounds on foot. | За это и бензин. Я не спрашиваю, что там. Спрошу, буду ходить на вызовы пешком.` });
+      rudakov: That’s what the petrol’s for. I don’t ask what’s in it. If I ask, I’ll be doing my rounds on foot. | За это и бензин. Я не спрашиваю, что там. Спрошу — буду ходить на вызовы пешком.` });
     await fight(beside(spot('eat2'), 0, 0.8), 3, 'Three of them, with a till under one arm.', { looks: ['lad', 'rival'], hp: 48 });
     const h = beside(spot('eat2'), 2.4, 1), M = cast('man', h, { code: null }); scared(M); await go('They’ve hurt the man behind the counter. The ambulance says forty minutes.', M, 3.2, { foot: true }); await drive([M, R], h, 'He hasn’t got forty minutes. <b>Sklif</b>, and don’t stop for anything.', spot('hospital'), { secs: secs([spot('hospital')], 9.5) + 15, late: 'You got him there. They said ten minutes sooner would’ve been better.', get: 'Get them both in.' });
     const t = spot('m8'); await drive(R, beside(spot('hospital'), 1, 1), 'There’s a little girl lost on <b>Pushkin Square</b>. Red boots, and she won’t tell anybody her name.', t, { talk: `
-      rudakov: He’ll live. That’s one. | Жить будет. Один есть.
+      rudakov: He’ll live. That’s one. | Жить будет. Это раз.
       me: Do you count them? | Вы их считаете?
       rudakov: Somebody ought to. | Должен же кто-то.` }); const L = [['girl', -8, 1], ['woman', -3, 1.4], ['masha', 3, 0.6], ['babushka', 8, 1.2]].map(([k, x, z]) => { const n = cast(k === 'masha' ? 'girl' : k, beside(t, x, z), { code: null, big: k === 'masha' ? 0.7 : 1 }); G.city.push(n, 0.5); return n; }); if (L[2].body?.group) L[2].body.group.scale.setScalar(0.66); await st.find(L, L[2], 'Somebody here’s about six, and trying not to cry. <b>Ask.</b>', t); await st.say(`
       masha: Mum’s in the shop. She’s only been two hours. | Мама в магазине. Она всего два часа.
       rudakov: Then we’ll wait with you. We’ve got nowhere to be. | Тогда мы с тобой подождём. Нам спешить некуда.`); await later(4.6);
     await see('rudakov', beside(t, 1.6, 2), '', 'It’s nearly five in the morning. The major’s still here.', `
-      rudakov: Twenty-six years. Do you know what I wanted to be? This. What we did tonight. | Двадцать шесть лет. Знаете, кем я хотел стать? Вот этим. Тем, что мы сегодня делали.
+      rudakov: Twenty-six years I’ve been in. Do you know what I dreamt of, when I joined? This. What we did tonight. | Двадцать шесть лет служу. Знаете, о чём я мечтал, когда шёл? Вот об этом. О том, что мы сегодня делали.
       me: What would it take, to do it every night? | А что нужно, чтобы так каждую ночь?
       rudakov: Petrol. From somebody who doesn’t want anything for it. | Бензин. От кого-нибудь, кому за это ничего не надо.`); mark('people'); clue('petrol');
   } },
 
   { id: 'm-granit', where: 'gorky', hint: 'Arsen’s free, and he’s got something to show you. It’s collection day on the ring, and he’s watching Granit’s van by <b>Gorky Park</b>.', title: 'ДЕНЬ СБОРА', sub: 'Collection day', run: async () => {
     await morning(11); const p = spot('gorky'); await see('arsen', beside(p, -4, 1.5), 'genka', 'Arsen’s behind a tree. It’s a thin tree.', `
-      arsen: Look at this, brother. A receipt! All sorts of people have robbed me, but never with a receipt. | Смотри, брат. Квитанция! Кто меня только не грабил, но с квитанцией ни разу.
+      arsen: Look at this, brother. A receipt! All sorts of people have robbed me, but never with a receipt. | Смотри, брат. Квитанция! Кто меня только не грабил, но с квитанцией — ни разу.
       me: I know that paper. | Я знаю эту бумагу.
-      arsen: Everybody knows paper. | Бумагу все знают.
+      arsen: It’s only paper. | Бумага как бумага.
       me: It’s got a number in the corner. They’re done on the machine next to my desk. | Тут номер в углу. Их печатают на машине рядом с моим столом.`);
     let c; await leg(async () => { await wheels('That’s the van. <b>Get in your car.</b>', mine(), 6); c = trip('van', kerb(beside(p, 6, 0)), kerb(spot('m7')), 10, '#2A2D33'); c.keep = true; await tail(c, 'Follow Granit’s van round the ring. <b>Stay back.</b>', { close: 12, far: 130 }); say('Forty stalls, and he hasn’t had to raise his voice once. He puts the bags in the back and writes it all down.'); await wait(3); });
     await leg(async (n) => { if (n || !c || c.gone) { c = trip('van', kerb(spot('m7')), kerb(spot('shchit')), 11, '#2A2D33'); c.keep = true; await wheels('Back in your car.', mine(), 6); } else { const P = G.city.trip(c, kerb(spot('shchit'))); c.ai = { mood: 11, wait: 0, trip: true, path: P.slice(1), e: 1 }; } const s = spot('lubyanka'); void s; await tail(c, 'Now he’s heading for the centre. <b>See where it all goes.</b>', { close: 12, far: 130 }); });
@@ -109,7 +109,7 @@ export const ACT2 = [
 
   { id: 'm-vesta', where: 'vesta', hint: 'The envelopes, Granit’s money, the lorries’: it’s all got the same paper band round it. <b>Vesta Bank</b>, off Myasnitskaya.', title: 'БАНК БЕЗ КЛИЕНТОВ', sub: 'The bank with no customers', run: async () => {
     await evening(19); const p = spot('vesta'); await see('rosa', beside(p, 0.8, 0.4), '', 'You know that hat.', `
-      rosa: The sad taxi! They’ve moved me here. They said I was asking too much about the plumbing. | Грустное такси! Меня сюда перевели. Сказали, слишком интересуюсь сантехникой.
+      rosa: The sad taxi driver! They’ve moved me here. They said I was asking too much about the plumbing. | Грустный таксист! Меня сюда перевели. Сказали, слишком интересуюсь сантехникой.
       me: What do you do here? | И что вы тут делаете?
       rosa: I wait for a customer. It’s been two months. And every morning there’s more in the safe than there was. | Жду клиента. Третий месяц. А в сейфе каждое утро больше, чем было.
       rosa: The grey book’s in there. I haven’t told you that. And I haven’t told you that the guards change at midnight. | Серая книга там. Я вам этого не говорила. И что охрана меняется в полночь, тоже не говорила.`);
@@ -124,11 +124,11 @@ export const ACT2 = [
     await morning(10); const p = spot('kudrin'), y = G.you, D = cast('guard', beside(p, 0.8, 0.3)); await go('You’ve borrowed a bucket from Nyura. There’s a man on the door.', D, 3.2); y.hold('bucket'); await talk(D, `
       me: I’ve come about the roof. | Я насчёт крыши.
       guard: Another one? There’s never been anything wrong with the roof. | Опять? Да с этой крышей никогда ничего не было.
-      me: There’s eleven million dollars wrong with it. | Там неполадок на одиннадцать миллионов долларов.
+      me: Eleven million dollars have been spent on mending it. | На её ремонт ушло одиннадцать миллионов долларов.
       guard: Ha. Stairs are on the left. The lift’s for residents. | Ха. Лестница налево. Лифт для жильцов.`); snd.play('door');
     await black(async () => { G.hud.card('24', 'floors, on foot', 2.6); await G.wait(2.4); await st.say(`
       me: Twenty-four floors, and then a ladder, and then a door with a new lock on it. | Двадцать четыре этажа, потом лестница, потом дверь с новым замком.`); }); while ((await lock({ pins: 5, speed: 0.85 })) !== 'open') await wait(0.4); await black(async () => { await G.wait(0.5); await st.say(`
-      me: One room, right under the spire. A chair, a heater, and a telephone with no dial. There’s a five on it. | Одна комната, под самым шпилем. Стул, обогреватель и телефон без диска. На нём пятёрка.
+      me: One room, right under the spire. A chair, a heater, and a telephone with no dial. There’s a five on it. | Одна комната, под самым шпилем. Стул, обогреватель и телефон без диска. На нём цифра пять.
       me: There are only four floors where I work. | А у нас на работе всего четыре этажа.`); }); clue('five');
     await fight(beside(p, 0, 2), 4, 'Somebody’s been up to check on the heater. They’re waiting for you at the bottom.', { looks: ['guard', 'rival'], hp: 54 }); await leg(async () => { const M = cast('man', beside(p, 4, 2)); scared(M); await chase(M, 'The one with the key’s running. <b>Catch him.</b>', { v: 5.2 }); }); const M = st.who('man'); await talk(M, `
       man: I only sit there! It’s never even rung! Eleven months I’ve been sitting next to it! | Я просто сижу! Он ни разу не звонил! Одиннадцать месяцев рядом сижу!
@@ -147,7 +147,7 @@ export const ACT2 = [
       lebedev: You walk very loudly for somebody who isn’t there. | Для человека, которого тут нет, ты очень громко ходишь.
       me: Why didn’t you tell them about the bank? | Почему ты не сказал им про банк?
       lebedev: I’ve got a daughter. Masha. She’s six, and she won’t start eating until I’m home. | У меня дочка. Маша. Ей шесть, и она без меня за стол не садится.
-      lebedev: If I stay till seven, the soup’s cold. If I stay till eight, I’m the sort of man who stays till eight. | Останусь до семи, суп остынет. Останусь до восьми, и буду тем, кто остаётся до восьми.
+      lebedev: If I stay till seven, the soup’s cold. If I stay till eight, I’m the sort of man who stays till eight. | Останусь до семи — суп остынет. Останусь до восьми — стану человеком, который остаётся до восьми.
       lebedev: What’s the time? | Который час?
       me: Eleven minutes past. | Одиннадцать минут седьмого.`);
     await drive(L, q, 'Get him home, to <b>Tretyakovskaya</b>, before the soup’s cold.', spot('m2'), { secs: secs([spot('m2')], 9.5), late: 'She waited. She’s asleep at the table, and the soup’s got a skin on it.', talk: `

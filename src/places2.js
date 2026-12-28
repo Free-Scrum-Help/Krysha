@@ -74,7 +74,7 @@ export const PLACES2 = [
       raisa: It’s out of the militsiya stores. All four of them were. And there’s one man with the key. | Со склада милиции. Все четыре. А ключ там у одного человека.
       me: Ryabov. | Рябов.
       raisa: Forty of us didn’t say that. | Сорок человек этого не говорили.`);
-    const k = await choose([{ icon: 'hand', title: 'Take a fifth, the same as everybody', sub: 'It’s still less than a third, and nobody gets shot.' }, { icon: 'glass', title: 'Take a tenth', sub: 'There were a hundred and forty of them, and they stood behind you.' }]); roof('market', k ? 0.1 : 0.2, k ? 100 : 85); if (k) { S.roofs.market.share = 0.1; S.soul += 2; await say('raisa: A tenth? Sit down, love. You’re not well. | Десятую? Сядь, милый. Ты не заболел?'); } else await say('raisa: A fifth. In my day that was called a tax. | Пятую часть. В моё время это называлось налог.');
+    const k = await choose([{ icon: 'hand', title: 'Take a fifth, the same as everybody', sub: 'It’s still less than a third, and nobody gets shot.' }, { icon: 'glass', title: 'Take a tenth', sub: 'There were a hundred and forty of them, and they stood behind you.' }]); roof('market', k ? 0.1 : 0.2, k ? 100 : 85); if (k) { S.roofs.market.share = 0.1; S.soul += 2; await say('me: A tenth will do. | Хватит и десятой части.\nraisa: A tenth? Sit down, love. You’re not well. | Десятую? Сядь, милый. Ты не заболел?'); } else await say('me: A fifth. The same as everybody. | Пятую часть. Как со всех.\nraisa: A fifth. In my day that was called a tax. | Пятую часть. В моё время это называлось налог.');
     S.flags.stores = true; up(9); S.nerve += 0.5; clue('stores'); } },
 
   { id: 'fake', at: 48, where: 'exchange', hint: 'The money changer’s put the shutters down at the <b>exchange</b>. He says it’s the presidents.', title: 'ДЕВЯТЬ ПРЕЗИДЕНТОВ', sub: 'Nine presidents', run: async () => {
@@ -101,6 +101,7 @@ export const PLACES2 = [
       clerk: I told them! I said, give me another week! And they said, who reads the numbers? | Я говорил! Дайте ещё неделю! А они: да кто эти номера читает?`);
     const k = await choose([{ icon: 'bottle', title: 'Burn the lot', sub: 'The paper, the plates, and nine hundred presidents.' }, { icon: 'hand', title: 'Burn it, and find him some work', sub: 'Lena at the paper needs somebody who minds about ink.' }, { icon: 'cash', title: 'Keep a suitcase of them', sub: 'Nobody reads the numbers.', price: '$3,000' }]);
     if (k === 2) { G.gain(3000, true); S.soul -= 2; S.flags.fakes = true; await say('clerk: You won’t spend them all in one place, will you? | Вы только не тратьте всё в одном месте, ладно?'); } else { S.soul += k ? 2 : 1; if (k) S.flags.printer = true; await say(k ? `
+      me: I know somebody who needs a printer. It’s a newspaper. | Я знаю, где нужен печатник. В газете.
       clerk: A newspaper? With words in it? | Газета? Со словами?
       me: Mostly. | В основном.` : 'clerk: Not that one. That one came out so well. | Только не эту. Эта так хорошо вышла.'); const f = at('garage2', -1.5, 4); G.look.burst(f.x, 0.4, f.z, { n: 26, col: '#FF9A3C', v: 1.2, up: 3.4, g: -2, life: 1.2, size: 0.7, grow: 0.8 }); }
     st.walkOff(W, 0.6, 0.8, 1.7); const C2 = own('exchange', 'changer'); await go('Go back and tell the money changer.', C2, 3);
@@ -133,7 +134,7 @@ export const PLACES2 = [
         palych: Those boys were mine. I paid for their teeth. | Это мои ребята были. Я им зубы вставлял.
         palych: You could have gone and stood across the road for five minutes. | Мог бы пять минут через дорогу постоять.
         me: Semyonych has got a rule. | У Семёныча правило.
-        palych: Your father had one as well. It was a great inconvenience to everybody. | У отца твоего тоже было. Страшное неудобство для всех.
+        palych: Your father had one as well. It was a great inconvenience to everybody. | У отца твоего тоже было. Всем от этого одни неудобства.
         me: You’re always here on a Thursday. | Ты всегда тут по четвергам.
         palych: I don’t like to be at home on Thursdays. | Не люблю по четвергам дома сидеть.
         palych: Now I owe you something. I don’t care for it. | Теперь я тебе должен. Мне это не нравится.`);
@@ -146,7 +147,7 @@ export const PLACES2 = [
       await talk(Y2, `
         semyonych: He went out through the boiler room. He’s thin, for a big man. | Он через котельную ушёл. Вроде крупный, а пролез.
         me: And you? | А ты?
-        semyonych: I’m not thin. It’s only the arm. | А я не пролез. Да рука только.
+        semyonych: I’m not thin. It’s only the arm. | А я не пролез. Да ничего, только рука.
         semyonych: I’m not cross with you. I’d just put you down as somebody who’d stay. | Я не в обиде. Просто думал, ты из тех, кто останется.`); S.soul -= 2; S.flags.steam = 'left';
     }
     roof('sauna', 0, c ? 45 : 95); clue('thursdays'); } },
@@ -181,14 +182,14 @@ export const PLACES2 = [
     const c = await choose([{ icon: 'hand', title: 'Give him his keys back', sub: 'They were in the big one’s pocket.' }, { icon: 'cash', title: 'Keep the keys', sub: 'A flat’s a flat.', price: '$4,000' }]); await go('Tell him.', D, 3);
     if (c === 0) { S.soul += 2; S.flags.keys = 'back'; await talk(D, `
       director: Why would you do that? You know who I am. | Зачем вам это? Вы же знаете, кто я.
-      me: You owe me an answer. | За вами ответ.
+      me: You owe me an answer. | Вы мне ответ должны.
       director: Yes. Not here. | Да. Не здесь.`); } else { S.soul -= 2; S.flags.keys = 'kept'; G.gain(4000, true); await talk(D, `
       director: The small one’s for the back room. It’s my daughter’s. | Маленький ключ — от дальней комнаты. Она дочкина.
-      me: You owe me an answer. | За вами ответ.
+      me: You owe me an answer. | Вы мне ответ должны.
       director: Then you’ll have to come and find me. I haven’t got an address. | Тогда ищите меня сами. Адреса у меня теперь нет.`); }
     st.walkOff(D, 1, 0.4, 1.2); const E2 = burnt ? E : own('casino', 'edik'); await go('Tell Edik it’s over.', E2, 3);
     await talk(E2, `
       edik: Nineteen people, and not one of them went home. They’re back at the tables. | Девятнадцать человек, и ни один домой не пошёл. Обратно за столы сели.` + (burnt ? '' : `
-      edik: The Centre’s frightened off everybody who can count. Would you do it? Be the roof? | Центр всех приличных распугал. Может, вы? Крышей?`));
+      edik: The Centre’s frightened off everybody who can count. Would you do it? Be the roof? | Центр всех приличных распугал. Может, вы возьмётесь? Крышей быть?`));
     if (!burnt) roof('casino'); up(7); clue('held'); } },
 ];

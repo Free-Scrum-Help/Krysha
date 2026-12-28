@@ -123,20 +123,22 @@ export const ACT3 = [
       captain: Look at the cemetery, Kostya. The ones who didn’t change are all in there, holding their car keys. | Сходи на кладбище, Костя. Кто не перестроился, все там стоят. С ключами от машины.`);
     const c = await choose([{ icon: 'paper', title: 'Get the licence', sub: 'You go straight, more or less. Fewer fights, smaller envelopes. He gives you your dad’s file.', price: '$2,000', off: !can(2000) }, { icon: 'roof', title: 'Stay as you are', sub: 'It’s got you this far.' }, { icon: 'train', title: 'Think about the train', sub: 'There’s one every evening at ten past nine.' }]);
     if (c === 0) { pay(2000); S.flags.legal = true; S.flags.file = true; S.flags.war = false; S.soul += 1; for (const k of mine()) { S.roofs[k].share = 0.17; S.roofs[k].mood = Math.max(70, S.roofs[k].mood); } G.you.play('shake', 1.6); C.play('shake', 1.6); await say(`
+        me: All right. Get me the licence. | Ладно. Оформляй лицензию.
         captain: Now, about the name. Krysha Limited is a bit much. | Теперь насчёт названия. «Крыша» как-то уж слишком.
         me: It’s a roofing company. | Мы крыши кроем.
         captain: And the file. You didn’t get it from me. There’s a page missing. I’ve always known there was a page missing. | И папка. Ты её не у меня взял. Там листа не хватает. Я всегда знал, что не хватает.`); G.hud.card('ООО «КРЫША»', 'With a stamp and everything', 4); up(8);
-    } else if (c === 1) { S.flags.war = true; await say('captain: Then I’ll see you in here, or I’ll see you in there. | Тогда увидимся или здесь, или там.'); up(5); } else { await say(`
+    } else if (c === 1) { S.flags.war = true; await say('me: I’ll stay as I am. | Останусь как есть.\ncaptain: Then I’ll see you in here, or I’ll see you in there. | Тогда увидимся или здесь, или там.'); up(5); } else { await say(`
+        me: I keep thinking about the train. | А я всё про поезд думаю.
         captain: My sister went. She cleans offices in Hanover. She was a surgeon. | У меня сестра уехала. В Ганновере конторы моет. Хирургом была.
         captain: She says the buses come when they say they will. | Говорит, автобусы там приходят, когда написано.`);
       const d = await choose([{ icon: 'train', title: 'Go to the station tonight', sub: 'With whatever you’ve got in your pockets. You won’t be back, and you’ll never know.' }, { icon: 'roof', title: 'Stay', sub: 'Who’d look in on Zina?' }]); if (d === 0) return G.story.finale('train'); } } },
 
   { id: 'deputy', at: 53, where: 'square', hint: 'There are posters all over <b>Lenin Square</b>, and you know the face.', title: 'ДЕПУТАТ', sub: 'The candidate', run: async () => {
     const L = cast('lena', at('square', 2, 1)); await go('Look at the posters.', L, 3.2); await talk(L, `
-      lena: Lena, from the Worker. It’s the town council, on Sunday. He’s standing. He’ll get in as well, because he’s bought the pensioners a bus. | Лена, газета «Рабочий». В воскресенье выборы в городской совет. Он идёт. И пройдёт, он пенсионерам автобус купил.
-      me: Viktor Palych? What does he want to be on the council for? | Виктор Палыч? Зачем ему в совет?
-      lena: You can’t arrest a councillor. Not without a vote. And he’ll be the one counting. | Депутата нельзя арестовать. Без голосования. А считать он будет сам.
-      lena: The other one’s a physics teacher. He’s got one poster. He drew it himself. | Второй кандидат учитель физики. У него один плакат. Сам рисовал.
+      lena: Lena, from the Worker. It’s the town council, on Sunday. Your Viktor Palych is standing. And he’ll get in: he’s bought the pensioners a bus. | Лена, газета «Рабочий». В воскресенье выборы в городской совет. Ваш Виктор Палыч идёт. И пройдёт: он пенсионерам автобус купил.
+      me: And what does he want to be on the council for? | А зачем ему в совет?
+      lena: You can’t arrest a councillor. Not without a vote. And he’ll be the one counting. | Депутата нельзя арестовать. Без голосования. А голоса считать он будет сам.
+      lena: The other one’s a physics teacher. He’s got one poster. He drew it himself. | Второй кандидат — учитель физики. У него один плакат. Сам рисовал.
       lena: Their driver’s drunk. Somebody’s got to fetch the old ladies. | Водитель у них пьяный. А старушек кому-то везти надо.`); left(L);
     const b = G.garage.make('bus', -96.3, -40, 0, '#9A1F1A'); b.lent = true; now.bin.push({ remove: () => (b.lent = false) }); todo('Get in the bus. It’s on Lenin Square.', b); await until(() => { aim(b); return G.car === b; });
     const stops = [['zina', 'Old Town', [-200, -12]], ['video', 'the East side', [170, -5]], ['flat', 'the south flats', [140, 95]]], queue = (k) => [0, 1, 2, 3].map((i) => cast(i % 3 ? 'babushka' : 'man', at(k, -3 + i * 1.6, 7 + (i % 2)))); let n = 0; const vera = cast('vera', at('zina', -4, 6)), klava = cast('klava', at('zina', -5.4, 6.4));
@@ -200,6 +202,7 @@ export const ACT3 = [
       dima: Everybody’s always looking after me. Who’s looking after her? | Все всё время меня берегут. А её кто бережёт?`);
     const c = await choose([{ icon: 'hand', title: 'Take the can off him', sub: 'There’s a kiosk to build, and it won’t get built from prison.' }, { icon: 'fist', title: 'Give him a light', sub: 'It’s Viktor Palych’s casino, and it’s Monday.' }]);
     if (c === 0) { S.soul += 2; up(3); await say(`
+        me: Give me the can. | Дай сюда канистру.
         dima: What do I do, then? | И чего мне тогда делать?
         me: Can you hold a hammer? | Молоток держать умеешь?
         dima: I can learn. | Научусь.`); burn = 0; G.look.boom.intensity = 0; await black(() => { S.hour = 12; const h = at('zina', 0, 3); G.you.x = h.x; G.you.z = h.z; }); await say('zina: It’s crooked. | Косо.'); await say('dima: It’s got a door, Mum. | Зато с дверью, мам.'); S.flags.casino = 'spared'; G.hud.card('НОВЫЙ ЛАРЁК', 'Same place, new shelves, and a door', 4); }
@@ -212,7 +215,7 @@ export const ACT3 = [
       sanya: It isn’t the money. There’s a black book. Everything he’s ever paid for is in it. Who, when, how much. | Дело не в деньгах. Там чёрная книжка. Всё, за что он платил. Кому, когда, сколько.
       tolik: He writes it all down. He was in prison with an accountant. | Он всё записывает. С бухгалтером сидел.`);
     await talk(s, `
-      sanya: First we look. Once round, a long way back. An ambush you haven’t walked through is only a queue. | Сначала смотрим. Один круг, издалека. Засада без разведки это просто очередь.`); await st.leg(async () => { await st.wheels('Get a car, and wait for the van by the casino.', at('casino', 0, 12), 24); const V0 = st.drives('van', [[4, 2], [3, 2], [3, 3], [2, 3], [2, 4], [3, 4], [4, 4]], 11, '#8C8F92'); st.soon(9, () => chat(`
+      sanya: First we look. Once round, a long way back. An ambush you haven’t walked through is only a queue. | Сначала смотрим. Один круг, издалека. Засада без разведки — это просто очередь.`); await st.leg(async () => { await st.wheels('Get a car, and wait for the van by the casino.', at('casino', 0, 12), 24); const V0 = st.drives('van', [[4, 2], [3, 2], [3, 3], [2, 3], [2, 4], [3, 4], [4, 4]], 11, '#8C8F92'); st.soon(9, () => chat(`
       sanya: Casino, twenty past. Two get out, two stay in. | Казино, ровно в двадцать минут. Двое вышли, двое сидят.
       tolik: The one on the left’s eating a pie. | Тот, что слева, пирожок ест.
       sanya: Write that down. | Запиши.
@@ -248,7 +251,7 @@ export const ACT3 = [
       director: There wasn’t any. I know. I think about it every year, when it starts to snow. | Снега не было. Я знаю. Каждый год, как снег пойдёт, я об этом думаю.`);
     if (S.flags.factory === 'workers') { S.flags.gusev = true; await say(`
         director: They let me in, you know. The workers. They gave me a saucepan. | А меня ведь пустили. Рабочие. Кастрюлю подарили.
-        director: I’ve written it down. All of it. I’ve signed it. | Я всё записал. Всё как было. И подписал.`); } else { S.flags.gusev = can(1000) && (await choose([{ icon: 'paper', title: 'Pay him to write it down', sub: 'And sign it. He’s got nothing else left to sell.', price: '$1,000' }, { icon: 'no', title: 'Leave him up here', sub: 'You’ve heard it now. It’s enough.' }])) === 0; if (S.flags.gusev) { pay(1000); await say('director: I’d have done it for five hundred. | Я бы и за пятьсот написал.'); } else await say('director: Mind the third step. It’s loose. | На третьей ступеньке осторожно. Шатается.'); }
+        director: I’ve written it down. All of it. I’ve signed it. | Я всё записал. Всё как было. И подписал.`); } else { S.flags.gusev = can(1000) && (await choose([{ icon: 'paper', title: 'Pay him to write it down', sub: 'And sign it. He’s got nothing else left to sell.', price: '$1,000' }, { icon: 'no', title: 'Leave him up here', sub: 'You’ve heard it now. It’s enough.' }])) === 0; if (S.flags.gusev) { pay(1000); await say('me: A thousand dollars. Write it down, the way it was, and sign it. | Тысяча долларов. Напишите всё как было и подпишите.\ndirector: I’d have done it for five hundred. | Я бы и за пятьсот написал.'); } else await say('director: Mind the third step. It’s loose. | На третьей ступеньке осторожно. Шатается.'); }
     await st.move(() => { G.shot = null; const p = at('works', 0, 2); y.x = p.x; y.z = p.z; y.y = G.city.height(p.x, p.z); G.cutting = false; G.hud.hide(false); G.arm(); }); D.remove(); S.flags.vp = true; S.nerve += 0.3; st.clue('sleeve'); } },
 
   { id: 'paper', at: 76, where: 'depot', hint: 'Lena’s at the printing works, by the <b>station yard</b>. She wants to see the book.', title: 'ГАЗЕТА', sub: 'The paper', run: async () => {
@@ -262,7 +265,7 @@ export const ACT3 = [
         lena: You’re joking. | Ты шутишь.
         me: No. | Нет.
         lena: Then get out of my printing works. | Тогда вон из моей типографии.`); left(L); return; }
-    if (legal && c === 1) S.flags.captain = 'spared'; await evening(23); S.gun = true; S.ammo = Math.max(S.ammo, 32); G.lawless = true; const p = at('depot', 0, 4); L.idle = L.pose = 'scared'; await say('lena: The machine takes twenty minutes. Kostya, there are cars. | Машине двадцать минут надо. Костя, там машины подъехали.'); snd.play('skid'); await st.hold(p, [{ n: 3, bat: 1 }, { n: 4, bat: 1, gun: 1 }, { n: 4, gun: 2, hp: 50 }], 'Keep them out while it prints.'); G.lawless = false; S.heat = 0;
+    if (legal && c === 1) S.flags.captain = 'spared'; await evening(23); S.gun = true; S.ammo = Math.max(S.ammo, 32); G.lawless = true; const p = at('depot', 0, 4); L.idle = L.pose = 'scared'; await say('lena: The machine takes twenty minutes. Kostya, there are cars. | Печатать двадцать минут. Костя, там машины подъехали.'); snd.play('skid'); await st.hold(p, [{ n: 3, bat: 1 }, { n: 4, bat: 1, gun: 1 }, { n: 4, gun: 2, hp: 50 }], 'Keep them out while it prints.'); G.lawless = false; S.heat = 0;
     L.pose = L.idle = 'idle'; await go('It’s stopped. Go and look.', L, 3); if (G.car) leave(true); await talk(L, `
       lena: Smell that. That’s ink. | Чувствуешь запах? Это краска.
       lena: What do I put for the headline? | Какой заголовок ставить?

@@ -11,8 +11,8 @@ The words were written for this game, in English and in Russian. If you use the 
 
 ## Russian dialogue pilot
 
-The replacement takes in `m-station.bin` are original
+The 20 exact-text matching replacement takes in `m-station.bin` are original
 computer-generated speech made for Krysha using OpenAI Sound. Four separate
 fictional voice profiles were used; no person was impersonated or sampled.
-The original script is unchanged. All other recordings retain their original
+The final dev script is unchanged by this PR; five revised lines use dev recordings. All other recordings retain their original
 credits above. See [pilot scope and listening notes](../docs/voice/README.md).

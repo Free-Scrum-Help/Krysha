@@ -243,7 +243,7 @@ const B = {
     semyonych: Here. And come on Friday, your back’s like a plank. | Держи. И в пятницу приходи, спина как доска.
     edik: With the compliments of the house. | От заведения, с уважением.`,
   grudge: `
-    zina: Here. It’s been a thin day. | Вот. Худой день был.
+    zina: Here. It’s been a thin day. | Вот. Слабый день был.
     lyuda: It’s all there. Count it. | Всё тут. Считай.
     woman: Same again tomorrow, I suppose. | И завтра опять, да?
     sveta: Here. | Вот.
@@ -330,7 +330,7 @@ const B = {
   dropped: `
     lyuda: Really? Well. Thank you. | Правда? Ну. Спасибо.
     woman: Really? Thank you. | Правда? Спасибо.
-    sveta: Well. There you are after all. | Ну вот. Всё-таки ты это ты.
+    sveta: Well. There you are after all. | Ну вот. Всё-таки ты — это ты.
     clerk: I don’t know what to say. | Я не знаю, что сказать.
     genka: Seriously? You’re all right! | Серьёзно? Нормальный ты!
     slava: Really? Bring the car in, I’ll do the brakes. | Правда? Пригоняй машину, тормоза сделаю.

@@ -35,8 +35,9 @@ export const ACT2 = [
         me: And I’ve got a notebook full of numbers. | И тетрадка есть, с цифрами.
         teacher: Four hundred tons of copper in two years. And letters in the margin. V, P. Does that mean anything to you? | Четыреста тонн меди за два года. И буквы на полях. В, П. Вам это что-нибудь говорит?
         me: Yes. | Да.`); S.flags.vp = true; st.clue('letters'); };
-    if (d === 0) { G.gain(1000, true); S.soul -= 1; up(4); await say('teacher: Can I get the exercise books out of the back? | Можно я только тетради из багажника заберу?'); st.walkOff(o, 0.6, 0.8, 1.5); return; } if (d === 1) { pay(400); S.soul += 2; up(1); await book(); st.walkOff(o, 0.6, 0.8, 1.5); return; }
+    if (d === 0) { G.gain(1000, true); S.soul -= 1; up(4); await say('me: I’m taking the car. | Машину я забираю.\nteacher: Can I get the exercise books out of the back? | Можно я только тетради из багажника заберу?'); st.walkOff(o, 0.6, 0.8, 1.5); return; } if (d === 1) { pay(400); S.soul += 2; up(1); await say('me: Take your time. I’ll pay him back myself. | Не торопитесь. Я сам ему отдам.'); await book(); st.walkOff(o, 0.6, 0.8, 1.5); return; }
     await say(`
+        me: Who sold you the bricks? | Кто вам продал эти кирпичи?
         teacher: A man with a gold tooth, behind the works. He gave me a receipt. It’s a very good receipt. | Человек с золотым зубом, за заводом. Он мне квитанцию дал. Очень хорошая квитанция.
         me: Has he got any more bricks? | А кирпичи у него ещё есть?
         teacher: He had a whole wall. | У него их целая стена.`); free(o); G.after(20, () => o.remove());
@@ -178,7 +179,7 @@ export const ACT2 = [
       me: She’ll say yes. | Она согласится.
       lyokha: You think so? You’ll have to do the toasts. You’re good at toasts. | Думаешь? Тосты ты будешь говорить. У тебя хорошо получается.
       lyokha: And listen, that notebook. I showed it to a bloke who knows about metal. Was that all right? | Слушай, а тетрадку ту я одному показал, он в металле понимает. Ничего, что я показал?`);
-    if (!S.gun) { S.gun = true; mate('sanya'); await say('sanya: Kostya. Take this, and don’t ask. There’s a car been round the block three times. | Костя. Возьми, и не спрашивай. Машина третий круг вокруг рынка делает.'); } S.ammo = Math.max(S.ammo, 40); S.weapon = 'gun'; G.arm(); G.lawless = true; snd.play('skid');
+    if (!S.gun) { S.gun = true; mate('sanya'); await say('sanya: Kostya. Take this, and don’t ask. There’s a car been round the block three times. | Костя. Возьми, и не спрашивай. Одна машина уже третий круг вокруг рынка делает.'); } S.ammo = Math.max(S.ammo, 40); S.weapon = 'gun'; G.arm(); G.lawless = true; snd.play('skid');
     const m = G.city.spots.market, list = [-9, -4, 4, 9].map((x, i) => foe(i % 2 ? 'rival' : 'lad', { x: m.x + x, z: m.z + 24 + (i % 2) * 5 }, { gun: true, hp: 40, hit: 7, sees: 60, cool: 1.5 + i * 0.4 })); G.hud.page(input.touch ? 'Hold the shield to aim. The button shoots.' : 'Hold right click to aim, left click to shoot.'); const K = foe('kastet', { x: m.x + 1, z: m.z + 33 }, { code: 'kastet', gun: true, hp: 90, hit: 9, sees: 60, cool: 3 });
     await say('kastet: Kostya! The Centre says hello! You read too much! | Костян! Центр привет передаёт! Читаешь много!'); L.safe = true; await beaten([...list, K], 'It’s Kastet, and they’ve all got guns.'); await wait(1.2); G.lawless = false; S.heat = 0;
     const l = crewNpc('lyokha') || L; l.crew = null; l.team = 'civ'; l.keep = true; l.mode = 'script'; l.script = () => { l.speed = 0; }; now.bin.push(l); st.know('lyokha', l); if (l.inCar) l.inCar = null; const y = G.you; if (far(l.x, l.z, y.x, y.z) > 14) { l.x = y.x + 4; l.z = y.z + 2; G.city.push(l, 0.4); } l.down = true; l.downT = 0; l.lie = 1; S.crew = S.crew.filter((c) => c.id !== 'lyokha'); S.lost.push('lyokha'); aim(l); G.hud.job('Where’s Lyokha?'); await until(() => far(l.x, l.z, y.x, y.z) < 2.6); G.hud.job(''); await wait(0.5);
