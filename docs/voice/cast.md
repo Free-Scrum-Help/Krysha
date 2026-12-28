@@ -37,3 +37,7 @@ Original fictional Russian-speaking man, Kostya, in his mid-thirties, from a fac
 ### Candidate B
 
 Original fictional Russian-speaking man, Kostya, aged about thirty-eight, grew up in an ordinary Russian industrial town. Native Russian conversational stress, unforced vowel reduction, low dark baritone with a slightly dry grain and a compact chest resonance, habitual speaking pitch around 95–115 Hz. More weathered, matter-of-fact and spare than a polished narrator. Real small breaths, varying pauses and slight changes of volume; questions lift only at the end, statements settle. One familiar listener at a kitchen table, no acting, no announcer voice, no artificial pitch processing. Close dry microphone.
+
+## Krysha 2 Kostya — reference identity gate (28 December, follow-up)
+
+The selected voice is now the first five lines in `kostya-reference.mp3` on dev, not the earlier B profile. No saved profile is yet approved to reproduce it. Four separately saved fictional candidates were tested using the same three scripted lines, with scores 0.62, 0.70, 0.70 and 0.68. All fall below the 0.72 rejection threshold. No candidate ID is designated as Kostya and none replaces the runtime dialogue. See [saved-profile auditions](kostya-saved-auditions.md). The approved recording is preserved.

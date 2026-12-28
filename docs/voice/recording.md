@@ -6,7 +6,7 @@ There are 3,727 lines, and nobody can change voice halfway through a story, so w
 
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
-| 1 | Kostya: he's candidate B. Five test lines again, and his first four chapters | 36 | Nothing yet. Igor listens first |
+| 1 | Kostya: a saved voice, as close as you can get to `kostya-reference.mp3`, and 36 lines in it | 36 | Nothing yet. Igor listens first |
 | 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,277 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,049 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
@@ -30,15 +30,16 @@ He's the one you hear most: 861 lines, 472 of them in Krysha 2. In the pilot he 
 
 He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
-**Igor's picked, 28 December: Kostya is candidate B.** Use the B description in `cast.md` for everything he says in Krysha 2. He liked B best on eleven of the fourteen, so keep those recordings as they are: 4, 5, 6, 8 to 12 and 14. Lines 1 and 13 were two of them, but their words have changed since. On 2, 3 and 7 he liked the way A said them: lower, and settling at the end.
+**Igor's picked, 28 December: Kostya is the man in [`kostya-reference.mp3`](kostya-reference.mp3).** That's the first five lines of the 36-line recording. The other 31 came from a second take, and they're somebody else, and so is the B he liked before. Three takes from one description gave us three men.
 
-Before the whole part, one thing to prove: that B can stay the same man. In the test he changes partway through. Lines 10, 11 and 13 are the most like him, so that's the voice to hold on to. **Send these 36 next:**
+**So don't make him from a description again. Save him once, and use the saved voice for every line.** Part 2 says how. Then record these 36 again, all of them, in the saved voice:
 
-- Lines 1 and 13 with their new words, said just as B said them before: «Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.» and «Он купил билет сюда. А дошёл я. Через двадцать один год.»
-- Lines 2, 3 and 7 again, in B's voice, said the way A says them.
+- Lines 1, 13, 2, 3 and 7 of the test, in that order: the five in the reference. Say them the way they're said there.
 - All of his lines in `m-room`, `m-note`, `m-meter` and `m-fares`: 9, 4, 6 and 12.
 
-Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. What we learned from the first tries still goes for him and everybody else:
+Do them in **three separate recordings** on purpose, so we can see that he's the same man in all three. Check each one: `python tools/voice/same.py docs/voice/kostya-reference.mp3 <take>.mp3 <speaker model>.onnx`. It should say 0.8 or more, and so should the three against each other. Put them in `docs/voice/kostya-next.mp3`, and wait for a yes before going on. The nine B lines he liked before (4, 5, 6, 8 to 12 and 14) get recorded again with the rest of his part.
+
+What still goes for him and everybody else:
 
 - **Around 95 to 120 Hz for Kostya.** Never shift the pitch.
 - **Leave the pauses alone, and the breaths.** Don't trim silence inside a line.
@@ -51,10 +52,14 @@ Arsen's how it should be. He's the same man in all eleven lines, and he still so
 
 ## 2. How to keep somebody the same person
 
-The sound tool makes a new voice every time you ask, so asking line by line gives you a different man each time. Instead:
+The sound tool makes a new voice every time you describe one, even if the description's word for word the same. So:
 
+- **Save each person's voice once, and use it by its ID.** Other people who've used the Codex Sound plugin say it can create a voice, list the saved ones, and take a `voice_id` when it speaks (`sound.create_voice`, `sound.list_voices`, `sound.get_voice`). We haven't tried it ourselves, so look at what your tool really offers. Write the ID in `docs/voice/cast.md` next to the description. If it asks for permission to save a voice in the account, ask Igor.
+- **Or carry on from a take you've got.** The tool also saves a `.dat` file next to each recording, so it can be continued. If you've still got the one for a take Igor's picked, that's the best way of all: it's him. Try it, and check with `same.py`.
+- **If you can't do either, stop and say so in the pull request.** Don't send another take made from a description.
+- **Check every take with `same.py`** against the first one Igor said yes to.
 - **Record one character at a time, in long takes.** Give it as many of their lines as fit in one recording, one after another, with a second of silence between them. Then cut it up at the silences.
-- **Use the same description of the voice every time, word for word.** Keep them all in one file, `docs/voice/cast.md`, so step 3 can use them too.
+- **Keep everybody's description and voice ID in one file**, `docs/voice/cast.md`, so step 3 can use them too.
 - **Check the take before you cut it.** A voice can change partway through. If it has, do the whole take again.
 - Any line that comes out wrong: do it again along with a few of their other lines, not by itself.
 
