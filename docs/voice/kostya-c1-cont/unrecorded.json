@@ -1,0 +1,188 @@
+[
+  {
+    "pack": "m-rudakov",
+    "who": "me",
+    "en": "It’s the Colonel’s.",
+    "ru": "Полковника."
+  },
+  {
+    "pack": "m-rudakov",
+    "who": "me",
+    "en": "Two of your men are guarding a warehouse on the Estate.",
+    "ru": "Двое ваших охраняют склад в посёлке."
+  },
+  {
+    "pack": "m-rudakov",
+    "who": "me",
+    "en": "Do you count them?",
+    "ru": "Вы их считаете?"
+  },
+  {
+    "pack": "m-rudakov",
+    "who": "me",
+    "en": "What would it take, to do it every night?",
+    "ru": "А что нужно, чтобы так каждую ночь?"
+  },
+  {
+    "pack": "m-granit",
+    "who": "me",
+    "en": "I know that paper.",
+    "ru": "Я знаю эту бумагу."
+  },
+  {
+    "pack": "m-granit",
+    "who": "me",
+    "en": "It’s got a number in the corner. They’re done on the machine next to my desk.",
+    "ru": "Тут номер в углу. Их печатают на машине рядом с моим столом."
+  },
+  {
+    "pack": "m-granit",
+    "who": "me",
+    "en": "That’s our yard. That’s the second floor’s door.",
+    "ru": "Это наш двор. И дверь второго этажа."
+  },
+  {
+    "pack": "m-granit",
+    "who": "me",
+    "en": "I took Arsen away from my own boss.",
+    "ru": "Я Арсена у собственного начальника отбил."
+  },
+  {
+    "pack": "m-news",
+    "who": "me",
+    "en": "What’s happened?",
+    "ru": "А что случилось?"
+  },
+  {
+    "pack": "m-news",
+    "who": "me",
+    "en": "Don’t you want to see it first?",
+    "ru": "А посмотреть сначала не хотите?"
+  },
+  {
+    "pack": "m-news",
+    "who": "me",
+    "en": "And have they?",
+    "ru": "А их подняли?"
+  },
+  {
+    "pack": "m-vesta",
+    "who": "me",
+    "en": "What do you do here?",
+    "ru": "И что вы тут делаете?"
+  },
+  {
+    "pack": "m-vesta",
+    "who": "me",
+    "en": "Judges, militsiya, television, lorries. It’s all one account.",
+    "ru": "Судьи, милиция, телевизор, фуры. Всё с одного счёта."
+  },
+  {
+    "pack": "m-vesta",
+    "who": "me",
+    "en": "“Roof repairs.” There must be some roof.",
+    "ru": "«Ремонт крыши». Вот это, наверное, крыша."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "I’ve come about the roof.",
+    "ru": "Я насчёт крыши."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "Eleven million dollars have been spent on mending it.",
+    "ru": "На её ремонт ушло одиннадцать миллионов долларов."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "Twenty-four floors, and then a ladder, and then a door with a new lock on it.",
+    "ru": "Двадцать четыре этажа, потом лестница, потом дверь с новым замком."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "One room, right under the spire. A chair, a heater, and a telephone with no dial. There’s a five on it.",
+    "ru": "Одна комната, под самым шпилем. Стул, обогреватель и телефон без диска. На нём цифра пять."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "There are only four floors where I work.",
+    "ru": "А у нас на работе всего четыре этажа."
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "And if it does ring?",
+    "ru": "А если зазвонит?"
+  },
+  {
+    "pack": "m-roof",
+    "who": "me",
+    "en": "So who’s on the other end?",
+    "ru": "А кто на том конце?"
+  },
+  {
+    "pack": "m-six",
+    "who": "me",
+    "en": "Why didn’t you tell them about the bank?",
+    "ru": "Почему ты не сказал им про банк?"
+  },
+  {
+    "pack": "m-six",
+    "who": "me",
+    "en": "Eleven minutes past.",
+    "ru": "Одиннадцать минут седьмого."
+  },
+  {
+    "pack": "m-six",
+    "who": "me",
+    "en": "Why didn’t you use it?",
+    "ru": "Почему ты им не воспользовался?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "Is there anybody left to ask?",
+    "ru": "Спросить-то есть у кого?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "What am I asking them?",
+    "ru": "Что мне у них спросить?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "Who did he tell?",
+    "ru": "Кому он сказал?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "Posted it where?",
+    "ru": "Куда отправил?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "To the top of what?",
+    "ru": "На самый верх чего?"
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "I’m not from them. My father was the thirty-first.",
+    "ru": "Я не от них. Мой отец был тридцать первым."
+  },
+  {
+    "pack": "m-towns",
+    "who": "me",
+    "en": "They all wrote to him. All thirty-one. So Dad did, too. He never told us.",
+    "ru": "Они все ему написали. Все тридцать один. Значит, и папа тоже. А нам не сказал."
+  }
+]

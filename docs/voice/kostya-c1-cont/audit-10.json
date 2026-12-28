@@ -1,0 +1,387 @@
+{
+  "batch": 10,
+  "source": "take-10.mp3",
+  "lines": 20,
+  "speaker_similarity": 0.848,
+  "pitch_hz": 100.6,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 46.34,
+  "duration": 85.0,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "Что он сказал?",
+      "spoken": "Что он сказал?",
+      "take": 10,
+      "start": 0.0,
+      "end": 3.365,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.85
+      ],
+      "uncertain_boundary": false,
+      "heard": "что он сказал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "Это баня.",
+      "spoken": "Это баня.",
+      "take": 10,
+      "start": 3.365,
+      "end": 5.972,
+      "trimmed_edge_seconds": [
+        4.045,
+        5.445
+      ],
+      "uncertain_boundary": false,
+      "heard": "это баня",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "Помните, какая кнопка?",
+      "spoken": "Помните, какая кнопка?",
+      "take": 10,
+      "start": 5.972,
+      "end": 9.515,
+      "trimmed_edge_seconds": [
+        6.682,
+        8.892
+      ],
+      "uncertain_boundary": false,
+      "heard": "помните какая кнопка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "Девятнадцать зелёных лампочек и четыреста красных. Мы проиграли.",
+      "spoken": "Девятнадцать зелёных лампочек и четыреста красных. Мы проиграли.",
+      "take": 10,
+      "start": 9.515,
+      "end": 16.408,
+      "trimmed_edge_seconds": [
+        10.215,
+        15.825
+      ],
+      "uncertain_boundary": false,
+      "heard": "девятнадцать зеленых лампочек и четыреста красных мы проиграли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "Но в зале всего шестьдесят человек.",
+      "spoken": "Но в зале всего шестьдесят человек.",
+      "take": 10,
+      "start": 16.408,
+      "end": 20.756,
+      "trimmed_edge_seconds": [
+        17.138,
+        20.218
+      ],
+      "uncertain_boundary": false,
+      "heard": "но в зале всего шестьдесят человек",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-nineteen",
+      "who": "me",
+      "ru": "По рядам бегает один человек. В каждой руке карточка, и ещё три в зубах.",
+      "spoken": "По ряда́м бегает один человек. В каждой руке карточка, и ещё три в зубах.",
+      "take": 10,
+      "start": 20.756,
+      "end": 27.775,
+      "trimmed_edge_seconds": [
+        21.476,
+        27.206
+      ],
+      "uncertain_boundary": false,
+      "heard": "по рядам бегает один человек в каждой руке карточка и еще три в зубах",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-buttons",
+      "who": "me",
+      "ru": "Это нарушение закона?",
+      "spoken": "Это нарушение закона?",
+      "take": 10,
+      "start": 27.775,
+      "end": 31.232,
+      "trimmed_edge_seconds": [
+        28.535,
+        30.565
+      ],
+      "uncertain_boundary": false,
+      "heard": "это нарушение закона",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-buttons",
+      "who": "me",
+      "ru": "Все сорок?",
+      "spoken": "Все сорок?",
+      "take": 10,
+      "start": 31.232,
+      "end": 33.818,
+      "trimmed_edge_seconds": [
+        32.022,
+        33.242
+      ],
+      "uncertain_boundary": false,
+      "heard": "все сорок",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-buttons",
+      "who": "me",
+      "ru": "«Зарплата выплачивается в срок, в руки, раньше всего остального». Одна строчка. Её мог бы написать отец.",
+      "spoken": "«Зарплата выплачивается в срок, в ру́ки, раньше всего остального». Одна строчка. Её мог бы написать отец.",
+      "take": 10,
+      "start": 33.818,
+      "end": 43.443,
+      "trimmed_edge_seconds": [
+        34.578,
+        42.828
+      ],
+      "uncertain_boundary": false,
+      "heard": "зарплата выплачивается в срок в руки раньше всего остального одна строчка ее мог бы написать отец",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-buttons",
+      "who": "me",
+      "ru": "Двести пять — за. Двести четыре — против.",
+      "spoken": "Двести пять — за. Двести четыре — против.",
+      "take": 10,
+      "start": 43.443,
+      "end": 48.331,
+      "trimmed_edge_seconds": [
+        44.093,
+        47.813
+      ],
+      "uncertain_boundary": false,
+      "heard": "двести пять за двести четыре против",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-prices",
+      "who": "me",
+      "ru": "Кто цены установил?",
+      "spoken": "Кто це́ны установил?",
+      "take": 10,
+      "start": 48.331,
+      "end": 51.43,
+      "trimmed_edge_seconds": [
+        48.991,
+        50.851
+      ],
+      "uncertain_boundary": false,
+      "heard": "кто цены установил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-prices",
+      "who": "me",
+      "ru": "Я его выиграл.",
+      "spoken": "Я его выиграл.",
+      "take": 10,
+      "start": 51.43,
+      "end": 54.435,
+      "trimmed_edge_seconds": [
+        52.13,
+        53.72
+      ],
+      "uncertain_boundary": false,
+      "heard": "я его выиграл",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-prices",
+      "who": "me",
+      "ru": "Кому отдать?",
+      "spoken": "Кому отдать?",
+      "take": 10,
+      "start": 54.435,
+      "end": 57.136,
+      "trimmed_edge_seconds": [
+        55.275,
+        56.595
+      ],
+      "uncertain_boundary": false,
+      "heard": "кому отдать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-prices",
+      "who": "me",
+      "ru": "Она за восемь часовых поясов отсюда, с оленем.",
+      "spoken": "Она за восемь часовых поясов отсюда, с оленем.",
+      "take": 10,
+      "start": 57.136,
+      "end": 62.362,
+      "trimmed_edge_seconds": [
+        57.946,
+        61.726
+      ],
+      "uncertain_boundary": false,
+      "heard": "она за восемь часовых поясов оттуда с оленем",
+      "character_error": 0.059,
+      "word_differences": [
+        [
+          "replace",
+          "отсюда",
+          "оттуда"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "pack": "m-judgeback",
+      "who": "me",
+      "ru": "Как олень?",
+      "spoken": "Как олень?",
+      "take": 10,
+      "start": 62.362,
+      "end": 64.844,
+      "trimmed_edge_seconds": [
+        63.112,
+        64.322
+      ],
+      "uncertain_boundary": false,
+      "heard": "как олень",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-judgeback",
+      "who": "me",
+      "ru": "Да. И серая книга. И плёнка.",
+      "spoken": "Да. И серая книга. И плёнка.",
+      "take": 10,
+      "start": 64.844,
+      "end": 69.237,
+      "trimmed_edge_seconds": [
+        65.554,
+        68.424
+      ],
+      "uncertain_boundary": false,
+      "heard": "да и серая книга и пленка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-judgeback",
+      "who": "me",
+      "ru": "Весь?",
+      "spoken": "Весь?",
+      "take": 10,
+      "start": 69.237,
+      "end": 71.483,
+      "trimmed_edge_seconds": [
+        70.167,
+        70.887
+      ],
+      "uncertain_boundary": false,
+      "heard": "весь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-nobody",
+      "who": "me",
+      "ru": "Какие вызовы?",
+      "spoken": "Какие вызовы?",
+      "take": 10,
+      "start": 71.483,
+      "end": 74.404,
+      "trimmed_edge_seconds": [
+        72.243,
+        73.813
+      ],
+      "uncertain_boundary": false,
+      "heard": "какие вызовы",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-nobody",
+      "who": "me",
+      "ru": "Вы им платили, чтобы они не работали.",
+      "spoken": "Вы им платили, чтобы они не работали.",
+      "take": 10,
+      "start": 74.404,
+      "end": 78.717,
+      "trimmed_edge_seconds": [
+        75.094,
+        78.174
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы им платили чтобы они не работали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 20,
+      "pack": "m-nobody",
+      "who": "me",
+      "ru": "Насчёт дождя он прав. Вот что хуже всего.",
+      "spoken": "Насчёт дождя он прав. Вот что хуже всего.",
+      "take": 10,
+      "start": 78.717,
+      "end": 85.0,
+      "trimmed_edge_seconds": [
+        79.377,
+        83.067
+      ],
+      "uncertain_boundary": false,
+      "heard": "насчт дождя он прав вот что хуже всего",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "насчет",
+          "насчт"
+        ]
+      ]
+    }
+  ]
+}

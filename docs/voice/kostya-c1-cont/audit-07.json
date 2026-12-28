@@ -1,0 +1,399 @@
+{
+  "batch": 7,
+  "source": "take-07.mp3",
+  "lines": 19,
+  "speaker_similarity": 0.821,
+  "pitch_hz": 132.2,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 48.68,
+  "duration": 81.8,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-morning",
+      "who": "me",
+      "ru": "И что вы будете делать?",
+      "spoken": "И что вы будете делать?",
+      "take": 7,
+      "start": 0.0,
+      "end": 3.968,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.35
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что вы будете делать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-morning",
+      "who": "me",
+      "ru": "Все всё знают. И никто не ушёл в отставку. А отца невесты повысили.",
+      "spoken": "Все всё знают. И никто не ушёл в отставку. А отца невесты повысили.",
+      "take": 7,
+      "start": 3.968,
+      "end": 10.816,
+      "trimmed_edge_seconds": [
+        4.668,
+        10.218
+      ],
+      "uncertain_boundary": false,
+      "heard": "все вс знают и никто не ушел в отставку а отца невесты повысили",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Что мне делать с железными дорогами?",
+      "spoken": "Что мне делать с железными дорогами?",
+      "take": 7,
+      "start": 10.816,
+      "end": 15.292,
+      "trimmed_edge_seconds": [
+        11.476,
+        14.676
+      ],
+      "uncertain_boundary": false,
+      "heard": "что мне делать с железными дорогами",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Забирайте свою коробку.",
+      "spoken": "Забирайте свою коробку.",
+      "take": 7,
+      "start": 15.292,
+      "end": 18.987,
+      "trimmed_edge_seconds": [
+        16.112,
+        18.352
+      ],
+      "uncertain_boundary": false,
+      "heard": "забирайте свою коробку",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Коробка останется у меня.",
+      "spoken": "Коробка останется у меня.",
+      "take": 7,
+      "start": 18.987,
+      "end": 22.633,
+      "trimmed_edge_seconds": [
+        19.727,
+        22.037
+      ],
+      "uncertain_boundary": false,
+      "heard": "коробка останется у меня",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Он посмотрел на часы. За четыре года я ни разу не видел, чтобы он смотрел на часы.",
+      "spoken": "Он посмотрел на часы. За четыре года я ни разу не видел, чтобы он смотрел на часы.",
+      "take": 7,
+      "start": 22.633,
+      "end": 30.243,
+      "trimmed_edge_seconds": [
+        23.373,
+        29.623
+      ],
+      "uncertain_boundary": false,
+      "heard": "он посмотрел на часы за четыре года я ни разу не видел чтоб он смотрел на часы",
+      "character_error": 0.018,
+      "word_differences": [
+        [
+          "replace",
+          "чтобы",
+          "чтоб"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Я попросил позвонить и набрал Пятницкую. Трубку сняла Нюра. Она пела.",
+      "spoken": "Я попросил позвонить и набрал Пятницкую. Трубку сняла́ Нюра. Она пела.",
+      "take": 7,
+      "start": 30.243,
+      "end": 37.554,
+      "trimmed_edge_seconds": [
+        30.953,
+        36.983
+      ],
+      "uncertain_boundary": false,
+      "heard": "я попросил позвонить и набрал пятницкую трубку сняла нюра она пела",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-tea",
+      "who": "me",
+      "ru": "Кто-то что-то подписал. Или не подписал.",
+      "spoken": "Кто-то что-то подписал. Или не подписал.",
+      "take": 7,
+      "start": 37.554,
+      "end": 42.385,
+      "trimmed_edge_seconds": [
+        38.204,
+        41.784
+      ],
+      "uncertain_boundary": false,
+      "heard": "чтото чтото подписал или не подписал",
+      "character_error": 0.033,
+      "word_differences": [
+        [
+          "replace",
+          "кто то что то",
+          "чтото чтото"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Сказали, мимо «Щита» его не везти.",
+      "spoken": "Сказали, мимо «Щита» его не везти.",
+      "take": 7,
+      "start": 42.385,
+      "end": 46.425,
+      "trimmed_edge_seconds": [
+        43.085,
+        45.855
+      ],
+      "uncertain_boundary": false,
+      "heard": "сказали мимо счита его не везти",
+      "character_error": 0.091,
+      "word_differences": [
+        [
+          "replace",
+          "щита",
+          "счита"
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Мимо «Щита».",
+      "spoken": "Мимо «Щита».",
+      "take": 7,
+      "start": 46.425,
+      "end": 49.123,
+      "trimmed_edge_seconds": [
+        46.825,
+        48.465
+      ],
+      "uncertain_boundary": false,
+      "heard": "мимо счета",
+      "character_error": 0.25,
+      "word_differences": [
+        [
+          "replace",
+          "щита",
+          "счета"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Откройте.",
+      "spoken": "Откройте.",
+      "take": 7,
+      "start": 49.123,
+      "end": 51.63,
+      "trimmed_edge_seconds": [
+        49.873,
+        51.053
+      ],
+      "uncertain_boundary": false,
+      "heard": "откройте",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Я знаю.",
+      "spoken": "Я знаю.",
+      "take": 7,
+      "start": 51.63,
+      "end": 54.194,
+      "trimmed_edge_seconds": [
+        52.36,
+        53.67
+      ],
+      "uncertain_boundary": false,
+      "heard": "я знаю",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Я останусь.",
+      "spoken": "Я останусь.",
+      "take": 7,
+      "start": 54.194,
+      "end": 56.886,
+      "trimmed_edge_seconds": [
+        54.464,
+        56.324
+      ],
+      "uncertain_boundary": false,
+      "heard": "я останусь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "Вот пропуск и ключи от машины. Карандаш мой.",
+      "spoken": "Вот пропуск и ключи от машины. Карандаш мой.",
+      "take": 7,
+      "start": 56.886,
+      "end": 62.165,
+      "trimmed_edge_seconds": [
+        57.566,
+        61.536
+      ],
+      "uncertain_boundary": false,
+      "heard": "вот пропуск и ключи от машины карандаш мой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "На первый.",
+      "spoken": "На первый.",
+      "take": 7,
+      "start": 62.165,
+      "end": 64.705,
+      "trimmed_edge_seconds": [
+        62.865,
+        64.135
+      ],
+      "uncertain_boundary": false,
+      "heard": "на первой",
+      "character_error": 0.143,
+      "word_differences": [
+        [
+          "replace",
+          "первый",
+          "первой"
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "pack": "m-thirtytwo",
+      "who": "me",
+      "ru": "С какого?",
+      "spoken": "С какого?",
+      "take": 7,
+      "start": 64.705,
+      "end": 67.248,
+      "trimmed_edge_seconds": [
+        65.355,
+        67.248
+      ],
+      "uncertain_boundary": false,
+      "heard": "с какого",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-notice",
+      "who": "me",
+      "ru": "Сколько тут квартир?",
+      "spoken": "Сколько тут квартир?",
+      "take": 7,
+      "start": 67.248,
+      "end": 70.545,
+      "trimmed_edge_seconds": [
+        67.938,
+        70.228
+      ],
+      "uncertain_boundary": false,
+      "heard": "сколько тут квартир",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-notice",
+      "who": "me",
+      "ru": "Если все двенадцать подпишут, обязаны провести слушания. По закону.",
+      "spoken": "Если все двенадцать подпишут, обязаны провести слушания. По закону.",
+      "take": 7,
+      "start": 70.545,
+      "end": 77.601,
+      "trimmed_edge_seconds": [
+        71.275,
+        77.005
+      ],
+      "uncertain_boundary": false,
+      "heard": "если все двенадцать подпишут обязаны провести слушания по закону",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-notice",
+      "who": "me",
+      "ru": "А кто против?",
+      "spoken": "А кто против?",
+      "take": 7,
+      "start": 77.601,
+      "end": 81.8,
+      "trimmed_edge_seconds": [
+        78.281,
+        79.841
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что против",
+      "character_error": 0.1,
+      "word_differences": [
+        [
+          "replace",
+          "кто",
+          "что"
+        ]
+      ]
+    }
+  ]
+}

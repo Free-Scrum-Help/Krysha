@@ -1,0 +1,428 @@
+{
+  "batch": 1,
+  "source": "take-01.mp3",
+  "lines": 21,
+  "speaker_similarity": 0.704,
+  "pitch_hz": 108.8,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 53.74,
+  "duration": 90.3,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-oldnames",
+      "who": "me",
+      "ru": "Они вас караулят.",
+      "spoken": "Они вас караулят.",
+      "take": 1,
+      "start": 0.0,
+      "end": 3.639,
+      "trimmed_edge_seconds": [
+        1.24,
+        3.05
+      ],
+      "uncertain_boundary": false,
+      "heard": "они вас караулят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-oldnames",
+      "who": "me",
+      "ru": "По какой?",
+      "spoken": "По какой?",
+      "take": 1,
+      "start": 3.639,
+      "end": 6.055,
+      "trimmed_edge_seconds": [
+        4.339,
+        5.509
+      ],
+      "uncertain_boundary": false,
+      "heard": "попокой",
+      "character_error": 0.286,
+      "word_differences": [
+        [
+          "replace",
+          "по какой",
+          "попокой"
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "pack": "m-oldnames",
+      "who": "me",
+      "ru": "Это и есть проверка.",
+      "spoken": "Это и есть проверка.",
+      "take": 1,
+      "start": 6.055,
+      "end": 9.492,
+      "trimmed_edge_seconds": [
+        6.415,
+        8.815
+      ],
+      "uncertain_boundary": false,
+      "heard": "это и есть проверка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-square",
+      "who": "me",
+      "ru": "В среду.",
+      "spoken": "В среду.",
+      "take": 1,
+      "start": 9.492,
+      "end": 11.925,
+      "trimmed_edge_seconds": [
+        10.172,
+        11.372
+      ],
+      "uncertain_boundary": false,
+      "heard": "в среду",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-square",
+      "who": "me",
+      "ru": "Как его звали? Вашего начальника.",
+      "spoken": "Как его звали? Вашего начальника.",
+      "take": 1,
+      "start": 11.925,
+      "end": 16.479,
+      "trimmed_edge_seconds": [
+        12.615,
+        15.845
+      ],
+      "uncertain_boundary": false,
+      "heard": "как его звали вашего начальника",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-square",
+      "who": "me",
+      "ru": "Вы сделали один звонок.",
+      "spoken": "Вы сделали один звонок.",
+      "take": 1,
+      "start": 16.479,
+      "end": 20.039,
+      "trimmed_edge_seconds": [
+        17.179,
+        19.449
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы сделали один звонок",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-square",
+      "who": "me",
+      "ru": "Николай.",
+      "spoken": "Николай.",
+      "take": 1,
+      "start": 20.039,
+      "end": 22.554,
+      "trimmed_edge_seconds": [
+        20.769,
+        22.029
+      ],
+      "uncertain_boundary": false,
+      "heard": "николай",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-square",
+      "who": "me",
+      "ru": "Отец шёл с папкой через парадный вход. А я начну с самого низа и пересчитаю все этажи.",
+      "spoken": "Отец шёл с папкой через парадный вход. А я начну с са́мого низа и пересчитаю все этажи.",
+      "take": 1,
+      "start": 22.554,
+      "end": 30.685,
+      "trimmed_edge_seconds": [
+        23.184,
+        30.074
+      ],
+      "uncertain_boundary": false,
+      "heard": "отец шл с папкой чрез парадный вход а я начну с самого низа и пересчитаю все этажи",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "шел",
+          "шл"
+        ],
+        [
+          "replace",
+          "через",
+          "чрез"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-sunday",
+      "who": "me",
+      "ru": "Сказали, откуда?",
+      "spoken": "Сказали, откуда?",
+      "take": 1,
+      "start": 30.685,
+      "end": 33.693,
+      "trimmed_edge_seconds": [
+        31.375,
+        33.095
+      ],
+      "uncertain_boundary": false,
+      "heard": "сказали откуда",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-sunday",
+      "who": "me",
+      "ru": "Поел. Я нашёл кабинет, мам. Там теперь рыбный ресторан.",
+      "spoken": "Поел. Я нашёл кабинет, мам. Там теперь рыбный ресторан.",
+      "take": 1,
+      "start": 33.693,
+      "end": 39.778,
+      "trimmed_edge_seconds": [
+        34.373,
+        39.173
+      ],
+      "uncertain_boundary": false,
+      "heard": "поел я нашел кабинет мам там теперь рыбный ресторан",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-sunday",
+      "who": "me",
+      "ru": "Я тут на работу устроился.",
+      "spoken": "Я тут на работу устроился.",
+      "take": 1,
+      "start": 39.778,
+      "end": 43.382,
+      "trimmed_edge_seconds": [
+        40.458,
+        42.868
+      ],
+      "uncertain_boundary": false,
+      "heard": "я тут на работу устроился",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-sunday",
+      "who": "me",
+      "ru": "В контору, охранником. В основном двери открывать.",
+      "spoken": "В контору, охранником. В основном двери открывать.",
+      "take": 1,
+      "start": 43.382,
+      "end": 49.159,
+      "trimmed_edge_seconds": [
+        43.982,
+        48.512
+      ],
+      "uncertain_boundary": false,
+      "heard": "в контору охранником в основном двери открывать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-sunday",
+      "who": "me",
+      "ru": "К человеку, который звонил на завод. Буду сидеть у него в конторе, пока всё не пересчитаю.",
+      "spoken": "К человеку, который звонил на завод. Буду сидеть у него в конторе, пока всё не пересчитаю.",
+      "take": 1,
+      "start": 49.159,
+      "end": 57.47,
+      "trimmed_edge_seconds": [
+        49.889,
+        56.849
+      ],
+      "uncertain_boundary": false,
+      "heard": "к человеку который звонил на завод буду сидеть у него в конторе пока вс не пересчитаю",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "pack": "m-third",
+      "who": "me",
+      "ru": "Чем мы тут занимаемся?",
+      "spoken": "Чем мы тут занимаемся?",
+      "take": 1,
+      "start": 57.47,
+      "end": 61.076,
+      "trimmed_edge_seconds": [
+        58.17,
+        60.41
+      ],
+      "uncertain_boundary": false,
+      "heard": "чем мы тут занимаемся",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-third",
+      "who": "me",
+      "ru": "А кто на четвёртом?",
+      "spoken": "А кто на четвёртом?",
+      "take": 1,
+      "start": 61.076,
+      "end": 64.115,
+      "trimmed_edge_seconds": [
+        61.856,
+        63.566
+      ],
+      "uncertain_boundary": false,
+      "heard": "а кто на четвертом",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "И сколько?",
+      "spoken": "И сколько?",
+      "take": 1,
+      "start": 64.115,
+      "end": 66.707,
+      "trimmed_edge_seconds": [
+        64.755,
+        66.105
+      ],
+      "uncertain_boundary": false,
+      "heard": "и сколько",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "А ты видел, чтобы кто-нибудь с таких разговоров возвращался?",
+      "spoken": "А ты видел, чтобы кто-нибудь с таких разговоров возвращался?",
+      "take": 1,
+      "start": 66.707,
+      "end": 72.935,
+      "trimmed_edge_seconds": [
+        67.387,
+        72.387
+      ],
+      "uncertain_boundary": false,
+      "heard": "а ты видел чтобы ктонибудь с таких разговоров возвращался",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кто нибудь",
+          "ктонибудь"
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "Никто ничего не сделает. Что вы посчитали?",
+      "spoken": "Никто ничего не сделает. Что вы посчитали?",
+      "take": 1,
+      "start": 72.935,
+      "end": 77.762,
+      "trimmed_edge_seconds": [
+        73.645,
+        77.395
+      ],
+      "uncertain_boundary": false,
+      "heard": "никто ничего не сделает что вы посчитали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "Знал я одного такого.",
+      "spoken": "Знал я одного такого.",
+      "take": 1,
+      "start": 77.762,
+      "end": 81.421,
+      "trimmed_edge_seconds": [
+        78.232,
+        80.802
+      ],
+      "uncertain_boundary": false,
+      "heard": "знал я одного такого",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 20,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "Не считайте, пожалуйста.",
+      "spoken": "Не считайте, пожалуйста.",
+      "take": 1,
+      "start": 81.421,
+      "end": 85.102,
+      "trimmed_edge_seconds": [
+        82.121,
+        84.421
+      ],
+      "uncertain_boundary": false,
+      "heard": "не считайте пожалуйста",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 21,
+      "pack": "m-witness",
+      "who": "me",
+      "ru": "А жена у вас кто по профессии?",
+      "spoken": "А жена у вас кто по профессии?",
+      "take": 1,
+      "start": 85.102,
+      "end": 90.3,
+      "trimmed_edge_seconds": [
+        85.862,
+        88.272
+      ],
+      "uncertain_boundary": false,
+      "heard": "а женя у вас кто по профессии",
+      "character_error": 0.048,
+      "word_differences": [
+        [
+          "replace",
+          "жена",
+          "женя"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "batch": 14,
+  "source": "take-14.mp3",
+  "lines": 16,
+  "speaker_similarity": 0.747,
+  "pitch_hz": 111.9,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 41.12,
+  "duration": 74.1,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-count",
+      "who": "me",
+      "ru": "А если привезу?",
+      "spoken": "А если привезу?",
+      "take": 14,
+      "start": 0.0,
+      "end": 3.491,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.94
+      ],
+      "uncertain_boundary": false,
+      "heard": "а если привезу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-count",
+      "who": "me",
+      "ru": "Там двести человек.",
+      "spoken": "Там двести человек.",
+      "take": 14,
+      "start": 3.491,
+      "end": 6.68,
+      "trimmed_edge_seconds": [
+        4.241,
+        6.221
+      ],
+      "uncertain_boundary": false,
+      "heard": "там двести человек",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-count",
+      "who": "me",
+      "ru": "Она читала час десять. Никто не кашлянул.",
+      "spoken": "Она читала час десять. Никто не кашлянул.",
+      "take": 14,
+      "start": 6.68,
+      "end": 11.725,
+      "trimmed_edge_seconds": [
+        7.42,
+        11.08
+      ],
+      "uncertain_boundary": false,
+      "heard": "она читала час десять никто не кашлянул",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-count",
+      "who": "me",
+      "ru": "Сколько человек проголосовало? На самом деле?",
+      "spoken": "Сколько человек проголосовало? На самом деле?",
+      "take": 14,
+      "start": 11.725,
+      "end": 17.265,
+      "trimmed_edge_seconds": [
+        12.475,
+        16.645
+      ],
+      "uncertain_boundary": false,
+      "heard": "сколько человек проголосовало на самом деле",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-count",
+      "who": "me",
+      "ru": "Я хочу знать всех, до последнего.",
+      "spoken": "Я хочу знать всех, до последнего.",
+      "take": 14,
+      "start": 17.265,
+      "end": 21.436,
+      "trimmed_edge_seconds": [
+        17.975,
+        20.865
+      ],
+      "uncertain_boundary": false,
+      "heard": "я хочу знать всех до последнего",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Не надо. Я пойду спрошу.",
+      "spoken": "Не надо. Я пойду спрошу.",
+      "take": 14,
+      "start": 21.436,
+      "end": 25.522,
+      "trimmed_edge_seconds": [
+        22.256,
+        24.636
+      ],
+      "uncertain_boundary": false,
+      "heard": "не надо я пойду спрошу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Чей?",
+      "spoken": "Чей?",
+      "take": 14,
+      "start": 25.522,
+      "end": 27.778,
+      "trimmed_edge_seconds": [
+        26.562,
+        27.172
+      ],
+      "uncertain_boundary": false,
+      "heard": "чей",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Когда вам в последний раз платили?",
+      "spoken": "Когда вам в последний раз платили?",
+      "take": 14,
+      "start": 27.778,
+      "end": 32.161,
+      "trimmed_edge_seconds": [
+        28.558,
+        31.528
+      ],
+      "uncertain_boundary": false,
+      "heard": "когда вам в последний раз платили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "В пятницу заплатят. В руки.",
+      "spoken": "В пятницу заплатят. В ру́ки.",
+      "take": 14,
+      "start": 32.161,
+      "end": 36.059,
+      "trimmed_edge_seconds": [
+        32.821,
+        35.481
+      ],
+      "uncertain_boundary": false,
+      "heard": "в пятницу заплатят в руки",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Тогда прочтите вот это. Мы считали вручную.",
+      "spoken": "Тогда прочтите вот это. Мы считали вручную.",
+      "take": 14,
+      "start": 36.059,
+      "end": 41.268,
+      "trimmed_edge_seconds": [
+        36.809,
+        40.609
+      ],
+      "uncertain_boundary": false,
+      "heard": "тогда прочтите вот это мы считали вручную",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Вы с ним разговариваете.",
+      "spoken": "Вы с ним разговариваете.",
+      "take": 14,
+      "start": 41.268,
+      "end": 44.892,
+      "trimmed_edge_seconds": [
+        42.048,
+        44.238
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы с ним разговариваете",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Девятое мая девяностого. Десять минут третьего.",
+      "spoken": "Девятое мая девяностого. Десять минут третьего.",
+      "take": 14,
+      "start": 44.892,
+      "end": 50.514,
+      "trimmed_edge_seconds": [
+        45.652,
+        49.852
+      ],
+      "uncertain_boundary": false,
+      "heard": "девятое мая девяностого десять минут третьего",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "«В понедельник приезжает инженер».",
+      "spoken": "«В понедельник приезжает инженер».",
+      "take": 14,
+      "start": 50.514,
+      "end": 54.79,
+      "trimmed_edge_seconds": [
+        51.304,
+        54.224
+      ],
+      "uncertain_boundary": false,
+      "heard": "в понедельник приезжает инженер",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Вы убили человека и не спросили, кому это надо.",
+      "spoken": "Вы убили человека и не спросили, кому это надо.",
+      "take": 14,
+      "start": 54.79,
+      "end": 59.826,
+      "trimmed_edge_seconds": [
+        55.5,
+        59.19
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы убили человека и не спросили кому это надо",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "Он так и не сказал, кто ему звонил. По-моему, не скрывал. По-моему, правда никогда не задумывался.",
+      "spoken": "Он так и не сказал, кто ему звонил. По-моему, не скрывал. По-моему, правда никогда не задумывался.",
+      "take": 14,
+      "start": 59.826,
+      "end": 68.707,
+      "trimmed_edge_seconds": [
+        60.596,
+        68.126
+      ],
+      "uncertain_boundary": false,
+      "heard": "он так и не сказал кто ему звонил помоему не скрывал помоему правда никогда не задумывался",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "по моему",
+          "помоему"
+        ],
+        [
+          "replace",
+          "по моему",
+          "помоему"
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "pack": "m-dawn",
+      "who": "me",
+      "ru": "А потом кто-то отдал мне ключи.",
+      "spoken": "А потом кто-то отдал мне ключи.",
+      "take": 14,
+      "start": 68.707,
+      "end": 74.1,
+      "trimmed_edge_seconds": [
+        69.367,
+        72.137
+      ],
+      "uncertain_boundary": false,
+      "heard": "а потом чтото отдал мне ключи",
+      "character_error": 0.043,
+      "word_differences": [
+        [
+          "replace",
+          "кто то",
+          "чтото"
+        ]
+      ]
+    }
+  ]
+}

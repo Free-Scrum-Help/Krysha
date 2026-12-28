@@ -1,0 +1,417 @@
+{
+  "batch": 8,
+  "source": "take-08.mp3",
+  "lines": 21,
+  "speaker_similarity": 0.811,
+  "pitch_hz": 141.6,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 52.7,
+  "duration": 89.0,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-dozers",
+      "who": "me",
+      "ru": "Тебя повысили.",
+      "spoken": "Тебя повысили.",
+      "take": 8,
+      "start": 0.0,
+      "end": 3.512,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.9
+      ],
+      "uncertain_boundary": false,
+      "heard": "тебя повысили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-dozers",
+      "who": "me",
+      "ru": "Там кот и тридцать три человека. Работа нужна?",
+      "spoken": "Там кот и тридцать три человека. Работа нужна?",
+      "take": 8,
+      "start": 3.512,
+      "end": 8.759,
+      "trimmed_edge_seconds": [
+        4.242,
+        8.242
+      ],
+      "uncertain_boundary": false,
+      "heard": "там код и тридцать три человека работа нужна",
+      "character_error": 0.029,
+      "word_differences": [
+        [
+          "replace",
+          "кот",
+          "код"
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "pack": "m-dozers",
+      "who": "me",
+      "ru": "Суп.",
+      "spoken": "Суп.",
+      "take": 8,
+      "start": 8.759,
+      "end": 11.367,
+      "trimmed_edge_seconds": [
+        9.379,
+        10.809
+      ],
+      "uncertain_boundary": false,
+      "heard": "соп",
+      "character_error": 0.333,
+      "word_differences": [
+        [
+          "replace",
+          "суп",
+          "соп"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "pack": "m-dozers",
+      "who": "me",
+      "ru": "Подпись. «Районный совет. Потапов». Значит, останавливать надо не строителя.",
+      "spoken": "Подпись. «Районный совет. Потапов». Значит, останавливать надо не строителя.",
+      "take": 8,
+      "start": 11.367,
+      "end": 19.387,
+      "trimmed_edge_seconds": [
+        11.997,
+        18.767
+      ],
+      "uncertain_boundary": false,
+      "heard": "подпись районный совет потапов значит останавливать надо не строителя",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-potapov",
+      "who": "me",
+      "ru": "Значит, в четверг вернёшь.",
+      "spoken": "Значит, в четверг вернёшь.",
+      "take": 8,
+      "start": 19.387,
+      "end": 23.077,
+      "trimmed_edge_seconds": [
+        20.097,
+        22.497
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит в четверг вернешь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-potapov",
+      "who": "me",
+      "ru": "Деньги были в салфетке. Двадцать тысяч, и на каждой пачке номер дома.",
+      "spoken": "Деньги были в салфетке. Двадцать тысяч, и на каждой пачке номер дома.",
+      "take": 8,
+      "start": 23.077,
+      "end": 29.961,
+      "trimmed_edge_seconds": [
+        23.607,
+        29.377
+      ],
+      "uncertain_boundary": false,
+      "heard": "деньги были в салфетке двадцать тысяч и на каждой пачке номер дома",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-potapov",
+      "who": "me",
+      "ru": "А сорок домов?",
+      "spoken": "А сорок домов?",
+      "take": 8,
+      "start": 29.961,
+      "end": 32.887,
+      "trimmed_edge_seconds": [
+        30.691,
+        32.311
+      ],
+      "uncertain_boundary": false,
+      "heard": "а сорок домов",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-names",
+      "who": "me",
+      "ru": "А вы кто?",
+      "spoken": "А вы кто?",
+      "take": 8,
+      "start": 32.887,
+      "end": 35.424,
+      "trimmed_edge_seconds": [
+        33.677,
+        34.847
+      ],
+      "uncertain_boundary": false,
+      "heard": "а вы кто",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-names",
+      "who": "me",
+      "ru": "И что поставили?",
+      "spoken": "И что поставили?",
+      "take": 8,
+      "start": 35.424,
+      "end": 38.449,
+      "trimmed_edge_seconds": [
+        36.124,
+        37.814
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что поставили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-names",
+      "who": "me",
+      "ru": "Липовые всегда написаны одной рукой. За сорок человек по-разному писать лень.",
+      "spoken": "Липовые всегда написаны одной рукой. За сорок человек по-разному писа́ть лень.",
+      "take": 8,
+      "start": 38.449,
+      "end": 46.304,
+      "trimmed_edge_seconds": [
+        39.219,
+        45.489
+      ],
+      "uncertain_boundary": false,
+      "heard": "липовые всегда написаны одной рукой за сорок человек по разному писать лень",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-names",
+      "who": "me",
+      "ru": "Хватит?",
+      "spoken": "Хватит?",
+      "take": 8,
+      "start": 46.304,
+      "end": 48.768,
+      "trimmed_edge_seconds": [
+        47.174,
+        48.084
+      ],
+      "uncertain_boundary": false,
+      "heard": "хватит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-water",
+      "who": "me",
+      "ru": "А трубы кто-нибудь видел?",
+      "spoken": "А трубы кто-нибудь видел?",
+      "take": 8,
+      "start": 48.768,
+      "end": 52.217,
+      "trimmed_edge_seconds": [
+        49.538,
+        51.708
+      ],
+      "uncertain_boundary": false,
+      "heard": "а трубы ктонибудь видел",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кто нибудь",
+          "ктонибудь"
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "pack": "m-water",
+      "who": "me",
+      "ru": "Яма. Двести метров ямы. Они трубы не поменяли, они их продали.",
+      "spoken": "Яма. Двести метров ямы. Они трубы не поменяли, они их продали.",
+      "take": 8,
+      "start": 52.217,
+      "end": 59.007,
+      "trimmed_edge_seconds": [
+        52.827,
+        58.367
+      ],
+      "uncertain_boundary": false,
+      "heard": "яма двести метров ямы они трубы не поменяли они их продали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-water",
+      "who": "me",
+      "ru": "Что кричат?",
+      "spoken": "Что кричат?",
+      "take": 8,
+      "start": 59.007,
+      "end": 61.572,
+      "trimmed_edge_seconds": [
+        59.727,
+        60.847
+      ],
+      "uncertain_boundary": false,
+      "heard": "что кричат",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-keeper",
+      "who": "me",
+      "ru": "А что он думает о трубах?",
+      "spoken": "А что он думает о трубах?",
+      "take": 8,
+      "start": 61.572,
+      "end": 65.224,
+      "trimmed_edge_seconds": [
+        62.372,
+        64.602
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что он думает о трубах",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-keeper",
+      "who": "me",
+      "ru": "Не знаю. А в каком подъезде сломан?",
+      "spoken": "Не знаю. А в каком подъезде сломан?",
+      "take": 8,
+      "start": 65.224,
+      "end": 69.687,
+      "trimmed_edge_seconds": [
+        65.954,
+        69.134
+      ],
+      "uncertain_boundary": false,
+      "heard": "не знаю а в каком подъезде сломан",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-keeper",
+      "who": "me",
+      "ru": "Лифты — это параграф девятый.",
+      "spoken": "Лифты — это параграф девятый.",
+      "take": 8,
+      "start": 69.687,
+      "end": 73.623,
+      "trimmed_edge_seconds": [
+        70.307,
+        73.057
+      ],
+      "uncertain_boundary": false,
+      "heard": "лифты это параграф девятый",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-keeper",
+      "who": "me",
+      "ru": "Вы его попросите. Он высоко прыгает.",
+      "spoken": "Вы его попросите. Он высоко прыгает.",
+      "take": 8,
+      "start": 73.623,
+      "end": 78.281,
+      "trimmed_edge_seconds": [
+        74.253,
+        77.673
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы его попросите он высоко прыгает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-keeper",
+      "who": "me",
+      "ru": "А в каком подъезде?",
+      "spoken": "А в каком подъезде?",
+      "take": 8,
+      "start": 78.281,
+      "end": 81.491,
+      "trimmed_edge_seconds": [
+        78.961,
+        80.831
+      ],
+      "uncertain_boundary": false,
+      "heard": "а в каком подъезде",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 20,
+      "pack": "m-kiosk",
+      "who": "me",
+      "ru": "А в чём разница?",
+      "spoken": "А в чём разница?",
+      "take": 8,
+      "start": 81.491,
+      "end": 84.391,
+      "trimmed_edge_seconds": [
+        82.221,
+        83.781
+      ],
+      "uncertain_boundary": false,
+      "heard": "а в чм разница",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "чем",
+          "чм"
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "pack": "m-kiosk",
+      "who": "me",
+      "ru": "У меня бензина нет.",
+      "spoken": "У меня бензина нет.",
+      "take": 8,
+      "start": 84.391,
+      "end": 89.0,
+      "trimmed_edge_seconds": [
+        84.511,
+        89.0
+      ],
+      "uncertain_boundary": false,
+      "heard": "у меня бензина нет",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

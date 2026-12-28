@@ -1,0 +1,386 @@
+{
+  "batch": 12,
+  "source": "take-12.mp3",
+  "lines": 19,
+  "speaker_similarity": 0.743,
+  "pitch_hz": 110.3,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 55.68,
+  "duration": 90.6,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-half",
+      "who": "me",
+      "ru": "Чем?",
+      "spoken": "Чем?",
+      "take": 12,
+      "start": 0.0,
+      "end": 3.082,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.48
+      ],
+      "uncertain_boundary": false,
+      "heard": "чем",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-half",
+      "who": "me",
+      "ru": "Папа просил передать. Тут написано, что у тебя плоскостопие.",
+      "spoken": "Папа просил передать. Тут написано, что у тебя плоскостопие.",
+      "take": 12,
+      "start": 3.082,
+      "end": 9.464,
+      "trimmed_edge_seconds": [
+        3.792,
+        8.802
+      ],
+      "uncertain_boundary": false,
+      "heard": "папа просил передать тут написано что у тебя плоскостопие",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-half",
+      "who": "me",
+      "ru": "Зачем?",
+      "spoken": "Зачем?",
+      "take": 12,
+      "start": 9.464,
+      "end": 12.008,
+      "trimmed_edge_seconds": [
+        10.234,
+        11.394
+      ],
+      "uncertain_boundary": false,
+      "heard": "зачем",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-half",
+      "who": "me",
+      "ru": "Двести двадцать пять. Ровно половина. И ещё одна зелёная лампочка, в последнем ряду.",
+      "spoken": "Двести двадцать пять. Ровно половина. И ещё одна зелёная лампочка, в последнем ряду́.",
+      "take": 12,
+      "start": 12.008,
+      "end": 20.287,
+      "trimmed_edge_seconds": [
+        12.688,
+        19.628
+      ],
+      "uncertain_boundary": false,
+      "heard": "двести двадцать пять ровно половина и еще одна зеленая лампочка в последнем ряду",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-half",
+      "who": "me",
+      "ru": "Он был в хорошей шляпе.",
+      "spoken": "Он был в хорошей шляпе.",
+      "take": 12,
+      "start": 20.287,
+      "end": 23.796,
+      "trimmed_edge_seconds": [
+        21.037,
+        23.187
+      ],
+      "uncertain_boundary": false,
+      "heard": "он был в хорошей шляпе",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Привычка.",
+      "spoken": "Привычка.",
+      "take": 12,
+      "start": 23.796,
+      "end": 26.372,
+      "trimmed_edge_seconds": [
+        24.486,
+        25.866
+      ],
+      "uncertain_boundary": false,
+      "heard": "привычка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Карелин, третий отдел.",
+      "spoken": "Карелин, третий отдел.",
+      "take": 12,
+      "start": 26.372,
+      "end": 29.879,
+      "trimmed_edge_seconds": [
+        27.052,
+        29.262
+      ],
+      "uncertain_boundary": false,
+      "heard": "карелин третий отдел",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Круглов, третий отдел.",
+      "spoken": "Круглов, третий отдел.",
+      "take": 12,
+      "start": 29.879,
+      "end": 33.383,
+      "trimmed_edge_seconds": [
+        30.579,
+        32.769
+      ],
+      "uncertain_boundary": false,
+      "heard": "круглов третий отдел",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Карелин, первый отдел.",
+      "spoken": "Карелин, первый отдел.",
+      "take": 12,
+      "start": 33.383,
+      "end": 36.934,
+      "trimmed_edge_seconds": [
+        34.083,
+        36.273
+      ],
+      "uncertain_boundary": false,
+      "heard": "карелин первый отдел",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Четырнадцатого марта девяносто пятого.",
+      "spoken": "Четырнадцатого марта девяносто пятого.",
+      "take": 12,
+      "start": 36.934,
+      "end": 41.904,
+      "trimmed_edge_seconds": [
+        37.694,
+        41.264
+      ],
+      "uncertain_boundary": false,
+      "heard": "четырнадцатого марта девяносто пятого",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Когда его письменно отменят.",
+      "spoken": "Когда его письменно отменят.",
+      "take": 12,
+      "start": 41.904,
+      "end": 45.85,
+      "trimmed_edge_seconds": [
+        42.614,
+        45.184
+      ],
+      "uncertain_boundary": false,
+      "heard": "когда его письменно отменят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Когда сменится президент.",
+      "spoken": "Когда сменится президент.",
+      "take": 12,
+      "start": 45.85,
+      "end": 49.595,
+      "trimmed_edge_seconds": [
+        46.61,
+        49.04
+      ],
+      "uncertain_boundary": false,
+      "heard": "когда сменится президент",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Её поставили синими чернилами.",
+      "spoken": "Её поставили синими чернилами.",
+      "take": 12,
+      "start": 49.595,
+      "end": 53.82,
+      "trimmed_edge_seconds": [
+        50.265,
+        53.215
+      ],
+      "uncertain_boundary": false,
+      "heard": "е поставили синими чернилами",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "ее",
+          "е"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Её там не было.",
+      "spoken": "Её там не было.",
+      "take": 12,
+      "start": 53.82,
+      "end": 56.68,
+      "trimmed_edge_seconds": [
+        54.52,
+        56.16
+      ],
+      "uncertain_boundary": false,
+      "heard": "ее там не было",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "На ней был номер. Такой же, как на четвёртом.",
+      "spoken": "На ней был номер. Такой же, как на четвёртом.",
+      "take": 12,
+      "start": 56.68,
+      "end": 61.767,
+      "trimmed_edge_seconds": [
+        57.31,
+        61.12
+      ],
+      "uncertain_boundary": false,
+      "heard": "на ней был номер такой же как на четвртом",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "четвертом",
+          "четвртом"
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Это не подпись. Это печать. Та же закорючка, точь-в-точь, и на четвёртом указе, и на пятом.",
+      "spoken": "Это не подпись. Это печать. Та же закорючка, точь-в-точь, и на четвёртом указе, и на пятом.",
+      "take": 12,
+      "start": 61.767,
+      "end": 70.075,
+      "trimmed_edge_seconds": [
+        62.517,
+        69.477
+      ],
+      "uncertain_boundary": false,
+      "heard": "это не подпись это печать та же закорючка точь в точь и на четвртом указе и на пятом",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "четвертом",
+          "четвртом"
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "pack": "m-hour",
+      "who": "me",
+      "ru": "Думаю, он и не знал, что такой указ есть. Кто-то носил ему бумаги, а у кого-то была печать.",
+      "spoken": "Думаю, он и не знал, что такой указ есть. Кто-то носил ему бумаги, а у кого-то была печать.",
+      "take": 12,
+      "start": 70.075,
+      "end": 78.143,
+      "trimmed_edge_seconds": [
+        70.755,
+        77.475
+      ],
+      "uncertain_boundary": false,
+      "heard": "думаю он и не знал что такой указ есть ктото носил ему бумаги а у когото было печать",
+      "character_error": 0.016,
+      "word_differences": [
+        [
+          "replace",
+          "кто то",
+          "ктото"
+        ],
+        [
+          "replace",
+          "кого то была",
+          "когото было"
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "pack": "m-doors",
+      "who": "me",
+      "ru": "Он отчёт вместе с нами опечатал.",
+      "spoken": "Он отчёт вместе с нами опечатал.",
+      "take": 12,
+      "start": 78.143,
+      "end": 82.29,
+      "trimmed_edge_seconds": [
+        78.893,
+        81.793
+      ],
+      "uncertain_boundary": false,
+      "heard": "он отчет вместе с нами опечатал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-doors",
+      "who": "me",
+      "ru": "В марте он станет президентом. И тогда нам не за что будет ухватиться.",
+      "spoken": "В марте он станет президентом. И тогда нам не за что будет ухватиться.",
+      "take": 12,
+      "start": 82.29,
+      "end": 90.6,
+      "trimmed_edge_seconds": [
+        82.87,
+        88.7
+      ],
+      "uncertain_boundary": false,
+      "heard": "в марте он станет президентом и тогда нам не за что будет ухватиться",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

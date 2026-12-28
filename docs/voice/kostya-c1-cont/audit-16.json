@@ -1,0 +1,333 @@
+{
+  "batch": 16,
+  "source": "take-16.mp3",
+  "lines": 17,
+  "speaker_similarity": 0.841,
+  "pitch_hz": 115.1,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 44.8,
+  "duration": 80.9,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "А внутри как?",
+      "spoken": "А внутри как?",
+      "take": 16,
+      "start": 0.0,
+      "end": 3.269,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.67
+      ],
+      "uncertain_boundary": false,
+      "heard": "а внутри как",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "Это фасад. Четыре этажа крашеной фанеры, с аистом. За ней поле.",
+      "spoken": "Это фасад. Четыре этажа крашеной фанеры, с аистом. За ней поле.",
+      "take": 16,
+      "start": 3.269,
+      "end": 9.973,
+      "trimmed_edge_seconds": [
+        3.939,
+        9.359
+      ],
+      "uncertain_boundary": false,
+      "heard": "это фасад четыре этажа крашеной фанеры с аистом за ней поле",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "Его три раза открывали. На фотографии с третьего открытия есть и я.",
+      "spoken": "Его три раза открывали. На фотографии с третьего открытия есть и я.",
+      "take": 16,
+      "start": 9.973,
+      "end": 16.839,
+      "trimmed_edge_seconds": [
+        10.673,
+        16.103
+      ],
+      "uncertain_boundary": false,
+      "heard": "его три раза открывали на фотографии с третьего открытия есть и я",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "Вывеска есть. Синяя, с маленькой крышей.",
+      "spoken": "Вывеска есть. Синяя, с маленькой крышей.",
+      "take": 16,
+      "start": 16.839,
+      "end": 21.678,
+      "trimmed_edge_seconds": [
+        17.649,
+        21.089
+      ],
+      "uncertain_boundary": false,
+      "heard": "вывеска есть синяя с маленькой крышей",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "«Общая крыша. Строим вместе».",
+      "spoken": "«Общая крыша. Строим вместе».",
+      "take": 16,
+      "start": 21.678,
+      "end": 26.152,
+      "trimmed_edge_seconds": [
+        22.358,
+        25.138
+      ],
+      "uncertain_boundary": false,
+      "heard": "общая крыша строим вместе",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-wing",
+      "who": "me",
+      "ru": "Две.",
+      "spoken": "Две.",
+      "take": 16,
+      "start": 26.152,
+      "end": 28.36,
+      "trimmed_edge_seconds": [
+        27.162,
+        27.772
+      ],
+      "uncertain_boundary": false,
+      "heard": "две",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Это она так «Т» пишет. Я пятьсот раз видел, на этом самом полу.",
+      "spoken": "Это она так «Т» пишет. Я пятьсот раз видел, на этом самом полу.",
+      "take": 16,
+      "start": 28.36,
+      "end": 34.516,
+      "trimmed_edge_seconds": [
+        29.05,
+        33.96
+      ],
+      "uncertain_boundary": false,
+      "heard": "это она так т пишет я пятьсот раз видел на этом самом полу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Ещё один двор. Она раздаёт конверты. Истопнику. Женщине с двойней. Чьей-то бабушке.",
+      "spoken": "Ещё один двор. Она раздаёт конверты. Истопнику. Женщине с двойней. Чьей-то бабушке.",
+      "take": 16,
+      "start": 34.516,
+      "end": 43.148,
+      "trimmed_edge_seconds": [
+        35.176,
+        42.526
+      ],
+      "uncertain_boundary": false,
+      "heard": "еще один двор она раздает конверты истопнику женщине с двойней чьейто бабушке",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "чьей то",
+          "чьейто"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Сорок детей заметили.",
+      "spoken": "Сорок детей заметили.",
+      "take": 16,
+      "start": 43.148,
+      "end": 46.727,
+      "trimmed_edge_seconds": [
+        43.868,
+        46.078
+      ],
+      "uncertain_boundary": false,
+      "heard": "сорок детей заметили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Иди домой. Я сам всё улажу.",
+      "spoken": "Иди домой. Я сам всё улажу.",
+      "take": 16,
+      "start": 46.727,
+      "end": 50.578,
+      "trimmed_edge_seconds": [
+        47.447,
+        49.997
+      ],
+      "uncertain_boundary": false,
+      "heard": "иди домой я сам вс улажу",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Поедем к судье Сотниковой. Сейчас.",
+      "spoken": "Поедем к судье Сотниковой. Сейчас.",
+      "take": 16,
+      "start": 50.578,
+      "end": 55.207,
+      "trimmed_edge_seconds": [
+        51.238,
+        54.578
+      ],
+      "uncertain_boundary": false,
+      "heard": "поедем к судье сотниковой сейчас",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Каждый день.",
+      "spoken": "Каждый день.",
+      "take": 16,
+      "start": 55.207,
+      "end": 57.949,
+      "trimmed_edge_seconds": [
+        55.927,
+        57.397
+      ],
+      "uncertain_boundary": false,
+      "heard": "каждый день",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Я снял трубку. Четыре гудка. Мужчина сказал: «Слушаю». Полторы минуты.",
+      "spoken": "Я сня́л трубку. Четыре гудка. Мужчина сказал: «Слушаю». Полторы минуты.",
+      "take": 16,
+      "start": 57.949,
+      "end": 65.275,
+      "trimmed_edge_seconds": [
+        58.619,
+        64.689
+      ],
+      "uncertain_boundary": false,
+      "heard": "я снял трубку четыре гудка мужчина сказал слушаю полторы минуты",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-ours",
+      "who": "me",
+      "ru": "Она сказала спасибо. И не посмотрела на меня.",
+      "spoken": "Она сказала спасибо. И не посмотрела на меня.",
+      "take": 16,
+      "start": 65.275,
+      "end": 70.759,
+      "trimmed_edge_seconds": [
+        65.925,
+        70.005
+      ],
+      "uncertain_boundary": false,
+      "heard": "она сказала спасибо и не посмотрела на меня",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-bread",
+      "who": "me",
+      "ru": "Чей склад?",
+      "spoken": "Чей склад?",
+      "take": 16,
+      "start": 70.759,
+      "end": 73.184,
+      "trimmed_edge_seconds": [
+        71.619,
+        72.599
+      ],
+      "uncertain_boundary": false,
+      "heard": "чей склад",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-bread",
+      "who": "me",
+      "ru": "Вы знали про муку.",
+      "spoken": "Вы знали про муку́.",
+      "take": 16,
+      "start": 73.184,
+      "end": 76.258,
+      "trimmed_edge_seconds": [
+        73.844,
+        75.684
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы знали про муку",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-bread",
+      "who": "me",
+      "ru": "И ничего не сказали.",
+      "spoken": "И ничего не сказали.",
+      "take": 16,
+      "start": 76.258,
+      "end": 80.9,
+      "trimmed_edge_seconds": [
+        76.928,
+        78.948
+      ],
+      "uncertain_boundary": false,
+      "heard": "и ничего не сказали",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

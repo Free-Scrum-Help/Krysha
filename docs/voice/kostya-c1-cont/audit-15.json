@@ -1,0 +1,297 @@
+{
+  "batch": 15,
+  "source": "take-15.mp3",
+  "lines": 15,
+  "speaker_similarity": 0.761,
+  "pitch_hz": 126.5,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 42.0,
+  "duration": 70.6,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "А теперь куда?",
+      "spoken": "А теперь куда?",
+      "take": 15,
+      "start": 0.0,
+      "end": 3.376,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.78
+      ],
+      "uncertain_boundary": false,
+      "heard": "а теперь куда",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "Дайте три верхних.",
+      "spoken": "Дайте три верхних.",
+      "take": 15,
+      "start": 3.376,
+      "end": 6.431,
+      "trimmed_edge_seconds": [
+        4.066,
+        6.006
+      ],
+      "uncertain_boundary": false,
+      "heard": "дайте три верхних",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "Как думаете, сколько ящиков стоит ваша машина?",
+      "spoken": "Как думаете, сколько ящиков сто́ит ваша машина?",
+      "take": 15,
+      "start": 6.431,
+      "end": 11.719,
+      "trimmed_edge_seconds": [
+        7.171,
+        11.211
+      ],
+      "uncertain_boundary": false,
+      "heard": "как думаете сколько ящиков стоит ваша машина",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "Иди наверх. Мне твоя мама написала.",
+      "spoken": "Иди наверх. Мне твоя мама написала.",
+      "take": 15,
+      "start": 11.719,
+      "end": 16.392,
+      "trimmed_edge_seconds": [
+        12.359,
+        15.839
+      ],
+      "uncertain_boundary": false,
+      "heard": "иди наверх мне твоя мама написала",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "Я почтой занимаюсь.",
+      "spoken": "Я почтой занимаюсь.",
+      "take": 15,
+      "start": 16.392,
+      "end": 19.668,
+      "trimmed_edge_seconds": [
+        17.122,
+        19.102
+      ],
+      "uncertain_boundary": false,
+      "heard": "я почтой занимаюсь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "На каждое письмо будет ответ. От человека, с фамилией. И ни одно не пойдёт в «Щит».",
+      "spoken": "На каждое письмо будет ответ. От человека, с фамилией. И ни одно не пойдёт в «Щит».",
+      "take": 15,
+      "start": 19.668,
+      "end": 27.528,
+      "trimmed_edge_seconds": [
+        20.388,
+        26.908
+      ],
+      "uncertain_boundary": false,
+      "heard": "на каждое письмо будет ответ от человека с фамилией и ни одно не пойдт в щит",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "пойдет",
+          "пойдт"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "pack": "m-first",
+      "who": "me",
+      "ru": "А сколько работает в «Щите»?",
+      "spoken": "А сколько работает в «Щите»?",
+      "take": 15,
+      "start": 27.528,
+      "end": 31.165,
+      "trimmed_edge_seconds": [
+        28.268,
+        30.538
+      ],
+      "uncertain_boundary": false,
+      "heard": "а сколько работает в щите",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-customs",
+      "who": "me",
+      "ru": "Хотите быть начальником таможни?",
+      "spoken": "Хотите быть начальником таможни?",
+      "take": 15,
+      "start": 31.165,
+      "end": 35.407,
+      "trimmed_edge_seconds": [
+        31.885,
+        34.845
+      ],
+      "uncertain_boundary": false,
+      "heard": "хотите быть начальником таможни",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-customs",
+      "who": "me",
+      "ru": "И никто не посмеет вам мешать.",
+      "spoken": "И никто не посмеет вам мешать.",
+      "take": 15,
+      "start": 35.407,
+      "end": 39.346,
+      "trimmed_edge_seconds": [
+        36.117,
+        38.857
+      ],
+      "uncertain_boundary": false,
+      "heard": "и никто не посмеет вам мешать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-customs",
+      "who": "me",
+      "ru": "Старый начальник таможни не выходит. Подпёр дверь диваном.",
+      "spoken": "Старый начальник таможни не выходит. Подпёр дверь диваном.",
+      "take": 15,
+      "start": 39.346,
+      "end": 45.922,
+      "trimmed_edge_seconds": [
+        40.036,
+        45.276
+      ],
+      "uncertain_boundary": false,
+      "heard": "старый начальник таможни не выходит подпер дверь диваном",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-customs",
+      "who": "me",
+      "ru": "А на бумаге?",
+      "spoken": "А на бумаге?",
+      "take": 15,
+      "start": 45.922,
+      "end": 48.47,
+      "trimmed_edge_seconds": [
+        46.692,
+        47.982
+      ],
+      "uncertain_boundary": false,
+      "heard": "а на бумаге",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-wires",
+      "who": "me",
+      "ru": "И речи не будет?",
+      "spoken": "И речи не будет?",
+      "take": 15,
+      "start": 48.47,
+      "end": 51.431,
+      "trimmed_edge_seconds": [
+        49.18,
+        50.91
+      ],
+      "uncertain_boundary": false,
+      "heard": "и речи не будет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-wires",
+      "who": "me",
+      "ru": "Сколько времени нужно, чтобы её нарисовать?",
+      "spoken": "Сколько времени нужно, чтобы её нарисовать?",
+      "take": 15,
+      "start": 51.431,
+      "end": 56.389,
+      "trimmed_edge_seconds": [
+        52.201,
+        55.831
+      ],
+      "uncertain_boundary": false,
+      "heard": "сколько времени нужно чтобы ее нарисовать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-wires",
+      "who": "me",
+      "ru": "Будет кабинет со стеклянной дверью, без телефона. Будете рисовать. И я каждую минуту буду знать, где вы.",
+      "spoken": "Будет кабинет со стеклянной дверью, без телефона. Будете рисовать. И я каждую минуту буду знать, где вы.",
+      "take": 15,
+      "start": 56.389,
+      "end": 66.058,
+      "trimmed_edge_seconds": [
+        57.079,
+        65.439
+      ],
+      "uncertain_boundary": false,
+      "heard": "будет кабинет со стеклянною дверью без телефона будете рисовать и я каждую минуту буду знать где вы",
+      "character_error": 0.014,
+      "word_differences": [
+        [
+          "replace",
+          "стеклянной",
+          "стеклянною"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "pack": "m-wires",
+      "who": "me",
+      "ru": "В лифтах были люди.",
+      "spoken": "В лифтах были люди.",
+      "take": 15,
+      "start": 66.058,
+      "end": 70.6,
+      "trimmed_edge_seconds": [
+        66.738,
+        70.6
+      ],
+      "uncertain_boundary": false,
+      "heard": "в лифтах были люди",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

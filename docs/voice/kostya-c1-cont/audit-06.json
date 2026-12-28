@@ -1,0 +1,417 @@
+{
+  "batch": 6,
+  "source": "take-06.mp3",
+  "lines": 22,
+  "speaker_similarity": 0.734,
+  "pitch_hz": 113.5,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 55.66,
+  "duration": 92.6,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-copies",
+      "who": "me",
+      "ru": "А если они все у него в книге?",
+      "spoken": "А если они все у него в книге?",
+      "take": 6,
+      "start": 0.0,
+      "end": 4.36,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.83
+      ],
+      "uncertain_boundary": false,
+      "heard": "а если они все у него в книге",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-copies",
+      "who": "me",
+      "ru": "Сегодня нет. Это вам. Вы меня не видели.",
+      "spoken": "Сегодня нет. Это вам. Вы меня не видели.",
+      "take": 6,
+      "start": 4.36,
+      "end": 9.341,
+      "trimmed_edge_seconds": [
+        5.01,
+        8.76
+      ],
+      "uncertain_boundary": false,
+      "heard": "сегодня нет это вам вы меня не видели",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-copies",
+      "who": "me",
+      "ru": "И что пишут?",
+      "spoken": "И что пишут?",
+      "take": 6,
+      "start": 9.341,
+      "end": 12.095,
+      "trimmed_edge_seconds": [
+        10.011,
+        11.511
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что пишут",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-copies",
+      "who": "me",
+      "ru": "Два экземпляра. Он сказал: два.",
+      "spoken": "Два экземпляра. Он сказал: два.",
+      "take": 6,
+      "start": 12.095,
+      "end": 16.23,
+      "trimmed_edge_seconds": [
+        12.765,
+        15.705
+      ],
+      "uncertain_boundary": false,
+      "heard": "два экземпляра он сказал два",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-copies",
+      "who": "me",
+      "ru": "Значит, в Москве есть один человек, которому это можно отдать. А одного судьи мало.",
+      "spoken": "Значит, в Москве есть один человек, которому это можно отдать. А одного судьи мало.",
+      "take": 6,
+      "start": 16.23,
+      "end": 24.224,
+      "trimmed_edge_seconds": [
+        16.83,
+        23.61
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит в москве есть один человек которому это можно отдать а одного судьи мало",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-safe",
+      "who": "me",
+      "ru": "А сейф у него был?",
+      "spoken": "А сейф у него был?",
+      "take": 6,
+      "start": 24.224,
+      "end": 27.118,
+      "trimmed_edge_seconds": [
+        24.944,
+        26.584
+      ],
+      "uncertain_boundary": false,
+      "heard": "а сейф у него был",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-safe",
+      "who": "me",
+      "ru": "Одиннадцатое мая. Отец погиб накануне.",
+      "spoken": "Одиннадцатое мая. Отец погиб накануне.",
+      "take": 6,
+      "start": 27.118,
+      "end": 32.089,
+      "trimmed_edge_seconds": [
+        27.798,
+        31.468
+      ],
+      "uncertain_boundary": false,
+      "heard": "одиннадцатое мая отец погиб накануне",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-safe",
+      "who": "me",
+      "ru": "«Затруднение».",
+      "spoken": "«Затруднение».",
+      "take": 6,
+      "start": 32.089,
+      "end": 34.961,
+      "trimmed_edge_seconds": [
+        32.779,
+        34.349
+      ],
+      "uncertain_boundary": false,
+      "heard": "затруднения",
+      "character_error": 0.111,
+      "word_differences": [
+        [
+          "replace",
+          "затруднение",
+          "затруднения"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-money",
+      "who": "me",
+      "ru": "А потом?",
+      "spoken": "А потом?",
+      "take": 6,
+      "start": 34.961,
+      "end": 37.51,
+      "trimmed_edge_seconds": [
+        35.721,
+        36.931
+      ],
+      "uncertain_boundary": false,
+      "heard": "а потом",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-money",
+      "who": "me",
+      "ru": "Из чего она?",
+      "spoken": "Из чего она?",
+      "take": 6,
+      "start": 37.51,
+      "end": 40.179,
+      "trimmed_edge_seconds": [
+        38.21,
+        39.64
+      ],
+      "uncertain_boundary": false,
+      "heard": "из чего она",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-money",
+      "who": "me",
+      "ru": "Это зарплата за одиннадцать месяцев: столовая, литейка, ночная смена. На неё он уже девять этажей построил.",
+      "spoken": "Это зарплата за одиннадцать месяцев: столовая, литейка, ночная смена. На неё он уже девять этажей построил.",
+      "take": 6,
+      "start": 40.179,
+      "end": 49.945,
+      "trimmed_edge_seconds": [
+        40.829,
+        49.369
+      ],
+      "uncertain_boundary": false,
+      "heard": "это зарплата за одиннадцать месяцев столовая литейка ночная смена на нее он уже девять этажей построил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-money",
+      "who": "me",
+      "ru": "Вы понимаете, что делаете?",
+      "spoken": "Вы понимаете, что делаете?",
+      "take": 6,
+      "start": 49.945,
+      "end": 53.636,
+      "trimmed_edge_seconds": [
+        50.605,
+        53.045
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы понимаете что делаете",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-money",
+      "who": "me",
+      "ru": "Если хотите.",
+      "spoken": "Если хотите.",
+      "take": 6,
+      "start": 53.636,
+      "end": 56.438,
+      "trimmed_edge_seconds": [
+        54.336,
+        55.856
+      ],
+      "uncertain_boundary": false,
+      "heard": "если хотите",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-carriage",
+      "who": "me",
+      "ru": "Одиннадцать мешков.",
+      "spoken": "Одиннадцать мешков.",
+      "take": 6,
+      "start": 56.438,
+      "end": 59.854,
+      "trimmed_edge_seconds": [
+        57.138,
+        59.238
+      ],
+      "uncertain_boundary": false,
+      "heard": "одиннадцать мешков",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-carriage",
+      "who": "me",
+      "ru": "Позвони, когда доедет.",
+      "spoken": "Позвони, когда доедет.",
+      "take": 6,
+      "start": 59.854,
+      "end": 63.234,
+      "trimmed_edge_seconds": [
+        60.574,
+        62.764
+      ],
+      "uncertain_boundary": false,
+      "heard": "позвони когда доедет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-tender",
+      "who": "me",
+      "ru": "Значит, мы выиграли.",
+      "spoken": "Значит, мы выиграли.",
+      "take": 6,
+      "start": 63.234,
+      "end": 66.647,
+      "trimmed_edge_seconds": [
+        63.934,
+        66.094
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит мы выиграли",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-tender",
+      "who": "me",
+      "ru": "А что с крышей у больницы?",
+      "spoken": "А что с крышей у больницы?",
+      "take": 6,
+      "start": 66.647,
+      "end": 70.236,
+      "trimmed_edge_seconds": [
+        67.307,
+        69.657
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что с крышей у больницы",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-tender",
+      "who": "me",
+      "ru": "Выиграл Строев. В три раза дороже, и кабель он не делает.",
+      "spoken": "Выиграл Строев. В три раза дороже, и кабель он не делает.",
+      "take": 6,
+      "start": 70.236,
+      "end": 76.412,
+      "trimmed_edge_seconds": [
+        70.916,
+        75.686
+      ],
+      "uncertain_boundary": false,
+      "heard": "выиграл строев в три раза дороже и кабель он не делает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 19,
+      "pack": "m-tender",
+      "who": "me",
+      "ru": "А сколько обычно закладывают на крышу?",
+      "spoken": "А сколько обычно закладывают на крышу?",
+      "take": 6,
+      "start": 76.412,
+      "end": 80.952,
+      "trimmed_edge_seconds": [
+        77.192,
+        80.352
+      ],
+      "uncertain_boundary": false,
+      "heard": "а сколько обычно закладывают на крышу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 20,
+      "pack": "m-tender",
+      "who": "me",
+      "ru": "Тогда увидимся в суде.",
+      "spoken": "Тогда увидимся в суде.",
+      "take": 6,
+      "start": 80.952,
+      "end": 84.472,
+      "trimmed_edge_seconds": [
+        81.652,
+        83.922
+      ],
+      "uncertain_boundary": false,
+      "heard": "тогда увидимся в суде",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 21,
+      "pack": "m-dock",
+      "who": "me",
+      "ru": "Такого ещё никто не выигрывал.",
+      "spoken": "Такого ещё никто не выигрывал.",
+      "take": 6,
+      "start": 84.472,
+      "end": 88.492,
+      "trimmed_edge_seconds": [
+        85.122,
+        87.932
+      ],
+      "uncertain_boundary": false,
+      "heard": "такого еще никто не выигрывал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 22,
+      "pack": "m-dock",
+      "who": "me",
+      "ru": "Я вас верну.",
+      "spoken": "Я вас верну.",
+      "take": 6,
+      "start": 88.492,
+      "end": 92.6,
+      "trimmed_edge_seconds": [
+        89.152,
+        90.582
+      ],
+      "uncertain_boundary": false,
+      "heard": "я вас верну",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

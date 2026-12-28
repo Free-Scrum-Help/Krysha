@@ -1,0 +1,18 @@
+      100 Hz  kostya/c1-cont/reference.mp3  the chosen one
+0.70  109 Hz  kostya/c1-cont/take-01.mp3  fine
+0.76  117 Hz  kostya/c1-cont/take-02.mp3  fine
+0.57  172 Hz  kostya/c1-cont/take-03.mp3  do it again: not him
+0.74   94 Hz  kostya/c1-cont/take-04.mp3  fine
+0.85   99 Hz  kostya/c1-cont/take-05.mp3  fine
+0.73  113 Hz  kostya/c1-cont/take-06.mp3  fine
+0.82  132 Hz  kostya/c1-cont/take-07.mp3  do it again: too high
+0.81  142 Hz  kostya/c1-cont/take-08.mp3  do it again: too high
+0.58  165 Hz  kostya/c1-cont/take-09.mp3  do it again: not him
+0.85  101 Hz  kostya/c1-cont/take-10.mp3  fine
+0.64  113 Hz  kostya/c1-cont/take-11.mp3  do it again: not him
+0.74  110 Hz  kostya/c1-cont/take-12.mp3  fine
+0.63  101 Hz  kostya/c1-cont/take-13.mp3  do it again: not him
+0.75  112 Hz  kostya/c1-cont/take-14.mp3  fine
+0.76  126 Hz  kostya/c1-cont/take-15.mp3  do it again: too high
+0.84  115 Hz  kostya/c1-cont/take-16.mp3  fine
+0.76  110 Hz  kostya/c1-cont/take-17.mp3  fine

@@ -1,0 +1,273 @@
+{
+  "batch": 3,
+  "source": "take-03.mp3",
+  "lines": 13,
+  "speaker_similarity": 0.57,
+  "pitch_hz": 172.0,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": false,
+  "voiced_seconds": 26.56,
+  "duration": 47.4,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-station",
+      "who": "me",
+      "ru": "С поезда.",
+      "spoken": "С по́езда.",
+      "take": 3,
+      "start": 0.0,
+      "end": 3.099,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.5
+      ],
+      "uncertain_boundary": false,
+      "heard": "с поезда",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "И чего ждать?",
+      "spoken": "И чего ждать?",
+      "take": 3,
+      "start": 3.099,
+      "end": 5.864,
+      "trimmed_edge_seconds": [
+        3.799,
+        5.289
+      ],
+      "uncertain_boundary": false,
+      "heard": "и чего ждать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "И ты кому-нибудь рассказал?",
+      "spoken": "И ты кому-нибудь рассказал?",
+      "take": 3,
+      "start": 5.864,
+      "end": 9.607,
+      "trimmed_edge_seconds": [
+        6.544,
+        9.014
+      ],
+      "uncertain_boundary": false,
+      "heard": "и ты комунибудь рассказал",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кому нибудь",
+          "комунибудь"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "А что вы сделали?",
+      "spoken": "А что вы сделали?",
+      "take": 3,
+      "start": 9.607,
+      "end": 12.613,
+      "trimmed_edge_seconds": [
+        10.296,
+        12.077
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что вы сделали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "И какая?",
+      "spoken": "И какая?",
+      "take": 3,
+      "start": 12.613,
+      "end": 15.085,
+      "trimmed_edge_seconds": [
+        13.263,
+        14.533
+      ],
+      "uncertain_boundary": false,
+      "heard": "и какая",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Это коробка передач.",
+      "spoken": "Это коробка передач.",
+      "take": 3,
+      "start": 15.085,
+      "end": 18.5,
+      "trimmed_edge_seconds": [
+        15.735,
+        17.975
+      ],
+      "uncertain_boundary": false,
+      "heard": "это коробка передяч",
+      "character_error": 0.067,
+      "word_differences": [
+        [
+          "replace",
+          "передач",
+          "передяч"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Кого-то покрупнее. Тут щит. Это что за фирма?",
+      "spoken": "Кого-то покрупнее. Тут щит. Это что за фирма?",
+      "take": 3,
+      "start": 18.5,
+      "end": 23.956,
+      "trimmed_edge_seconds": [
+        19.12,
+        23.43
+      ],
+      "uncertain_boundary": false,
+      "heard": "когото покрупнее тут щит это что за фирма",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кого то",
+          "когото"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "И то и другое.",
+      "spoken": "И то и другое.",
+      "take": 3,
+      "start": 23.956,
+      "end": 26.701,
+      "trimmed_edge_seconds": [
+        24.576,
+        26.136
+      ],
+      "uncertain_boundary": false,
+      "heard": "и то и другое",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Вы из артистов или из вдов?",
+      "spoken": "Вы из артистов или из вдов?",
+      "take": 3,
+      "start": 26.701,
+      "end": 30.502,
+      "trimmed_edge_seconds": [
+        27.391,
+        29.881
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы из артистов или из вдов",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "А кто за неё расписывается?",
+      "spoken": "А кто за неё расписывается?",
+      "take": 3,
+      "start": 30.502,
+      "end": 34.297,
+      "trimmed_edge_seconds": [
+        31.302,
+        33.722
+      ],
+      "uncertain_boundary": false,
+      "heard": "а кто за не расписывается",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "нее",
+          "не"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Закорючка.",
+      "spoken": "Закорючка.",
+      "take": 3,
+      "start": 34.297,
+      "end": 36.95,
+      "trimmed_edge_seconds": [
+        34.977,
+        36.397
+      ],
+      "uncertain_boundary": false,
+      "heard": "закорючка",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Нисколько. А кому вы ещё рассказывали про крючок?",
+      "spoken": "Нисколько. А кому вы ещё рассказывали про крючок?",
+      "take": 3,
+      "start": 36.95,
+      "end": 42.558,
+      "trimmed_edge_seconds": [
+        37.61,
+        41.98
+      ],
+      "uncertain_boundary": false,
+      "heard": "нисколько а кому вы еще рассказывали про крючок",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-fares",
+      "who": "me",
+      "ru": "Может, она не ошиблась.",
+      "spoken": "Может, она не ошиблась.",
+      "take": 3,
+      "start": 42.558,
+      "end": 47.4,
+      "trimmed_edge_seconds": [
+        43.198,
+        45.488
+      ],
+      "uncertain_boundary": false,
+      "heard": "может она не ошиблась",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

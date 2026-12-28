@@ -1,0 +1,309 @@
+{
+  "batch": 2,
+  "source": "take-02.mp3",
+  "lines": 16,
+  "speaker_similarity": 0.761,
+  "pitch_hz": 116.8,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 46.72,
+  "duration": 80.0,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "Зачем ты мне помогаешь?",
+      "spoken": "Зачем ты мне помогаешь?",
+      "take": 2,
+      "start": 0.0,
+      "end": 4.106,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.51
+      ],
+      "uncertain_boundary": false,
+      "heard": "зачем ты мне помогаешь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "Кабинет 412. Стеллаж девять. Даже пятна от чая сохранили.",
+      "spoken": "Кабинет четыреста двенадцать. Стеллаж девять. Даже пятна от чая сохранили.",
+      "take": 2,
+      "start": 4.106,
+      "end": 11.802,
+      "trimmed_edge_seconds": [
+        4.806,
+        11.246
+      ],
+      "uncertain_boundary": false,
+      "heard": "кабинет четыреста двенадцать стеллаж девять даже пятна от чая сохранили",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "Журнал телефонной станции. Среда, девятое мая. День Победы, в здании одни дежурные. Третий этаж, межгород, Заводогорск. Полторы минуты.",
+      "spoken": "Журнал телефонной станции. Среда, девятое мая. День Победы, в здании одни дежурные. Третий этаж, межгород, Заводогорск. Полторы минуты.",
+      "take": 2,
+      "start": 11.802,
+      "end": 24.282,
+      "trimmed_edge_seconds": [
+        12.472,
+        23.682
+      ],
+      "uncertain_boundary": false,
+      "heard": "журнал телефонной станции среда девятое мая день победы в здании одни дежурные третий этаж межгород заводогорск полторы минуты",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.",
+      "spoken": "А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.",
+      "take": 2,
+      "start": 24.282,
+      "end": 31.03,
+      "trimmed_edge_seconds": [
+        24.962,
+        30.432
+      ],
+      "uncertain_boundary": false,
+      "heard": "а прямо перед ним входящий сорок секунд из москвы по пятой линии",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "А ниже тем же почерком. Другой город. Ещё полторы минуты. Тут их целая страница.",
+      "spoken": "А ниже тем же почерком. Другой город. Ещё полторы минуты. Тут их целая страница.",
+      "take": 2,
+      "start": 31.03,
+      "end": 39.178,
+      "trimmed_edge_seconds": [
+        31.75,
+        38.55
+      ],
+      "uncertain_boundary": false,
+      "heard": "они же тем же почерком другой город еще полторы минуты тут их целая страница",
+      "character_error": 0.018,
+      "word_differences": [
+        [
+          "replace",
+          "а ниже",
+          "они же"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "Мой отец был не один такой. В тот год их было тридцать один.",
+      "spoken": "Мой отец был не один такой. В тот год их было тридцать один.",
+      "take": 2,
+      "start": 39.178,
+      "end": 45.285,
+      "trimmed_edge_seconds": [
+        39.878,
+        44.638
+      ],
+      "uncertain_boundary": false,
+      "heard": "мой отец был не один такой в тот год их было тридцать один",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-archive",
+      "who": "me",
+      "ru": "Пойдём. Я тебя домой отвезу.",
+      "spoken": "Пойдём. Я тебя домой отвезу.",
+      "take": 2,
+      "start": 45.285,
+      "end": 49.361,
+      "trimmed_edge_seconds": [
+        46.015,
+        48.765
+      ],
+      "uncertain_boundary": false,
+      "heard": "пойдем я тебя домой отвезу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-arsen",
+      "who": "me",
+      "ru": "Где он?",
+      "spoken": "Где он?",
+      "take": 2,
+      "start": 49.361,
+      "end": 52.092,
+      "trimmed_edge_seconds": [
+        50.051,
+        51.381
+      ],
+      "uncertain_boundary": false,
+      "heard": "где он",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-arsen",
+      "who": "me",
+      "ru": "Знает.",
+      "spoken": "Знает.",
+      "take": 2,
+      "start": 52.092,
+      "end": 54.662,
+      "trimmed_edge_seconds": [
+        52.992,
+        53.952
+      ],
+      "uncertain_boundary": false,
+      "heard": "знает",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-arsen",
+      "who": "me",
+      "ru": "Тот, кто приехал.",
+      "spoken": "Тот, кто приехал.",
+      "take": 2,
+      "start": 54.662,
+      "end": 57.493,
+      "trimmed_edge_seconds": [
+        55.492,
+        56.972
+      ],
+      "uncertain_boundary": false,
+      "heard": "тот кто приехал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "А кто не хочет, чтобы доехал?",
+      "spoken": "А кто не хочет, чтобы доехал?",
+      "take": 2,
+      "start": 57.493,
+      "end": 61.308,
+      "trimmed_edge_seconds": [
+        58.213,
+        60.663
+      ],
+      "uncertain_boundary": false,
+      "heard": "а кто не хочет чтобы доехал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Убивают тех, кто останавливается.",
+      "spoken": "Убивают тех, кто останавливается.",
+      "take": 2,
+      "start": 61.308,
+      "end": 65.634,
+      "trimmed_edge_seconds": [
+        62.088,
+        65.088
+      ],
+      "uncertain_boundary": false,
+      "heard": "убивают тех кто останавливается",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Крышами.",
+      "spoken": "Крышами.",
+      "take": 2,
+      "start": 65.634,
+      "end": 68.064,
+      "trimmed_edge_seconds": [
+        66.224,
+        67.424
+      ],
+      "uncertain_boundary": false,
+      "heard": "крышами",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Дайте время.",
+      "spoken": "Дайте время.",
+      "take": 2,
+      "start": 68.064,
+      "end": 70.902,
+      "trimmed_edge_seconds": [
+        68.774,
+        70.324
+      ],
+      "uncertain_boundary": false,
+      "heard": "дайте время",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Шесть лет назад я был в Заводогорске.",
+      "spoken": "Шесть лет назад я был в Заводогорске.",
+      "take": 2,
+      "start": 70.902,
+      "end": 75.375,
+      "trimmed_edge_seconds": [
+        71.582,
+        74.772
+      ],
+      "uncertain_boundary": false,
+      "heard": "шесть лет назад я был в заводогорске",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-convoy",
+      "who": "me",
+      "ru": "Что музей хороший.",
+      "spoken": "Что музей хороший.",
+      "take": 2,
+      "start": 75.375,
+      "end": 80.0,
+      "trimmed_edge_seconds": [
+        76.105,
+        77.725
+      ],
+      "uncertain_boundary": false,
+      "heard": "что музей хороший",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

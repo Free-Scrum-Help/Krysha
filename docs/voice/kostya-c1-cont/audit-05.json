@@ -1,0 +1,320 @@
+{
+  "batch": 5,
+  "source": "take-05.mp3",
+  "lines": 16,
+  "speaker_similarity": 0.847,
+  "pitch_hz": 99.4,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 49.22,
+  "duration": 78.4,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-cellar",
+      "who": "me",
+      "ru": "Как его вытащить?",
+      "spoken": "Как его вытащить?",
+      "take": 5,
+      "start": 0.0,
+      "end": 3.664,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.08
+      ],
+      "uncertain_boundary": false,
+      "heard": "как его вытащить",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-cellar",
+      "who": "me",
+      "ru": "Чего семнадцать?",
+      "spoken": "Чего семнадцать?",
+      "take": 5,
+      "start": 3.664,
+      "end": 6.7,
+      "trimmed_edge_seconds": [
+        4.344,
+        6.164
+      ],
+      "uncertain_boundary": false,
+      "heard": "чего семнадцать",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-cellar",
+      "who": "me",
+      "ru": "Потом. Идите медленно. Делайте вид, что нам обоим очень скучно.",
+      "spoken": "Потом. Идите медленно. Делайте вид, что нам обоим очень скучно.",
+      "take": 5,
+      "start": 6.7,
+      "end": 13.491,
+      "trimmed_edge_seconds": [
+        7.34,
+        12.89
+      ],
+      "uncertain_boundary": false,
+      "heard": "потом идите медленно делайте вид что нам обоим очень скучно",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-cellar",
+      "who": "me",
+      "ru": "Ваша жена за шкафом на Пятницкой.",
+      "spoken": "Ваша жена за шкафом на Пятницкой.",
+      "take": 5,
+      "start": 13.491,
+      "end": 17.641,
+      "trimmed_edge_seconds": [
+        14.19,
+        17.08
+      ],
+      "uncertain_boundary": false,
+      "heard": "ваша жена за шкафом на пятницкой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-wedding",
+      "who": "me",
+      "ru": "Сорок человек, одна книга, одна ручка. Каждый пишет пожелание и расписывается. Мне надо только не напиться и страницы переворачивать.",
+      "spoken": "Сорок человек, одна книга, одна ручка. Каждый пишет пожелание и расписывается. Мне надо только не напиться и страницы переворачивать.",
+      "take": 5,
+      "start": 17.641,
+      "end": 29.657,
+      "trimmed_edge_seconds": [
+        18.291,
+        29.091
+      ],
+      "uncertain_boundary": false,
+      "heard": "сорок человек одна кига одна ручка каждый пишет пожелание и расписывается мне надо только не напиться и страничы переворачивать",
+      "character_error": 0.02,
+      "word_differences": [
+        [
+          "replace",
+          "книга",
+          "кига"
+        ],
+        [
+          "replace",
+          "страницы",
+          "страничы"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pack": "m-wedding",
+      "who": "me",
+      "ru": "Таможня. Телевидение. Два министра и архиерей. Все письменно пожелали молодым долгих лет.",
+      "spoken": "Таможня. Телевидение. Два министра и архиерей. Все письменно пожелали молодым долгих лет.",
+      "take": 5,
+      "start": 29.657,
+      "end": 38.807,
+      "trimmed_edge_seconds": [
+        30.347,
+        38.167
+      ],
+      "uncertain_boundary": false,
+      "heard": "таможня телевидение два министра и архиерей все письменно пожелали молодым долгих лет",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-wedding",
+      "who": "me",
+      "ru": "В них люди живут.",
+      "spoken": "В них люди живут.",
+      "take": 5,
+      "start": 38.807,
+      "end": 41.766,
+      "trimmed_edge_seconds": [
+        39.517,
+        41.177
+      ],
+      "uncertain_boundary": false,
+      "heard": "в них люди живут",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-tenth",
+      "who": "me",
+      "ru": "Может, кто-то ворует.",
+      "spoken": "Может, кто-то ворует.",
+      "take": 5,
+      "start": 41.766,
+      "end": 45.059,
+      "trimmed_edge_seconds": [
+        42.486,
+        44.486
+      ],
+      "uncertain_boundary": false,
+      "heard": "может ктото ворует",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "кто то",
+          "ктото"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-tenth",
+      "who": "me",
+      "ru": "Спасские ворота. У него ничего не спросили. Ему честь отдали.",
+      "spoken": "Спасские ворота. У него ничего не спросили. Ему честь отдали.",
+      "take": 5,
+      "start": 45.059,
+      "end": 51.8,
+      "trimmed_edge_seconds": [
+        45.749,
+        51.209
+      ],
+      "uncertain_boundary": false,
+      "heard": "спасские ворота у него ничего не спросили ему честь отдали",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-tenth",
+      "who": "me",
+      "ru": "Я этажи не в том здании считал.",
+      "spoken": "Я этажи не в том здании считал.",
+      "take": 5,
+      "start": 51.8,
+      "end": 55.717,
+      "trimmed_edge_seconds": [
+        52.49,
+        55.15
+      ],
+      "uncertain_boundary": false,
+      "heard": "я этажи не в том здании считал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-typist",
+      "who": "me",
+      "ru": "И что на ней?",
+      "spoken": "И что на ней?",
+      "take": 5,
+      "start": 55.717,
+      "end": 58.437,
+      "trimmed_edge_seconds": [
+        56.427,
+        57.877
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что на ней",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-typist",
+      "who": "me",
+      "ru": "Вы сохранили ленту.",
+      "spoken": "Вы сохранили ленту.",
+      "take": 5,
+      "start": 58.437,
+      "end": 61.781,
+      "trimmed_edge_seconds": [
+        59.107,
+        61.247
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы сохранили ленту",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-typist",
+      "who": "me",
+      "ru": "Вот сколько весит одна страница.",
+      "spoken": "Вот сколько весит одна страница.",
+      "take": 5,
+      "start": 61.781,
+      "end": 66.098,
+      "trimmed_edge_seconds": [
+        62.451,
+        65.401
+      ],
+      "uncertain_boundary": false,
+      "heard": "вот сколько весит одна страница",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-ribbon",
+      "who": "me",
+      "ru": "О чём?",
+      "spoken": "О чём?",
+      "take": 5,
+      "start": 66.098,
+      "end": 68.398,
+      "trimmed_edge_seconds": [
+        66.888,
+        67.868
+      ],
+      "uncertain_boundary": false,
+      "heard": "о чем",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-ribbon",
+      "who": "me",
+      "ru": "Значит, на пятой линии не он.",
+      "spoken": "Значит, на пятой линии не он.",
+      "take": 5,
+      "start": 68.398,
+      "end": 72.213,
+      "trimmed_edge_seconds": [
+        69.048,
+        71.608
+      ],
+      "uncertain_boundary": false,
+      "heard": "значит на пятой линии не он",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-ribbon",
+      "who": "me",
+      "ru": "Там налоговый инспектор. Вы поладите.",
+      "spoken": "Там налоговый инспектор. Вы поладите.",
+      "take": 5,
+      "start": 72.213,
+      "end": 78.4,
+      "trimmed_edge_seconds": [
+        72.933,
+        76.403
+      ],
+      "uncertain_boundary": false,
+      "heard": "там налоговый инспектор вы поладите",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

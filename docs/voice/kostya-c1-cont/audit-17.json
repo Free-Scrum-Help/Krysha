@@ -1,0 +1,378 @@
+{
+  "batch": 17,
+  "source": "take-17.mp3",
+  "lines": 18,
+  "speaker_similarity": 0.762,
+  "pitch_hz": 110.3,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 44.7,
+  "duration": 80.0,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Где они?",
+      "spoken": "Где они?",
+      "take": 17,
+      "start": 0.0,
+      "end": 3.055,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.41
+      ],
+      "uncertain_boundary": false,
+      "heard": "где они",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Так у Карелина говорили, Сенька. Слово в слово.",
+      "spoken": "Так у Карелина говорили, Сенька. Слово в слово.",
+      "take": 17,
+      "start": 3.055,
+      "end": 8.476,
+      "trimmed_edge_seconds": [
+        3.795,
+        7.945
+      ],
+      "uncertain_boundary": false,
+      "heard": "так у карелина говорили сенька слово в слово",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Все по домам. Я сказал: все.",
+      "spoken": "Все по домам. Я сказал: все.",
+      "take": 17,
+      "start": 8.476,
+      "end": 12.304,
+      "trimmed_edge_seconds": [
+        9.126,
+        11.756
+      ],
+      "uncertain_boundary": false,
+      "heard": "вс по домам я сказал вс",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ],
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Будем охранять их урну. От своих же.",
+      "spoken": "Будем охранять их урну. От своих же.",
+      "take": 17,
+      "start": 12.304,
+      "end": 16.977,
+      "trimmed_edge_seconds": [
+        12.934,
+        16.404
+      ],
+      "uncertain_boundary": false,
+      "heard": "будем охранять их урну от своих же",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Мы проиграли Москву.",
+      "spoken": "Мы проиграли Москву.",
+      "take": 17,
+      "start": 16.977,
+      "end": 20.4,
+      "trimmed_edge_seconds": [
+        17.667,
+        19.827
+      ],
+      "uncertain_boundary": false,
+      "heard": "мы проиграли москву",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Вы мэр.",
+      "spoken": "Вы мэр.",
+      "take": 17,
+      "start": 20.4,
+      "end": 22.839,
+      "trimmed_edge_seconds": [
+        21.08,
+        22.23
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы мэр",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-loses",
+      "who": "me",
+      "ru": "Лифты почините. А через четыре года опять проголосуют.",
+      "spoken": "Лифты почините. А через четыре года опять проголосуют.",
+      "take": 17,
+      "start": 22.839,
+      "end": 28.961,
+      "trimmed_edge_seconds": [
+        23.589,
+        28.429
+      ],
+      "uncertain_boundary": false,
+      "heard": "лифты почините а через четыре года опять проголосуют",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "А в земле?",
+      "spoken": "А в земле?",
+      "take": 17,
+      "start": 28.961,
+      "end": 31.56,
+      "trimmed_edge_seconds": [
+        29.771,
+        30.921
+      ],
+      "uncertain_boundary": false,
+      "heard": "а в земле",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "А вы что?",
+      "spoken": "А вы что?",
+      "take": 17,
+      "start": 31.56,
+      "end": 34.196,
+      "trimmed_edge_seconds": [
+        32.29,
+        33.62
+      ],
+      "uncertain_boundary": false,
+      "heard": "а вы что",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "Это печать. Лежит у меня в приёмной. Кто-то носит мне бумаги, а у кого-то есть печать.",
+      "spoken": "Это печать. Лежит у меня в приёмной. Кто-то носит мне бумаги, а у кого-то есть печать.",
+      "take": 17,
+      "start": 34.196,
+      "end": 42.283,
+      "trimmed_edge_seconds": [
+        34.876,
+        41.716
+      ],
+      "uncertain_boundary": false,
+      "heard": "эта печать лежит у меня в приемной ктото носит мне бумаги а у когото есть печать",
+      "character_error": 0.017,
+      "word_differences": [
+        [
+          "replace",
+          "это",
+          "эта"
+        ],
+        [
+          "replace",
+          "кто то",
+          "ктото"
+        ],
+        [
+          "replace",
+          "кого то",
+          "когото"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "Указ номер пять. Его никто не отменил. Пятая линия три года звонит в моей приёмной, а я ни разу не спросил зачем.",
+      "spoken": "Указ номер пять. Его никто не отменил. Пятая линия три года звони́т в моей приёмной, а я ни разу не спросил зачем.",
+      "take": 17,
+      "start": 42.283,
+      "end": 52.375,
+      "trimmed_edge_seconds": [
+        42.963,
+        51.793
+      ],
+      "uncertain_boundary": false,
+      "heard": "указ номер пять его никто не отменил пятая линия три года звонит в моей приемной а я ни разу не опросил зачем",
+      "character_error": 0.013,
+      "word_differences": [
+        [
+          "replace",
+          "спросил",
+          "опросил"
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "Пятый этаж — это я.",
+      "spoken": "Пятый этаж — это я.",
+      "take": 17,
+      "start": 52.375,
+      "end": 55.415,
+      "trimmed_edge_seconds": [
+        53.065,
+        54.835
+      ],
+      "uncertain_boundary": false,
+      "heard": "пятый этаж это я",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-pipes",
+      "who": "me",
+      "ru": "Отменю. Письменно. А потом узнаю, кто снимал трубку.",
+      "spoken": "Отменю. Письменно. А потом узна́ю, кто снимал трубку.",
+      "take": 17,
+      "start": 55.415,
+      "end": 61.584,
+      "trimmed_edge_seconds": [
+        56.085,
+        60.805
+      ],
+      "uncertain_boundary": false,
+      "heard": "отменю письменно а потом узнаю кто снимал трубку",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 14,
+      "pack": "m-lastnight",
+      "who": "me",
+      "ru": "Чего хотят?",
+      "spoken": "Чего хотят?",
+      "take": 17,
+      "start": 61.584,
+      "end": 64.038,
+      "trimmed_edge_seconds": [
+        61.584,
+        63.494
+      ],
+      "uncertain_boundary": false,
+      "heard": "чего хотят",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 15,
+      "pack": "m-lastnight",
+      "who": "me",
+      "ru": "Я не один пойду.",
+      "spoken": "Я не один пойду.",
+      "take": 17,
+      "start": 64.038,
+      "end": 66.922,
+      "trimmed_edge_seconds": [
+        64.748,
+        66.348
+      ],
+      "uncertain_boundary": false,
+      "heard": "я не один пойду",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 16,
+      "pack": "m-lastnight",
+      "who": "me",
+      "ru": "А на четвёртой?",
+      "spoken": "А на четвёртой?",
+      "take": 17,
+      "start": 66.922,
+      "end": 69.811,
+      "trimmed_edge_seconds": [
+        67.602,
+        69.162
+      ],
+      "uncertain_boundary": false,
+      "heard": "а на четвертой",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 17,
+      "pack": "m-lastnight",
+      "who": "me",
+      "ru": "Какое дело?",
+      "spoken": "Какое дело?",
+      "take": 17,
+      "start": 69.811,
+      "end": 72.542,
+      "trimmed_edge_seconds": [
+        70.531,
+        72.011
+      ],
+      "uncertain_boundary": false,
+      "heard": "какое дело",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 18,
+      "pack": "m-lastnight",
+      "who": "me",
+      "ru": "Он купил билет сюда. А дошёл я. Через двадцать один год.",
+      "spoken": "Он купил билет сюда. А дошёл я. Через двадцать один год.",
+      "take": 17,
+      "start": 72.542,
+      "end": 80.0,
+      "trimmed_edge_seconds": [
+        73.192,
+        78.162
+      ],
+      "uncertain_boundary": false,
+      "heard": "он купил билет сюда а дошл я через двадцать один год",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "дошел",
+          "дошл"
+        ]
+      ]
+    }
+  ]
+}
