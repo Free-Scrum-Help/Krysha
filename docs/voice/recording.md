@@ -7,7 +7,7 @@ There are 3,659 lines, and nobody can change voice halfway through a story, so w
 | | What | Lines | When it goes live |
 | --- | --- | --- | --- |
 | 1 | Fourteen of Kostya's lines, in one steady voice | 14 | Nothing yet. Igor listens first |
-| 2 | **All of Krysha 2. The new script's written, all 96 chapters of it. Still on hold until Igor's played it and is happy with the words** | 1,228 | When every one's in |
+| 2 | **All of Krysha 2. The new script's finished and in the game, all 96 chapters of it, so this isn't on hold any more.** Start once Igor's said yes to Kostya | 1,228 | When every one's in |
 | 3 | Krysha 1: the main story and Katya's | 1,030 | With step 4 |
 | 4 | Krysha 1: favours, the street, shops and radio | 1,401 | When every one's in |
 
@@ -17,7 +17,18 @@ Krysha 2 first because it's one story from beginning to end, and it's half the s
 
 He's the one you hear most: 794 lines, 424 of them in Krysha 2. In the pilot he isn't one person yet. His voice goes from about 105 Hz to 229 Hz from line to line, where the old one stays between 91 and 128. Some of his lines sound like a boy, some like a man of fifty. He's also slow: 9 letters a second, where 11 to 14 is normal talk.
 
-**Please send fourteen of his Krysha 2 lines**: the eight in `m-station`, and six more where he's angry, frightened, tired or joking. He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
+**Please send fourteen of his Krysha 2 lines**: the eight in `m-station`, which haven't changed, and these six from the new chapters, so we hear him in every mood:
+
+| Pack | How | Line |
+| --- | --- | --- |
+| `m-dawn` | Angry, so quieter | Вы убили человека и не спросили, кому это надо. |
+| `m-motorcade` | Nearly whispering, with a gun in his pocket | Десять метров. Он ко мне спиной. Отсчитывает мелочь за свечку. |
+| `m-tell` | Owning up to something, on live television | Я ударил человека по имени Геннадий, потому что он не заплатил. Ему был сорок один. Я к нему потом ездил. Он мне чаю налил. |
+| `m-pipes` | It's just dawned on him, and it's his own fault | Указ номер пять. Его никто не отменил. Пятая линия три года звонит в моей приёмной, а я ни разу не спросил зачем. |
+| `m-lastnight` | Tired out, twenty-one years later | Он купил билет до этой улицы. Я от вокзала сюда двадцать один год шёл. |
+| `m-bus` | Joking, with a straight face | Тогда в нём был бы медведь. |
+
+ He's twenty when Krysha 1 starts and about thirty in Krysha 2. Low, dry, quiet, never in a hurry but never slow. He doesn't act. When he's angry he gets quieter.
 
 Put them in one file, `docs/voice/kostya.mp3`, and wait for a yes before going on.
 
@@ -47,7 +58,7 @@ The sound tool makes a new voice every time you ask, so asking line by line give
 | `rudakov` | 30 | A militsiya major with four men and one car. Slow, deep, stubborn, a bit sad |
 | `rosa` | 29 | Rosa Karlovna, a bookkeeper, seventy or so. Precise, sing-song, delighted by other people's sums |
 | `belova` | 29 | Runs election campaigns. Brisk, amused, always thinking of the next thing |
-| `nyura` | 26 | His landlady, past eighty. Loud, bossy, sings. Done, as long as she passes the check |
+| `nyura` | 26 | His landlady, past eighty. Loud, bossy, sings. Three are done, and they're right. Same voice for the rest |
 | `pilyugin` | 25 | A small, nervous man who counts everything. High, fast, frightened, proud of his sums |
 | `senka` | 20 | He's a street lad of sixteen or so at first, and in a suit by the end. Cheeky, out of breath |
 | `orlov` | 19 | One of the richest men in the country. Bored, soft, used to being listened to |
@@ -87,12 +98,14 @@ node tools/test-voices.mjs lines.json
 python tools/voice/listen.py lines.json voice <gigaam folder> <speaker model>.onnx m-
 ```
 
-`listen.py` is new. It checks the words, that each person's one person all the way through, how fast they talk, and that no two people sound the same. The top of the file says where to get what it needs. On the recordings in the game now it finds three lines to look at out of 338, all with numbers in them. On the pilot it finds Kostya.
+`listen.py` is new. It checks the words, that each person's one person all the way through, how fast they talk, and that no two people sound the same. The top of the file says where to get what it needs. On the recordings in the game now it finds eleven lines to look at out of 1,228. On the pilot it finds Kostya.
 
-**Everybody has to come out at 0.55 or more, and each of the main six at 0.65 or more.** A shout or a whisper can come out lower and still be right. If you've listened and it's right, say which ones in the pull request.
+**Everybody has to come out at 0.55 or more, and the first six in that table at 0.65 or more.** A shout or a whisper can come out lower and still be right. If you've listened and it's right, say which ones in the pull request.
 
 ## 6. How to hand it over
 
-- **Carry on in #28.** Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3.
-- Send it when all 338 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
+- **Carry on in #28.** Bring `dev` into it first: `voice/index.json` and `tools/voice/README.md` have both changed since, so they'll clash. For the index, take the one on `dev` and put your lines back in with `replace.py`.
+- Make it Krysha 2 and nothing else: put `voice/home.bin` back as it is on `dev`, along with its part of `voice/index.json`, and keep those takes for step 3.
+- Finish one person, check them, push them, then start the next. That way nothing gets lost.
+- Tell us when all 1,228 are in. We'll check it, play the whole of Krysha 2 with it, and send Igor every scene to listen to.
 - Then the same again for Krysha 1, in a new pull request.
