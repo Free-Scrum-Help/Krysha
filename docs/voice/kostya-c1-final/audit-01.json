@@ -1,0 +1,255 @@
+{
+  "batch": 1,
+  "source": "take-01.mp3",
+  "lines": 13,
+  "speaker_similarity": 0.779,
+  "pitch_hz": 100.6,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 27.38,
+  "duration": 51.1,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "От полковника.",
+      "spoken": "От полковника.",
+      "take": 1,
+      "start": 0.0,
+      "end": 3.539,
+      "trimmed_edge_seconds": [
+        0.0,
+        2.96
+      ],
+      "uncertain_boundary": false,
+      "heard": "от полковника",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "Сегодня пятница.",
+      "spoken": "Сегодня пятница.",
+      "take": 1,
+      "start": 3.539,
+      "end": 6.465,
+      "trimmed_edge_seconds": [
+        4.189,
+        5.979
+      ],
+      "uncertain_boundary": false,
+      "heard": "сегодня пятница",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "Полковника.",
+      "spoken": "Полковника.",
+      "take": 1,
+      "start": 6.465,
+      "end": 9.332,
+      "trimmed_edge_seconds": [
+        7.225,
+        8.845
+      ],
+      "uncertain_boundary": false,
+      "heard": "полковника",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "Двое ваших охраняют склад в посёлке.",
+      "spoken": "Двое ваших охраняют склад в посёлке.",
+      "take": 1,
+      "start": 9.332,
+      "end": 13.811,
+      "trimmed_edge_seconds": [
+        9.932,
+        13.282
+      ],
+      "uncertain_boundary": false,
+      "heard": "двое ваших охраняют склад в поселке",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 5,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "Вы их считаете?",
+      "spoken": "Вы их считаете?",
+      "take": 1,
+      "start": 13.811,
+      "end": 16.755,
+      "trimmed_edge_seconds": [
+        14.521,
+        16.171
+      ],
+      "uncertain_boundary": false,
+      "heard": "вы их считаете",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-rudakov",
+      "who": "me",
+      "ru": "А что нужно, чтобы так каждую ночь?",
+      "spoken": "А что нужно, чтобы так каждую ночь?",
+      "take": 1,
+      "start": 16.755,
+      "end": 20.885,
+      "trimmed_edge_seconds": [
+        17.435,
+        20.425
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что нужно чтобы так каждую ночь",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-granit",
+      "who": "me",
+      "ru": "Я знаю эту бумагу.",
+      "spoken": "Я знаю эту бумагу.",
+      "take": 1,
+      "start": 20.885,
+      "end": 24.074,
+      "trimmed_edge_seconds": [
+        21.665,
+        23.515
+      ],
+      "uncertain_boundary": false,
+      "heard": "я знаю эту бумагу",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-granit",
+      "who": "me",
+      "ru": "Тут номер в углу. Их печатают на машине рядом с моим столом.",
+      "spoken": "Тут номер в углу. Их печатают на машине рядом с моим столом.",
+      "take": 1,
+      "start": 24.074,
+      "end": 30.23,
+      "trimmed_edge_seconds": [
+        24.774,
+        29.714
+      ],
+      "uncertain_boundary": false,
+      "heard": "тут номер в углу их печают на машине рядом с моим столом",
+      "character_error": 0.045,
+      "word_differences": [
+        [
+          "replace",
+          "печатают",
+          "печают"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pack": "m-granit",
+      "who": "me",
+      "ru": "Это наш двор. И дверь второго этажа.",
+      "spoken": "Это наш двор. И дверь второго этажа.",
+      "take": 1,
+      "start": 30.23,
+      "end": 34.982,
+      "trimmed_edge_seconds": [
+        30.93,
+        34.23
+      ],
+      "uncertain_boundary": false,
+      "heard": "это наш двор и дверь второго этажа",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-granit",
+      "who": "me",
+      "ru": "Я Арсена у собственного начальника отбил.",
+      "spoken": "Я Арсена у собственного начальника отбил.",
+      "take": 1,
+      "start": 34.982,
+      "end": 39.875,
+      "trimmed_edge_seconds": [
+        35.752,
+        39.202
+      ],
+      "uncertain_boundary": false,
+      "heard": "я арсена у собственного начальника отбил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 11,
+      "pack": "m-news",
+      "who": "me",
+      "ru": "А что случилось?",
+      "spoken": "А что случилось?",
+      "take": 1,
+      "start": 39.875,
+      "end": 42.678,
+      "trimmed_edge_seconds": [
+        40.635,
+        42.055
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что случилось",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 12,
+      "pack": "m-news",
+      "who": "me",
+      "ru": "А посмотреть сначала не хотите?",
+      "spoken": "А посмотреть сначала не хотите?",
+      "take": 1,
+      "start": 42.678,
+      "end": 47.044,
+      "trimmed_edge_seconds": [
+        43.478,
+        46.328
+      ],
+      "uncertain_boundary": false,
+      "heard": "а посмотреть сначала не хотите",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 13,
+      "pack": "m-news",
+      "who": "me",
+      "ru": "А их подняли?",
+      "spoken": "А их подняли?",
+      "take": 1,
+      "start": 47.044,
+      "end": 51.1,
+      "trimmed_edge_seconds": [
+        47.844,
+        49.134
+      ],
+      "uncertain_boundary": false,
+      "heard": "а их подняли",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

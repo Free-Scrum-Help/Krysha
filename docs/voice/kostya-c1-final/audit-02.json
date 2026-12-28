@@ -1,0 +1,225 @@
+{
+  "batch": 2,
+  "source": "take-02.mp3",
+  "lines": 10,
+  "speaker_similarity": 0.763,
+  "pitch_hz": 119.4,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 31.5,
+  "duration": 49.7,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-vesta",
+      "who": "me",
+      "ru": "И что вы тут делаете?",
+      "spoken": "И что вы тут делаете?",
+      "take": 2,
+      "start": 0.0,
+      "end": 3.678,
+      "trimmed_edge_seconds": [
+        0.0,
+        3.16
+      ],
+      "uncertain_boundary": false,
+      "heard": "и что вы тут делаете",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-vesta",
+      "who": "me",
+      "ru": "Судьи, милиция, телевизор, фуры. Всё с одного счёта.",
+      "spoken": "Судьи, милиция, телевизор, фуры. Всё с одного счёта.",
+      "take": 2,
+      "start": 3.678,
+      "end": 9.318,
+      "trimmed_edge_seconds": [
+        4.298,
+        8.738
+      ],
+      "uncertain_boundary": false,
+      "heard": "судьи милиция телевизор фуры вс с одного счета",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "все",
+          "вс"
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "pack": "m-vesta",
+      "who": "me",
+      "ru": "«Ремонт крыши». Вот это, наверное, крыша.",
+      "spoken": "«Ремонт крыши». Вот это, наверное, крыша.",
+      "take": 2,
+      "start": 9.318,
+      "end": 14.163,
+      "trimmed_edge_seconds": [
+        9.978,
+        13.578
+      ],
+      "uncertain_boundary": false,
+      "heard": "ремонт крыши вот это наверное крыша",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "Я насчёт крыши.",
+      "spoken": "Я насчёт крыши.",
+      "take": 2,
+      "start": 14.163,
+      "end": 17.062,
+      "trimmed_edge_seconds": [
+        14.823,
+        16.443
+      ],
+      "uncertain_boundary": false,
+      "heard": "я насчт крыши",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "насчет",
+          "насчт"
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "На её ремонт ушло одиннадцать миллионов долларов.",
+      "spoken": "На её ремонт ушло одиннадцать миллионов долларов.",
+      "take": 2,
+      "start": 17.062,
+      "end": 22.616,
+      "trimmed_edge_seconds": [
+        17.792,
+        21.942
+      ],
+      "uncertain_boundary": false,
+      "heard": "на е ремонт ушло одиннадцать миллионов долларов",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "ее",
+          "е"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "Двадцать четыре этажа, потом лестница, потом дверь с новым замком.",
+      "spoken": "Двадцать четыре этажа, потом лестница, потом дверь с новым замком.",
+      "take": 2,
+      "start": 22.616,
+      "end": 29.261,
+      "trimmed_edge_seconds": [
+        23.376,
+        28.656
+      ],
+      "uncertain_boundary": false,
+      "heard": "двадцать четыре этажа потом лестница потом дверь с новым замком",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "Одна комната, под самым шпилем. Стул, обогреватель и телефон без диска. На нём цифра пять.",
+      "spoken": "Одна комната, под самым шпилем. Стул, обогреватель и телефон без диска. На нём цифра пять.",
+      "take": 2,
+      "start": 29.261,
+      "end": 37.891,
+      "trimmed_edge_seconds": [
+        29.981,
+        37.291
+      ],
+      "uncertain_boundary": false,
+      "heard": "одна комната под самым шпилем стул обогреватель и телефон без диска на нм цифра пять",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "нем",
+          "нм"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "А у нас на работе всего четыре этажа.",
+      "spoken": "А у нас на работе всего четыре этажа.",
+      "take": 2,
+      "start": 37.891,
+      "end": 42.252,
+      "trimmed_edge_seconds": [
+        38.561,
+        41.641
+      ],
+      "uncertain_boundary": false,
+      "heard": "а у нас на работе всего четыре этажа",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "А если зазвонит?",
+      "spoken": "А если зазвонит?",
+      "take": 2,
+      "start": 42.252,
+      "end": 45.137,
+      "trimmed_edge_seconds": [
+        42.962,
+        44.482
+      ],
+      "uncertain_boundary": false,
+      "heard": "а если зазвонит",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-roof",
+      "who": "me",
+      "ru": "А кто на том конце?",
+      "spoken": "А кто на том конце?",
+      "take": 2,
+      "start": 45.137,
+      "end": 49.7,
+      "trimmed_edge_seconds": [
+        45.917,
+        48.187
+      ],
+      "uncertain_boundary": false,
+      "heard": "а что на том конце",
+      "character_error": 0.077,
+      "word_differences": [
+        [
+          "replace",
+          "кто",
+          "что"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "batch": 3,
+  "source": "take-03.mp3",
+  "lines": 10,
+  "speaker_similarity": 0.732,
+  "pitch_hz": 108.5,
+  "reference_pitch_hz": 100.0,
+  "gate_pass": true,
+  "voiced_seconds": 24.9,
+  "duration": 42.9,
+  "last_line_recognised": true,
+  "uncertain_boundaries": [],
+  "metrics": [
+    {
+      "id": 1,
+      "pack": "m-six",
+      "who": "me",
+      "ru": "Почему ты не сказал им про банк?",
+      "spoken": "Почему ты не сказал им про банк?",
+      "take": 3,
+      "start": 0.0,
+      "end": 4.539,
+      "trimmed_edge_seconds": [
+        0.0,
+        4.04
+      ],
+      "uncertain_boundary": false,
+      "heard": "почему ты не сказал им про банк",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 2,
+      "pack": "m-six",
+      "who": "me",
+      "ru": "Одиннадцать минут седьмого.",
+      "spoken": "Одиннадцать минут седьмого.",
+      "take": 3,
+      "start": 4.539,
+      "end": 8.516,
+      "trimmed_edge_seconds": [
+        5.139,
+        8.039
+      ],
+      "uncertain_boundary": false,
+      "heard": "одиннадцать минут седьмого",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 3,
+      "pack": "m-six",
+      "who": "me",
+      "ru": "Почему ты им не воспользовался?",
+      "spoken": "Почему ты им не воспользовался?",
+      "take": 3,
+      "start": 8.516,
+      "end": 12.753,
+      "trimmed_edge_seconds": [
+        9.116,
+        12.206
+      ],
+      "uncertain_boundary": false,
+      "heard": "почему ты им не воспользовался",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 4,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Спросить-то есть у кого?",
+      "spoken": "Спросить-то есть у кого?",
+      "take": 3,
+      "start": 12.753,
+      "end": 16.468,
+      "trimmed_edge_seconds": [
+        13.383,
+        15.773
+      ],
+      "uncertain_boundary": false,
+      "heard": "спроситьто есть у кого",
+      "character_error": 0.0,
+      "word_differences": [
+        [
+          "replace",
+          "спросить то",
+          "спроситьто"
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Что мне у них спросить?",
+      "spoken": "Что мне у них спросить?",
+      "take": 3,
+      "start": 16.468,
+      "end": 19.797,
+      "trimmed_edge_seconds": [
+        17.238,
+        19.308
+      ],
+      "uncertain_boundary": false,
+      "heard": "что мне у них спросить",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 6,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Кому он сказал?",
+      "spoken": "Кому он сказал?",
+      "take": 3,
+      "start": 19.797,
+      "end": 22.806,
+      "trimmed_edge_seconds": [
+        20.547,
+        22.197
+      ],
+      "uncertain_boundary": false,
+      "heard": "кому он сказал",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 7,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Куда отправил?",
+      "spoken": "Куда отправил?",
+      "take": 3,
+      "start": 22.806,
+      "end": 25.64,
+      "trimmed_edge_seconds": [
+        23.456,
+        25.026
+      ],
+      "uncertain_boundary": false,
+      "heard": "куда отправил",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 8,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "На самый верх чего?",
+      "spoken": "На самый верх чего?",
+      "take": 3,
+      "start": 25.64,
+      "end": 28.842,
+      "trimmed_edge_seconds": [
+        26.31,
+        28.27
+      ],
+      "uncertain_boundary": false,
+      "heard": "на самый верх чего",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 9,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Я не от них. Мой отец был тридцать первым.",
+      "spoken": "Я не от них. Мой отец был тридцать первым.",
+      "take": 3,
+      "start": 28.842,
+      "end": 33.724,
+      "trimmed_edge_seconds": [
+        29.552,
+        33.132
+      ],
+      "uncertain_boundary": false,
+      "heard": "я не от них мой отец был тридцать первым",
+      "character_error": 0.0,
+      "word_differences": []
+    },
+    {
+      "id": 10,
+      "pack": "m-towns",
+      "who": "me",
+      "ru": "Они все ему написали. Все тридцать один. Значит, и папа тоже. А нам не сказал.",
+      "spoken": "Они все ему написали. Все тридцать один. Значит, и папа тоже. А нам не сказал.",
+      "take": 3,
+      "start": 33.724,
+      "end": 42.9,
+      "trimmed_edge_seconds": [
+        34.444,
+        40.884
+      ],
+      "uncertain_boundary": false,
+      "heard": "они все ему написали все тридцать один значит и папа тоже а нам не сказал",
+      "character_error": 0.0,
+      "word_differences": []
+    }
+  ]
+}

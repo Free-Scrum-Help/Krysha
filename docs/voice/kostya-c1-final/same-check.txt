@@ -1,0 +1,4 @@
+      100 Hz  kostya/c1-cont/reference.mp3  the chosen one
+0.78  101 Hz  kostya/c1-final/take-01.mp3  fine
+0.76  119 Hz  kostya/c1-final/take-02.mp3  fine
+0.73  108 Hz  kostya/c1-final/take-03.mp3  fine
