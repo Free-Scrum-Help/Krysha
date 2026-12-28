@@ -57,4 +57,38 @@ Do not start the full cast recording until Igor selects an audition.
 
 ## Final script sync — 28 December
 
-Baseline: dev c404372e1e3ea0c924550732739c7312bb00ff0c. All dev speech packs and index were retained, then the 20 exact-text matching station pilot recordings reapplied with replace.py. Five changed lines retain the latest dev recordings. The older Moscow opening MP3s and pilot metrics are historical comparisons, not recordings of the final script. The old cast-coverage report is historical. B is Igor’s preferred Kostya profile, with A as delivery reference only. The nine accepted B lines remain unchanged in the historical B audition. The next audition must be approved before the full 1,277-line rollout.
+Baseline: dev c404372e1e3ea0c924550732739c7312bb00ff0c. All dev speech packs and index were retained, then the 20 exact-text matching station pilot recordings reapplied with replace.py. Five changed lines retain the latest dev recordings. The older Moscow opening MP3s and pilot metrics are historical comparisons, not recordings of the final script. The cast-coverage report has been refreshed for the final script. B is Igor’s preferred Kostya profile, with A as delivery reference only. The nine accepted B lines remain unchanged in the historical B audition. The next audition must be approved before the full 1,277-line rollout.
+
+
+## 36-line Kostya B audition — review only, quality gate not met
+
+[Listen to the new audition](kostya-next.mp3) (2:37).
+[Exact line order and spoken stress annotations](kostya-next-lines.json) ·
+[Unmodified listen.py result](kostya-next-check.txt) ·
+[Per-line measurements and reference comparisons](kostya-next-metrics.json).
+
+This follows recording.md: the two rewritten lines, the three alternate deliveries,
+then 9 + 4 + 6 + 12 lines from the four chapters. Same saved B voice, no pitch shift,
+no inner cuts, one gain per take, only a 2.8 dB exception on line 17 because it
+was more than 8 dB quieter than the median of its take. The initial 158-second
+take drifted higher. The review MP3 retains its first four lines and uses two
+shorter continuous corrective takes for lines 5–18 and 19–36. One second of
+silence between lines. Mono MP3, 24 kHz. The nine earlier approved B lines have
+not been regenerated or modified.
+
+| Metric | Initial pass | Review pass | Target |
+| --- | ---: | ---: | ---: |
+| Middle F0 within 95–120 Hz | 6/36 | 22/36 | around 95–120 Hz |
+| Speaker similarity (listen.py) | 0.52 | 0.50 | ≥0.65 |
+| Pace, letters/second | 11.0 | 10.4 | 11–14 |
+| Flagged lines | 4 | 2 | 0 |
+
+The review pass was chosen for its lower pitch and fewer flagged words, not
+because it passed the speaker test. The recogniser flags the registry line
+(initial and number expansion) and the speaker checker flags «С поезда.».
+Mean cosine to the three previous reference lines is 0.42 (diagnostic only).
+The pronunciation and naturalness have not been validated by a human listener.
+No claim that the generated voice is ready for production. No new audition
+takes were installed in any game pack. The full rollout remains blocked by
+Igor's approval and the speaker-consistency finding. There is no further
+script change in this PR.

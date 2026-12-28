@@ -1,0 +1,254 @@
+[
+  {
+    "pack": "m-station",
+    "who": "me",
+    "en": "Ten years ago my father bought a ticket to this station. He died on the Thursday. The train was on the Monday.",
+    "ru": "Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник.",
+    "spoken": "Десять лет назад отец купил билет до этого вокзала. В четверг он погиб. А поезд был в понедельник."
+  },
+  {
+    "pack": "m-lastnight",
+    "who": "me",
+    "en": "He bought the ticket. I’m the one who got here. Twenty-one years later.",
+    "ru": "Он купил билет сюда. А дошёл я. Через двадцать один год.",
+    "spoken": "Он купил билет сюда. А дошёл я. Через двадцать один год."
+  },
+  {
+    "pack": "m-station",
+    "who": "me",
+    "en": "There was a page missing from his file. Last week somebody pushed it under my door. No note, no name.",
+    "ru": "Из его дела пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени.",
+    "spoken": "Из его де́ла пропал один лист. На той неделе мне подсунули его под дверь. Ни записки, ни имени."
+  },
+  {
+    "pack": "m-station",
+    "who": "me",
+    "en": "I can manage.",
+    "ru": "Сам донесу.",
+    "spoken": "Сам донесу."
+  },
+  {
+    "pack": "m-station",
+    "who": "me",
+    "en": "From the train.",
+    "ru": "С поезда.",
+    "spoken": "С по́езда."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "The appointments book. Monday, ten in the morning. Dyomin N., from the factory. Room 412, Lavrova.",
+    "ru": "Журнал приёма. Понедельник, десять утра. Дёмин Н., с завода. Кабинет 412, Лаврова.",
+    "spoken": "Журнал приёма. Понедельник, десять утра́. Дёмин Н., с завода. Кабинет четыреста двенадцать, Лаврова."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "The Committee for People’s Control. Well, the people have come.",
+    "ru": "Комитет народного контроля. Что ж, народ пришёл.",
+    "spoken": "Комитет народного контроля. Что ж, народ пришёл."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "I’m looking for room 412.",
+    "ru": "Мне нужен кабинет четыреста двенадцать.",
+    "spoken": "Мне нужен кабинет четыреста двенадцать."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "And Lavrova?",
+    "ru": "А Лаврова?",
+    "spoken": "А Лаврова?"
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "Excuse me, are you Lavrova?",
+    "ru": "Простите, вы Лаврова?",
+    "spoken": "Простите, вы Лаврова?"
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "My name’s Dyomin. You had an appointment with my father. The fourteenth of May, nineteen ninety.",
+    "ru": "Моя фамилия Дёмин. Вы назначили встречу моему отцу. На четырнадцатое мая девяностого года.",
+    "spoken": "Моя фамилия Дёмин. Вы назначили встречу моему отцу. На четырнадцатое мая девяностого года."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "They pushed him off a roof on the Thursday.",
+    "ru": "В четверг его столкнули с крыши.",
+    "spoken": "В четверг его столкнули с крыши."
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "Who did you tell?",
+    "ru": "Кому вы об этом сказали?",
+    "spoken": "Кому вы об этом сказали?"
+  },
+  {
+    "pack": "m-room",
+    "who": "me",
+    "en": "So you’ve still got something.",
+    "ru": "Значит, что-то у вас осталось.",
+    "spoken": "Значит, что-то у вас осталось."
+  },
+  {
+    "pack": "m-note",
+    "who": "me",
+    "en": "Put those papers down. They’re ten years overdue already.",
+    "ru": "Положи бумаги на место. Их и так десять лет ждут.",
+    "spoken": "Положи бумаги на место. Их и так десять лет ждут."
+  },
+  {
+    "pack": "m-note",
+    "who": "me",
+    "en": "What did they want so much?",
+    "ru": "Что им так понадобилось?",
+    "spoken": "Что им так понадобилось?"
+  },
+  {
+    "pack": "m-note",
+    "who": "me",
+    "en": "There’s a signature.",
+    "ru": "Тут подпись.",
+    "spoken": "Тут подпись."
+  },
+  {
+    "pack": "m-note",
+    "who": "me",
+    "en": "Mercury. Does it still exist?",
+    "ru": "«Меркурий». Он ещё существует?",
+    "spoken": "«Меркурий». Он ещё существует?"
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "Who’s got one?",
+    "ru": "У кого он есть?",
+    "spoken": "У кого он есть?"
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "Then I’ll go and look at the nail.",
+    "ru": "Тогда пойду посмотрю на гвоздик.",
+    "spoken": "Тогда пойду посмотрю на гвоздик."
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "You gave them the key to an old woman’s flat for fifty dollars.",
+    "ru": "Ты отдал ключ от квартиры пожилой женщины за пятьдесят долларов.",
+    "spoken": "Ты отдал ключ от квартиры пожилой женщины за пятьдесят долларов."
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "Always? How many times have there been?",
+    "ru": "Всегда? И сколько раз это было?",
+    "spoken": "Всегда? И сколько раз это было?"
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "What were you looking for?",
+    "ru": "Что вы искали?",
+    "spoken": "Что вы искали?"
+  },
+  {
+    "pack": "m-meter",
+    "who": "me",
+    "en": "“Plumbing, October, two hundred dollars.” So you’re a plumber.",
+    "ru": "«Сантехнические работы, октябрь, двести долларов». Ты, значит, сантехник.",
+    "spoken": "«Сантехнические работы, октябрь, двести долларов». Ты, значит, сантехник."
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "And wait for what?",
+    "ru": "И чего ждать?",
+    "spoken": "И чего ждать?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Did you ever tell anybody?",
+    "ru": "И ты кому-нибудь рассказал?",
+    "spoken": "И ты кому-нибудь рассказал?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "What did you do?",
+    "ru": "А что вы сделали?",
+    "spoken": "А что вы сделали?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Which one is?",
+    "ru": "И какая?",
+    "spoken": "И какая?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "That’s the gearbox.",
+    "ru": "Это коробка передач.",
+    "spoken": "Это коробка передач."
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Somebody bigger’s. There’s a shield on it. What’s it for?",
+    "ru": "Кого-то покрупнее. Тут щит. Это что за фирма?",
+    "spoken": "Кого-то покрупнее. Тут щит. Это что за фирма?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Both.",
+    "ru": "И то и другое.",
+    "spoken": "И то и другое."
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Are you one of the actors, or one of the widows?",
+    "ru": "Вы из артистов или из вдов?",
+    "spoken": "Вы из артистов или из вдов?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "And who signs for it?",
+    "ru": "А кто за неё расписывается?",
+    "spoken": "А кто за неё расписывается?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "A squiggle.",
+    "ru": "Закорючка.",
+    "spoken": "Закорючка."
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Nothing. Who else have you told about the hook?",
+    "ru": "Нисколько. А кому вы ещё рассказывали про крючок?",
+    "spoken": "Нисколько. А кому вы ещё рассказывали про крючок?"
+  },
+  {
+    "pack": "m-fares",
+    "who": "me",
+    "en": "Perhaps she hasn’t got the wrong number.",
+    "ru": "Может, она не ошиблась.",
+    "spoken": "Может, она не ошиблась."
+  }
+]

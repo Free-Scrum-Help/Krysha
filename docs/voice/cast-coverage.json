@@ -3,258 +3,301 @@
     "who": "alina",
     "total_lines": 5,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "arsen",
     "total_lines": 36,
-    "pilot_lines": 11,
-    "status": "pilot; not approved for production"
+    "pilot_lines": 9,
+    "status": "pilot; not approved for production",
+    "next_audition_lines": 0
   },
   {
     "who": "babushka",
     "total_lines": 14,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "belova",
     "total_lines": 29,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "clerk",
-    "total_lines": 16,
+    "total_lines": 17,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "double",
     "total_lines": 7,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "drunk",
     "total_lines": 2,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "engineer",
     "total_lines": 11,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "five",
     "total_lines": 2,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "foreman",
     "total_lines": 13,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "grachyov",
     "total_lines": 66,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "guard",
     "total_lines": 22,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "host",
     "total_lines": 9,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "inspector",
     "total_lines": 6,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "judge",
     "total_lines": 30,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "karelin",
     "total_lines": 17,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "keeper",
     "total_lines": 11,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "klava",
     "total_lines": 2,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "lad",
     "total_lines": 18,
-    "pilot_lines": 3,
-    "status": "pilot; not approved for production"
+    "pilot_lines": 2,
+    "status": "pilot; not approved for production",
+    "next_audition_lines": 0
   },
   {
     "who": "lavrova",
     "total_lines": 111,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "lebedev",
     "total_lines": 33,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "man",
     "total_lines": 14,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "masha",
     "total_lines": 12,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "me",
-    "total_lines": 424,
-    "pilot_lines": 8,
-    "status": "pilot; not approved for production"
+    "total_lines": 472,
+    "pilot_lines": 7,
+    "status": "pilot; not approved for production",
+    "next_audition_lines": 36
   },
   {
     "who": "militsiya",
     "total_lines": 2,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "mum",
     "total_lines": 14,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "nyura",
     "total_lines": 26,
-    "pilot_lines": 3,
-    "status": "pilot; not approved for production"
+    "pilot_lines": 2,
+    "status": "pilot; not approved for production",
+    "next_audition_lines": 0
   },
   {
     "who": "operator",
     "total_lines": 5,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "orlov",
     "total_lines": 19,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "pilyugin",
     "total_lines": 25,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "porter",
     "total_lines": 3,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "potapov",
     "total_lines": 12,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "rival",
     "total_lines": 15,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "rosa",
     "total_lines": 29,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "rudakov",
     "total_lines": 30,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "senka",
     "total_lines": 20,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "stroev",
     "total_lines": 10,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "tanya",
     "total_lines": 34,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "typist",
     "total_lines": 3,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "woman",
     "total_lines": 9,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "worker",
     "total_lines": 20,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "yegorych",
     "total_lines": 6,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   },
   {
     "who": "zhenya",
     "total_lines": 36,
     "pilot_lines": 0,
-    "status": "not yet recorded"
+    "status": "not yet recorded",
+    "next_audition_lines": 0
   }
 ]
