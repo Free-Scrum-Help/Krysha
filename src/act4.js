@@ -98,7 +98,7 @@ export const ACT4 = [
       babushka: What can you do, dear? I’ve got potatoes on. | А что тут сделаешь, милый? У меня картошка варится.`); await later(21, '21:00', 'The news'); await st.say(`
       host: Good evening. Today the President appointed a new prime minister, Anton Karelin. | Добрый вечер. Сегодня президент назначил нового премьер-министра. Им стал Антон Карелин.
       host: And now the weather. | А теперь о погоде.
-      me: Everybody knows. Nobody’s resigned. And he’s been promoted. | Все всё знают. Никто не ушёл. А его повысили.`); mark('people'); clue('nobody');
+      me: Everybody knows. Nobody’s resigned. And the bride’s father’s been promoted. | Все всё знают. Никто не ушёл. А отца невесты повысили.`); mark('people'); clue('nobody');
   } },
 
   { id: 'm-tea', where: 'shchit', hint: 'You haven’t been back to the third floor for a year. Now the Colonel’s asked you to tea, with a card. <b>Shchit</b>, at six.', title: 'ЧАЙ', sub: 'The Colonel’s tea', run: async () => {
@@ -135,7 +135,7 @@ export const ACT4 = [
       me: I’ll stay. | Я останусь.`); await later(9, '9:00', 'Monday'); await see('grachyov', beside(s, 0.8, 0.5), 'director', 'One more thing to do at <b>Shchit</b>.', `
       grachyov: An accident. That roof’s never been safe. | Несчастный случай. Эта крыша всегда была опасная.
       me: That’s your pass, and your car keys. The pencil’s mine. | Вот пропуск и ключи от машины. Карандаш мой.
-      grachyov: And where are you going to go, Konstantin Nikolayevich? There isn’t a floor in this city that I don’t clean. | И куда вы пойдёте, Константин Николаевич? В этом городе нет этажа, который бы не я убирал.
+      grachyov: And where are you going to go, Konstantin Nikolayevich? Every floor in this city’s mine. | И куда вы пойдёте, Константин Николаевич? В этом городе все этажи мои.
       me: The ground floor. | На первый.`); { S.car = 'semyorka'; if (!S.cars.includes('semyorka')) S.cars.push('semyorka'); if (G.car) G.leave(true); G.mycar('semyorka'); } await see('lavrova', beside(spot('nyura'), 1, 0.4), 'nina', 'You’ve got the old red Zhiguli again. Lavrova’s at <b>Nyura’s</b>.', `
       lavrova: I said it’d take an election. I didn’t say a big one. | Я сказала, нужны выборы. Я не говорила, что большие.
       lavrova: You don’t start with a country, Kostya. Start with a house. | Со страны не начинают, Костя. Начните с дома.

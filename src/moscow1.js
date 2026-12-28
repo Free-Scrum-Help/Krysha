@@ -91,7 +91,7 @@ export const MOSCOW1 = [
       me: My name’s Dyomin. You had an appointment with my father. The fourteenth of May, nineteen ninety. | Моя фамилия Дёмин. У вас с моим отцом была встреча. Четырнадцатое мая девяностого года.
       lavrova: He was late. I waited till six. I thought, well, another one who’s lost his nerve. | Он не пришёл. Я ждала до шести. Подумала: ну вот, ещё один испугался.
       me: They pushed him off a roof on the Thursday. | В четверг его столкнули с крыши.
-      lavrova: On the Wednesday he rang me. He said, twenty-two tons a month, and not a gram of it on paper. He was so pleased to be talking to somebody who could count. | В среду он мне звонил. Сказал: двадцать две тонны в месяц, и ни грамма в бумагах. Он так радовался, что говорит с человеком, который умеет считать.
+      lavrova: On the Wednesday he rang me. It was the holiday, and I was on duty. He said, twenty-two tons a month, and not a gram of it on paper. He was so pleased to be talking to somebody who could count. | В среду он мне звонил. Был праздник, я дежурила. Сказал: двадцать две тонны в месяц, и ни грамма в бумагах. Он так радовался, что говорит с человеком, который умеет считать.
       me: Who did you tell? | Кому вы об этом сказали?
       lavrova: Nobody. That’s the rule. Only the person it had to go to. | Никому. Таков порядок. Только тому, кому положено.
       lavrova: On the Tuesday two men came and took everything out of 412. They didn’t know I take work home. | Во вторник пришли двое и вынесли из четыреста двенадцатого всё. Они не знали, что я беру работу на дом.
@@ -103,7 +103,7 @@ export const MOSCOW1 = [
     await evening(20.5); const p = spot('lavrova'), k = kerb(p);
     await leg(async () => {
       const L = gang(beside(p, 0, 0.6), 3, { looks: ['rival', 'lad', 'guard'], hp: 48, hit: 7, bat: 1, stand: true }); L[1].hold('case'); todo('The door’s open, and somebody’s carrying her papers out.', L[0]); await wait(0.4); await chat(`
-        rival: Shop’s shut, grandad. Go home. | Закрыто, дед. Иди домой.
+        rival: Shop’s shut, mate. Go home. | Закрыто, парень. Иди домой.
         me: Put that down. It’s ten years overdue already. | Положи на место. Её и так десять лет ждут.`, 0.2);
       st.loose(L); await beaten(L, 'Three of them, and they’re between you and the door.');
     });

@@ -108,7 +108,7 @@ export const MOSCOW2 = [
     const d = beside(p, -5, -1.4); await leg(async () => { const W = [cast('guard', beside(p, -9, 3.5, 1.57), { code: null }), cast('guard', beside(p, 1, 1.2, -1.57), { code: null })]; W[0].to = beside(p, 2, 4.5); W[1].to = beside(p, -12, 1.6); if (!(await st.sneak(d, W, 'Get to the little door on the left, past the watchmen.', { sight: 6.5 }))) await beaten(W, 'They’ve seen you. <b>Quietly.</b>'); await go('Now the door.', d, 2, { foot: true }); });
     while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); snd.play('door'); await black(async () => { await G.wait(0.5); await st.say(`
       me: Room 412. Shelf nine. They’ve even kept the tea stains. | Кабинет 412. Стеллаж девять. Даже пятна от чая сохранили.
-      me: The switchboard log. Wednesday, the ninth of May. Victory Day, the whole building’s on holiday. Third floor, a trunk call to Zavodogorsk. A minute and a half. | Журнал телефонной станции. Среда, девятое мая. День Победы, всё здание отдыхает. Третий этаж, межгород, Заводогорск. Полторы минуты.
+      me: The switchboard log. Wednesday, the ninth of May. Victory Day, and only the duty staff in. Third floor, a trunk call to Zavodogorsk. A minute and a half. | Журнал телефонной станции. Среда, девятое мая. День Победы, в здании одни дежурные. Третий этаж, межгород, Заводогорск. Полторы минуты.
       me: And just before it, one coming in. Forty seconds, from inside Moscow, on line five. | А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.
       me: And underneath, the same hand. Another town. Another minute and a half. There’s a whole page of them. | А ниже тем же почерком. Другой город. Ещё полторы минуты. Тут их целая страница.`); }); clue('log');
     await leg(async () => { const B = gang(beside(p, -2, 6), 3, { looks: ['guard'], hp: 48, hit: 8, bat: 1 }); void chat('guard: Museum’s shut! Hands out of your pockets! | Музей закрыт! Руки из карманов!'); await beaten(B, 'It had an alarm. Of course it had an alarm.'); });
@@ -236,7 +236,7 @@ export const MOSCOW2 = [
       lebedev: What time is it? | Который час?
       me: Six. It’s six o’clock. Go home. | Шесть. Шесть часов. Иди домой.`); await black(async () => { await G.wait(1); L.remove(); S.hour = 8; const h = spot('home'); G.you.x = h.x; G.you.z = h.z; });
     const V = cast('lavrova', beside(spot('home'), 0.8, 1), { look: 'nina' }); await go('Lavrova’s been sitting outside since it got light.', V, 3.2, { stop: false }); await talk(V, `
-      lavrova: Thirty-one, and Lebedev, and your father. I’ve ruled a new column. I didn’t know what to call it. | Тридцать один, и Лебедев, и ваш отец. Я завела новую графу. Не знала, как назвать.
+      lavrova: Thirty-one, and now Lebedev. I’ve ruled a new column. I didn’t know what to call it. | Тридцать один, и теперь Лебедев. Я завела новую графу. Не знала, как назвать.
       me: We’ve got the letters, the log and the lorries. Who do we take it to? | У нас письма, журнал, фуры. Кому нести?
       lavrova: That’s what I’ve been sitting here thinking. There’s nobody on any floor who isn’t in his book. | Вот я сижу и думаю. Ни на одном этаже нет человека, которого нет в его книге.
       me: So somebody has to go up to the last one, and turn round. | Значит, кто-то должен подняться на последний и обернуться.

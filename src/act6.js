@@ -127,7 +127,7 @@ export const ACT6 = [
       me: Would you listen to somebody for me? | Послушаете для меня одного человека?`); await black(async () => { snd.play('click'); await G.wait(0.6); await st.say(`
       karelin: …and I give you my word that every letter will be answered. | …И даю вам слово, что на каждое письмо будет ответ.
       operator: Again. Only the end. | Ещё раз. Только конец.
-      operator: That’s him. Line five. The ninth of May, nineteen ninety, at ten past two. He said, “There’s an engineer coming on Monday.” And then he said, “Is it done?” | Это он. Пятая линия. Девятое мая девяностого, десять минут третьего. Сказал: «В понедельник едет инженер». А потом: «Сделано?»
+      operator: That’s him. Line five. The ninth of May, nineteen ninety, at ten past two. He said, “There’s an engineer coming on Monday.” And on the Thursday night he rang again. “Is it done?” | Это он. Пятая линия. Девятое мая девяностого, десять минут третьего. Сказал: «В понедельник едет инженер». А в четверг ночью позвонил опять: «Сделано?»
       me: You remember that? | Вы это помните?
       operator: It was Victory Day. It was the only call. | День Победы же был. Один звонок за всю смену.`); }); await st.say(`
       me: Karelin rang Grachyov. Grachyov rang the factory. | Карелин позвонил Грачёву. Грачёв позвонил на завод.
