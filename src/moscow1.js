@@ -168,7 +168,7 @@ export const MOSCOW1 = [
         clerk: I asked a question. We’ve got two cash books at work, a green one and a grey one. I asked which one’s real. | Вопрос задал. У нас две кассовые книги, зелёная и серая. Я спросил, какая настоящая.
         me: Which one is? | И какая?
         clerk: That’s exactly how I put it. | Вот и я так спросил.` }); G.gain(20); walkAway(N); });
-    await leg(async (n) => { const l = spot('leningradsky'), e = spot('gates'); if (n) await wheels('Go back to the <b>station</b>.', kerb(l), 17); const J = cast('guard', beside(l, 2.5, 2.5)); G.city.push(J, 0.5); mine(); await ride([J], 'He wants the <b>Red Gates</b>. He hasn’t asked how much.', e, { r: 15, pickup: 'The next one’s already trying the door. <b>Your second fare.</b>', chat: `
+    await leg(async (n) => { const l = spot('leningradsky'), e = spot('gates'); if (n) await wheels('Go back to the <b>station</b>.', kerb(l), 17); const J = cast('guard', beside(l, 2.5, 12)); G.city.push(J, 0.5); mine(); await ride([J], 'He wants the <b>Red Gates</b>. He hasn’t asked how much.', e, { r: 15, pickup: 'The next one’s already trying the door. <b>Your second fare.</b>', chat: `
         guard: Red Gates. And turn that noise off, my head’s splitting. | Красные Ворота. И выключи этот шум, голова раскалывается.
         me: That’s the gearbox. | Это коробка передач.
         guard: I don’t pay, by the way. People pay us. | Я, кстати, платить не буду. Это нам платят.` }); await chase(J, 'He really doesn’t pay. <b>Catch him.</b>', { v: 5 }); await talk(J, `
