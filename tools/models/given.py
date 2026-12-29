@@ -29,7 +29,7 @@ def golf(f):   # what was left of the three-door's handle, on the front edge of 
             l = bits(m); V = m.pos[m.tri]; lo, hi = np.full((l.max() + 1, 3), 9.), np.full((l.max() + 1, 3), -9.); np.minimum.at(lo, l, V.min(1)); np.maximum.at(hi, l, V.max(1)); rib = (np.abs(lo[:, 0]) < .42) & (np.abs(hi[:, 0]) < .42) & (lo[:, 1] > .82) & (hi[:, 1] < .91) & (lo[:, 2] > .8) & (hi[:, 2] < 1.05); print('   hidden ribs left out', int(rib.sum())); p['m'] = m.only(~rib[l])
     f.bx('inside', (0, .222, -.15), (1.34, .012, 2.0), [.02, .02, .022])   # a floor: without one you see the road go by
     f.bx('gap', (0, .52, -1.80), (1.46, .42, .02), [.004, .004, .004]); f.bx('gap', (0, .45, 1.74), (1.40, .34, .02), [.004, .004, .004])   # something dark behind the bumpers, or the daylight shows round them
-FIX = dict(golf=golf)
+FIX = dict(golf=golf); OURS = {'gazelle', 'omega', 'volvo850'}   # shaped by cars.py, so every piece already faces the right way
 with tempfile.TemporaryDirectory() as D:
     subprocess.run(['node', HERE + '/open.mjs', glb, f'{D}/{name}'], check=True); f = Found(D, name); L = {}; FIX.get(name, lambda f: 0)(f)
     for p in f.src:
@@ -38,13 +38,17 @@ with tempfile.TemporaryDirectory() as D:
         k = first(p['mat']) if first(p['mat']) in KNOWN else first(p['node'])
         if k == 'lens' and 'rear' in p['node']: continue   # a clear cover over a red lamp only turns it pink
         if k == 'plate': continue
-        f.put(k, p['m'] if k == 'body' else outward(p['m']), WHITE if k == 'body' else p['col'][:3])
+        if name in OURS and k not in ('glass', 'lens') and not p['node'].endswith(('fine', 'soft')): f.casts = getattr(f, 'casts', []) + [p['m']]   # thin trim doesn't darken the paint it lies on
+        f.put(k, p['m'] if k == 'body' or name in OURS else outward(p['m']), WHITE if k == 'body' else p['col'][:3])
     for p in [p for p in f.src if first(p['node']) == 'plate' or first(p['mat']) == 'plate']:   # the writing needs to know which way up they are
         m = p['m']
         for back in (0, 1):
             t = m.only((m.mid()[:, 2] < 0) == bool(back)); 
-            if len(t.tri): lo, hi = t.pos.min(0), t.pos.max(0); f.plate(float(hi[2] + .004 if not back else lo[2] - .004), float((lo[1] + hi[1]) / 2), rear=bool(back))
+            if len(t.tri): lo, hi = t.pos.min(0), t.pos.max(0); f.plate(float(hi[2] + .004 if not back else lo[2] - .004), float((lo[1] + hi[1]) / 2), rear=bool(back), x=float((lo[0] + hi[0]) / 2))
     hub = {k: np.concatenate([p['m'].pos for p in v]) for k, v in L.items()}; mid = {k: (v.min(0) + v.max(0)) / 2 for k, v in hub.items()}
-    w = f.wheels([(p, np.ones(len(p['m'].tri), bool)) for p in L['FL']], lambda p, m, t: f.put(t + ('tyre' if 'tyre' in p['mat'] + p['node'] else 'rim'), m, p['col'][:3]))
-    axles = [[round(float(mid[k][2]), 3), round(float(hub[k][:, 0].max()) - .02, 3), w['y'], 0] for k in ('FL', 'RL')]
-    f.finish(out, near=.0005, cap={'body': most, 'black': 5200, 'gap': 600, 'inside': 1800, 'chrome': 900}, clean=('trimc',), flip=('lampR', 'lampF', 'chrome', 'trimc'), axles=axles, r=w['r'], wx=[a[0] for a in axles], wheels=['w0'], half=w['x'])
+    if name in OURS: f.casts = join(f.casts)
+    size = lambda k: sum(len(p['m'].tri) for p in L[k]); put = lambda p, m, t: f.put(t + ('tyre' if 'tyre' in p['mat'] + p['node'] else 'rim'), m, p['col'][:3]); own = name in OURS and 'RL' in L
+    if own:   # a back wheel of its own, or a pair of them
+        W = [f.wheels([(p, np.ones(len(p['m'].tri), bool)) for p in L[k]], put, t) for k, t in (('FL', 'w0'), ('RL', 'w1'))[:1 + (size('RL') != size('FL') or name == 'gazelle')]]; w = W[0]; back = len(W) - 1; axles = [[round(float(mid[k][2]), 3), round(float(hub[k][:, 0].max()) - .02, 3), W[i]['y'], i] for k, i in (('FL', 0), ('RL', back))]; axles += [[axles[1][0], round(axles[1][1] - .235, 3), *axles[1][2:]]] if name == 'gazelle' else []
+    else: W = [0]; w = f.wheels([(p, np.ones(len(p['m'].tri), bool)) for p in L['FL']], put); axles = [[round(float(mid[k][2]), 3), round(float(hub[k][:, 0].max()) - .02, 3), w['y'], 0] for k in ('FL', 'RL')]
+    f.finish(out, near=.0004 if own else .0005, cap={'body': most, **({'lampF': 1200} if own else {}), 'black': 6500 if own else 5200, 'gap': 3600 if own else 600, 'inside': 2600 if own else 1800, 'chrome': 900, 'trimc': 900}, clean=('trimc',), flip=() if own else ('lampR', 'lampF', 'chrome', 'trimc'), axles=axles, r=w['r'], wx=[a[0] for a in axles[:2]], wheels=[f'w{i}' for i in range(len(W))], half=w['x'])

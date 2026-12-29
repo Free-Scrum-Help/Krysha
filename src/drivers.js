@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { Person, world } from './people.js';
 import { seatOf } from './cars.js';
 import { pick } from './state.js';
-const WHO = { van: ['worker', 'man'], truck: ['worker'], bus: ['worker', 'man'], bobik: ['militsiya'], bumer: ['rival', 'crimson'], treshka: ['lad', 'rival'], pajero: ['crimson', 'man'], shestisoty: ['crimson'], volga: ['clerk', 'man'], devyatka: ['lad', 'man', 'girl'], golf: ['lad', 'clerk', 'woman'], semyorka: ['man', 'clerk', 'woman'], kopeyka: ['man', 'worker', 'woman'] };
+const WHO = { van: ['worker', 'man'], truck: ['worker'], bus: ['worker', 'man'], bobik: ['militsiya'], bumer: ['rival', 'crimson'], treshka: ['lad', 'rival'], gazelle: ['man', 'worker'], omega: ['clerk', 'man', 'crimson'], volvo850: ['clerk', 'woman', 'man'], pajero: ['crimson', 'man'], shestisoty: ['crimson'], volga: ['clerk', 'man'], devyatka: ['lad', 'man', 'girl'], golf: ['lad', 'clerk', 'woman'], semyorka: ['man', 'clerk', 'woman'], kopeyka: ['man', 'worker', 'woman'] };
 export const whose = (c) => (c.who ||= c.hunter ? 'rival' : pick(WHO[c.kind] || ['man']));
 const kept = {}, stage = new T.Group(), V = new T.Vector3(), W = new T.Vector3(), N = new T.Matrix3(); let spare = 0;
 // Where every point of them ends up, with the car at nought and facing north

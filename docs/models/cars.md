@@ -14,15 +14,15 @@ You make the shape. We do everything else: packing, the simpler version for the 
 
 ## 1. Which cars, in this order
 
-**The Golf, the Pajero and a BMW E36 coupé are done and in the game. That leaves three: the Gazelle first, then the Omega, then the Volvo**, one pull request each. Extra cars are welcome too, if you'd have seen them in Russia between 1992 and 2012 and they're made to the same standard. Put the real sizes and where you found them in the pull request. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
+**All five on this list are done, and so is a BMW E36 coupé, so there's nothing here you have to make.** Extra cars are welcome, one pull request each, if you'd have seen them in Russia between 1992 and 2012 and they're made to the same standard. Put the real sizes and where you found them in the pull request. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
 
 | File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ~~`golf.glb`~~ done | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
 | ~~`pajero.glb`~~ done, as a slightly later one | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
-| `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
-| `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
-| `volvo850.glb` | Volvo 850 estate | 4.710 | 1.760 | 1.420 | 2.665 | 1.520 / 1.470 | about 0.615 |
+| ~~`omega.glb`~~ done, as the later Omega B, 1999 to 2003 | Opel Omega B saloon | 4.898 | 1.776 | 1.455 | 2.730 | 1.502 / 1.518 | 0.654 |
+| ~~`gazelle.glb`~~ done | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
+| ~~`volvo850.glb`~~ done | Volvo 850 estate | 4.710 | 1.760 | 1.420 | 2.665 | 1.520 / 1.470 | about 0.615 |
 
 All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on wheelbase.
 
@@ -127,7 +127,15 @@ The Pajero, Omega, Gazelle, Volvo and E36 drafts passed the checker, but in the 
 
 **Before you send it**, put it next to `example-car.glb` in the same light and take the same three pictures as above. If somebody couldn't name the car, it isn't ready.
 
-## 7. What the first try taught us
+## 7. How we made the last three
+
+![The Gazelle, the Omega and the Volvo in the game](cars-ours.jpg)
+
+They aren't built from boxes, and they aren't anybody's model. Each one is a page of measurements read off a drawing or photographs: the outline from the side, how wide it is from above, how the side bulges, how far the windscreen wraps round. `tools/models/shape.py` turns those into one smooth skin, then cuts the windows, lamps, grille and arches out of that same skin, so nothing can stick out or float. The numbers for each car are in `tools/models/cars.py`.
+
+You can make a new car the same way. Copy one of the three, change the curves to match your drawing, and run `python3 tools/models/cars.py <name>`. It takes about ten seconds, so you can keep the drawing open beside it and correct the outline until it fits.
+
+## 8. What the first try taught us
 
 ![First try next to the cars in the game](cars-first-try.jpg)
 

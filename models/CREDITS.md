@@ -8,7 +8,7 @@ Everything here can be used and shared freely, including for money, as long as t
 | Punches, kicks, bat swings, jumps, falling down and getting up | [Carnegie Mellon University motion capture database](http://mocap.cs.cmu.edu), in [this BVH copy](https://github.com/una-dinosauria/cmu-mocap). It was created with funding from NSF EIA-0196217. | Free to copy, change and share |
 | Concrete, brick, plaster, tarmac, snow, wood and the other surfaces (`s-*`) | [ambientCG](https://ambientcg.com), in [OSM2World's default style](https://github.com/tordanik/OSM2World-default-style) | CC0 |
 
-The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags, gold chains, the homes and the van were made for this project.
+The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags, gold chains, the homes, the van, the Gazelka, the Omega and the Volvo were made for this project.
 
 ## The cars, the bus and the lorry
 

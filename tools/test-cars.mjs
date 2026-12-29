@@ -1,8 +1,8 @@
 // Measures a car (GLB) against the ones already in the game. Needs Node and nothing else.
 // node tools/test-cars.mjs golf.glb [golf]      ! has to be fixed, ? is worth a look
 import fs from 'node:fs';
-// Length, width without mirrors, height, wheelbase, tyre diameter, in metres. Published figures; the tyres are worked out from their size codes, and the Omega's is an estimate
-export const REAL = { golf: [3.985, 1.665, 1.415, 2.475, 0.575], omega: [4.740, 1.760, 1.445, 2.730, 0.62], pajero: [4.725, 1.785, 1.895, 2.725, 0.752], gazelle: [5.500, 2.075, 2.200, 2.900, 0.686], volvo850: [4.710, 1.760, 1.420, 2.665, 0.615] };
+// Length, width without mirrors, height, wheelbase, tyre diameter, in metres. Published figures; the tyres are worked out from their size codes. The Omega is the B, 1999 on
+export const REAL = { golf: [3.985, 1.665, 1.415, 2.475, 0.575], omega: [4.898, 1.776, 1.455, 2.730, 0.654], pajero: [4.725, 1.785, 1.895, 2.725, 0.752], gazelle: [5.500, 2.075, 2.200, 2.900, 0.686], volvo850: [4.710, 1.760, 1.420, 2.665, 0.615] };
 const NEED = ['body', 'glass', 'inside', 'black', 'chrome', 'lampF', 'lampR', 'plate'], KNOWN = [...NEED, 'gap', 'trimc', 'lens', 'skin', 'tarp', 'sign', 'beacon', 'door', 'lampS', 'pane', 'wheel'];
 const [, , file, as] = process.argv; if (!file) { console.log('node tools/test-cars.mjs <car>.glb [golf | omega | pajero | gazelle | volvo850]'); process.exit(1); }
 const bad = [], hmm = [], ok = [], say = (good, soft, text) => (good ? ok : soft ? hmm : bad).push(text), pc = (v) => Math.round(v * 100) + '%', m2 = (v) => v.toFixed(2) + ' m';
