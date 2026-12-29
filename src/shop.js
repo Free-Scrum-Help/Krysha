@@ -57,7 +57,7 @@ export const clothes = async (where = 'fitting', buying = true) => {
 
 // ── Cars ──
 const drives = (kind, t, w) => { const k = better(KINDS[kind], t), b = w || k, g = (q) => (FEEL[kind].grip * (q.grip || 1)) / 1.62; return [['Speed', k.max / 56, b.max / 56, `${Math.round(k.max * 3.6)} km/h`], ['Pull', k.power / 21, b.power / 21, ''], ['Grip', g(k), g(b), ''], ['Strength', k.hp / 530, b.hp / 530, '']]; };
-const orbit = (c, dist) => { let a = c.face + 0.75; const tall = () => innerWidth < innerHeight; return G.each((dt) => { a += dt * 0.16; const R = dist() * (tall() ? 1.35 : 1), s = Math.sin(a), k = Math.cos(a), sh = tall() ? 0 : R * 0.2; G.shot = { x: c.x + s * R + k * sh, y: 1.9, z: c.z + k * R - s * sh, lx: c.x + k * sh, ly: tall() ? -0.9 : 0.75, lz: c.z - s * sh, cut: true, fov: 40 }; }); };
+const orbit = (c, dist) => { let a = c.face + 0.75; const tall = () => innerWidth < innerHeight; return G.each((dt) => { a += dt * 0.16; const R = dist() * (tall() ? 1.35 : 1), s = Math.sin(a), k = Math.cos(a), sh = tall() ? 0 : R * 0.2; const y0 = G.hall ? G.hall.y : 0; G.shot = { x: c.x + s * R + k * sh, y: y0 + 1.9, z: c.z + k * R - s * sh, lx: c.x + k * sh, ly: y0 + (tall() ? -0.9 : 0.75), lz: c.z - s * sh, cut: true, fov: 40 }; }); };
 // Somewhere clear to leave it
 export const parkBy = (id) => { const p = G.city.spots[id === 'cottage' ? 'cottageCar' : id], c = Math.cos(p.face), s = Math.sin(p.face), t = { x: p.x, z: p.z }, [dx, dz] = id === 'cottage' ? [0, 0] : [6, 5]; t.x += dx * c + dz * s; t.z += -dx * s + dz * c; for (let i = 0; i < 6; i++) G.city.push(t, 1.5); return { ...t, face: p.face + (id === 'cottage' ? 0 : Math.PI / 2) }; };
 export const showroom = async (where = null) => {
