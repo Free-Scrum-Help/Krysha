@@ -14,7 +14,7 @@ import * as voice from './voice.js';
 let G, named = {}; export const now = { job: null, stop: false, why: '', bin: [], away: new Set(), clock: 0, text: '', mark: null };
 export const init = (g) => (G = g); export class Fail extends Error { }
 export const at = (id, dx = 0, dz = 0) => { const p = G.city.spots[id], c = Math.cos(p.face), s = Math.sin(p.face); return { x: p.x + dx * c + dz * s, z: p.z - dx * s + dz * c, face: p.face }; };
-export const until = (fn) => new Promise((ok, no) => { G.waits.push(() => { if (now.stop) return no(new Fail()), true; if (fn()) return ok(), true; }); });
+export const until = (fn) => new Promise((ok, no) => { G.waits.push(() => { if (now.stop) return no(new Fail()), true; try { if (fn()) return ok(), true; } catch (e) { return no(e), true; /* you lose the job, not the game */ } }); });
 export const wait = (s) => { let t = 0; return until(() => (t += G.dt) >= s); };
 // It's gone wrong, and why
 export const flop = (why) => { if (!now.job) return; now.why = why; now.stop = true; };
