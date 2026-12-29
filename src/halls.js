@@ -8,6 +8,8 @@ import { world } from './people.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
 let G, town = null, shut = 0; const Y = -60, X0 = 1000, GAP = 100, LIST = [], BY = {}, crowds = {};
+// Keep the exit ahead of nearby conversations at the arrival point, allowing for rounding.
+const entryOffset = 1.1, exitPriorityRadius = entryOffset + 0.05;
 export const all = BY, at = (x) => (x > 900 ? LIST[Math.round((x - X0) / GAP)] || null : null), here = () => at(G.you.x);
 // Who's in there, and what they do. Each place's own file says.
 export const people = (id, fn) => (crowds[id] = fn);
@@ -15,7 +17,7 @@ export const init = (g) => {
   G = g; G.hall = null; let i = 0; for (const id in VENUES) { const v = VENUES[id], h = (BY[id] = { ...v, id, x: X0 + GAP * i, y: Y, solids: [], decks: [], lights: [], parts: {}, bars: {}, spots: {}, folk: [], night: false, dim: 1, uses: [] }); LIST[i++] = h; edge(h); }
   G.city.hallAt = at; G.halls = { doorOf: (p) => { const h = at(p.x); return h ? G.city.spots[h.where] : p; }, all: BY, at, here, enter, leave, outside, toward, night, open, close, isOpen, visit };
   // where things are has to be known before anybody's been in, so that a job can send you there
-  for (const h of LIST) { const dry = { ...h, solid() { }, bar() { }, deck() { }, lamp() { }, part() { }, spot: h.spot = (id, x, z, face = 0) => { h.spots[id] = { x: h.x + x, z, face }; G.city.spots[`${h.id}.${id}`] = h.spots[id]; } }; h.build(silent, dry); h.spots.door = { x: h.x + h.door[0], z: h.door[1] - 1.1, face: Math.PI }; G.city.spots[`${h.id}.door`] = h.spots.door; }
+  for (const h of LIST) { const dry = { ...h, solid() { }, bar() { }, deck() { }, lamp() { }, part() { }, spot: h.spot = (id, x, z, face = 0) => { h.spots[id] = { x: h.x + x, z, face }; G.city.spots[`${h.id}.${id}`] = h.spots[id]; } }; h.build(silent, dry); h.spots.door = { x: h.x + h.door[0], z: h.door[1] - entryOffset, face: Math.PI }; G.city.spots[`${h.id}.door`] = h.spots.door; }
 };
 // Something that takes all the same instructions as the builder, and builds nothing
 const silent = new Proxy({}, { get: (_, k) => (k === 'frame' ? (x, z, t, fn) => fn() : () => ({})) });
@@ -62,6 +64,6 @@ export const barred = (id) => { const h = BY[id], o = HOURS[id]; if (h.night || 
 const door = async (id) => { const w = G.sagas?.later(id), no = barred(id); if (w && !(no && S.heat >= 0.5)) { const c = await G.hud.ask([{ icon: 'moon', title: w.title, sub: w.sub }, ...(no ? [] : [{ icon: 'roof', title: 'Go in now', sub: 'Who you’re after isn’t in there yet.' }])]); if (c === 0) { G.cutting = true; await G.hud.fade(true, 380); w.go(); G.cutting = false; return enter(id); } if (c === 1 && !no) enter(id); return; } if (no) G.hud.page(no, true); else enter(id); };
 // What you can do from where you're standing: the way out, and whatever the place has put within reach
 export const uses = (only) => {
-  const h = here(), y = G.you, L = []; if (h) { { const d = far(y.x, y.z, h.x + h.door[0], h.door[1]); if (d < 1.75) L.push({ d: G.story.running() && G.mark && toward(G.mark)?.door ? -3 : d < 1.1 ? -0.6 : 0.6, label: h.out, act: () => leave() }); } if (only) return L; for (const u of h.uses) { const p = h.spots[u.at], d = far(p.x, p.z, y.x, y.z); if (d < (u.r || 1.4) && (!u.when || u.when())) L.push({ d, label: typeof u.label === 'function' ? u.label() : u.label, act: u.act }); } return L; }
+  const h = here(), y = G.you, L = []; if (h) { { const d = far(y.x, y.z, h.x + h.door[0], h.door[1]); if (d < 1.75) L.push({ d: G.story.running() && G.mark && toward(G.mark)?.door ? -3 : d < exitPriorityRadius ? -0.6 : 0.6, label: h.out, act: () => leave() }); } if (only) return L; for (const u of h.uses) { const p = h.spots[u.at], d = far(p.x, p.z, y.x, y.z); if (d < (u.r || 1.4) && (!u.when || u.when())) L.push({ d, label: typeof u.label === 'function' ? u.label() : u.label, act: u.act }); } return L; }
   for (const q of LIST) { if (q.where === 'casino' && !G.story.running()) continue; const p = G.city.spots[q.where], d = far(p.x, p.z, y.x, y.z); if (d < 2.6) L.push({ d: G.story.running() ? d - 3 : d, label: q.go, act: () => door(q.id) }); } return L;
 };

@@ -8,7 +8,7 @@ Everything here can be used and shared freely, including for money, as long as t
 | Punches, kicks, bat swings, jumps, falling down and getting up | [Carnegie Mellon University motion capture database](http://mocap.cs.cmu.edu), in [this BVH copy](https://github.com/una-dinosauria/cmu-mocap). It was created with funding from NSF EIA-0196217. | Free to copy, change and share |
 | Concrete, brick, plaster, tarmac, snow, wood and the other surfaces (`s-*`) | [ambientCG](https://ambientcg.com), in [OSM2World's default style](https://github.com/tordanik/OSM2World-default-style) | CC0 |
 
-The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags, gold chains, the homes and the van were made for this project.
+The buildings, kiosks, trees, the rooms behind the windows, the hats, fur, weapons, bags, gold chains, the homes, the van, the Gazelka, the Omega and the Volvo were made for this project.
 
 ## The cars, the bus and the lorry
 
@@ -22,6 +22,8 @@ These were modelled by other people, who gave them away under [Creative Commons 
 | Volga | [GAZ 24 Volga](https://sketchfab.com/3d-models/gaz-24-volga-19074d0e6287462ea5e2be3e0a115665) | [maxdragonn](https://sketchfab.com/maxdragon) | [nikolajevs/DPILS](https://github.com/nikolajevs/DPILS) |
 | Bumer | [BMW E34 [stance style]](https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46) | [Myedsu](https://sketchfab.com/myedsu) | [ViktorVelizarov/Custom-Cars-3D](https://github.com/ViktorVelizarov/Custom-Cars-3D) |
 | Shestisoty | [Mercedes w124 300ce](https://sketchfab.com/3d-models/mercedes-w124-300ce-54a881bc475f4aa089974a22e018c1d8) | [timmiethizz](https://sketchfab.com/timmiethizz) | [krisAndreev/MyMiniCar](https://github.com/krisAndreev/MyMiniCar) |
+| Treshka | [BMW E36 M3](https://sketchfab.com/3d-models/bmw-e36-m3-762b90efd3dc413cb61c3e3c8097b8ac) | [Martin Trafas](https://sketchfab.com/Bexxie) | [matapao/drifting01](https://github.com/matapao/drifting01) |
+| Padzherik | [Mitsubishi Pajero 4WD [FREE / GAMEREADY]](https://sketchfab.com/3d-models/mitsubishi-pajero-4wd-free-gameready-bec38f586d9349ee9c1f295b6f5569cb) | [rileylane](https://sketchfab.com/rileylane) | [Bilal-Ahmad102/Tourora](https://github.com/Bilal-Ahmad102/Tourora) |
 | Bobik, and the van's wheels | [UAZ 469 1973 (Classic)](https://sketchfab.com/3d-models/uaz-469-1973-classic-027fa204ce25452fac61a93ccfb8f1f8) | [zhe_kan](https://sketchfab.com/zhe_kan) | [kaytestudio/ekron-realms](https://github.com/kaytestudio/ekron-realms) |
 | Bus | [Laz 695](https://sketchfab.com/3d-models/laz-695-ddfd0b9846c24a058874521e9d170bcb) | [Alt](https://sketchfab.com/whisper.alt) | [Graphic-task-22/220812032-](https://github.com/Graphic-task-22/220812032-) |
 | Lorry | [KAMAZ (body) / Lowpoly](https://sketchfab.com/3d-models/kamaz-body-lowpoly-805cad8006624ec78ebac14aca4460e9) | romunql | [sahurhub/sahurhub.github.io](https://github.com/sahurhub/sahurhub.github.io) |
@@ -34,6 +36,8 @@ What was changed, on all of them: turned, scaled, thinned out, sorted into fewer
 - Devyatka: door lines, mirrors, grille, lamps and a cabin added.
 - Bumer: new tyres, front seats, dashboard and steering wheel; the brakes left out.
 - Shestisoty: stretched from the smaller coupé to the size of the big saloon, with back doors, a new grille and headlamps, and a cabin.
+- Treshka: new tyres and a little more of them, tail lamps coloured again, a cabin; the badge left off.
+- Padzherik: windows you can see through, a cabin, the rust and mud painted out, a grey bumper and a dark grille; the badge left off.
 - Bobik: painted for the militsiya, with a blue light, and simpler tyres.
 - Bus: a route board.
 - Lorry: the wooden sides made lighter.

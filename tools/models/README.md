@@ -6,6 +6,7 @@ These build everything in `models/`. You only need them to change how somebody l
 - `cast.py <models> [names]`: bodies, outfits and heads. `M15` does one body, `hM08` one head.
 - `moves.py <models>`: every movement, fitted to these skeletons.
 - `autos.py <models>`: the van.
+- `cars.py [names]`: our own cars (the Gazelle, the Omega and the Volvo), written down as curves read off drawings and photographs. `shape.py` turns the curves into a car made to `docs/models/cars.md`, in `cars/`; check it with `test-cars.mjs`, then pack it with `given.py`, allowing 13000 triangles. It needs `scikit-image`.
 - `given.py <car>.glb <models>`: a car made to `docs/models/cars.md`. The parts come named, so it only thins, shades and packs them. Small repairs to one car go in `FIX`.
 - `building.mjs <building>.glb <models>`: a landmark made to `docs/models/buildings.md`. Then add its name to `GIVEN` in `src/given.js`.
 - `example-building.mjs <out>.glb`: builds the example. `glb.mjs` reads and writes plain GLB files.

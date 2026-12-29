@@ -6,6 +6,7 @@ import * as st from './stage.js';
 import { at, cast, chase, chat, choose, clue, evening, go, leg, morning, now, parkAt, ride, shot, talk, tail, todo, until, wait, beaten, gang, ram, wheels, trip, soon, black } from './stage.js';
 import * as road from './road.js';
 import * as snd from './sound.js';
+import { shut } from './doors.js';
 import { wave, back, mine, mark, pickup, secs, shake } from './moscow2.js';
 import { lock, develop, daylight } from './games.js';
 let G; export const init = (g) => (G = g);
@@ -134,10 +135,14 @@ export const MOSCOW1 = [
       worker: Lent it! He always brings it back. He’s very honest. He’s coming at noon. | Одолжил! Он всегда возвращает. Он честный. В полдень принесёт.
       me: Always? How many times have there been? | Всегда? И сколько раз это было?
       worker: I’ve got forty flats on that board. | У меня на доске сорок квартир.`);
+    const g = spot('gorky'), d = beside(g, 5, -0.5); G.city.push(d, 0.5); const dr = shut(d, { kind: 'wide', sign: 'АТТРАКЦИОНЫ. СКЛАД', fence: true });
     await leg(async () => {
       await wheels('He’s coming at noon. <b>Wait for him in your car.</b>', mine(), 6); await black(() => { S.hour = 12.1; }); const k = kerb(p), B = cast('rival', beside(p, 0.4, 0.8), { code: null }); B.mode = 'script'; B.script = (dt) => step(B, k.x - B.x, k.z - B.z, 1.5, dt); G.hud.page('There he is. He hangs the key back on its nail, and wipes it with his sleeve first.');
-      await wait(3.4); B.remove(); snd.play('door'); const c = trip('devyatka', k, kerb(spot('gorky')), 10, '#5E1220'); c.keep = true; await tail(c, 'Follow the dark red Devyatka. <b>Stay back.</b>', { close: 11, far: 130 }); });
-    const g = spot('gorky'), d = beside(g, 5, -0.5); G.city.push(d, 0.5); await go('He’s gone in by the side of the gates, where they keep the rides for the winter. <b>There’s a padlock.</b>', d, 2, { foot: true }); while ((await lock({ pins: 3 })) !== 'open') await wait(0.4); snd.play('door');
+      await wait(3.4); B.remove(); snd.play('door'); const c = trip('devyatka', k, kerb(spot('gorky')), 10, '#5E1220'); c.keep = true; await tail(c, 'Follow the dark red Devyatka. <b>Stay back.</b>', { close: 11, far: 130 });
+      // He pulls up, gets out and goes in, and you can see where
+      await until(() => !c.held); const M = cast('rival', { x: c.x - Math.cos(c.face) * 1.9, z: c.z + Math.sin(c.face) * 1.9, face: c.face }, { code: null }), W = G.city.route(M, d).slice(1); M.watch = false; M.mode = 'script'; let t = 0; M.script = (dt) => { t += dt; while (W.length > 1 && far(M.x, M.z, W[0].x, W[0].z) < 1.2) W.shift(); if (far(M.x, M.z, d.x, d.z) < 1.6 || t > 45 || far(M.x, M.z, G.you.x, G.you.z) < 7) { M.remove(); snd.play('clank'); return; } step(M, W[0].x - M.x, W[0].z - M.z, 2.7, dt); };
+      G.hud.page('He’s parked by the arch, and he’s going round the side.'); });
+    await go('He’s gone in by the side of the arch, where they keep the rides for the winter. <b>There’s a padlock on the gates.</b>', d, 2, { foot: true }); while ((await lock({ pins: 3 })) !== 'open') await wait(0.4); dr.open();
     await wave(() => gang(beside(g, 3, 5), 4, { looks: ['rival', 'lad'], hp: 50, hit: 7, bat: 1 }), 'Four plumbers, and not one of them’s got a spanner.'); const R = cast('rival', beside(g, 5.5, 2.5)); G.city.push(R, 0.5); R.idle = R.pose = 'scared'; await go('The one with the key’s behind the dodgems.', R, 3, { foot: true }); await talk(R, `
       rival: I only do the meters! | Я только счётчики проверяю!
       me: What were you looking for? | Что вы искали?`);
@@ -265,7 +270,7 @@ export const MOSCOW1 = [
       grachyov: Good. Clever people ask questions. Very clever people do it later. | Хорошо. Умные задают вопросы. Очень умные задают их потом.`);
     B.forEach((n) => n.remove()); R.remove(); const m = spot('mercury'), O = cast('orlov', beside(m, 0.6, 0.4), { look: 'valentin' }); G.mycar(); await go('Pick Orlov up from <b>Mercury</b>.', O, 12);
     await leg(async (n) => {
-      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { back(O, beside(m, 0.6, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(O, M);
+      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { back(O, beside(m, 0.6, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await st.aboard(M); await st.inside(O, M);
       if (!n) soon(1.5, () => void chat(`
         orlov: So you’re the new one. The last new one lasted till Wednesday. | А, ты новенький. Прошлый новенький дотянул до среды.
         orlov: Dyomin. Dyomin. I used to know a town with that name in it. | Дёмин. Дёмин. Знал я один город, где была такая фамилия.

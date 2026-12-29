@@ -14,14 +14,15 @@ You make the shape. We do everything else: packing, the simpler version for the 
 
 ## 1. Which cars, in this order
 
-**The Golf's done and in the game.** The other three are next, in any order, one pull request each. Read [what the Golf taught us](#5-what-the-golf-taught-us) before you start.
+**All five on this list are done, and so is a BMW E36 coupé, so there's nothing here you have to make.** Extra cars are welcome, one pull request each, if you'd have seen them in Russia between 1992 and 2012 and they're made to the same standard. Put the real sizes and where you found them in the pull request. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
 
 | File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ~~`golf.glb`~~ done | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
-| `pajero.glb` | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
-| `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
-| `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
+| ~~`pajero.glb`~~ done, as a slightly later one | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
+| ~~`omega.glb`~~ done, as the later Omega B, 1999 to 2003 | Opel Omega B saloon | 4.898 | 1.776 | 1.455 | 2.730 | 1.502 / 1.518 | 0.654 |
+| ~~`gazelle.glb`~~ done | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
+| ~~`volvo850.glb`~~ done | Volvo 850 estate | 4.710 | 1.760 | 1.420 | 2.665 | 1.520 / 1.470 | about 0.615 |
 
 All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on wheelbase.
 
@@ -31,6 +32,7 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 - **Pajero:** tall and flat-sided with swollen arches, side steps, a spare wheel on the back door, a big glasshouse.
 - **Omega:** smooth and rounded, a sloping nose with wide flat headlamps, a high boot, glass almost flush with the body.
 - **Gazelle:** a short sloping bonnet running into a big windscreen, **rectangular** headlamps (the teardrop ones came in 2003), black grille and bumper, a sliding door on the right, twin rear wheels.
+- **Volvo 850:** a long, straight roof and an upright tailgate, tall tail lamps running up the rear pillars beside the back window, a low nose, a diagonal bar across the grille.
 
 **Don't model these:**
 
@@ -104,7 +106,36 @@ It took one round, and it sits on the street next to the Volga without looking o
 | The back of the roof about 10 cm too long, the nose about 5 cm short | Fix the outline first, against a clean drawing of the exact version. Nose, base of the windscreen, both ends of the roof, tail |
 | Arches with corners you can count | 20 steps or more |
 
-## 6. What the first try taught us
+## 6. What the five drafts taught us
+
+![The five drafts, and what we want](cars-second-try.jpg)
+
+The Pajero, Omega, Gazelle, Volvo and E36 drafts passed the checker, but in the street you can tell they're one body stretched five ways. A size table can't make a car look like itself: only tracing the real one can, or starting from a good free model of it, as you did with the Golf. That's what we did for the Pajero and the E36.
+
+| On the drafts | What we need |
+| --- | --- |
+| The same wedge nose, the same sides and the same tail lamps on all five | Nothing shared between two cars. Each one traced from its own drawing |
+| Tail lamps standing 7 cm out of the back like boxes. The checker catches this now | Flush: the lamp's face follows the bodywork, no more than 1 cm proud |
+| Headlamps and orange indicators stuck on the front corners | Set into the wing, with the lens curving round the corner |
+| Side trim half sunk into the doors, so it breaks up into dashes | Trim that follows the door and stands 5 to 10 mm off it all the way |
+| Flat doors from sill to window | A bulge, a crease and a sill, as on the photo |
+| The Omega with one door a side and two side windows | A four-door saloon: two doors and two handles a side, then a small third window behind the back door |
+| The Volvo's tail lamps hanging in the air beside the roof | Set into the rear pillars, from the bumper up to the roof, following the corner of the car |
+| The Gazelle on alloy wheels, square like a RAF | Plain steel wheels with a hubcap, twin at the back. The bonnet slopes and runs almost straight into the windscreen. Cab door, then the sliding door on the right, then two long side windows |
+
+**If you start from somebody else's model**, check that it's their own work. A lot of free cars on Sketchfab are lifted out of games and wrongly marked as free. Warning signs: hundreds of perfect cars from one person, part names like `nodamage` or `LOD0`, or a race kit, taxi lights and three sets of bumpers all in one file. If you aren't sure, don't use it. Put the link in the pull request so we can look as well.
+
+**Before you send it**, put it next to `example-car.glb` in the same light and take the same three pictures as above. If somebody couldn't name the car, it isn't ready.
+
+## 7. How we made the last three
+
+![The Gazelle, the Omega and the Volvo in the game](cars-ours.jpg)
+
+They aren't built from boxes, and they aren't anybody's model. Each one is a page of measurements read off a drawing or photographs: the outline from the side, how wide it is from above, how the side bulges, how far the windscreen wraps round. `tools/models/shape.py` turns those into one smooth skin, then cuts the windows, lamps, grille and arches out of that same skin, so nothing can stick out or float. The numbers for each car are in `tools/models/cars.py`.
+
+You can make a new car the same way. Copy one of the three, change the curves to match your drawing, and run `python3 tools/models/cars.py <name>`. It takes about ten seconds, so you can keep the drawing open beside it and correct the outline until it fits.
+
+## 8. What the first try taught us
 
 ![First try next to the cars in the game](cars-first-try.jpg)
 

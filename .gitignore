@@ -1,3 +1,6 @@
 dist/
 node_modules/
 __pycache__/
+tools/models/cars/gazelle.glb
+tools/models/cars/omega.glb
+tools/models/cars/volvo850.glb

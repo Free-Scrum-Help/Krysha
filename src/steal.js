@@ -9,7 +9,7 @@ import * as st from './stage.js';
 import * as input from './input.js';
 import * as snd from './sound.js';
 let G, eyed = 0; export const init = (g) => (G = g);
-const PINS = { kopeyka: 2, van: 2, semyorka: 2, volga: 3, truck: 2, bus: 2, devyatka: 3, golf: 3, bumer: 4, shestisoty: 5 };
+const PINS = { kopeyka: 2, van: 2, semyorka: 2, volga: 3, truck: 2, bus: 2, devyatka: 3, golf: 3, gazelle: 2, omega: 4, volvo850: 4, treshka: 4, bumer: 4, pajero: 4, shestisoty: 5 };
 const locked = (c) => (c.bay || c.locked) && !c.yours && !c.lent && !c.taken && !c.open && !c.ai && !c.sale && !c.k.beacon;
 // What F would do to it
 export const word = (c) => (c.sale ? 'For sale' : c.yours || c.lent || c.taken || c.open ? (c.ai ? 'Pull the driver out' : 'Get in') : c.ai ? 'Pull the driver out' : locked(c) ? (c.jammed ? 'Break the window' : 'Pick the lock') : c.bay ? 'Get in' : 'Take it');
@@ -34,7 +34,7 @@ export const update = (dt) => {
 
 // ── What Slava does about it ──
 export const COLOURS = { '#CFC9B4': 'cream', '#8E2A22': 'red', '#4B6552': 'green', '#C2A66E': 'sand', '#46678A': 'blue', '#D9D8D0': 'white', '#6B2A2E': 'dark red', '#7E8FA0': 'grey', '#2F4A3A': 'dark green', '#4A5560': 'grey', '#B9B4A2': 'beige', '#5E1220': 'cherry', '#2A2D33': 'dark grey', '#8E9296': 'silver', '#1F3A5A': 'dark blue', '#DAD8D0': 'white', '#17181B': 'black', '#E8E6DE': 'white', '#4B5A66': 'grey', '#6A6246': 'olive', '#101114': 'black', '#2B2F3A': 'dark grey', '#3A1016': 'dark red', '#0D0E10': 'black', '#7C8A76': 'green', '#5E7FA0': 'blue' };
-export const plateCost = (k) => Math.max(60, Math.round((value(k) * 0.16) / 10) * 10), scrap = (k) => Math.round((25 + value(k) * 0.05) / 5) * 5, pays = (k) => ({ kopeyka: 130, van: 220, semyorka: 280, volga: 460, devyatka: 720, golf: 880, bumer: 2400, shestisoty: 6000 }[k] || 150);
+export const plateCost = (k) => Math.max(60, Math.round((value(k) * 0.16) / 10) * 10), scrap = (k) => Math.round((25 + value(k) * 0.05) / 5) * 5, pays = (k) => ({ kopeyka: 130, van: 220, semyorka: 280, volga: 460, devyatka: 720, golf: 880, gazelle: 1050, omega: 1450, volvo850: 1600, treshka: 1900, bumer: 2400, pajero: 3600, shestisoty: 6000 }[k] || 150);
 export const plates = (c) => { const k = c.kind; c.taken = c.bay = c.open = false; c.hot = 0; c.yours = true; G.ride = null; for (const q of [...G.garage.all]) if (q.yours && q !== c && q !== G.car) G.garage.remove(q); if (!S.cars.includes(k)) S.cars.push(k); S.car = k; (S.tune[k] ||= {}).col = c.col; const hurt = c.hp / c.k.hp; c.k = better(KINDS[k], tuned(S, k)); c.hp = c.k.hp * hurt; S.flags.parked = { kind: k, x: c.x, z: c.z, face: c.face }; S.ride = null; G.hud.card('НОМЕРА', `The ${KINDS[k].name}’s yours now. It says so on the papers.`, 3.2); snd.play('clank'); G.emit('car', k); save(); };
 export const left = () => (S.sold?.day === S.day ? 2 - S.sold.n : 2);
 export const sell = async (c) => { const $ = scrap(c.kind); S.sold = { day: S.day, n: 2 - left() + 1 }; await st.black(() => { if (G.car === c) G.leave(true); G.ride = null; S.ride = null; G.garage.remove(c); snd.play('clank'); }); G.gain($); G.hud.page(left() ? 'By tomorrow it’ll be eleven different cars.' : 'By tomorrow it’ll be eleven different cars. He’s got no more room in the yard today, though.'); save(); };
@@ -42,7 +42,7 @@ export const canSell = (c) => c && c.taken && !c.order && KINDS[c.kind] && !['bu
 
 // ── Cars to order. Somebody's told Slava what he'd like, and Slava's told you. ──
 const LIST = [['semyorka', 'street'], ['volga', 'street'], ['van', 'road'], ['devyatka', 'men'], ['bumer', 'men'], ['devyatka', 'road']];
-export const wanted = () => { const n = S.orders || 0; if (n < LIST.length) return { kind: LIST[n][0], how: LIST[n][1], n }; const r = ((n * 7919 + 13) % 97) / 97, big = n % 9 === 8 && S.job > 14, kind = big ? 'shestisoty' : n % 4 === 0 ? 'bumer' : ['semyorka', 'volga', 'devyatka', 'golf', 'van'][Math.floor(r * 5)]; return { kind, how: big || kind === 'bumer' ? 'men' : ['street', 'road', 'men', 'street'][(n * 5) % 4], n }; };
+export const wanted = () => { const n = S.orders || 0; if (n < LIST.length) return { kind: LIST[n][0], how: LIST[n][1], n }; const r = ((n * 7919 + 13) % 97) / 97, big = n % 9 === 8 && S.job > 14, kind = big ? 'shestisoty' : n % 4 === 0 ? ['bumer', 'pajero', 'treshka'][(n / 4) % 3] : ['semyorka', 'volga', 'devyatka', 'golf', 'van'][Math.floor(r * 5)]; return { kind, how: big || n % 4 === 0 ? 'men' : ['street', 'road', 'men', 'street'][(n * 5) % 4], n }; };
 const SAY = [
   `slava: A teacher’s been saving up for a Zhiguli for eleven years. I promised him one. | Учитель одиннадцать лет на «Жигули» копит. Я ему обещал.`,
   `slava: Man wants a Volga. His director had one, and never let him sit in it. | Мужик «Волгу» хочет. У директора была, а посидеть не дал.`,

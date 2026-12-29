@@ -6,9 +6,11 @@ import * as st from './stage.js';
 import { cast, chase, chat, choose, clue, evening, go, leg, morning, now, parkAt, ride, talk, tail, todo, until, wait, beaten, gang, ram, wheels, trip, soon, black } from './stage.js';
 import * as road from './road.js';
 import * as snd from './sound.js';
+import { shut } from './doors.js';
 import { lock } from './games.js';
 import { dress } from './shop.js';
-let G; export const init = (g) => (G = g);
+import * as doors from './doors.js';
+let G; export const init = (g) => { G = g; doors.init(g); };
 export const spot = (id) => G.city.spots[id];
 export const kerb = (p) => { const s = G.city.street(p), [x, z, ux, uz] = G.city.along(s.e, s.s), o = s.e.h - 1.25, side = (p.x - x) * -uz + (p.z - z) * ux > 0 ? 1 : -1; return { x: x - uz * o * side, z: z + ux * o * side, face: Math.atan2(ux * side, uz * side) }; };
 export const beside = (p, dx, dz, turn = 0) => ({ x: p.x + dx * Math.cos(p.face) + dz * Math.sin(p.face), z: p.z - dx * Math.sin(p.face) + dz * Math.cos(p.face), face: p.face + turn });
@@ -27,9 +29,13 @@ export const pickup = async (n, text) => {
 export const back = (n, p) => { if (n.inCar) st.outOf(n); Object.assign(n, { inCar: null, mode: 'stand', script: null, pose: 'idle', down: false, lie: 0, x: p.x, z: p.z, face: p.face ?? n.face }); G.city.push(n, 0.4); n.y = G.city.height(n.x, n.z); st.ashore(n); };
 // One lot at a time, and if they put you down you start again from that lot, not from the first
 export const wave = (make, text) => leg(async () => { S.hp = Math.max(S.hp, cap() * 0.85); await beaten(make(), text); });
+// Somewhere down the street from you, at the kerb and in plain sight. On a square with no road in it, that's where you'll come out
+const waiting = () => { const y = st.you(), here = parked(y, 40, 88) || parked(y, 88, 130); if (here) return { ...here, seen: true }; return parked(G.city.reach(y), 30, 88); };
+const parked = (y, near, most) => { const L = []; for (const e of G.city.streets) for (let s = 8; s < e.len - 8; s += 6) { const [x, z, ux, uz] = G.city.along(e, s), d = far(x, z, y.x, y.z); if (d < near || d > most) continue; const k = (y.x - x) * ux + (y.z - z) * uz > 0 ? 1 : -1, X = ux * k, Z = uz * k, o = e.h - 1.25, p = { x: x - Z * o, z: z + X * o, face: Math.atan2(X, Z) }; if (G.city.ray(y.x, 1.4, y.z, p.x, 1.3, p.z) < 0.97 || G.garage.all.some((c) => far(c.x, c.z, p.x, p.z) < 6)) continue; L.push([Math.abs(d - 58), p]); } return L.sort((a, b) => a[0] - b[0])[0]?.[1] || null; };
 // A car that doesn't do anything but follow you, and tell somebody where you've been. Out of its sight for a few seconds, and it's lost you
 export const shake = async (kind, text, { v = 16, away = 130, secs = 8 } = {}) => {
-  let c = null; await until(() => (c = G.garage.cruise(st.you(), kind))); Object.assign(c, { held: true, lent: true, keep: true }); let t = 9, out = 0, met = false; now.bin.push({ remove: () => { Object.assign(c, { held: false, lent: false, keep: false }); if (c.ai) { c.ai.trip = false; c.ai.e = null; } } });
+  // It's there from the start: parked down the street, where you can see it, and the camera has a look at it
+  const w = waiting(); let c = null; if (w) { c = G.garage.make(kind, w.x, w.z, w.face, '#6A6F73'); } else await until(() => (c = G.garage.cruise(st.you(), kind))); Object.assign(c, { held: true, lent: true, keep: true, spy: true }); let t = 9, out = 0, met = !!w?.seen; now.bin.push({ remove: () => { Object.assign(c, { held: false, lent: false, keep: false, spy: false }); if (c.ai) { c.ai.trip = false; c.ai.e = null; } if (st.redo.on && c !== G.car) G.garage.remove(c); } }); if (w?.seen) { todo('', c); await st.glance(c); }
   const off = st.each((dt) => { t += dt; const y = st.you(), d = far(c.x, c.z, y.x, y.z); if (d < 22) { c.ai = null; c.gas = 0; c.vx *= 1 - dt * 3; c.vz *= 1 - dt * 3; t = 9; return; } if (t > 1.6 && d > 26) { t = 0; const P = G.city.trip(c, y); if (P.length > 2) c.ai = { mood: v, wait: 0, trip: true, path: P.slice(1), e: 1 }; } if (c.ai) c.ai.mood = d < 40 ? v * 0.7 : d < 60 ? v : v + 5; });
   st.doing('lose', c); todo(text, null); try { await until(() => { const y = st.you(), d = far(c.x, c.z, y.x, y.z), seen = d < away && (d < 65 || G.city.ray(c.x, 1.4, c.z, y.x, 1.4, y.z) > 0.95); if (!met) { met = seen && d < 60; return c.gone || c.hp < c.k.hp * 0.3; } out = seen ? Math.max(0, out - G.dt * 1.5) : out + G.dt; st.gauge(seen ? 'They can see you' : 'Losing them', seen ? 1 - out / secs : out / secs, seen ? '#E5533C' : '#8EE07A'); return out > secs || c.gone || c.hp < c.k.hp * 0.3; }); } finally { off(); st.gauge(null); } snd.play('good'); return c;
 };
@@ -105,8 +111,8 @@ export const MOSCOW2 = [
       me: Why are you helping me? | Зачем ты мне помогаешь?
       lebedev: Because I looked in your drawer. You keep a pencil in it, and nothing else. | Потому что я залез в твой ящик. Там карандаш и больше ничего.
       lebedev: There are two watchmen. I’ll stand here, and get in somebody’s way. | Там два сторожа. А я постою тут и кого-нибудь отвлеку.`);
-    const d = beside(p, -5, -1.4); await leg(async () => { const W = [cast('guard', beside(p, -9, 3.5, 1.57), { code: null }), cast('guard', beside(p, 1, 1.2, -1.57), { code: null })]; W[0].to = beside(p, 2, 4.5); W[1].to = beside(p, -12, 1.6); if (!(await st.sneak(d, W, 'Get to the little door on the left, past the watchmen.', { sight: 6.5 }))) await beaten(W, 'They’ve seen you. <b>Quietly.</b>'); await go('Now the door.', d, 2, { foot: true }); });
-    while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); snd.play('door'); await black(async () => { await G.wait(0.5); await st.say(`
+    const d = beside(p, -5, -1.4), dr = shut(d); await leg(async () => { const W = [cast('guard', beside(p, -9, 3.5, 1.57), { code: null }), cast('guard', beside(p, 1, 1.2, -1.57), { code: null })]; W[0].to = beside(p, 2, 4.5); W[1].to = beside(p, -12, 1.6); if (!(await st.sneak(d, W, 'Get to the little door on the left, past the watchmen.', { sight: 6.5 }))) await beaten(W, 'They’ve seen you. <b>Quietly.</b>'); await go('Now the door.', d, 2, { foot: true }); });
+    while ((await lock({ pins: 4 })) !== 'open') await wait(0.4); dr.open(); await wait(0.7); await black(async () => { await G.wait(0.5); await st.say(`
       me: Room 412. Shelf nine. They’ve even kept the tea stains. | Кабинет 412. Стеллаж девять. Даже пятна от чая сохранили.
       me: The switchboard log. Wednesday, the ninth of May. Victory Day, and only the duty staff in. Third floor, a trunk call to Zavodogorsk. A minute and a half. | Журнал телефонной станции. Среда, девятое мая. День Победы, в здании одни дежурные. Третий этаж, межгород, Заводогорск. Полторы минуты.
       me: And just before it, one coming in. Forty seconds, from inside Moscow, on line five. | А прямо перед ним входящий. Сорок секунд, из Москвы, по пятой линии.
@@ -145,7 +151,7 @@ export const MOSCOW2 = [
       grachyov: Anton Karelin. Deputy minister, for another month. Then minister. Unless he doesn’t get to Belorussky. | Антон Карелин. Замминистра, ещё месяц. Потом министр. Если доедет до Белорусского.
       me: Who doesn’t want him to? | А кто не хочет, чтобы доехал?
       grachyov: The present minister. | Нынешний министр.`);
-    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { back(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(K, M); if (!told) { told = true; void chat(`
+    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { back(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await st.aboard(M); await st.inside(K, M); if (!told) { told = true; void chat(`
       karelin: Not the ring road. Everybody’s killed on the ring road. | Только не по кольцу. На кольце всех и убивают.
       me: Everybody’s killed because they stop. | Убивают тех, кто останавливается.
       karelin: What did you do before this? | Чем вы раньше занимались?
@@ -212,7 +218,7 @@ export const MOSCOW2 = [
       zhenya: I know they will. I’ve already packed. Are you driving, or am I? | Знаю, что закроют. Я уже вещи собрала. Кто за рулём, ты или я?
       me: You can’t drive. | Ты не умеешь.
       zhenya: Then it’s you. Come on, before you change your mind! | Значит, ты. Поехали, пока не передумал!`);
-    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { back(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await until(() => G.car === V); await st.inside(Z, V); if (!n) void chat(`
+    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { back(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await st.aboard(V); await st.inside(Z, V); if (!n) void chat(`
       zhenya: Do you know what the headline is? “Received.” Just the one word. And his signature, across the whole page. | Знаешь, какой заголовок? «Получено». Одно слово. И его подпись, на всю полосу.
       me: Lavrova’ll want it framed. | Лаврова в рамку повесит.
       zhenya: Lavrova found two mistakes in it. | Лаврова нашла там две ошибки.`); await road.run(V, 'Get the papers to the stations.', [spot('belorussky'), spot('leningradsky'), spot('kazansky')], { cargo: { name: 'Papers', n: 40, least: 14, why: 'They’re all over the road. By morning it’ll be wrapping fish.' }, waves: [{ at: 120, n: 1 }, { at: 700, n: 2 }, { at: 1250, n: 1 }], kind: 'volga', hp: 58, v: 17, r: 17, told: { lost: (k) => { if (k < 26 && !G.heavy) { G.heavy = 1; void chat('zhenya: That’s the sports pages! Never mind the sports pages! | Это спорт! Чёрт с ним, со спортом!'); } } } }); st.outOf(Z); G.heavy = 0; });

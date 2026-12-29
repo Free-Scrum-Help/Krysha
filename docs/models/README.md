@@ -174,7 +174,7 @@ It's separate from the model, and nothing is worked out from the mesh. **An asse
 
 1. ~~Moscow metro pavilions~~ **Done** (`src/lib-metro.js`). `src/dress.js` puts them out: six of the ten stations have one, and the other four stay behind their shop fronts because there isn't room. What was asked for: Two or three kinds: a round pre-war one, a Stalin one with columns, a glass 1970s one. **They're buildings, not shelters: 10 to 20 m across and 6 to 10 m high**, with doors you can see. There's clear ground 20 m square or more near nine of the ten, and 10 m near Komsomolskaya.
 2. **Moscow street furniture.** Shelters, phone boxes, kiosks, flower stalls, hoardings and traffic lights are done and out on the streets (`src/lib-street.js`). Still wanted: benches, bins, bollards, railings, lettered road signs. The full list was bus and trolleybus stops, phone boxes, benches, litter bins, bollards, railings, traffic lights, road signs, advertising hoardings, underpass entrances, flower stalls, 2000s kiosks.
-3. **Vehicles for 2000 to 2012:** a foreign saloon, a black four-by-four, a hatchback, a Gazelle minibus, a trolleybus, a tram, a police car, an ambulance.
+3. **Vehicles for 2000 to 2012:** a trolleybus, a tram, a police car, an ambulance.
 4. **Clothes for 2000 to 2012:** suits, down jackets, jeans, an office look, riot police, Moscow militsiya.
 5. **Moscow buildings.** First versions are in `src/lib-moscow-buildings.js` and `src/lib-crane.js`, not placed yet, and still plain. The list was 2000s glass offices, a shopping centre, a cinema, a hotel, an embassy with its gate and guard hut, small churches, a construction site with a crane.
 6. **Stations inside:** platforms, trains, departure boards.

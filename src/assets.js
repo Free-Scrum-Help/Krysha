@@ -2,7 +2,9 @@
 import * as T from '../vendor/three.js';
 const base = new URL('../models/', import.meta.url).href, KIND = { uint8: Uint8Array, int8: Int8Array, uint16: Uint16Array, int16: Int16Array, float32: Float32Array, uint32: Uint32Array };
 export const load = { got: 0, all: 0, tell: () => {}, small: false, sharp: 8 };
-const kept = new Map(), once = (k, fn) => { if (!kept.has(k)) { load.all++; kept.set(k, fn().then((v) => { load.got++; load.tell(load.got / load.all); return v; })); } return kept.get(k); };
+// A phone in a tunnel loses a file now and then. Ask again three times, a bit longer apart, before giving up
+export const sure = async (fn) => { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i === 3) throw e; await new Promise((r) => setTimeout(r, 500 * 3 ** i)); } } };
+const kept = new Map(), once = (k, fn) => { if (!kept.has(k)) { load.all++; kept.set(k, sure(fn).then((v) => { load.got++; load.tell(load.got / load.all); return v; })); } return kept.get(k); };
 // One file: the length of a header, the header, then the numbers it describes
 export const shape = (name) => once(name, async () => {
   const r = await fetch(base + name + '.bin'); if (!r.ok) throw Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), a = {};
