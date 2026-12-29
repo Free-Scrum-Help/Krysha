@@ -75,7 +75,7 @@ export const YARD = { code: 'vera', name: 'Baba Vera', spot: ['home', 6.4, 2.6],
   { id: 'serial', at: 22, title: 'СЕРИАЛ', sub: 'The serial', pay: 5, open: `
       klava: The television’s gone! It went pop! And it starts in three minutes! | Телевизор сдох! Хлопнул! А через три минуты начинается!
       vera: Today she finds out who his father is. | Сегодня она узнает, кто его отец.
-      klava: Slava at the car repair’s got valves. Run! | У Славы в автосервисе лампы есть. Беги!`, run: async () => { st.limit(200, 'It’s over. She found out who his father was, and nobody in the building knows.'); const s = P('slava', 'tyres', 4, 4); await go('Get a valve from the car repair, up north.', s, 3.6); out(); await say('slava: A six pe three es. For the serial? Say no more. Mine’s watching as well. | Шесть пэ три эс. На сериал? Молчу. Моя тоже смотрит.'); await go('Back to Vera and Klava before it starts!', ours(), 4); st.noLimit(); out(); await talk(ours(), `
+      klava: Slava at the car repair’s got valves. Run! | У Славы в автосервисе лампы есть. Беги!`, run: async () => { st.limit(200, 'It’s over. She found out who his father was, and nobody in the building knows.'); const s = P('slava', 'tyres', 4, 4); await go('Get a valve from the car repair, up north.', s, 3.6); out(); await say('slava: A six-P-three-S. For the serial? Say no more. Mine’s watching as well. | Шесть пэ три эс. На сериал? Молчу. Моя тоже смотрит.'); await go('Back to Vera and Klava before it starts!', ours(), 4); st.noLimit(); out(); await talk(ours(), `
       vera: Sh! | Тихо!
       klava: It’s his uncle. I knew it was his uncle. | Это его дядя. Я так и знала, что дядя.`); } },
   { id: 'door', at: 30, title: 'ДВЕРЬ', sub: 'The door', pay: 0, soul: 1, name: 3, open: `
@@ -292,7 +292,7 @@ export const GYM = { code: 'vovka', name: 'Vovka', spot: ['gym', -5, 5], need: (
       vovka: Give it to Tolik. He wants to know what time it is. | Толику отдай. Он всё время спрашивает, который час.`); } },
   { id: 'sparring', at: 14, title: 'СПАРРИНГ', sub: 'Sparring', pay: 0, name: 1, open: `
       vovka: There’s a bloke who’s come from Chelyabinsk. He’s beaten everybody. He’s beaten the bag, it’s on the floor. | Тут мужик из Челябинска приехал. Всех положил. Он и грушу положил, на полу лежит.
-      vovka: He says is there anybody in this town? | Говорит: есть кто живой в этом городе?`, run: async () => { const b = P('worker', 'gym', 5, 6, { code: 'worker' }); await go('He’s outside, warming up.', b, 3.4); await say(`
+      vovka: He says, is there anybody in this town at all? | Говорит: есть кто живой в этом городе?`, run: async () => { const b = P('worker', 'gym', 5, 6, { code: 'worker' }); await go('He’s outside, warming up.', b, 3.4); await say(`
       worker: No kicking, no biting, and nobody’s mum. | Ногами не бить, не кусаться, мать не трогать.`); b.safe = false; b.team = 'them'; b.mode = 'fight'; b.hp = b.max = 95; b.hit = 9; b.wary = true; for (const n of G.folk) if (n.crew) { n.mode = 'script'; n.script = () => { n.speed = 0; }; now.bin.push({ remove: () => (n.mode = 'follow') }); } G.lawless = true; await beaten([b], 'Put him on the floor. Politely.'); G.lawless = false; S.nerve = Math.min(10, S.nerve + 0.2); S.muscle = Math.min(10, S.muscle + 0.2); await wait(1); b.down = false; b.lie = 0; b.team = 'civ'; b.safe = true; b.mode = 'stand'; b.pose = b.idle = 'idle'; await say(`
       worker: That’s what I came for. | Вот за этим я и ехал.
       worker: Is there anywhere to eat? | А поесть тут где?`); } },

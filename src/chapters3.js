@@ -98,7 +98,7 @@ export const ACT3 = [
     await lean(D, { from: 0.5, width: 0.3, shake: 0.9 }); await say('doctor: Bring her in. Bring her in! And take your boots off! | Заносите! Заносите! И сапоги снимите!');
     await black(async () => { S.hour = 5.4; V.remove(); G.cutting = true; await G.wait(1); snd.play('bell'); }, 900); G.cutting = false; const M = cast('mum', at('hospital', -1.6, 0.6)), z = cast('zina', at('hospital', -2.9, 1)); await go('It’s morning. The doctor’s come out.', D, 3.2); void M; void z;
     await talk(D, `
-      doctor: A boy. Three six hundred. He’s already shouting at people. | Мальчик. Три шестьсот. Уже на всех орёт.
+      doctor: A boy. Three point six kilos. He’s already shouting at people. | Мальчик. Три шестьсот. Уже на всех орёт.
       zina: Who’s he like? | На кого похож?
       doctor: He’s got ears. | Уши есть.
       mum: Then it’s Lyokha. | Значит, Лёха.`);

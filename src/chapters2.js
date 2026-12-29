@@ -31,9 +31,9 @@ export const ACT2 = [
     const d = await choose([{ icon: 'car', title: 'Take his car', sub: 'It covers most of it. It’s all he’s got.', price: '$1,000' }, { icon: 'hand', title: 'Give him more time', sub: 'You’ll have to tell the exchange he’s paid, and pay it yourself.', price: '−$400', off: !can(400) }, { icon: 'eye', title: 'Ask who sold him the bricks', sub: 'It’s further to go. But that’s where the money is.', price: '$1,000' }]); o.pose = 'idle';
     const book = async () => { S.flags.teacher = true; await say(`
         teacher: Why would you do that? | Зачем вы это делаете?
-        me: I got a two in physics. I’d like to sort it out. | У меня по физике двойка. Хочу исправить.
+        me: I got two out of five in physics. I’d like to put that right. | У меня по физике двойка. Хочу исправить.
         me: And I’ve got a notebook full of numbers. | И тетрадка есть, с цифрами.
-        teacher: Four hundred tons of copper in two years. And letters in the margin. V, P. Does that mean anything to you? | Четыреста тонн меди за два года. И буквы на полях. В, П. Вам это что-нибудь говорит?
+        teacher: Four hundred tonnes of copper in two years. And letters in the margin. V, P. Does that mean anything to you? | Четыреста тонн меди за два года. И буквы на полях. В, П. Вам это что-нибудь говорит?
         me: Yes. | Да.`); S.flags.vp = true; st.clue('letters'); };
     if (d === 0) { G.gain(1000, true); S.soul -= 1; up(4); await say('me: I’m taking the car. | Машину я забираю.\nteacher: Can I get the exercise books out of the back? | Можно я только тетради из багажника заберу?'); st.walkOff(o, 0.6, 0.8, 1.5); return; } if (d === 1) { pay(400); S.soul += 2; up(1); await say('me: Take your time. I’ll pay him back myself. | Не торопитесь. Я сам ему отдам.'); await book(); st.walkOff(o, 0.6, 0.8, 1.5); return; }
     await say(`

@@ -24,7 +24,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
     const R = ours(); await talk(R, `
       ryzhy: Dyomin! You’ve got old. Sit down, I’m paying. That won’t happen twice. | Дёмин! Ты постарел. Садись, я плачу. Второго раза не будет.
       me: Ryzhy. They told me you were in Germany. | Рыжий. А мне сказали, ты в Германии.
-      ryzhy: I was. Then they took Germany away. We sold the tanks for scrap, and changed the saucepans for beer. | Был. Потом Германию забрали. Танки сдали на лом, кастрюли поменяли на пиво.
+      ryzhy: I was. Then they took Germany away. We sold the tanks for scrap, and swapped the saucepans for beer. | Был. Потом Германию забрали. Танки сдали на лом, кастрюли поменяли на пиво.
       ryzhy: Look what I found in my kitbag. | Смотри, что в вещмешке нашёл.
       me: Tenth B. The quarry. The summer of eighty-eight. | Десятый «Б». Карьер. Лето восемьдесят восьмого.
       ryzhy: You, me, Marat, Inga and Lyokha. We swore an oath, on a bottle of lemonade. Do you remember what it was? | Ты, я, Марат, Инга и Лёха. Мы клятву давали, на бутылке лимонада. Помнишь, какую?
@@ -34,7 +34,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       ryzhy: He keeps his chair. | Стул за ним.` : `
       ryzhy: Does Lyokha still hit people? | А Лёха всё дерётся?
       me: These days he gets paid for it. | Теперь ему за это платят.`); await say(`
-      ryzhy: I’ve seen it, Kostya. It’s in Sochi, on the front. There’s a board on the door: for sale. Eight thousand dollars. | Я это кафе видел, Костян. В Сочи, на набережной. На двери табличка: продаётся. Восемь тысяч долларов.
+      ryzhy: I’ve seen it, Kostya. It’s in Sochi, on the front. There’s a sign on the door: for sale. Eight thousand dollars. | Я это кафе видел, Костян. В Сочи, на набережной. На двери табличка: продаётся. Восемь тысяч долларов.
       me: And how much have you got? | А у тебя сколько?
       ryzhy: I’ve got a photograph. | У меня есть фотография.
       ryzhy: Come on. We need Marat. He cuts keys, up at the garages. For people who’ve lost theirs, and for people who haven’t. | Пошли. Нужен Марат. Он в гаражах ключи точит. Тем, кто потерял, и тем, кто не терял.`);
@@ -157,7 +157,7 @@ export const FRIENDS = { name: 'Old friends', ru: 'СТАРЫЕ ДРУЗЬЯ', f
       ryzhy: It’s dusty here. | Пыльно тут.` : `
       me: Then earn it. You’re in front. | Тогда заслужи. Пойдёшь первым.
       ryzhy: I’ve never been in front before. Which way is it? | Я первым никогда не был. Это куда?`); await wait(0.6); await say('inga: Three cars. No, four. | Три машины. Нет, четыре.'); snd.play('skid'); const here = at('garage', 0, 2); const A = pal('marat', M), B = c === 2 ? null : pal('ryzhy', R); I.x = at('garage', 0.6, -3.4).x; I.z = at('garage', 0.6, -3.4).z; I.pose = I.idle = 'scared'; G.lawless = true; void A; await st.hold(here, [{ n: 3, hp: 46 }, { n: 4, hp: 46, bat: 1 }], 'Hold the garage.');
-    if (!B) { const K = st.drives('truck', [[2, 2], [2, 1], [2, 0]], 14, '#5E6E50'); K.k = { ...K.k }; void K; await say('inga: There’s a lorry. Who’s driving that lorry? | Грузовик. Кто за рулём этого грузовика?'); snd.play('horn'); await wait(1); } else await say('inga: There’s more of them. | Ещё идут.'); const p = at('garage', 0, 14), T = gang({ ...p, face: Math.PI }, 5, { hp: 50, bat: 2, gun: S.job > 20 ? 1 : 0 }), K = foe('boss', { ...at('garage', 0, 17), face: Math.PI }, { hp: 74, hit: 9, wary: true }); await beaten([...T, K], 'That’s all of them. Finish it.'); G.lawless = false; S.heat = 0; await wait(1);
+    if (!B) { const K = st.drives('truck', [[2, 2], [2, 1], [2, 0]], 14, '#5E6E50'); K.k = { ...K.k }; void K; await say('inga: There’s a lorry. Who’s driving that lorry? | Грузовик. Кто за рулём этого грузовика?'); snd.play('horn'); await wait(1); } else await say('inga: There are more of them. | Ещё идут.'); const p = at('garage', 0, 14), T = gang({ ...p, face: Math.PI }, 5, { hp: 50, bat: 2, gun: S.job > 20 ? 1 : 0 }), K = foe('boss', { ...at('garage', 0, 17), face: Math.PI }, { hp: 74, hit: 9, wary: true }); await beaten([...T, K], 'That’s all of them. Finish it.'); G.lawless = false; S.heat = 0; await wait(1);
     const H = at('hospital', 0, 1.4); await black(() => { out(); S.hour = 19; const y = G.you, q = at('hospital', -1.6, 3.2); y.x = q.x; y.z = q.z; }); const D = cast('doctor', { ...H, face: 0 }), I3 = cast('inga', at('hospital', 1.5, 0.9)); I3.watch = false; await talk(D, `
       doctor: Two ribs, a collarbone, and a hand that somebody’s shut in a door. He asked me if the bed was booked. | Два ребра, ключица и рука, которую кто-то дверью прищемил. Спросил, не занята ли койка.
       me: Will he be all right? | Он поправится?

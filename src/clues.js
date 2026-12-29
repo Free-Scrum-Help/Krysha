@@ -1,7 +1,7 @@
 // What you've found out about your father, in the order you're likely to find it. The pause menu keeps the list.
 export const CLUES = {
   stone: ['КТО ЗАПЛАТИЛ?', 'Somebody bought your father’s gravestone, with new notes and no receipt'], thursday: ['ПО ЧЕТВЕРГАМ', 'Something heavy leaves town every Thursday night, in the dark'],
-  lorries: ['МЕДЬ', 'Copper, twenty-two tons a month. “No more clever people on the roof”'], phone: ['23:10', 'Somebody rang down from the roof: move the lorry. Nobody rang for a doctor till six'],
+  lorries: ['МЕДЬ', 'Copper, twenty-two tonnes a month. “No more clever people on the roof”'], phone: ['23:10', 'Somebody rang down from the roof: move the lorry. Nobody rang for a doctor till six'],
   book: ['ВИДЕЛ С КРЫШИ', 'Your father counted the lorries and wrote it down, and somebody noticed'], light: ['КТО ДЕРЖАЛ ФОНАРЬ?', 'There was somebody else up there, holding a light'],
   letters: ['В. П.', 'There’s a man in this town with those initials'], glass: ['ДВЕ РЮМКИ', 'Every Thursday Viktor Palych pours a glass for somebody called Kolya'],
   railing: ['ПЕРИЛА', 'There was a railing when he fell. They took it down the day after, and changed the date'], wreath: ['ИМЯ НЕ УКАЗАНО', 'Somebody’s paid for a wreath in advance, and left the name blank'],

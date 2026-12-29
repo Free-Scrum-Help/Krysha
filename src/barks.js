@@ -24,7 +24,7 @@ const B = {
     girl: I’m going to Moscow. In the summer. | Я в Москву поеду. Летом.
     lad: Got a light? | Огонька не будет?
     lad: What are you looking at? | Чего смотришь?
-    drunk: Respect me? No? Well then. | Ты меня уважаешь? Нет? Ну вот.
+    drunk: Do you respect me? No? Well then. | Ты меня уважаешь? Нет? Ну вот.
     drunk: Which way’s the river? I live by the river. | Где река? Я у реки живу.`,
   panic: `
     babushka: Oh God, oh God. | Ой, господи, господи!
@@ -60,7 +60,7 @@ const B = {
   cheer: `
     man: Get him! | Мочи его!
     lad: Come on! | Давай!
-    worker: On the liver! | По печени!
+    worker: Go for the liver! | По печени!
     clerk: Gentlemen, please! No, go on! | Господа! А впрочем, продолжайте!`,
   // ── Your lads, and you ──
   herethey: `
@@ -139,7 +139,7 @@ const B = {
     worker: Don’t you lean on me. | Ты на меня не дави.
     man: You’re making a mistake. | Ошибаешься, парень.
     changer: There’s a camera. It doesn’t work, but there’s a camera. | Тут камера. Не работает, но камера.
-    gia: My friend, why such eyes? | Дорогой, зачем такие глаза?
+    gia: My friend, what’s that look for? | Дорогой, зачем такие глаза?
     nina: You’re standing in my light. | Вы мне свет загораживаете.
     semyonych: I’ve got a poker here. It’s hot. | У меня тут кочерга. Горячая.`,
   whatfor: `

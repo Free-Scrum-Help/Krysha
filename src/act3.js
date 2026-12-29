@@ -23,7 +23,7 @@ export const ACT3 = [
     const w = spot('m2'), W = await see('woman', beside(w, 1.4, 1), '', 'The widow first. She sells flowers at <b>Tretyakovskaya</b>.', `
       woman: He weighed the cement for the dam. Every sack was four kilos short. He thought it was a mistake! | Он цемент на плотине взвешивал. В каждом мешке не хватало четыре кило. Он думал, ошибка!
       me: Who did he tell? | Кому он сказал?
-      woman: He wrote it all down, and posted it. He put his best handwriting on. | Всё записал и отправил. Самым красивым почерком.
+      woman: He wrote it all down, and posted it. In his best handwriting. | Всё записал и отправил. Самым красивым почерком.
       me: Posted it where? | Куда отправил?
       woman: Where does anybody? | А куда все пишут?`); void W;
     const g = spot('gates'); await leg(async () => { const L = st.gang(beside(g, 0, 1), 3, { looks: ['lad', 'rival'], hp: 52, hit: 8, bat: 1, stand: true }); await go('The son works for what’s left of Granit, by the <b>Red Gates</b>. He won’t want to talk about it in front of his friends.', L[0], 6); st.loose(L); await beaten(L, 'He really doesn’t want to talk about it.'); }); const Y = cast('lad', beside(g, 1.6, 0.6)); scared(Y); await go('He’s eighteen. He was eight.', Y, 3.2, { foot: true }); await talk(Y, `

@@ -47,9 +47,9 @@ const SAY = [
   `slava: A teacher’s been saving up for a Zhiguli for eleven years. I promised him one. | Учитель одиннадцать лет на «Жигули» копит. Я ему обещал.`,
   `slava: Man wants a Volga. His director had one, and never let him sit in it. | Мужик «Волгу» хочет. У директора была, а посидеть не дал.`,
   `slava: I need a van. Don’t ask what for. It’s cabbages. | Нужен фургон. Не спрашивай зачем. Под капусту.`,
-  `slava: A devyatka. Every lad in town wants one, and one of them’s paid me. | «Девятку» надо. Все пацаны хотят, а один заплатил.`,
+  `slava: A Devyatka. Every lad in town wants one, and one of them’s paid me. | «Девятку» надо. Все пацаны хотят, а один заплатил.`,
   `slava: Now, this one. A Bumer. It’s not a car, it’s destiny. He’s paying in dollars. | А вот это заказ. «Бумер». Это не машина, это судьба. Платит долларами.`,
-  `slava: Another one’s come in. Mind the paint, will you? Every dent’s off my end. | Ещё заказ пришёл. Краску береги. Каждая вмятина за мой счёт.`,
+  `slava: Another one’s come in. Mind the paint, will you? Every dent comes out of my end. | Ещё заказ пришёл. Краску береги. Каждая вмятина за мой счёт.`,
   `slava: They’re queuing up. It’s like the old days, only there’s something at the end of the queue. | Очередь стоит. Как раньше, только теперь в конце очереди что-то есть.`,
   `slava: A six-hundred. I’ve never had one in here. I’ve swept the floor. | Шестисотый. У меня таких не было. Я пол подмёл.`,
 ];

@@ -147,7 +147,7 @@ export const MOSCOW1 = [
       rival: I only do the meters! | Я только счётчики проверяю!
       me: What were you looking for? | Что вы искали?`);
     while ((await st.lean(R)) !== 'ok') G.hud.page('He’s thinking about it. Try again.'); await talk(R, `
-      rival: A document about copper! That’s all they told me! Twenty-two tonnes! The document’s about ten years old! | Бумажку про медь! Больше ничего не сказали! Двадцать две тонны, и лет ей десять!
+      rival: A bit of paper about copper! That’s all they told me! Twenty-two tonnes, and it’d be about ten years old! | Бумажку про медь! Больше ничего не сказали! Двадцать две тонны, и лет ей десять!
       me: Who said? | Кто сказал?
       rival: I don’t know! I get paid at Mercury, at the second window, with the cleaners! Look, there’s a slip! | Не знаю! Мне в «Меркурии» платят, во втором окошке, вместе с уборщицами! Вот, квиток есть!
       me: “Plumbing, October, two hundred dollars.” So you’re a plumber. | «Сантехнические работы, октябрь, двести долларов». Ты, значит, сантехник.
@@ -173,8 +173,8 @@ export const MOSCOW1 = [
         me: That’s the gearbox. | Это коробка передач.
         guard: I don’t pay, by the way. People pay us. | Я, кстати, платить не буду. Это нам платят.` }); await chase(J, 'He really doesn’t pay. <b>Catch him.</b>', { v: 5 }); await talk(J, `
         guard: Do you know whose jacket this is? | Ты знаешь, чья это куртка?
-        me: Somebody bigger’s. There’s a shield on it. What’s it for? | Кого-то покрупнее. Тут щит. Это что за фирма?
-        guard: It isn’t for anything! We’re not supposed to say! Here, keep the change! | Никакая! Нам говорить не велено! На, сдачи не надо!`); G.gain(50); });
+        me: Somebody bigger’s, by the look of it. There’s a shield on it. What firm’s that? | Кого-то покрупнее. Тут щит. Это что за фирма?
+        guard: It isn’t a firm! We’re not supposed to say! Here, keep the change! | Никакая! Нам говорить не велено! На, сдачи не надо!`); G.gain(50); });
     await wheels('One more. The last ones out always know the most. Go back to <b>Mercury</b>.', kerb(m), 13); const Z = cast('rosa', beside(m, 0.8, 1.2), { look: 'lyuda' }); await go('A lady in a very good hat’s holding on to the wall. <b>Your last fare.</b>', Z, 3.2); await talk(Z, `
       rosa: Young man! Are you a taxi, or are you just sitting there being sad? | Молодой человек! Вы такси или просто сидите и грустите?
       me: Both. | И то и другое.

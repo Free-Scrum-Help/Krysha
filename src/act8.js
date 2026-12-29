@@ -15,7 +15,7 @@ let G; export const init = (g) => (G = g);
 export const ACT8 = [
   { id: 'm-first', where: 'gate', hint: 'It’s your first day. There’s a desk, a flag, eleven cars, and that box with a slot in it. The <b>Saviour’s Gate</b>.', title: 'ПЕРВЫЙ ДЕНЬ', sub: 'Two thousand letters', run: async () => {
     await act('АКТ ВОСЬМОЙ', 'The top floor. May 2008'); await morning(9); await suit('suit'); const p = spot('gate'); await see('lavrova', beside(p, 1, 1), 'nina', 'Lavrova’s got the key to the letter box. She’s had to use both hands.', `
-      lavrova: Two thousand, since Friday. They used to go to Lubyanka by four o’clock. | Две тысячи, с пятницы. Раньше к четырём они были на Лубянке.
+      lavrova: Two thousand, since Friday. They used to go to the Lubyanka by four o’clock. | Две тысячи, с пятницы. Раньше к четырём они были на Лубянке.
       me: And where do they go now? | А теперь куда?
       lavrova: That’s what I’ve come to ask you. | Это я и пришла у вас спросить.
       me: Give me the top three. | Дайте три верхних.`); await paper(['#Dear Mr President,', '', '1. There’s a hole in the', '   road at Park Kultury.', '   My husband’s in it.', '', '2. We’ve been paid in soap.', '   The sewing works, Gorky Park', '', '3. My son went to the army.', '   He hasn’t come back, and', '   he hasn’t gone, either.'], { squared: true }); await leg(async () => { mine(); await shake('volga', 'You can’t go and look at a hole with eleven cars. <b>Lose your own bodyguards.</b>'); }); const h = spot('m9'); await go('The <b>hole</b>, at Park Kultury.', h, 12); await see('worker', beside(h, 3, 1.2), '', 'He’s only in it up to the waist. He’s got a flask.', `
@@ -124,7 +124,7 @@ export const ACT8 = [
       man: No, but what happens? | Нет, а что теперь будет?
       me: You mend the lifts. And in four years they vote again. | Лифты почините. А через четыре года опять проголосуют.
       man: …That’s all? | …И всё?`); void O; await see('lavrova', beside(v, -3, 1.2), 'nina', '', `
-      lavrova: That’s the first time I’ve seen anybody lose, and nobody fell out of a window. | Первый раз вижу, что кто-то проиграл и никто не выпал из окна.`); mark('honest'); clue('lost');
+      lavrova: That’s the first time I’ve seen anybody lose without falling out of a window. | Первый раз вижу, что кто-то проиграл и никто не выпал из окна.`); mark('honest'); clue('lost');
   } },
 
   { id: 'm-pipes', where: 'lavrova', hint: 'The engineer’s at <b>Lavrova’s</b>, with his folder. He says three hundred and sixty kilometres of pipe have never been in the ground. He wants to show you where they aren’t.', title: 'СЕМЬСОТ СОРОК', sub: 'Seven hundred and forty', run: async () => {
@@ -157,7 +157,7 @@ export const ACT8 = [
       pilyugin: Four roads out of here. Thirty-one cars on the first. Twenty on the second. On the third, nineteen, and then a gap of ninety seconds. | Отсюда четыре дороги. На первой тридцать одна машина. На второй двадцать. На третьей девятнадцать, а потом девяносто секунд пусто.
       me: And the fourth? | А на четвёртой?
       pilyugin: That’s a river. | Это река.`); const c = await ask('', ['flag', 'The first road', 'Thirty-one cars.'], ['flag', 'The third road, when the gap comes', 'Ninety seconds.'], ['flag', 'The second road', 'It’s only twenty.']); await drive(null, s2, c === 1 ? 'Now! The third road. <b>Pushkin Square</b>. <b>3 of 5</b>' : '<b>Pushkin Square</b>, the hard way. <b>3 of 5</b>', s3, { waves: c === 1 ? [{ at: 420, n: 1 }] : [{ at: 40, n: 2 }, { at: 200, n: 2 }, { at: 420, n: 1 }], kind: ['bumer', 'volga'], hp: 66, v: 20.5 }); await see('senka', beside(s3, 1, 1), '', '', `
-      senka: You can’t drive from here. But there’s the yards. I know the yards. I’ve been chased through all of them. | Отсюда не проехать. А есть дворы. Я дворы знаю. За мной по всем гонялись.
+      senka: You can’t drive from here. But I know the yards. I’ve been chased through all of them. | Отсюда не проехать. А есть дворы. Я дворы знаю. За мной по всем гонялись.
       senka: First time by you. | В первый раз ты.`); const d = beside(s4, -8, 1); G.city.push(d, 0.7); await leg(async () => { const Q = cast('senka', beside(s3, 1, 1)); const W = [cast('guard', beside(s4, -14, 3, 1.57), { code: null }), cast('guard', beside(s4, 0, 2.4, -1.57), { code: null }), cast('guard', beside(s4, -6, 6, 3), { code: null })]; W[0].to = beside(s4, -6, 3); W[1].to = beside(s4, -9, 1.4); W[2].to = beside(s4, -14, 5); Q.watch = false; await go('Follow the yards to the <b>court</b>. On foot. <b>4 of 5</b>', beside(s4, -20, 3), 6, { foot: true }); if (!(await st.sneak(d, W, 'They’re looking for a man with a book. <b>Get to the little door in the wall.</b>', { sight: 7 }))) await beaten(W, 'They’ve found one.'); W.forEach((n) => !n.down && n.remove()); }); await see('judge', beside(s4, 0.8, 0.5), '', 'There’s one window lit, in the whole building.', `
       judge: I’ve been sitting since midnight. It’s a hearing. Nobody may enter or leave while the court’s in session. | Я с полуночи заседаю. Идёт слушание. Пока идёт суд, никто не имеет права ни войти, ни выйти.
       me: What’s the case? | Какое дело?

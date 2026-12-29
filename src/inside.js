@@ -41,7 +41,7 @@ const BORIS = [`
       boris: Captain third rank. Northern Fleet. Nineteen years under the water. | Капитан третьего ранга. Северный флот. Девятнадцать лет под водой.
       me: It’s two thousand kilometres to the sea from here. | Отсюда до моря две тысячи километров.
       boris: That’s why I chose it. | Потому и выбрал.`, `
-      boris: Do you know what’s the worst thing on a submarine? Somebody else singing. | Знаешь, что на лодке хуже всего? Чужое пение.
+      boris: Do you know what the worst thing on a submarine is? Somebody else singing. | Знаешь, что на лодке хуже всего? Чужое пение.
       boris: The cook knew one song. Ninety days, and one song. When we came up, we put him in for a medal, and for a transfer to Kamchatka. | Кок знал одну песню. Девяносто суток, и одна песня. Когда всплыли, представили его к медали. И к переводу на Камчатку.`, `
       boris: They’ve written to me. They’ve sold the boat. For scrap, to the Norwegians. They’ll make saucepans out of her. | Мне письмо пришло. Лодку продали. На лом, норвежцам. Кастрюль из неё наделают.
       me: They’ll be good saucepans. | Хорошие будут кастрюли.

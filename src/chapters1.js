@@ -196,7 +196,7 @@ export const ACT1 = [
     await st.tail(t, 'Follow the lorry, and don’t let him see you.'); }); t.ai = null; t.held = false; t.vx = t.vz = 0; const d = at('depot', 0, 3), D = cast('director', { x: d.x + 1, z: d.z - 1.2, face: 0 }), K = cast('kastet', { x: d.x + 1, z: d.z + 1, face: Math.PI }); D.watch = K.watch = false; const men = gang({ x: d.x + 4, z: d.z + 5, face: 1.57 }, 3, { stand: true, hp: 44 }); men.forEach((n) => (n.watch = false));
     await go('He’s stopped by the railway yard. Get out, and go and listen.', { x: d.x + 7, z: d.z - 6 }, 5, { foot: true });
     await say(`
-      director: Twenty-two tons. The same as last month. | Двадцать две тонны. Как в прошлом месяце.
+      director: Twenty-two tonnes. The same as last month. | Двадцать две тонны. Как в прошлом месяце.
       kastet: The old man says hello. He says: no more clever people on the roof. | Старик привет передаёт. И чтоб больше никаких умников на крыше.
       director: There’s nobody left to be clever. | А умничать уже некому.
       lyokha: Did he say roof? | Он сказал «на крыше»?`);
@@ -272,7 +272,7 @@ export const ACT1 = [
         me: You’re with me now. | Со мной теперь будешь.`); const q = join('shurup', t); q.x = t.x; q.z = t.z; t.remove(); G.hud.card('Shurup', 'He’s with you now. Count your spoons.', 3); } else { st.walkOff(t, 1, 0.3, 3.4); S.soul += 1; }
     mate('lyokha'); await say(`
       lyokha: What does it say? | Чего там написано?
-      me: Dates. Lorries. Tons. And the same thing after every line. | Даты. Машины. Тонны. И в конце каждой строчки одно и то же.
+      me: Dates. Lorries. Tonnes. And the same thing after every line. | Даты. Машины. Тонны. И в конце каждой строчки одно и то же.
       me: Seen from the roof. | «Видел с крыши».
       lyokha: So he wasn’t clearing any snow. | Значит, не снег он чистил.`); G.arm(); S.flags.book = true; up(2); st.clue('book'); } },
 ];

@@ -1,6 +1,7 @@
 // Finds every line anybody says in the game's code, and lists it: which file, who, the English, and the Russian.
+// With `en` after the file name, two English lines that share one Russian line are both listed.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../src'), out = new Map(), add = (pack, who, en, ru) => { const k = `${who}|${ru}`; if (!out.has(k)) out.set(k, { pack, who, en: en.trim(), ru: ru.trim() }); };
+const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../src'), out = new Map(), EN = process.argv[3] === 'en', add = (pack, who, en, ru) => { const k = `${who}|${EN ? en.trim() : ru}`; if (!out.has(k)) out.set(k, { pack, who, en: en.trim(), ru: ru.trim() }); };
 const RX = /(?:^|['`]|\\n|\n)[ \t]*([a-z]+): ([^|\n'`]+?) \| ((?:(?!\\n)[^\n'`])+)/g;
 const bits = (file, start) => { const s = fs.readFileSync(path.join(src, file), 'utf8'), at = [...s.matchAll(start)]; return at.map((m, i) => [m[1], s.slice(m.index, at[i + 1]?.index ?? s.length)]); };
 const lines = (pack, s) => { for (const m of s.matchAll(RX)) add(pack, m[1], m[2], m[3]); };

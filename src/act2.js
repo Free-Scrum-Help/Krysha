@@ -134,7 +134,7 @@ export const ACT2 = [
     await fight(beside(p, 0, 2), 4, 'Somebody’s been up to check on the heater. They’re waiting for you at the bottom.', { looks: ['guard', 'rival'], hp: 54 }); await leg(async () => { const M = cast('man', beside(p, 4, 2)); scared(M); await chase(M, 'The one with the key’s running. <b>Catch him.</b>', { v: 5.2 }); }); const M = st.who('man'); await talk(M, `
       man: I only sit there! It’s never even rung! Eleven months I’ve been sitting next to it! | Я просто сижу! Он ни разу не звонил! Одиннадцать месяцев рядом сижу!
       me: And if it does ring? | А если зазвонит?
-      man: I say, “Putting you through.” And I plug it into Lubyanka, the fourth floor. | Говорю: «Соединяю». И втыкаю в Лубянку, на четвёртый этаж.
+      man: I say, “Putting you through.” And I plug it through to the Lubyanka, the fourth floor. | Говорю: «Соединяю». И втыкаю в Лубянку, на четвёртый этаж.
       me: So who’s on the other end? | А кто на том конце?
       man: I’ve got children. | У меня дети.`);
   } },

@@ -23,7 +23,7 @@ export const PLACES1 = [
       lyuda: You’re the one who looks after Zina. Here. Cabbage. It’s free, so don’t tell anybody. | Это ты за Зиной присматриваешь? Держи. С капустой. Бесплатно, так что молчи.
       me: It’s very hot. | Горячий.
       lyuda: Somebody wants me gone. Not paying. Gone. | Меня отсюда выживают. Не денег хотят. А чтобы съехала.
-      lyuda: They said, move to the other side of the square. There’s more people over there. | Говорят: переезжай на ту сторону площади. Там народу больше.
+      lyuda: They said, move to the other side of the square. There are more people over there. | Говорят: переезжай на ту сторону площади. Там народу больше.
       me: So what’s wrong with that? | И что тут плохого?
       lyuda: Since when does anybody want me to have more people? | А с каких это пор кто-то о моей выручке печётся?
       lyuda: They’re coming tonight. With a lorry and a chain. | Сегодня ночью приедут. С грузовиком и цепью.
@@ -81,7 +81,7 @@ export const PLACES1 = [
     await talk(T, `
       lad: They said there’d be nobody in there! | Сказали, там никого не будет!
       me: Who said? | Кто сказал?
-      lad: The one with the knuckles! There’s nine wagons of that stuff coming! If one kiosk stops selling it, they’ll all stop! | Этот, с кастетом! Там девять вагонов этой дряни идёт! Один ларёк откажется — и все откажутся!
+      lad: The one with the knuckles! There are nine wagons of that stuff coming! If one kiosk stops selling it, they’ll all stop! | Этот, с кастетом! Там девять вагонов этой дряни идёт! Один ларёк откажется — и все откажутся!
       me: Give me the can. And get a job. | Канистру сюда. И иди работать.
       lad: This is a job. | Так это и есть работа.`);
     T.hold(null); st.walkOff(T, 0.5, 1, 3.4); const c = await choose([{ icon: 'bottle', title: 'Pour the boxes down the drain', sub: 'All twelve of them. Nobody drinks it.' }, { icon: 'cash', title: 'Sell them on', sub: 'Somebody’ll buy it. That’s the trouble with it.', price: '$300' }]);

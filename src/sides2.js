@@ -126,7 +126,7 @@ export const FLOWERS = { code: 'sveta', name: 'Sveta', owner: 'flowers', jobs: [
 
 export const MASON = { code: 'mason', name: 'Savelich', spot: ['cemetery', 6, 5], need: () => S.job > G.story.index('stone'), jobs: [
   { id: 'granite', at: 4, title: 'ГРАНИТ', sub: 'Granite', pay: 30, open: `
-      mason: There’s a slab of granite for me at the railway yard. Black, Karelian, two tons. | Мне на станцию плиту привезли. Чёрный гранит, карельский, две тонны.
+      mason: There’s a slab of granite for me at the railway yard. Black, Karelian, two tonnes. | Мне на станцию плиту привезли. Чёрный гранит, карельский, две тонны.
       mason: Drive like there’s somebody underneath it. There will be. | Вези так, будто под ней уже кто-то лежит. Потом ляжет.`, run: async () => { const t = st.parkAt('truck', at('depot', 6, 8), 0, '#C9702E'); await st.fetch1(t, 'Get in the lorry at the railway yard.', at('cemetery', 0, -9), 'Take the granite to the cemetery. Don’t crack it.', { r: 14, fit: 0.6, late: 'It’s gravel now.' }); await talk(ours(), `
       mason: Beautiful. Who’s it for, do you think? | Красота. Как думаешь, для кого?
       me: You don’t know? | А вы не знаете?
