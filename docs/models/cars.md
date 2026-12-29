@@ -14,7 +14,7 @@ You make the shape. We do everything else: packing, the simpler version for the 
 
 ## 1. Which cars, in this order
 
-**The Golf, the Pajero and a BMW E36 coupé are done and in the game. That leaves two: the Gazelle first, then the Omega**, one pull request each. No Volvo, please, and no other extras until these two are in. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
+**The Golf, the Pajero and a BMW E36 coupé are done and in the game. That leaves three: the Gazelle first, then the Omega, then the Volvo**, one pull request each. Extra cars are welcome too, if you'd have seen them in Russia between 1992 and 2012 and they're made to the same standard. Put the real sizes and where you found them in the pull request. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
 
 | File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ You make the shape. We do everything else: packing, the simpler version for the 
 | ~~`pajero.glb`~~ done, as a slightly later one | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
 | `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
 | `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
+| `volvo850.glb` | Volvo 850 estate | 4.710 | 1.760 | 1.420 | 2.665 | 1.520 / 1.470 | about 0.615 |
 
 All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on wheelbase.
 
@@ -31,6 +32,7 @@ All in metres. Stay within 2% on length, 3% on width and height, and 1.5% on whe
 - **Pajero:** tall and flat-sided with swollen arches, side steps, a spare wheel on the back door, a big glasshouse.
 - **Omega:** smooth and rounded, a sloping nose with wide flat headlamps, a high boot, glass almost flush with the body.
 - **Gazelle:** a short sloping bonnet running into a big windscreen, **rectangular** headlamps (the teardrop ones came in 2003), black grille and bumper, a sliding door on the right, twin rear wheels.
+- **Volvo 850:** a long, straight roof and an upright tailgate, tall tail lamps running up the rear pillars beside the back window, a low nose, a diagonal bar across the grille.
 
 **Don't model these:**
 
@@ -118,6 +120,7 @@ The Pajero, Omega, Gazelle, Volvo and E36 drafts passed the checker, but in the 
 | Side trim half sunk into the doors, so it breaks up into dashes | Trim that follows the door and stands 5 to 10 mm off it all the way |
 | Flat doors from sill to window | A bulge, a crease and a sill, as on the photo |
 | The Omega with one door a side and two side windows | A four-door saloon: two doors and two handles a side, then a small third window behind the back door |
+| The Volvo's tail lamps hanging in the air beside the roof | Set into the rear pillars, from the bumper up to the roof, following the corner of the car |
 | The Gazelle on alloy wheels, square like a RAF | Plain steel wheels with a hubcap, twin at the back. The bonnet slopes and runs almost straight into the windscreen. Cab door, then the sliding door on the right, then two long side windows |
 
 **If you start from somebody else's model**, check that it's their own work. A lot of free cars on Sketchfab are lifted out of games and wrongly marked as free. Warning signs: hundreds of perfect cars from one person, part names like `nodamage` or `LOD0`, or a race kit, taxi lights and three sets of bumpers all in one file. If you aren't sure, don't use it. Put the link in the pull request so we can look as well.
