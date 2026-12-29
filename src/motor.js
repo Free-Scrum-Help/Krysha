@@ -5,7 +5,7 @@ const AT = { idle: 1000, pull: 2500, coast: 2500, high: 6500, lorry: 700, haul: 
 // Revs ticking over and flat out, how much higher or lower than the engine that was recorded, how sharp, how loud
 const TUNE = {
   kopeyka: [900, 5000, 1.05, 1, 1], semyorka: [880, 5100, 1.02, 1, 1], devyatka: [860, 5500, 1.1, 1.05, 0.95], volga: [760, 4200, 0.88, 0.85, 1], bobik: [780, 4000, 0.85, 1.05, 1.1], van: [780, 4000, 0.86, 0.95, 1.05],
-  golf: [840, 5600, 1.13, 0.95, 0.85], bumer: [720, 5600, 1.24, 0.85, 0.85], shestisoty: [640, 4700, 1.3, 0.6, 0.62], bus: [640, 1800, 1, 1, 1.1, 1], truck: [620, 1800, 0.92, 1, 1.25, 1],
+  golf: [840, 5600, 1.13, 0.95, 0.85], treshka: [760, 6200, 1.3, 0.95, 0.9], pajero: [700, 4300, 0.95, 0.85, 0.95], bumer: [720, 5600, 1.24, 0.85, 0.85], shestisoty: [640, 4700, 1.3, 0.6, 0.62], bus: [640, 1800, 1, 1, 1.1, 1], truck: [620, 1800, 0.92, 1, 1.25, 1],
 };
 export let volume = options.get('engines', 0.7); export const setVolume = (v) => { volume = v; options.set('engines', v); };
 const up = (x) => Math.sin(clamp(x) * Math.PI / 2), down = (x) => Math.cos(clamp(x) * Math.PI / 2);

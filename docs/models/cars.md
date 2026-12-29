@@ -14,12 +14,12 @@ You make the shape. We do everything else: packing, the simpler version for the 
 
 ## 1. Which cars, in this order
 
-**The Golf's done and in the game.** The other three are next, in any order, one pull request each. Read [what the Golf taught us](#5-what-the-golf-taught-us) before you start.
+**The Golf, the Pajero and a BMW E36 coupé are done and in the game. That leaves two: the Gazelle first, then the Omega**, one pull request each. No Volvo, please, and no other extras until these two are in. Read [what the Golf taught us](#5-what-the-golf-taught-us) and [what the five drafts taught us](#6-what-the-five-drafts-taught-us) before you start.
 
 | File | Real car | Length | Width, no mirrors | Height | Wheelbase | Track, front / back | Tyre across |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ~~`golf.glb`~~ done | VW Golf Mk2, five doors | 3.985 | 1.665 | 1.415 | 2.475 | 1.427 / 1.422 | 0.575 |
-| `pajero.glb` | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
+| ~~`pajero.glb`~~ done, as a slightly later one | Mitsubishi Pajero II, five doors, wide arches | 4.725 | 1.785 | 1.895 | 2.725 | 1.465 / 1.480 | 0.752 |
 | `omega.glb` | Opel Omega A saloon | 4.740 | 1.760 | 1.445 | 2.730 | 1.445 / 1.460 | about 0.62 |
 | `gazelle.glb` | GAZ-3221 Gazelle minibus, 1990s front | 5.500 | 2.075 | 2.200 | 2.900 | 1.700 / 1.560 | 0.686 |
 
@@ -104,7 +104,27 @@ It took one round, and it sits on the street next to the Volga without looking o
 | The back of the roof about 10 cm too long, the nose about 5 cm short | Fix the outline first, against a clean drawing of the exact version. Nose, base of the windscreen, both ends of the roof, tail |
 | Arches with corners you can count | 20 steps or more |
 
-## 6. What the first try taught us
+## 6. What the five drafts taught us
+
+![The five drafts, and what we want](cars-second-try.jpg)
+
+The Pajero, Omega, Gazelle, Volvo and E36 drafts passed the checker, but in the street you can tell they're one body stretched five ways. A size table can't make a car look like itself: only tracing the real one can, or starting from a good free model of it, as you did with the Golf. That's what we did for the Pajero and the E36.
+
+| On the drafts | What we need |
+| --- | --- |
+| The same wedge nose, the same sides and the same tail lamps on all five | Nothing shared between two cars. Each one traced from its own drawing |
+| Tail lamps standing 7 cm out of the back like boxes. The checker catches this now | Flush: the lamp's face follows the bodywork, no more than 1 cm proud |
+| Headlamps and orange indicators stuck on the front corners | Set into the wing, with the lens curving round the corner |
+| Side trim half sunk into the doors, so it breaks up into dashes | Trim that follows the door and stands 5 to 10 mm off it all the way |
+| Flat doors from sill to window | A bulge, a crease and a sill, as on the photo |
+| The Omega with one door a side and two side windows | A four-door saloon: two doors and two handles a side, then a small third window behind the back door |
+| The Gazelle on alloy wheels, square like a RAF | Plain steel wheels with a hubcap, twin at the back. The bonnet slopes and runs almost straight into the windscreen. Cab door, then the sliding door on the right, then two long side windows |
+
+**If you start from somebody else's model**, check that it's their own work. A lot of free cars on Sketchfab are lifted out of games and wrongly marked as free. Warning signs: hundreds of perfect cars from one person, part names like `nodamage` or `LOD0`, or a race kit, taxi lights and three sets of bumpers all in one file. If you aren't sure, don't use it. Put the link in the pull request so we can look as well.
+
+**Before you send it**, put it next to `example-car.glb` in the same light and take the same three pictures as above. If somebody couldn't name the car, it isn't ready.
+
+## 7. What the first try taught us
 
 ![First try next to the cars in the game](cars-first-try.jpg)
 

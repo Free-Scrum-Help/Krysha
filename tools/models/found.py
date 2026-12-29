@@ -45,13 +45,14 @@ class Found:
         m = m or p['m']; x, y, w = s.atlas[p['mat']]; T = m.tri; uv = m.uv[T]; uv = uv - np.floor(uv.mean(1, keepdims=True)); bad = ((uv < -.02) | (uv > 1.02)).any((1, 2)).mean()
         if bad > .02: print('   ', p['mat'], f'{bad:.0%} of triangles hang over the edge of the picture')
         uv = np.clip(uv, .5 / w, 1 - .5 / w).reshape(-1, 2); t = T.ravel(); s.put(k, Mesh(m.pos[t], m.nor[t], np.column_stack([(x + uv[:, 0] * w) / s.size, (y + uv[:, 1] * w) / s.size]), np.arange(len(t)).reshape(-1, 3)))
-    def sheet(s, out, tint=None, half=(1, 1), dull=1.):   # one picture of colours, one of bumps, one of paint / roughness / metal
+    def sheet(s, out, tint=None, half=(1, 1), dull=1., even=None):   # one picture of colours, one of bumps, one of paint / roughness / metal
         Z = s.size; C, N, M = np.zeros((Z, Z, 3), np.uint8), np.full((Z, Z, 3), 128, np.uint8), np.zeros((Z, Z, 3), np.uint8); N[..., 2] = 255; done = set()
         for p in s.src:
             if p['mat'] not in s.atlas or p['mat'] in done: continue
             done.add(p['mat']); x, y, w = s.atlas[p['mat']]; fit = lambda a: cv2.resize(a[..., :3], (w, w), interpolation=cv2.INTER_AREA if a.shape[0] >= w else cv2.INTER_CUBIC); g = p['rough'], p['metal']; c = fit(s.pic(p['map'])) if p['map'] else np.full((w, w, 3), 255, np.uint8); c = np.clip((lin(c / 255) * np.array(p['col'][:3])) ** (1 / 2.2) * 255, 0, 255) if max(abs(1 - v) for v in p['col'][:3]) > .02 else c.astype(float); q = fit(s.pic(p['orm'])) if p['orm'] else np.full((w, w, 3), 255, np.uint8)
             m = np.zeros((w, w), np.uint8); r = tint(p['mat'], c) if tint else None
             if r is not None: k, c = r; m = np.clip(k * 255, 0, 255).astype(np.uint8)
+            q = np.where(m[..., None] > 128, np.array([255, even * 255 / g[0] / dull, 0]), q) if even else q   # one shine all over the paint
             S_ = slice(y, y + w), slice(x, x + w); C[S_] = np.clip(c, 0, 255); M[S_] = np.dstack([m, np.clip(q[..., 1] * g[0] * dull, 0, 255), q[..., 2] * g[1]]).astype(np.uint8)
             if p['nor']: N[S_] = fit(s.pic(p['nor']))
         for n, a, h, ql in (('c', C, 1, 84), ('n', N, half[0], 84), ('m', M, half[1], 80)): a = cv2.resize(a, (Z // h, Z // h), interpolation=cv2.INTER_AREA) if h > 1 else a; from PIL import Image; Image.fromarray(a).save(f'{out}/a-{s.kind}-{n}.webp', quality=ql, method=6, use_sharp_yuv=True); print('   ', n, a.shape[0], os.path.getsize(f'{out}/a-{s.kind}-{n}.webp') // 1024, 'KB')
@@ -335,7 +336,58 @@ def truck(raw, out):
     f.sheet(out, lambda k, c: repaint(c, 3, 16, .38, .16) if k == 'KAM_Cabin' else (np.zeros(c.shape[:2]), np.clip(c * 1.45 + 8, 0, 255)) if k == 'KAM_Back' else None, half=(2, 2))
     return f, dict(axles=ax, r=ax[0][2], wx=[ax[0][0], ax[-1][0]], wheels=['w0', 'w1'], half=ax[0][1])
 
-ALL = dict(kopeyka=(kopeyka, dict(smooth=('body', 'chrome'))), semyorka=(semyorka, {}), volga=(volga, dict(flip=('body', 'chrome', 'trimc'), cap={'chrome': 5000, 'black': 3000, 'gap': 700})), devyatka=(devyatka, dict(smooth=('body', 'black', 'chrome', 'rim', 'tyre'), flip=('body', 'black', 'inside', 'trimc'))), bumer=(bumer, dict(cap={'w0.tyre': 1100, 'w0.rim': 3000, 'gap': 1000, 'inside': 900})), shestisoty=(shestisoty, dict(smooth=('rim', 'tyre'), hull=('body', 'black', 'trimc', 'lampR', 'chrome', 'glass'), cap={'w0.rim': 2600})), bobik=(bobik, dict(cap={'black': 9000, 'trimc': 3000, 'w0.tyre': 2200, 'w0.rim': 1200})), bus=(bus, dict(near=.004, far=.03, cap={'skin': 26000, 'skin~': 5000, 'shade': 2500})), truck=(truck, dict(near=.004, far=.03, cap={'skin': 24000, 'skin~': 6000, 'shade': 3500})))
+# ── The Pajero: what you bought once the first million was safe ──
+def pajero(raw, out):
+    f = Found(raw, 'pajero', 0, 2.22); f.atlas = dict(Body=(0, 0, 1536), Wheels=(1536, 0, 512)); f.mapped = {'lampF', 'lampR'}; W = []
+    for p in f.src:
+        m = p['m']; mid = m.mid()
+        if p['mat'] == 'Body':
+            c, _, _ = f.look(p); q = cv2.cvtColor((np.clip(c, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)[None], cv2.COLOR_RGB2HSV)[0].astype(float); u = m.uv[m.tri].mean(1) % 1; x, y, z = np.abs(mid[:, 0]) / 2.22, mid[:, 1] / 2.22, (mid[:, 2] + .067) / 2.22
+            front = (u[:, 0] < .24) & (u[:, 1] > .785); back = (u[:, 0] > .245) & (u[:, 0] < .505) & (u[:, 1] > .83); pane = ~front & ~back & (q[:, 1] < 40) & (q[:, 2] > 90) & (y > .52)
+            grille = ~front & (z > .86) & (((x < .205) & (y > .385) & (y < .487)) | ((x < .235) & (y > .283) & (y < .327))); low = ~front & ~back & ~grille & (y < .335) & ((z > .80) | (z < -.80) | (y < .245)); fog = ~front & (z > .88) & (x > .30) & (x < .37) & (y > .25) & (y < .32) & (q[:, 1] < 40)
+            rest = ~(front | back | pane | grille | low | fog); f.skin('skin', p, m.only(rest)); f.skin('lampF', p, m.only(front)); f.skin('lampR', p, m.only(back)); f.put('glass', m.only(pane), [.34, .38, .38]); f.put('gap', m.only(grille), hx('#101112')); f.put('trimc', m.only(low), hx('#34373A')); f.put('lens', m.only(fog), WHITE)
+        else:
+            n = np.abs(mid[:, 0]) > .28 * 2.22; r = np.zeros(len(mid), bool); l = bits(m, 1e-4)
+            for i in np.unique(l): P = m.pos[m.tri[l == i]].reshape(-1, 3); r[l == i] = (P[:, 0].min() > .30 * 2.22) & (P[:, 1].max() < .37 * 2.22)
+            left = r & (mid[:, 2] > 0); W.append((p, left)); far = np.zeros(len(mid), bool)
+            for i in np.unique(l): P = m.pos[m.tri[l == i]].reshape(-1, 3); far[l == i] = (np.abs(P[:, 0]).min() > .30 * 2.22) & (P[:, 1].max() < .37 * 2.22)
+            P = m.pos[m.tri]; own = np.zeros(len(mid), bool)
+            for i in np.unique(l): Q = P[l == i].reshape(-1, 3); own[l == i] = (l == i).sum() == 68 and np.ptp(Q[:, 0]) > .25 and np.ptp(Q[:, 2]) < .06 or (np.abs(Q[:, 0]).max() < .15 and Q[:, 1].min() > .75 and Q[:, 2].min() > 1.8)   # his number plates and the badge
+            f.skin('skin', p, m.only(~far & ~own))
+    w = f.wheels(W, lambda p, m, t: f.skin(t + 'skin', p, m)); zb = -(.575 * 2.22) - .067
+    f.plate(2.222, .70); f.cabin(.40, .92, -.15, 1.42, hx('#4A443E'), back=-1.05, floor=.62, dash=.55)
+    x0, y0, z0 = -.50, .966, -2.078; f.extra.quad('plate', (z0, x0 + .23, y0 - .058), (z0, x0 - .23, y0 - .058), (z0, x0 - .23, y0 + .058), (z0, x0 + .23, y0 + .058), WHITE, uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); f.extra.box('black', (z0 + .008, x0, y0), (.012, .49, .145), BK)   # beside the spare wheel
+    def tint(k, c):
+        if k == 'Wheels': L = c.mean(2, keepdims=True); return np.zeros(c.shape[:2]), np.clip(np.where(L > 88, L * 1.25, L * .8), 0, 255).repeat(3, 2)
+        h = hue(c); H, Wd = c.shape[:2]; v, u = np.mgrid[0:H, 0:Wd] / H; lamp = ((u < .24) & (v > .785)) | ((u > .245) & (u < .505) & (v > .83)); L = lin(c / 255) @ np.array([.4, .4, .2]); on = ~lamp; g = np.clip(.90 + .10 * cv2.GaussianBlur(L, (0, 0), 3) / .035, 0, 1.05) / 1.25; c = np.where((u < .24)[..., None], .75 * c.mean(2, keepdims=True) + .25 * c + 14, c); return on.astype(float), np.where(on[..., None], (g ** (1 / 2.2) * 255)[..., None], np.clip(c * 1.15, 0, 255))
+    f.sheet(out, tint, half=(1, 2), even=.34); return f, dict(axles=[[w['z'], w['x'], w['r'], 0], [zb, w['x'], w['r'], 0]], r=w['r'], wx=[w['z'], zb], wheels=['w0'], half=w['x'])
+
+# ── The three: a coupe that's been to the tuning shop ──
+def treshka(raw, out):
+    f = Found(raw, 'treshka', 0, .1926); R = {'CarPaint': ('body', WHITE), 'Cover': ('black', BK), 'Plastic': ('black', hx('#1A1B1D')), 'Exhaust': ('chrome', CH), 'Mirror': ('chrome', CH), 'HeadLights': ('lens', WHITE), 'Light': ('lampF', WHITE), 'Windows': ('glass', [.40, .44, .44])}; W = []
+    f.src = [p for p in f.src if p['mat'] != 'Scene']; lo = min(p['m'].pos[:, 1].min() for p in f.src if p['mat'] == 'Tire.001')
+    for p in f.src: p['m'].pos[:, 1] -= lo
+    P = np.concatenate([p['m'].pos for p in f.src]); mv = (P[:, 2].min() + P[:, 2].max()) / 2
+    for p in f.src:
+        m, k = p['m'], p['mat']; m.pos[:, 2] -= mv; mid = m.mid()
+        if k == 'LicencePlate': continue
+        if k in ('Tire.001', 'SeconadryColor.001', 'Textures.001', 'MainColor.001'): W.append((p, (mid[:, 0] > 0) & (mid[:, 2] > 0))); continue
+        if k == 'RearLights': y = (mid[:, 1] - m.pos[:, 1].min()) / np.ptp(m.pos[:, 1]); x = np.abs(mid[:, 0]); f.put('trimc', m.only(y > .66), hx('#C8661A')); f.put('lampR', m.only((y <= .66) & ~((x < .52) & (y > .33))), hx('#A01812')); f.put('trimc', m.only((y <= .66) & (x < .52) & (y > .33)), hx('#CFCFCB')); continue
+        l = bits(m, 1e-4); badge = np.zeros(len(mid), bool)
+        for i in np.unique(l): Q = m.pos[m.tri[l == i]].reshape(-1, 3); badge[l == i] = (np.abs(Q[:, 0]).max() < .09) & (Q[:, 1].min() > .60) & (Q[:, 2].min() > 1.5)
+        if badge.any(): print('   badge off', k, int(badge.sum()))
+        f.put(R[k][0], m.only(~badge), R[k][1])
+    def sort(p, m, t):
+        k = p['mat']
+        if k.startswith('Tire'): return   # ours is rounder
+        m.pos[:, 1:] *= .92; f.put(t + 'rim', m, hx('#6B7074') if k.startswith('Secon') else hx('#94999D'))   # a bit more rubber than he gave it
+    ty = next(p for p, _ in W if p['mat'] == 'Tire.001')['m']; T = ty.pos[(ty.pos[:, 0] > 0) & (ty.pos[:, 2] < 0)]; zb = (T[:, 2].min() + T[:, 2].max()) / 2
+    w = f.wheels(W, sort); f.tyre('w0', w['r'], .245, -.225, .0)
+    f.plate(2.225, .30); f.plate(-2.225, .62, rear=True); f.cabin(.36, .33, -.14, 1.18, hx('#26262A'), back=-.92, floor=.15)
+    return f, dict(axles=[[w['z'], w['x'], w['r'], 0], [zb, w['x'], w['r'], 0]], r=w['r'], wx=[w['z'], zb], wheels=['w0'], half=w['x'])
+
+
+ALL = dict(kopeyka=(kopeyka, dict(smooth=('body', 'chrome'))), semyorka=(semyorka, {}), volga=(volga, dict(flip=('body', 'chrome', 'trimc'), cap={'chrome': 5000, 'black': 3000, 'gap': 700})), devyatka=(devyatka, dict(smooth=('body', 'black', 'chrome', 'rim', 'tyre'), flip=('body', 'black', 'inside', 'trimc'))), bumer=(bumer, dict(cap={'w0.tyre': 1100, 'w0.rim': 3000, 'gap': 1000, 'inside': 900})), shestisoty=(shestisoty, dict(smooth=('rim', 'tyre'), hull=('body', 'black', 'trimc', 'lampR', 'chrome', 'glass'), cap={'w0.rim': 2600})), bobik=(bobik, dict(cap={'black': 9000, 'trimc': 3000, 'w0.tyre': 2200, 'w0.rim': 1200})), bus=(bus, dict(near=.004, far=.03, cap={'skin': 26000, 'skin~': 5000, 'shade': 2500})), truck=(truck, dict(near=.004, far=.03, cap={'skin': 24000, 'skin~': 6000, 'shade': 3500})), pajero=(pajero, dict(cap={'skin': 14000, 'w0.skin': 2600})), treshka=(treshka, dict(cap={'w0.rim': 4200, 'black': 5200, 'body': 9000})))
 if __name__ == '__main__':
     raw, out = sys.argv[1:3]
     for k in sys.argv[3:] or list(ALL): fn, o = ALL[k]; f, meta = fn(raw, out); f.finish(out, **{**o, **meta})
