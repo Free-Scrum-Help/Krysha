@@ -94,3 +94,7 @@ body.touch #hot{top:calc(10px + var(--t));right:calc(10px + var(--r));font-size:
 
 /* The games that need the whole middle of the screen: signatures, lorries, ribbons, photographs */
 #dial.mid{left:50%;width:min(640px,94vw,104vh)}
+/* A small phone on its side: what to do goes in the gap at the top, clear of the buttons. The pager comes down into the same place, and the job waits till it's gone */
+@media(orientation:landscape) and (max-height:480px){body.touch #pager{right:auto;left:50%;transform-origin:top;transform:translate(-50%,-300%)}body.touch #pager.on{transform:translate(-50%,0)}body.touch #ui:has(#pager.on) #job{opacity:0}}
+@media(orientation:landscape) and (max-height:480px) and (max-width:760px){body.touch #job{left:45%;right:auto;top:calc(50px + var(--t));transform:translateX(-50%);max-width:47vw;text-align:center}body.touch #job p{font-size:16px}body.touch #job .gauge{justify-content:center}}
+@media(orientation:portrait){body.touch #road{left:calc(14px + var(--l));top:calc(246px + var(--t))}body.touch #ui:has(#pager.on) #job{opacity:0}}
