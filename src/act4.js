@@ -5,6 +5,7 @@ import * as st from './stage.js';
 import { cast, chat, clue, evening, go, leg, morning, now, talk, tail, todo, until, wait, beaten, ram, wheels, trip, soon, black, limit, noLimit } from './stage.js';
 import * as road from './road.js';
 import * as snd from './sound.js';
+import { shut } from './doors.js';
 import { lock } from './games.js';
 import { dial } from './parlour.js';
 import { paper } from './puzzles.js';
@@ -14,12 +15,12 @@ let G; export const init = (g) => (G = g);
 
 export const ACT4 = [
   { id: 'm-safe', where: 'm9', hint: 'Orlov said there’s something in the safe that isn’t on the list. It’s in the cellar where he started out, near <b>Park Kultury</b>.', title: 'ПЕРВЫЙ ОФИС', sub: 'The first office', run: async () => {
-    await morning(11); const p = spot('m9'), d = beside(p, 9, 0.4); G.city.push(d, 0.6); await see('arsen', beside(p, 2, 1.2), 'genka', 'Arsen knows the place. Arsen knows every place.', `
+    await morning(11); const p = spot('m9'), d = beside(p, 9, 0.4); G.city.push(d, 0.6); const dr = shut(d, { most: 16 }); await see('arsen', beside(p, 2, 1.2), 'genka', 'Arsen knows the place. Arsen knows every place.', `
       arsen: This? This was the cooperative! Jeans, stereos, and a man with a stamp! I bought a hat here. | Это? Это же кооператив был! Джинсы, магнитофоны и человек с печатью! Я тут шапку покупал.
       me: Did he have a safe? | А сейф у него был?
       arsen: Brother, he had a safe before he had a chair. | Брат, сейф у него раньше стула появился.
       arsen: There’s been a black car round twice since breakfast. Be quick. | С утра два раза чёрная машина проезжала. Ты побыстрее.`);
-    await go('Down the steps, to the <b>cellar door</b>.', d, 2, { foot: true }); while ((await lock({ pins: 3 })) !== 'open') await wait(0.4); snd.play('door'); let o; do { o = await dial({ n: 4, tip: 'Four numbers. Listen for the jump' }); if (o !== 'open') say('It’s slipped. There’s somebody walking about upstairs. Start again.'); } while (o !== 'open');
+    await go('Down the steps, to the <b>cellar door</b>.', d, 2, { foot: true }); while ((await lock({ pins: 3 })) !== 'open') await wait(0.4); dr.open(); await wait(0.7); let o; do { o = await dial({ n: 4, tip: 'Four numbers. Listen for the jump' }); if (o !== 'open') say('It’s slipped. There’s somebody walking about upstairs. Start again.'); } while (o !== 'open');
     await paper(['#From the Colonel’s own hand', '', '3 March 1990', '“Herman. You’re buying copper now.”', '', '9 May 1990', '“Stop the lorry this week.”', '', '11 May 1990', '“The engineer is no longer a', ' difficulty. Carry on.”']); await st.say(`
       me: The eleventh of May. My father had died the night before. | Одиннадцатое мая. Отец погиб накануне.
       me: “A difficulty.” | «Затруднение».`); clue('orlovletters');

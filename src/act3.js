@@ -5,6 +5,7 @@ import * as st from './stage.js';
 import { cast, chat, chase, clue, evening, go, leg, morning, now, talk, tail, todo, until, wait, beaten, ram, wheels, trip, parkAt, soon, black, limit, noLimit } from './stage.js';
 import * as road from './road.js';
 import * as snd from './sound.js';
+import { shut } from './doors.js';
 import { lock, beats } from './games.js';
 import { paper, match, ribbon } from './puzzles.js';
 import { secs, idle, scared, calm, act } from './moscow2.js';
@@ -56,7 +57,7 @@ export const ACT3 = [
   } },
 
   { id: 'm-fourth', where: 'shchit', hint: 'You’re on the fourth floor now, and nobody’s told you how to get there. The Colonel goes home at eleven. Go round the back of <b>Shchit</b>.', title: 'КНОПКИ НЕТ', sub: 'No button for the fourth', run: async () => {
-    await evening(23.2); const p = spot('shchit'), d = beside(p, 8, -2); G.city.push(d, 0.7); await leg(async () => { const W = [cast('guard', beside(p, 3, 2.4, 1.57), { code: null }), cast('guard', beside(p, 13, 1.4, -1.57), { code: null }), cast('guard', beside(p, -4, 1.6, 1.57), { code: null })]; W[0].to = beside(p, 10, 2.6); W[1].to = beside(p, 5, 0.8); W[2].to = beside(p, 2, 1.2); if (!(await st.sneak(d, W, 'The lift’s got three buttons. The next house has got a fire escape. <b>Get to it.</b>', { sight: 6 }))) { await beaten(W, 'They’ll have a headache, and you’ll have an excuse.'); } W.forEach((n) => !n.down && n.remove()); }); while ((await lock({ pins: 4, speed: 0.8 })) !== 'open') await wait(0.4);
+    await evening(23.2); const p = spot('shchit'), d = beside(p, 8, -2); G.city.push(d, 0.7); const dr = shut(d); await leg(async () => { const W = [cast('guard', beside(p, 3, 2.4, 1.57), { code: null }), cast('guard', beside(p, 13, 1.4, -1.57), { code: null }), cast('guard', beside(p, -4, 1.6, 1.57), { code: null })]; W[0].to = beside(p, 10, 2.6); W[1].to = beside(p, 5, 0.8); W[2].to = beside(p, 2, 1.2); if (!(await st.sneak(d, W, 'The lift’s got three buttons. The next house has got a fire escape. <b>Get to it.</b>', { sight: 6 }))) { await beaten(W, 'They’ll have a headache, and you’ll have an excuse.'); } W.forEach((n) => !n.down && n.remove()); }); while ((await lock({ pins: 4, speed: 0.8 })) !== 'open') await wait(0.4); dr.open(); await wait(0.7);
     await black(async () => { await G.wait(0.5); await st.say(`
       me: Over the next roof, and in at a skylight. One long room. A desk, a lamp, a cup of tea, and a telephone with a five on it. | Через соседнюю крышу, в слуховое окно. Одна длинная комната. Стол, лампа, чашка чая и телефон с пятёркой.
       me: There’s a drawer. It’s locked, and I’ve only got as far as thinking about it. | Ящик. Заперт. Я только подумал, как его открыть.`); snd.play('bell'); await G.wait(0.5); snd.play('bell'); await G.wait(0.4); await st.say(`
