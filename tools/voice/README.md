@@ -18,14 +18,19 @@ python tools/voice/pack.py lines.json <that folder>
 
 ## The English voices
 
-Everybody's the same person in both languages. `speak_en.py` starts from their Russian mixture, and [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) (Kyutai, model CC BY 4.0) acts the lines as that person. You also need `pip install onnxruntime num2words praat-parselmouth`, and from the sherpa-onnx releases: Pocket TTS, Parakeet TDT 0.6B v2 to listen back, and a WeSpeaker English speaker model.
+They're British, and everybody has one of their own: `british.py` says who sounds like what. [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) listens to somebody say a few sentences and then acts their lines, so what matters most is who it starts from.
+
+You also need `pip install onnxruntime num2words praat-parselmouth onnx piper-tts`. From the sherpa-onnx releases: Kokoro multi-lang v1.0, vits-piper-en_GB-vctk-medium, Pocket TTS, Parakeet TDT 0.6B v2 to listen back, and a WeSpeaker English speaker model.
 
 ```
 node tools/voice/lines.mjs lines-en.json en
-python tools/voice/speak_en.py lines-en.json <supertonic> <pocket> <parakeet> <speaker model>.onnx <a folder for the takes> [accent]
-python tools/voice/pack_en.py lines-en.json <that folder> [accent]
+python tools/voice/speak_en.py lines-en.json <kokoro>,<vctk> <pocket> <parakeet> <speaker model>.onnx <a folder for the takes>
+python tools/voice/check_cast.py lines-en.json <that folder>
+python tools/voice/pack_en.py lines-en.json <that folder>
 ```
 
-- The accent's `ru` for a light Russian one, or `en` for none.
-- Names are spelt out for it near the top of `speak_en.py`. If one's said wrong, change it there.
+- It only records what's new or changed. All of it takes about five hours. `log.txt` says what it heard.
+- Every take's checked four ways: the right words, the same person, how natural it is, and whether it's still British. That last one matters: a voice that's called British can come out American, and it's the r's that give it away.
+- Names are spelt out near the top of `speak_en.py`. If one's said wrong, change it there.
+- `AGAIN=1` has a different go at whatever isn't there, for lines that came out badly and were deleted.
 - The recordings go in `voice/en`. The choice only shows in Settings once there are some, and a line that isn't recorded is said in Russian.

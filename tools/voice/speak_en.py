@@ -91,22 +91,26 @@ class Cast:
     def hear(s, x):   # what it says, and when each bit of it starts
         y = resample_poly(x, 2, 3).astype(np.float32); q = s.R.create_stream(); q.accept_waveform(16000, np.concatenate([np.zeros(4800, np.float32), y, np.zeros(8000, np.float32)])); s.R.decode_stream(q); r = q.result; return r.text.strip(), [(a, b - .3) for a, b in zip(r.tokens, r.timestamps)]
 # ── Were those the words? ── Names are let through however they're heard, and so are two ways of writing the same sound.
-SAME = [('tonnes', 'tons'), ('tonne', 'ton'), ('ok', 'okay'), ('mister', 'mr'), ('goodbye', 'bye'), ('metres', 'meters'), ('kilometres', 'kilometers'), ('centre', 'center'), ('colour', 'color'), ('grey', 'gray'), ('storeys', 'stories'), ('storey', 'story'), ('pyjamas', 'pajamas'), ('shh', 'sh'), ('theatre', 'theater'), ('programme', 'program'), ('cheque', 'check'), ('kerb', 'curb'), ('tyre', 'tire'), ('tyres', 'tires'), ('neighbour', 'neighbor'), ('neighbours', 'neighbors'), ('licence', 'license'), ('grandad', 'granddad'), ('goalie', 'goaly'), ('alright', 'all right')]
+SAME = [('roubles', 'rubles'), ('rouble', 'ruble'), ('kopecks', 'kopeks'), ('kopeck', 'kopek'), ('mum', 'mom'), ('mums', 'moms'), ('metre', 'meter'), ('litre', 'liter'), ('litres', 'liters'), ('favour', 'favor'), ('favourite', 'favorite'), ('honour', 'honor'), ('harbour', 'harbor'), ('plough', 'plow'), ('whisky', 'whiskey'), ('jewellery', 'jewelry'), ('moustache', 'mustache'), ('doughnut', 'donut'), ('draught', 'draft'), ('draughty', 'drafty'), ('storeyed', 'storied'), ('yoghurt', 'yogurt'), ('aluminium', 'aluminum'), ('apologise', 'apologize'), ('recognise', 'recognize'), ('realise', 'realize'), ('organised', 'organized'), ('travelling', 'traveling'), ('travelled', 'traveled'), ('cancelled', 'canceled'), ('modelled', 'modeled'), ('defence', 'defense'), ('offence', 'offense'), ('practising', 'practicing'), ('spelt', 'spelled'), ('learnt', 'learned'), ('burnt', 'burned'), ('dreamt', 'dreamed'), ('oh', 'o'), ('ah', 'uh'), ('gonna', 'going'), ('tonnes', 'tons'), ('tonne', 'ton'), ('ok', 'okay'), ('mister', 'mr'), ('goodbye', 'bye'), ('metres', 'meters'), ('kilometres', 'kilometers'), ('centre', 'center'), ('colour', 'color'), ('grey', 'gray'), ('storeys', 'stories'), ('storey', 'story'), ('pyjamas', 'pajamas'), ('shh', 'sh'), ('theatre', 'theater'), ('programme', 'program'), ('cheque', 'check'), ('kerb', 'curb'), ('tyre', 'tire'), ('tyres', 'tires'), ('neighbour', 'neighbor'), ('neighbours', 'neighbors'), ('licence', 'license'), ('grandad', 'granddad'), ('goalie', 'goaly'), ('alright', 'all right')]
 FLAT = {b: a for a, b in SAME if ' ' not in b}
+ALIKE = [set(q.split()) for q in ("their there they're", "your you're", "its it's", "to too two", "whose who's", "right write", "would wood", "hole whole", "won one", "for four", "no know", "new knew", "our hour are", "buy by bye", "meet meat", "piece peace", "wait weight", "week weak", "sun son", "red read", "sale sail", "steal steel", "here hear", "eight ate", "wear where", "mail male", "past passed", "allowed aloud", "bored board", "brake break", "were we're", "he's his", "banks bank's", "then than", "of off", "lads lad's", "cafe café", "ah uh a")]
+LONG = {"would've": 'would have', "could've": 'could have', "should've": 'should have', "that'll": 'that will', "who'll": 'who will', "there'll": 'there will', "it'll": 'it will', "nobody'd": 'nobody would', "nobody'll": 'nobody will', "somebody'll": 'somebody will', "everybody'll": 'everybody will', "tonight": 'to night', "today": 'to day', "tomorrow": 'to morrow', "anybody": 'any body', "cannot": 'can not', "gonna": 'going to'}
 def words(t, heard=False):
-    t = t.lower().replace('’', "'").replace('all right', 'alright').replace('-', ' ').replace('per cent', '%').replace('percent', '%').replace('%', ' percent ').replace('$', ' dollars '); t = re.sub(r'(\d),(\d)', r'\1\2', t); return [FLAT.get(w, w) for w in re.findall(r"[a-z0-9']+", t)]
+    t = t.lower().replace('’', "'").replace('all right', 'alright').replace('-', ' ').replace('per cent', '%').replace('percent', '%').replace('%', ' percent ').replace('$', ' dollars '); t = re.sub(r'(\d),(\d)', r'\1\2', t); return [FLAT.get(q, q) for w in re.findall(r"[a-z0-9'é]+", t) for q in LONG.get(w, w).split()]
 def number(w):   # every way of saying it
     n = int(re.sub(r'\D', '', w) or 0); o = {num2words(n), num2words(n).replace(' and ', ' '), num2words(n, to='ordinal')}
     if 1100 <= n < 2100: o.add(num2words(n, to='year'))
     if 100 <= n < 1000: o |= {f'{num2words(n // 100)} {num2words(n % 100)}', ' '.join(num2words(int(c)) for c in str(n))}
     return [re.findall(r'[a-z]+', q.replace('-', ' ')) for q in o]
-def close(a, b): import difflib; return a == b or (len(a) > 3 and len(b) > 3 and difflib.SequenceMatcher(None, a, b).ratio() > .8 and ("n't" in a) == ("n't" in b))
+SOUND = lambda w: re.sub(r"(ie|y)?'?s$", lambda m: 'ys' if m[1] else 's', w)   # factory's and factories
+def close(a, b): import difflib; return a == b or SOUND(a) == SOUND(b) or any(a in q and b in q for q in ALIKE) or (len(a) > 3 and len(b) > 3 and difflib.SequenceMatcher(None, a, b).ratio() > .8 and ("n't" in a) == ("n't" in b))
 def names(t):   # the words that are somebody or somewhere, so nobody can say how they're spelt
     o = set()
     for s in re.split(r'(?<=[.!?…:])\s+', t):
         for i, w in enumerate(re.findall(r"[A-Za-z']+", s.replace('’', "'"))):
             if w[0].isupper() and (i or w.lower() not in PLAIN) and not re.match(r"I('|$)", w): o.add(re.sub(r"'s$", '', w.lower()))
-    return o - ORDINARY
+    return (o - ORDINARY) | {w for w in ODD if w in t.lower()}
+ODD = {'kreesha', 'militsia', 'militsiaman', 'shashlik', 'plov', 'kvass', 'kefir', 'solyanka', 'dacha', 'samovar', 'samovars', 'meringue', 'shawarma', 'capelin', 'kopayka', 'lubyanka'}
 ORDINARY = set('monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december dad mum gran grandad uncle aunt god christ father mother president minister prime general colonel captain judge doctor number five four three red square street bridge park station stations bank ring road roof common gates garden saviour german germany english french italian italy american americans america europe european russian union soviet party committee control people chamber centre bull butcher major student brothers silence'.split())
 PLAIN = set()
 def missed(want, got, free):   # how many words are wrong, missing or extra
@@ -121,7 +125,7 @@ def missed(want, got, free):   # how many words are wrong, missing or extra
                 c += [D[i][j - 1] + 1, D[i - 1][j - 1] + (0 if f or close(a[i - 1], w[j - 1]) else .3 if {a[i - 1], w[j - 1]} == {'a', 'the'} else 1)]
                 if f:
                     for k in range(2, 5):
-                        if j >= k: c.append(D[i - 1][j - k])
+                        if j >= k and sum(q in PLAIN and len(q) > 2 for q in w[j - k:j]) < 2 and not any(q in a for q in w[j - k:j]): c.append(D[i - 1][j - k])
                 if f and i > 1 and (a[i - 2] in free): c.append(D[i - 2][j - 1])
                 if re.search(r'\d', w[j - 1]):
                     for q in number(w[j - 1]):
@@ -154,10 +158,11 @@ def finish(x, v, m):   # levels, and whatever they're talking through
     a = np.abs(x); x = np.where(a > .7, np.sign(x) * (.7 + .27 * np.tanh((a - .7) / .27)), x); n = int(RATE * .01); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x.astype(np.float32)
 # The very beginning's what goes wrong most, and a word or two by itself comes out badly, so they say something else first, and that's cut off
 BEFORE = dict(calm="Well, now you know. ", loud="Stop right there! ", soft="I don't know. ")
+AGAIN = int(os.environ.get('AGAIN', 0))   # for having another go at the ones that didn't come out
 def record(C, who, en, tries=7):
-    t, m = spoken(en), mood(en); x, me, note, sweet, r3 = C.who(who, m); him = me; rs = C.accent == 'uk' and bool(RS.search(t)); f = 'f' in C.V[who]; sweet = min(3.7, sweet - .2); free = names(t); short = len(t.split()) < 5; best = None
+    t, m = spoken(en), mood(en); x, me, note, sweet, r3 = C.who(who, m); him = me; rs = C.accent == 'uk' and bool(RS.search(t)); f = 'f' in C.V[who]; sweet = min(3.7, sweet - .2); free = names(t); short = len(t.split()) < 5; best = None; heard = {}
     for n in range(tries):
-        pre = BEFORE[m] if (n < tries - 2 if short else n % 2) else ''; y = C.act(pre + t, x, 11 * n + len(t), (.5, .5, .35, .6, .5, .7, .4)[n % 7])
+        pre = BEFORE[m] if (n < tries - 2 if short else n % 2) else ''; y = C.act(pre + t, x, 11 * n + len(t) + 1000 * AGAIN, (.5, .5, .35, .6, .5, .7, .4)[n % 7])
         if pre:
             _, marks = C.hear(y); y = cut(y, marks, len(pre.split()))
             if y is None or len(y) < .15 * RATE: continue
@@ -166,7 +171,8 @@ def record(C, who, en, tries=7):
         far = max(0, abs(np.log2(h / note)) - (.5 if m == 'loud' else .33)); need = .5 if secs > 2.5 else .4 if secs > 1.2 else .25
         bad = off * 2 + max(0, need - like) * 6 + far * 3 + max(0, sweet - nice) * 1.2 + max(0, pace - 21) * .3 + max(0, 5 - pace) * .4; brit = float(np.percentile(third(y, f), 10) / r3) if rs and secs > .5 else 1.; bad += max(0, .83 - brit) * 4; q = dict(off=off, like=round(like, 2), hz=round(h), nice=round(nice, 2), brit=round(brit, 2), pace=round(pace, 1), secs=round(secs, 2), heard=got, tries=n + 1)
         if best is None or bad < best[0]: best = (bad, y, q)
-        if bad < .12: break
+        said = heard.get(got, 0) + 1; heard[got] = said
+        if best[0] < (.12 if n < 2 else .3 if n < 4 else .5) or (said > 1 and best[0] < 2.3): break   # heard the same way twice, it's most likely the listener
     if best is None: y = edges(C.act(t, x, 5, .7)); best = (9, y, dict(off=9, heard=C.hear(y)[0], tries=tries))
     return finish(best[1], C.V[who], m), dict(best[2], bad=round(best[0], 2))
 name = lambda who, en, accent: hashlib.sha1(f"{who}|{spoken(en)}|{(british if accent == 'uk' else speak).V[who]}|{accent}|1".encode()).hexdigest()[:16]
