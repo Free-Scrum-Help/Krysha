@@ -70,7 +70,7 @@ export const talk = async (n, s) => {
   if (G.car) leave(true); G.you.hold(null); await until(() => !G.you.act && G.you.stun <= 0); if (n) { const d = far(n.x, n.z, G.you.x, G.you.z); if (d < 1.3 || d > 3) { const a = Math.atan2(G.you.x - n.x, G.you.z - n.z) || 0; G.you.x = n.x + Math.sin(a) * 1.9; G.you.z = n.z + Math.cos(a) * 1.9; G.city.push(G.you, 0.36); } faceOff(n); } try { await say(s); } finally { if (n) faceOff(n, false); G.arm(); }
 };
 export const choose = async (list) => { busyTalking++; let i; try { i = await G.hud.ask(list, { cancel: false }); } finally { busyTalking--; idle = 0; } if (now.stop) throw new Fail(); return i; };
-export const black = async (fn, ms = 500) => { release(); await G.hud.fade(true, ms); await fn?.(); await G.hud.fade(false, ms); };
+export const black = async (fn, ms = 500) => { release(); await G.hud.fade(true, ms); if (now.job && now.stop) { void G.hud.fade(false, ms); throw new Fail(); } await fn?.(); await G.hud.fade(false, ms); };
 // In so many seconds, if you're still on the same job by then
 export const soon = (secs, fn) => { const j = now.job, l = legs; G.after(secs, () => { if (j && now.job === j && l === legs && !now.stop) fn(); }); };
 // ── A part of a job that can go wrong by itself ── If it does, you go back to where this part started, not to the very beginning. `fn` is told which go it is, and has to set out everything it needs each time.

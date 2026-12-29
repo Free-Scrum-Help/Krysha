@@ -1,20 +1,21 @@
 // Places you can walk into. They're kept far away to one side of the town and a long way down, and which one you're in depends only on where you're standing.
 import { Mesher } from './mesher.js';
-import { VENUES } from './venues.js';
+import { VENUES as OLD } from './venues.js';
+import { ROOMS } from './rooms-moscow.js';
 import { U, lampMap } from './light.js';
-import { S, far } from './state.js';
+import { S, far, MSK } from './state.js';
 import { Npc } from './crowd.js';
 import { world } from './people.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
-let G, town = null, shut = 0; const Y = -60, X0 = 1000, GAP = 100, LIST = [], BY = {}, crowds = {};
+let G, town = null, shut = 0; const Y = -60, VENUES = MSK ? { ...OLD, bank: { ...OLD.bank, name: 'A bank', where: 'front' }, store: { ...OLD.store, name: 'GUM', where: 'gum' }, casino: { ...OLD.casino, name: 'Casino Metelitsa-2' }, bar: { ...OLD.bar, where: 'front' }, ...ROOMS } : OLD, X0 = 1000, GAP = 100, LIST = [], BY = {}, crowds = {};
 // Keep the exit ahead of nearby conversations at the arrival point, allowing for rounding.
 const entryOffset = 1.1, exitPriorityRadius = entryOffset + 0.05;
 export const all = BY, at = (x) => (x > 900 ? LIST[Math.round((x - X0) / GAP)] || null : null), here = () => at(G.you.x);
 // Who's in there, and what they do. Each place's own file says.
 export const people = (id, fn) => (crowds[id] = fn);
 export const init = (g) => {
-  G = g; G.hall = null; let i = 0; for (const id in VENUES) { const v = VENUES[id], h = (BY[id] = { ...v, id, x: X0 + GAP * i, y: Y, solids: [], decks: [], lights: [], parts: {}, bars: {}, spots: {}, folk: [], night: false, dim: 1, uses: [] }); LIST[i++] = h; edge(h); }
+  G = g; G.hall = null; let i = 0; for (const id in VENUES) { const v = VENUES[id], h = (BY[id] = { where: 'front', ...v, id, x: X0 + GAP * i, y: Y, solids: [], decks: [], lights: [], parts: {}, bars: {}, spots: {}, folk: [], night: false, dim: 1, uses: [] }); LIST[i++] = h; edge(h); }
   G.city.hallAt = at; G.halls = { doorOf: (p) => { const h = at(p.x); return h ? G.city.spots[h.where] : p; }, all: BY, at, here, enter, leave, outside, toward, night, open, close, isOpen, visit };
   // where things are has to be known before anybody's been in, so that a job can send you there
   for (const h of LIST) { const dry = { ...h, solid() { }, bar() { }, deck() { }, lamp() { }, part() { }, spot: h.spot = (id, x, z, face = 0) => { h.spots[id] = { x: h.x + x, z, face }; G.city.spots[`${h.id}.${id}`] = h.spots[id]; } }; h.build(silent, dry); h.spots.door = { x: h.x + h.door[0], z: h.door[1] - entryOffset, face: Math.PI }; G.city.spots[`${h.id}.door`] = h.spots.door; }
@@ -41,7 +42,7 @@ export const visit = (id) => { const h = BY[id]; for (const n of h.folk) n.remov
 let hidden = []; const swap = (h) => {
   const L = G.look; if (town) { town.grp.visible = false; for (const n of town.folk) n.remove(); town.folk = []; town.uses = []; if (town.song && !G.car) radio.radio(0); }
   if (h) { make(h); if (!town) { hidden = L.scene.children.filter((o) => o.visible && !o.isLight && o !== L.bitMesh && !o.userData.stays && !LIST.some((q) => q.grp === o) && ![G.you, ...G.folk].some((n) => n.body === o)); for (const o of hidden) o.visible = false; } h.grp.visible = true; for (const [k, v] of [['kLampV', h.maps.V], ['kLampC', h.maps.C]]) { out[k] ??= U[k].value; U[k].value = v; } out.map ??= U.kMap.value.clone(); U.kMap.value.copy(h.maps.map).setX(h.maps.map.x + h.x); light(h); } else { for (const o of hidden) if (o.parent) o.visible = true; hidden = []; for (const k of ['kLampV', 'kLampC']) U[k].value = out[k]; U.kMap.value.copy(out.map); U.kIn.value = 0; L.within = null; }
-  G.torch = null; town = h; G.hall = h; G.emit('hall', h?.id || null); if (h && !h.night) fill(h); if (h?.song && !h.night) radio.radio(1 + ['shanson', 'disco', 'rock'].indexOf(h.song), 0.32); snd.murmur?.(h && !h.night ? { bar: 0.5, casino: 0.7, store: 0.4, bank: 0.2 }[h.id] || 0 : 0);
+  G.torch = null; town = h; G.hall = h; G.emit('hall', h?.id || null); if (h && !h.night) fill(h); if (h?.song && !h.night) radio.radio(1 + ['shanson', 'disco', 'rock'].indexOf(h.song), 0.32); snd.murmur?.(h && !h.night ? { bar: 0.5, casino: 0.7, store: 0.4, bank: 0.2, cafe: 0.4, slots: 0.35, cellar: 0.45, metro: 0.5 }[h.id] || 0 : 0);
 }; const out = {};
 // Called at the start of every frame, so that however you got here, what you see is where you are
 export const sync = () => { const h = here(); if (h !== town) swap(h); if (h?.night) { let best = 1e9; G.torch = null; for (const n of G.folk) if (n.torch && !n.down && n.hall === h) { const d = far(n.x, n.z, G.you.x, G.you.z); if (d < best) { best = d; G.torch = n; } } } else G.torch = null; if (h) { if (G.car) G.leave(true); for (const k in h.parts) { const p = h.parts[k]; if (k !== 'wheel' && k !== 'ball') p.g.rotation.y += (p.want - p.g.rotation.y) * Math.min(1, (G.dt || 0.016) * 3.2); } } };
@@ -65,5 +66,5 @@ const door = async (id) => { const w = G.sagas?.later(id), no = barred(id); if (
 // What you can do from where you're standing: the way out, and whatever the place has put within reach
 export const uses = (only) => {
   const h = here(), y = G.you, L = []; if (h) { { const d = far(y.x, y.z, h.x + h.door[0], h.door[1]); if (d < 1.75) L.push({ d: G.story.running() && G.mark && toward(G.mark)?.door ? -3 : d < exitPriorityRadius ? -0.6 : 0.6, label: h.out, act: () => leave() }); } if (only) return L; for (const u of h.uses) { const p = h.spots[u.at], d = far(p.x, p.z, y.x, y.z); if (d < (u.r || 1.4) && (!u.when || u.when())) L.push({ d, label: typeof u.label === 'function' ? u.label() : u.label, act: u.act }); } return L; }
-  for (const q of LIST) { if (q.where === 'casino' && !G.story.running()) continue; const p = G.city.spots[q.where], d = far(p.x, p.z, y.x, y.z); if (d < 2.6) L.push({ d: G.story.running() ? d - 3 : d, label: q.go, act: () => door(q.id) }); } return L;
+  if (MSK) return L; for (const q of LIST) { if (q.where === 'casino' && !G.story.running()) continue; const p = G.city.spots[q.where], d = far(p.x, p.z, y.x, y.z); if (d < 2.6) L.push({ d: G.story.running() ? d - 3 : d, label: q.go, act: () => door(q.id) }); } return L;
 };

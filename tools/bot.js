@@ -6,6 +6,7 @@ if(G.asking){b.a=(b.a||0)+1;if(b.a>8){b.a=0;const bs=[...document.querySelectorA
 if(G.talking>G.time||N.chat||(/Become the roof/.test(J)&&!G.cutting))tap('use',14);else I.lift('use');
 if(G.mode==='pause')return G.resume(); // the browser let go of the mouse
 if(G.cutting||G.mode!=='play'){I.lift('up');return}
+if(!N.job&&!b.idle&&G.story.flag()&&!G.story.chosen())G.story.pickNext(true); // Krysha 2: the next mission waits until it's chosen
 const c=G.car,m=G.halls.toward(G.mark||G.story.marking()),W=N.doing,T=N.target,me=c||y; if(!m&&!N.job)return;
 const getIn=(q)=>{y.x=q.x+(q.s.w+.8)*Math.cos(q.face);y.z=q.z-(q.s.w+.8)*Math.sin(q.face);y.speed=0;tap('car',10)}, own=()=>{let q=G.garage.all.find(q=>q.yours&&!q.gone);if(!q||far(q.x,q.z,y.x,y.z)>30){if(G.city.data){const n=G.city.street(y);return G.bring(S.car,n.x,n.z,0)}const n=G.mods.stage.node(y),s=G.mods.stage.spotOf(n);q=G.bring(S.car,s.x,s.z,0)}return q};
 if(W==='lose'&&T){T.hp=0;return} if(W==='ram'&&T){T.hp=Math.min(T.hp,T.k.hp*.3);return} if(W==='wreck'&&T){T.hp=0;return}

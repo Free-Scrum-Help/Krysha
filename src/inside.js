@@ -75,7 +75,7 @@ const pour = async (n) => {
   if (c === 3) { const h = pick(people1); line(n, TALK[h.code]); const p = h.owner ? G.city.spots[h.owner] : G.city.spots[h.spot[0]]; G.dest = { x: p.x, z: p.z, name: h.name }; G.after(2, () => G.hud.page(`${h.name}’s on your map, in blue.`)); }
 };
 // One pull after another, until you walk away
-const fruit = async (bets) => { const c = await G.hud.ask(bets.map((v) => ({ icon: 'dice', title: `${dollars(v)} a go`, sub: v === bets[0] ? 'It’s only small change.' : v === bets.at(-1) ? 'It’s somebody’s rent. It might be yours.' : 'You’ve earned it. Somebody has.', price: dollars(v), off: !can(v) }))); if (c < 0) return; const b = bets[c]; G.fiddling = true; try { const won = await bandit({ bet: b, take: () => pay(b), give: (v) => { G.gain(v); cap21(v); } }); if (won) save(); } finally { G.fiddling = false; } };
+export const fruit = async (bets) => { const c = await G.hud.ask(bets.map((v) => ({ icon: 'dice', title: `${dollars(v)} a go`, sub: v === bets[0] ? 'It’s only small change.' : v === bets.at(-1) ? 'It’s somebody’s rent. It might be yours.' : 'You’ve earned it. Somebody has.', price: dollars(v), off: !can(v) }))); if (c < 0) return; const b = bets[c]; G.fiddling = true; try { const won = await bandit({ bet: b, take: () => pay(b), give: (v) => { G.gain(v); cap21(v); } }); if (won) save(); } finally { G.fiddling = false; } };
 people('bar', (h) => {
   const eve = S.hour > 17 || S.hour < 5, T = guest(h, 'tamara', -0.6, -2.95, { code: 'tamara', face: 0, useLabel: 'Talk to Tamara', near: 2.7, fixed: true }); T.use = pour; voice.ready('inside');
   const B = guest(h, 'boris', -2.95, 0.35, { code: 'boris', face: P2, idle: 'idle', useLabel: 'Talk to the captain', watch: false }); B.use = treat; B.hold('glass'); B.sips = 1; const Z = guest(h, 'zhora', 4.2, 1.95, { code: 'zhora', face: Math.PI, idle: 'arms', useLabel: 'Arm wrestle Zhora' }); Z.use = wrestle;
@@ -84,7 +84,7 @@ people('bar', (h) => {
 });
 
 // ── The bank ──
-const bank = async (n) => {
+export const bank = async (n) => {
   const had = S.bank || 0, small = Math.max(10, Math.round((S.usd * 0.5) / 10) * 10); if (n.code === 'inga' && !told('inga')) await chin(n, `
       inga: Passport, application, and a stamp from room four. Room four’s shut. | Паспорт, заявление и печать из четвёртого кабинета. Четвёртый закрыт.
       me: Inga? Tenth B, third desk by the window? | Инга? Десятый «Б», третья парта у окна?
