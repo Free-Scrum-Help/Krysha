@@ -15,3 +15,17 @@ python tools/voice/pack.py lines.json <that folder>
 - `pack.py` puts each chapter's lines into one file in `voice/`, and writes `voice/index.json`.
 - `listen.py` checks recordings that came from anywhere: the words, whether each person sounds like one person all the way through, how fast they talk, and whether two people sound the same. Run it on every batch of new voices. [What we're recording next](../../docs/voice/recording.md).
 - `same.py` says whether a new recording is the same person as one that's already been chosen, and talks at the same height. Kostya's is `docs/voice/kostya-reference.mp3`.
+
+## The English voices
+
+Everybody's the same person in both languages. `speak_en.py` starts from their Russian mixture, and [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) (Kyutai, model CC BY 4.0) acts the lines as that person. You also need `pip install onnxruntime num2words praat-parselmouth`, and from the sherpa-onnx releases: Pocket TTS, Parakeet TDT 0.6B v2 to listen back, and a WeSpeaker English speaker model.
+
+```
+node tools/voice/lines.mjs lines-en.json en
+python tools/voice/speak_en.py lines-en.json <supertonic> <pocket> <parakeet> <speaker model>.onnx <a folder for the takes> [accent]
+python tools/voice/pack_en.py lines-en.json <that folder> [accent]
+```
+
+- The accent's `ru` for a light Russian one, or `en` for none.
+- Names are spelt out for it near the top of `speak_en.py`. If one's said wrong, change it there.
+- The recordings go in `voice/en`. The choice only shows in Settings once there are some, and a line that isn't recorded is said in Russian.
