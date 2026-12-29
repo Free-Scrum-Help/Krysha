@@ -10,6 +10,17 @@ English packs live under `voice/en`. The lookup hashes the chapter, speaker, Eng
 
 [English cast and reusable profiles](english-cast.md)
 
+## Follow-up for listening review
+
+162 replaced English clips across ten roles, including 121 for Kostya. The other edits lift 17 unusually quiet clips plus “Seventeen” in the cellar, and give both taxi recordings a short fade at the tail and 170 ms of silence. The two abrupt dawn lines were recorded again. English mode starts both chapter downloads together so the Russian fallback can play immediately when ready. The text, cue keys and Russian dialogue are unchanged.
+
+### What still needs listening
+
+- Compare Kostya at the station with the later chapters. Across the replacement candidates the median was 124 Hz against the 113 Hz session and the speaker score was 0.88. Individual chapters still vary, particularly Granit and the conversation with Rudakov. Check “You’re Karelin’s” in the rally scene.
+- Compare Lebedev with Six, Rudakov with Kiosk, Tanya with Names, and the judge with his first hearing. The replacement recordings are closer overall. Short scenes give unstable scores. Check Zhenya in Darkroom against Print in particular. Her pitch moved from 203 to 118 Hz, but speaker similarity was only 0.64.
+- Pilyugin in Bread and Last Night still needs a matching take. The alternatives scored poorly against Witness, so the existing recordings remain. Rudakov in his own chapter still needs a voice match too. Only quiet lines were raised there.
+- Check the museum guard, the inspector’s question, the morning conversation, the direction question in Thirty-two and the number in Cellar. Automatic transcription alone cannot settle names or delivery.
+
 ## Listening checks
 
 Automated English transcription flagged possible word and timing issues. It cannot certify pronunciation, accent, voice consistency or acting. Listen in game before merging.

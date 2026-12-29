@@ -26,7 +26,13 @@ export const init = async () => {
   [list, english] = await Promise.all([index('voice/index.json'), MSK ? index('voice/en/index.json') : null]);
 };
 const open = (p) => (p.file ||= fetch(`voice/${p.name}.bin?${p.v}`).then(async (r) => { if (!r.ok) throw new Error(p.name); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true), at = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); p.at = at; p.data = b; p.from = 4 + n; return p; }).catch(() => { p.file = null; return null; }));
-export const ready = (name) => { const p = (language === 'en' && english?.packs.find((q) => q.name === 'en/' + name)) || list?.packs.find((q) => q.name === name); return p ? open(p) : null; };
+export const ready = (name) => {
+  const ru = list?.packs.find((p) => p.name === name);
+  const en = language === 'en' && english?.packs.find((p) => p.name === 'en/' + name);
+  const fallback = ru ? open(ru) : null;
+  if (!en) return fallback;
+  return Promise.all([open(en), fallback]).then(([selected, original]) => selected ?? original);
+};
 // Your line if you've got one, somebody else's of the same sort if you haven't
 const find = (who, ru) => { if (!list) return null; let k = key(who, ru); if (list.where[k]) return k; for (const w of WHO[who]?.sex === 'f' ? ['woman', 'zina', 'babushka', 'girl'] : ['man', 'worker', 'lad', 'clerk']) if (list.where[(k = key(w, ru))]) return k; return null; };
 // A repeated Russian phrase may have a different translation in another scene.
