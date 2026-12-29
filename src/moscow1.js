@@ -265,7 +265,7 @@ export const MOSCOW1 = [
       grachyov: Good. Clever people ask questions. Very clever people do it later. | Хорошо. Умные задают вопросы. Очень умные задают их потом.`);
     B.forEach((n) => n.remove()); R.remove(); const m = spot('mercury'), O = cast('orlov', beside(m, 0.6, 0.4), { look: 'valentin' }); G.mycar(); await go('Pick Orlov up from <b>Mercury</b>.', O, 12);
     await leg(async (n) => {
-      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { back(O, beside(m, 0.6, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(O, M);
+      const q = kerb(m), M = parkAt('shestisoty', q, q.face, '#15161A'); if (O.gone || n) { back(O, beside(m, 0.6, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await st.aboard(M); await st.inside(O, M);
       if (!n) soon(1.5, () => void chat(`
         orlov: So you’re the new one. The last new one lasted till Wednesday. | А, ты новенький. Прошлый новенький дотянул до среды.
         orlov: Dyomin. Dyomin. I used to know a town with that name in it. | Дёмин. Дёмин. Знал я один город, где была такая фамилия.

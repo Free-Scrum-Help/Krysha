@@ -145,7 +145,7 @@ export const MOSCOW2 = [
       grachyov: Anton Karelin. Deputy minister, for another month. Then minister. Unless he doesn’t get to Belorussky. | Антон Карелин. Замминистра, ещё месяц. Потом министр. Если доедет до Белорусского.
       me: Who doesn’t want him to? | А кто не хочет, чтобы доехал?
       grachyov: The present minister. | Нынешний министр.`);
-    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { back(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await until(() => G.car === M); await st.inside(K, M); if (!told) { told = true; void chat(`
+    let told = false; await leg(async (n) => { const q = kerb(p), M = parkAt('shestisoty', q, q.face, '#0E0F12'); if (n || K.gone) { back(K, beside(p, 1, 0.4)); } if (G.car) G.leave(true); st.doing('getin', M); todo('Take the Mercedes. It’s got <b>armour in the doors</b>.', M); await st.aboard(M); await st.inside(K, M); if (!told) { told = true; void chat(`
       karelin: Not the ring road. Everybody’s killed on the ring road. | Только не по кольцу. На кольце всех и убивают.
       me: Everybody’s killed because they stop. | Убивают тех, кто останавливается.
       karelin: What did you do before this? | Чем вы раньше занимались?
@@ -212,7 +212,7 @@ export const MOSCOW2 = [
       zhenya: I know they will. I’ve already packed. Are you driving, or am I? | Знаю, что закроют. Я уже вещи собрала. Кто за рулём, ты или я?
       me: You can’t drive. | Ты не умеешь.
       zhenya: Then it’s you. Come on, before you change your mind! | Значит, ты. Поехали, пока не передумал!`);
-    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { back(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await until(() => G.car === V); await st.inside(Z, V); if (!n) void chat(`
+    await leg(async (n) => { const q = kerb(p), V = parkAt('van', q, q.face, '#C9C4B4'); if (n || Z.gone) { back(Z, beside(p, 0.8, 0)); } if (G.car) G.leave(true); st.doing('getin', V); todo('Get in the <b>van</b>.', V); await st.aboard(V); await st.inside(Z, V); if (!n) void chat(`
       zhenya: Do you know what the headline is? “Received.” Just the one word. And his signature, across the whole page. | Знаешь, какой заголовок? «Получено». Одно слово. И его подпись, на всю полосу.
       me: Lavrova’ll want it framed. | Лаврова в рамку повесит.
       zhenya: Lavrova found two mistakes in it. | Лаврова нашла там две ошибки.`); await road.run(V, 'Get the papers to the stations.', [spot('belorussky'), spot('leningradsky'), spot('kazansky')], { cargo: { name: 'Papers', n: 40, least: 14, why: 'They’re all over the road. By morning it’ll be wrapping fish.' }, waves: [{ at: 120, n: 1 }, { at: 700, n: 2 }, { at: 1250, n: 1 }], kind: 'volga', hp: 58, v: 17, r: 17, told: { lost: (k) => { if (k < 26 && !G.heavy) { G.heavy = 1; void chat('zhenya: That’s the sports pages! Never mind the sports pages! | Это спорт! Чёрт с ним, со спортом!'); } } } }); st.outOf(Z); G.heavy = 0; });

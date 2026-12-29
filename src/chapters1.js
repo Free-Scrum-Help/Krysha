@@ -233,7 +233,7 @@ export const ACT1 = [
       sanya: There isn’t a next lot. | Других не будет.`);
     loose(men); men.forEach((n) => (n.safe = false)); await beaten(men, 'Get them away from the lorry.'); await wait(0.6);
     const left = await st.leg(async (n) => { if (n) { if (!t.gone) G.garage.remove(t); t = st.parkAt('truck', F, F.face + 1.57, '#4B6E4F'); boxes = stow(t); t.hp = 640; }
-    todo('Get in the lorry.', t); st.doing('getin', t); await until(() => { aim(t); return G.car === t; }); q.wait = 9; await until(() => { aim(t); return q.inCar === t || q.gone || q.down; });
+    todo('Get in the lorry.', t); st.doing('getin', t); await st.aboard(t); q.wait = 9; await until(() => { aim(t); return q.inCar === t || q.gone || q.down; });
     st.soon(1.2, () => chat('sanya: Every hole in the road is a box. Mind the holes, and mind the Devyatkas. | Каждая яма — минус ящик. Объезжай ямы. И девятки.')); let said = 0;
     return drive(t, 'Get the lorry to the market. Don’t shake it about, and don’t let them stop you.', { x: -150, z: 3 }, { r: 17, waves: [{ at: 60, n: 1 }, { at: 230, n: 2, gap: 7 }], block: 330, gunner: q, cargo: { name: 'Boxes', n: 400, least: 120, per: 70, why: 'There’s more glass on the road than there is in the lorry.' }, finished: 'The lorry’s finished, and so is the spirit.', told: {
       lost: (n) => { boxes(n / 400); if (n < 300 && !said) { said = 1; if (!now.chat) chat('sanya: You can smell it from here. The street’s going to be very clean. | Аж отсюда пахнет. Зато улица чистая будет.'); } }, block: () => chat('sanya: They’ve put two Volgas across the road. Round, or through? | Две «Волги» поперёк поставили. В объезд или насквозь?') } }); });

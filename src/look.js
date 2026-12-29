@@ -16,7 +16,8 @@ const HASH = 'float h_(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q
 
 export class Look {
   constructor(canvas, quality = 2) {
-    this.canvas = canvas; this.quality = quality; this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); this.r.shadowMap.enabled = quality > 0; this.r.shadowMap.type = T.PCFShadowMap; this.r.toneMapping = T.NoToneMapping; this.r.info.autoReset = false; this.dot = blob(); this.noMirror = [];
+    this.canvas = canvas; this.quality = quality; this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); this.r.shadowMap.enabled = quality > 0; this.r.shadowMap.type = T.PCFShadowMap; this.r.toneMapping = T.NoToneMapping; this.r.info.autoReset = false; this.dot = blob(); this.noMirror = []; // A laptop waking up, or a phone that's been in another app, can lose everything on the graphics card. The renderer sends the shapes and pictures again by itself; what we painted there ourselves has to be painted again
+    this.again = [() => { this.pm = this.envKey = null; }]; canvas.addEventListener('webglcontextrestored', () => this.again.forEach((f) => f()));
     this.scene = new T.Scene(); this.scene.fog = new T.Fog('#bbb', 0.004, 0.05); this.camera = new T.PerspectiveCamera(62, 1, 0.1, 1100); this.pace = new Pace(); this.sky(); this.lights(); this.post(); this.flakes(); this.bits(); this.resize();
   }
   materials() { this.mats = materials(); this.season(this.m || 0); }
