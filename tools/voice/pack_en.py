@@ -2,7 +2,7 @@
    python tools/voice/pack_en.py lines-en.json <the takes> [accent]"""
 import hashlib, json, os, pathlib, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from speak_en import name
-OUT = pathlib.Path(__file__).resolve().parent.parent.parent / 'voice' / 'en'; OUT.mkdir(exist_ok=True); lines, keep, accent = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'ru'
+OUT = pathlib.Path(__file__).resolve().parent.parent.parent / 'voice' / 'en'; OUT.mkdir(exist_ok=True); lines, keep, accent = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'uk'
 def key(who, t):
     h, d, s = 2166136261, '0123456789abcdefghijklmnopqrstuvwxyz', ''
     for b in f'{who}|{t}'.encode(): h = ((h ^ b) * 16777619) & 0xffffffff

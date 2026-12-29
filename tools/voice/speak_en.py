@@ -1,17 +1,18 @@
 """Records the English voices, for the same people as the Russian ones.
-Each person starts as their own mixture of Supertonic's invented voices (the table in speak.py), saying a few sentences calmly, angrily and quietly.
+Each person starts as their own mixture of invented voices, saying a few sentences calmly, angrily and quietly. They're British (`uk`, the table in british.py,
+most of them from the VCTK corpus), or the same people as in Russian (the table in speak.py, made with Supertonic), with a light Russian accent (`ru`) or without one (`en`).
 Pocket TTS listens to that, and then acts every line as that person. Each take's played to a speech recogniser, and measured for how much it still sounds
 like them and how natural it is, and it's done again if it isn't good enough.
    node tools/voice/lines.mjs lines-en.json en
-   python tools/voice/speak_en.py lines-en.json <supertonic folder> <pocket folder> <english recogniser> <speaker model>.onnx <the takes> [accent] [who,who] [pack,pack]
-Needs what speak.py needs, and onnxruntime and num2words. If utmos.py's somewhere on the path, it's used to choose between takes."""
+   python tools/voice/speak_en.py lines-en.json <kokoro folder>,<vctk folder> <pocket folder> <english recogniser> <speaker model>.onnx <the takes> [accent] [who,who] [pack,pack]
+For the other two, give it the Supertonic folder in place of the first two. Needs what speak.py needs, and onnxruntime, num2words, onnx and piper-tts. If utmos.py's somewhere on the path, it's used to choose between takes."""
 import functools, hashlib, json, os, re, subprocess, sys, time
 from unicodedata import normalize
 import numpy as np, onnxruntime as ort, parselmouth, sherpa_onnx as so, soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import butter, resample_poly, sosfilt
 from num2words import num2words
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import speak; from speak import V, parts, bell
+import british, speak; from speak import bell
 from same import person
 RATE = 24000
 # How to say the names. English readers get these wrong if they're left as they are.
@@ -29,6 +30,11 @@ WHOAMI = dict(calm="Look, I don't know who told you that. I was at home. I had m
               soft="I don't know. I sat there for a while. It was very quiet. I thought about ringing you, and then I thought, no. Let him sleep.")
 def pitch(x, r=16000):
     f = parselmouth.Sound(x.astype(np.float64), r).to_pitch_ac(time_step=.01, pitch_floor=60, pitch_ceiling=480).selected_array['frequency'] if len(x) > r * .06 else np.zeros(1); f = f[f > 0]; return float(np.median(f)) if len(f) > 4 else 0.0
+# Pocket decides what accent somebody has from this, so it's full of the words that give a British one away. Kostya was chosen saying the ones above.
+BRITISH = dict(calm="Look, I can't park the car there, can I? I told your father that this morning. The door's not hard to find. I laughed, I had a bath, and I was in bed before dark.",
+               loud="No! I told you, no! Get away from the car! Are you hard of hearing? I'm not asking you, I'm ordering you! Out the door, all of you! Faster! Now!",
+               soft="I can't remember. I sat there after dark, on the last step. It was hardly ten o'clock. I thought of calling your father, and then I thought, no. Let him rest.")
+def intro(w, m, accent): return BRITISH[m] if accent == 'uk' and w != 'me' else WHOAMI[m]
 def mood(t): n = max(1, len(re.findall(r'[.!?…]+', t))); return 'loud' if t.count('!') / n >= .5 else 'soft' if '…' in t else 'calm'
 class Super:   # Supertonic, run directly, so that it can be told which accent to have
     def __init__(s, d):
@@ -46,23 +52,40 @@ def pocket(d):
     return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=f('lm_flow'), lm_main=f('lm_main'), encoder=f('encoder'), decoder=f('decoder'), text_conditioner=f('text_conditioner'), vocab_json=f'{d}/vocab.json', token_scores_json=f'{d}/token_scores.json'), num_threads=2)))
 def listener(d): f = lambda n: next(f'{d}/{q}' for q in sorted(os.listdir(d)) if q.startswith(n) and q.endswith(('.onnx', '.txt'))); return so.OfflineRecognizer.from_transducer(encoder=f('encoder'), decoder=f('decoder'), joiner=f('joiner'), tokens=f('tokens'), num_threads=2, model_type='nemo_transducer')
 LATER = ('radio', 'mic', 'drunk')   # what's done to the sound afterwards, not part of the person
+def age(x, v):   # an old voice shakes, and a rough one's had a lifetime of Belomor
+    t = np.arange(len(x)) / RATE
+    if 'old' in v: x = x * (1 + .1 * np.sin(2 * np.pi * 5.6 * t + .6 * np.sin(2 * np.pi * .7 * t))); x = np.interp(np.arange(len(x)) + .0003 * RATE * np.sin(2 * np.pi * 5.1 * t), np.arange(len(x)), x)
+    if v.get('rough'): g = np.random.default_rng(len(x)).standard_normal(len(x)); g = sosfilt(butter(2, [22, 75], 'band', fs=RATE, output='sos'), g); x = x * (1 + v['rough'] * g / g.std())
+    if 'nose' in v: x = bell(bell(x, RATE, 1150, 1.6, 5), RATE, 520, 1.2, -4)
+    if 'near' in v: x = bell(x, RATE, 190, .8, 3)
+    return x
+# ── Is it still British? ── An American r pulls the third resonance of the voice right down. `RS` finds the r's that only an American would say.
+def third(y, f=False):
+    s = parselmouth.Sound(y.astype(np.float64), RATE); q, p, i = s.to_formant_burg(time_step=.01, maximum_formant=5500 if f else 5000), s.to_pitch_ac(time_step=.01, pitch_floor=60, pitch_ceiling=450), s.to_intensity(time_step=.01); top = i.values.max()
+    v = [q.get_value_at_time(3, t) for t in q.ts() if p.get_value_at_time(t) > 0 and i.get_value(t) > top - 22]; return np.array([a for a in v if a == a] or [2500.])
+RS = re.compile(r"[aeiou]r(?![aeiouyr])|[aeiou]re\b(?! [aeiou])|[aeiou]r\b(?! [aeiou])", re.I)
 class Cast:
     def __init__(s, st, po, asr, spk, keep, accent):
-        s.S, s.P, s.R, s.M, s.keep, s.accent = Super(st), pocket(po), listener(asr), so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=spk, num_threads=2)), keep, accent; os.makedirs(f'{keep}/who', exist_ok=True); s.known = {}
+        s.V = british.V if accent == 'uk' else speak.V; s.S, s.P, s.R, s.M, s.keep, s.accent = british.British(st) if accent == 'uk' else Super(st), pocket(po), listener(asr), so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=spk, num_threads=2)), keep, accent; os.makedirs(f'{keep}/who', exist_ok=True); s.known = {}
         try: import utmos; s.nice = utmos.score
         except ImportError: s.nice = None
     def who(s, w, m):   # one of their three samples, made the first time it's wanted
         if (w, m) in s.known: return s.known[w, m]
-        v = V[w]; mix = v['mix'] if isinstance(v, dict) else {v[0]: 1}; big = v['big'] if isinstance(v, dict) else v[1]; fast = v['fast'] if isinstance(v, dict) else v[2]; tag = hashlib.sha1(f'{v}{WHOAMI[m]}{s.accent}'.encode()).hexdigest()[:10]; f = f'{s.keep}/who/{w}-{m}-{tag}.wav'
+        hi = intro(w, m, s.accent)
+        v = s.V[w]; uk = s.accent == 'uk'; f = f"{s.keep}/who/{w}-{m}-{hashlib.sha1(f'{v}{hi}{s.accent}'.encode()).hexdigest()[:10]}.wav"
         if not os.path.exists(f):
-            x = s.S.say(WHOAMI[m], mix, fast * {'calm': 1, 'loud': 1.06, 'soft': .94}[m] / big, s.accent); q = {k: a for k, a in v.items() if k not in LATER} if isinstance(v, dict) else v; old = V[w]; V[w] = q; speak.SEAT.setdefault(w, 0)
-            try: x = speak.finish(x, s.S.rate, w, {'calm': 'a.', 'loud': 'a!', 'soft': 'a…'}[m])
-            finally: V[w] = old
-            sf.write(f, resample_poly(x, RATE, s.S.rate).astype(np.float32), RATE)
+            pace = {'calm': 1.05, 'loud': 1.12, 'soft': .95}[m]
+            if uk: x = age(s.S.say(hi, w, pace), v)
+            else:
+                q = {k: a for k, a in v.items() if k not in LATER} if isinstance(v, dict) else v; mix, big, fast = (v['mix'], v['big'], v['fast']) if isinstance(v, dict) else ({v[0]: 1}, v[1], v[2]); x = s.S.say(hi, mix, pace / 1.05 * fast / big, s.accent); speak.V[w] = q; speak.SEAT.setdefault(w, 0)
+                try: x = resample_poly(speak.finish(x, s.S.rate, w, {'calm': 'a.', 'loud': 'a!', 'soft': 'a…'}[m]), RATE, s.S.rate)
+                finally: speak.V[w] = v
+            sf.write(f, (x * .09 / np.sqrt((x ** 2).mean())).astype(np.float32), RATE, subtype='FLOAT')
         x = sf.read(f, dtype='float32')[0]; g = f[:-4] + '.npz'
+        if m != 'calm': _, him, hz, nice, r3 = s.who(w, 'calm'); s.known[w, m] = (x, him, hz * (1.2 if m == 'loud' else 1), nice - (.2 if m == 'loud' else 0), r3); return s.known[w, m]
         if not os.path.exists(g):   # Pocket's idea of somebody isn't quite the sample's, but it's always the same one, so that's what every take's measured against
-            Z = [resample_poly(edges(s.act(WHOAMI[m], x, 100 + n, .5)), 2, 3).astype(np.float32) for n in range(3)]; e = np.sum([person(z, s.M) for z in Z], 0); np.savez(g, him=e / np.linalg.norm(e), hz=np.median([pitch(z) for z in Z]))
-        q = np.load(g); s.known[w, m] = (x, q['him'], float(q['hz'])); return s.known[w, m]
+            Y = [edges(s.act(hi, x, 100 + n, .5)) for n in range(2)]; Z = [resample_poly(y, 2, 3).astype(np.float32) for y in Y]; e = np.sum([person(z, s.M) for z in Z], 0); np.savez(g, him=e / np.linalg.norm(e), hz=np.median([pitch(z) for z in Z]), nice=np.mean([s.nice(z) for z in Z]) if s.nice else 3.8, r3=np.median(np.concatenate([third(y, 'f' in v) for y in Y])))
+        q = np.load(g); s.known[w, m] = (x, q['him'], float(q['hz']), float(q['nice']), float(q['r3'])); return s.known[w, m]
     def act(s, t, x, seed, temp):
         g = so.GenerationConfig(); g.reference_audio = x; g.reference_sample_rate = RATE; g.num_steps = 2; g.extra = {'temperature': str(temp), 'seed': str(seed), 'max_reference_audio_len': '14'}; a = s.P.generate(t, g); return np.array(a.samples, np.float32)
     def hear(s, x):   # what it says, and when each bit of it starts
@@ -121,9 +144,9 @@ def cut(x, marks, words_before):   # the quiet place just before the word that s
     a, b = int(max(0, k - .55) * RATE), int((k + .06) * RATE); w = int(.03 * RATE); e = np.convolve(x * x, np.ones(w) / w, 'same')[a:b]
     if not len(e) or np.sqrt(e.min()) > .02: return None
     return x[a + int(np.argmin(e)):]
-def finish(x, who, m):   # levels, and whatever they're talking through
-    v = V[who]; fx = v if isinstance(v, dict) else {}; x = edges(x); t = np.arange(len(x)) / RATE
-    from scipy.signal import butter, sosfilt
+def finish(x, v, m):   # levels, and whatever they're talking through
+    fx = v if isinstance(v, dict) else {}; x = edges(x); t = np.arange(len(x)) / RATE
+    if 'young' in fx: x = resample_poly(x, 50, round(50 * fx['young'])); t = np.arange(len(x)) / RATE
     if 'drunk' in fx: d = RATE * .005 * np.sin(2 * np.pi * .55 * t) * np.sin(2 * np.pi * .23 * t + 1); x = np.interp(np.arange(len(x)) + d, np.arange(len(x)), x)
     if 'mic' in fx: x = bell(bell(x, RATE, 160, .8, 3), RATE, 3000, .9, 4)
     if 'radio' in fx: x = sosfilt(butter(4, [420, 3200], 'band', fs=RATE, output='sos'), x)
@@ -132,7 +155,7 @@ def finish(x, who, m):   # levels, and whatever they're talking through
 # The very beginning's what goes wrong most, and a word or two by itself comes out badly, so they say something else first, and that's cut off
 BEFORE = dict(calm="Well, now you know. ", loud="Stop right there! ", soft="I don't know. ")
 def record(C, who, en, tries=7):
-    t, m = spoken(en), mood(en); x, me, note = C.who(who, m); _, him, _ = C.who(who, 'calm'); free = names(t); short = len(t.split()) < 5; best = None
+    t, m = spoken(en), mood(en); x, me, note, sweet, r3 = C.who(who, m); him = me; rs = C.accent == 'uk' and bool(RS.search(t)); f = 'f' in C.V[who]; sweet = min(3.7, sweet - .2); free = names(t); short = len(t.split()) < 5; best = None
     for n in range(tries):
         pre = BEFORE[m] if (n < tries - 2 if short else n % 2) else ''; y = C.act(pre + t, x, 11 * n + len(t), (.5, .5, .35, .6, .5, .7, .4)[n % 7])
         if pre:
@@ -141,19 +164,19 @@ def record(C, who, en, tries=7):
         y = edges(y); got, _ = C.hear(y); off = missed(t, got, free); z = resample_poly(y, 2, 3).astype(np.float32); secs = len(y) / RATE; h = pitch(z) or note
         like = max(float(me @ person(z, C.M)), float(him @ person(z, C.M))) if secs > .5 else .5; pace = len(re.sub(r'\W', '', t)) / max(.2, secs); nice = C.nice(z) if C.nice and secs > .4 else 3.8
         far = max(0, abs(np.log2(h / note)) - (.5 if m == 'loud' else .33)); need = .5 if secs > 2.5 else .4 if secs > 1.2 else .25
-        bad = off * 2 + max(0, need - like) * 6 + far * 3 + max(0, 3.7 - nice) * 1.2 + max(0, pace - 21) * .3 + max(0, 5 - pace) * .4; q = dict(off=off, like=round(like, 2), hz=round(h), nice=round(nice, 2), pace=round(pace, 1), secs=round(secs, 2), heard=got, tries=n + 1)
+        bad = off * 2 + max(0, need - like) * 6 + far * 3 + max(0, sweet - nice) * 1.2 + max(0, pace - 21) * .3 + max(0, 5 - pace) * .4; brit = float(np.percentile(third(y, f), 10) / r3) if rs and secs > .5 else 1.; bad += max(0, .83 - brit) * 4; q = dict(off=off, like=round(like, 2), hz=round(h), nice=round(nice, 2), brit=round(brit, 2), pace=round(pace, 1), secs=round(secs, 2), heard=got, tries=n + 1)
         if best is None or bad < best[0]: best = (bad, y, q)
         if bad < .12: break
     if best is None: y = edges(C.act(t, x, 5, .7)); best = (9, y, dict(off=9, heard=C.hear(y)[0], tries=tries))
-    return finish(best[1], who, m), dict(best[2], bad=round(best[0], 2))
-name = lambda who, en, accent: hashlib.sha1(f'{who}|{spoken(en)}|{V[who]}|{accent}|1'.encode()).hexdigest()[:16]
+    return finish(best[1], C.V[who], m), dict(best[2], bad=round(best[0], 2))
+name = lambda who, en, accent: hashlib.sha1(f"{who}|{spoken(en)}|{(british if accent == 'uk' else speak).V[who]}|{accent}|1".encode()).hexdigest()[:16]
 def save(x, f): sf.write(f + '.wav', x, RATE); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1', f + '.mp3'], check=True); os.remove(f + '.wav')
 def learn(lines):   # words that aren't names just because they start a sentence
     for l in lines: PLAIN.update(w.lower() for w in re.findall(r"(?<=[a-z,] )[a-z']+", spoken(l['en'])))
 if __name__ == '__main__':
-    lines, (st, po, asr, spk, keep) = json.load(open(sys.argv[1])), sys.argv[2:7]; accent = sys.argv[7] if len(sys.argv) > 7 else 'ru'; learn(lines); os.makedirs(keep, exist_ok=True)
+    lines, (st, po, asr, spk, keep) = json.load(open(sys.argv[1])), sys.argv[2:7]; accent = sys.argv[7] if len(sys.argv) > 7 else 'uk'; learn(lines); os.makedirs(keep, exist_ok=True)
     only, packs = (set(filter(None, (sys.argv[i] if len(sys.argv) > i else '').split(','))) for i in (8, 9)); todo = [l for l in lines if (not only or l['who'] in only) and (not packs or l['pack'] in packs) and not os.path.exists(f"{keep}/{name(l['who'], l['en'], accent)}.mp3")]
-    todo.sort(key=lambda l: l['who']); print(len(todo), 'to record', flush=True); C = Cast(st, po, asr, spk, keep, accent) if todo else None; log = open(f'{keep}/log.txt', 'a'); t0 = time.time(); poor = done = 0
+    print(len(todo), 'to record', flush=True); C = Cast(st, po, asr, spk, keep, accent) if todo else None; log = open(f'{keep}/log.txt', 'a'); t0 = time.time(); poor = done = 0
     for i, l in enumerate(todo):
         x, q = record(C, l['who'], l['en']); save(x, f"{keep}/{name(l['who'], l['en'], accent)}"); poor += q['bad'] > .6; done += q.get('secs', 0); log.write(json.dumps({'who': l['who'], 'pack': l['pack'], 'en': l['en'], 'file': name(l['who'], l['en'], accent), **q}, ensure_ascii=False) + '\n'); log.flush()
         if i % 25 == 24: print(i + 1, f'{time.time() - t0:.0f}s for {done:.0f}s', poor, 'poor', flush=True)
