@@ -19,8 +19,8 @@ export const signs = (list) => {
 export const signAt = (id) => SIGNS[id] || [0, 0, 1, 1];
 // Everything with writing on it indoors: boards, price lists, the cloth on the card tables. One sheet, packed in rows.
 const BOARDS = {}; export const boardAt = (id) => BOARDS[id] || [0, 0, 1, 1];
-export const boards = (more = null) => {
-  const S = more ? 4096 : 2048, Q = more ? 4096 : 3584, [c, g] = canvas(S, Q); let X = 0, Y = 0, row = 0; g.fillStyle = '#222'; g.fillRect(0, 0, S, Q); g.textAlign = 'center'; g.textBaseline = 'middle';
+export const boards = (more = null, half = false) => {
+  const S = more ? 4096 : 2048, Q = more ? 4096 : 3584, K = half ? 0.5 : 1 /* a phone gets it at half the size */, [c, g] = canvas(S * K, Q * K); g.scale(K, K); let X = 0, Y = 0, row = 0; g.fillStyle = '#222'; g.fillRect(0, 0, S, Q); g.textAlign = 'center'; g.textBaseline = 'middle';
   const put = (id, w, h, fn) => { if (X + w > S) { X = 0; Y += row + 4; row = 0; } g.save(); g.translate(X, Y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); fn(w, h); g.restore(); BOARDS[id] = [(X + 2) / S, 1 - (Y + h - 2) / Q, (X + w - 2) / S, 1 - (Y + 2) / Q]; X += w + 4; row = Math.max(row, h); };
   const fit = (t, x, y, w, s, font, col) => { g.fillStyle = col; do { g.font = font.includes('Neucha') ? `${s}px Neucha` : `${font} ${s}px Oswald`; s -= 2; } while (g.measureText(t).width > w && s > 8); g.fillText(t, x, y); }, dirt = (w, h, k = 1) => { for (let i = 0; i < 50 * k; i++) { g.fillStyle = `rgba(${rnd() < 0.6 ? '30,20,10' : '230,220,200'},${rnd(0.13)})`; g.beginPath(); g.ellipse(rnd(w), rnd(h), rnd(1, 9), rnd(1, 5), rnd(3), 0, 7); g.fill(); } };
   fit.g = g; const sign = (id, lines, bg, fg, { w = 512, h = 128, font = '600', edge = true } = {}) => put(id, w, h, () => { g.fillStyle = bg; g.fillRect(0, 0, w, h); if (edge) { g.strokeStyle = fg; g.globalAlpha = 0.7; g.lineWidth = 4; g.strokeRect(9, 9, w - 18, h - 18); g.globalAlpha = 1; } const L = [].concat(lines), H = (h - 34) / L.length; L.forEach((t, i) => fit(t, w / 2, 17 + H * (i + 0.5) + Math.min(H, 110) * 0.09, w - 54, H * (L.length > 1 ? 0.8 : 0.92), font, fg)); dirt(w, h); });

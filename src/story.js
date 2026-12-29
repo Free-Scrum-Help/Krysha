@@ -95,6 +95,7 @@ export const chosen = () => !!picked && picked === next()?.id, pickNext = (on = 
 export const flag = () => { const j = MSK && !now.job && S.job > 0 && next(); if (!j) return null; const p = at(j.where); return { id: 'mission', x: p.x, z: p.z, name: `Next mission: ${j.sub}`, icon: 'flag', col: '#F6E94C', sort: 'mission', sub: j.sub, job: j }; };
 const between = (j) => {
   const p = at(j.where), y = G.car || G.you, d = far(y.x, y.z, p.x, p.z), on = chosen(); if (!G.mark?.fare) aim(on ? p : null); idleFor += G.dt; G.hud.job(on ? j.hint : idleFor < 16 ? `Take your time. When you’re ready for <b>${j.sub}</b>, ${input.touch ? 'choose its flag on the map' : 'press <b>N</b>, or choose its flag on the map'}.` : '');
+  if (!S.flags.yours && S.job > 1 && idleFor > 5) { S.flags.yours = 1; G.hud.page('Between missions the city’s yours. Go into the shops, buy one, earn some money, help somebody out. It’s all under Work in the menu.'); }
   if (soonT > 0) { soonT = d > 12 ? 0 : soonT - G.dt; return; } if (on && !G.hall && !G.fare?.in && d < (G.car ? 13 : 5.5) && (!G.car || Math.hypot(G.car.vx, G.car.vz) < 3)) start(j);
 };
 // Standing on the flag without having chosen it: it doesn't start until you say so

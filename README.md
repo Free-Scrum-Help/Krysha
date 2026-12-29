@@ -28,6 +28,11 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
 - Follow a story of 51 chapters, to one of six endings. There’s no calendar, only a time of day: as soon as one chapter’s done, the next is ready, and more people in town want a favour. Your father fell off the factory roof while he was clearing the snow, they say. It was May. Every place you look after knows a piece of what really happened.
 - Two more threads run through it. Five friends from school once swore they’d open a café by the sea, and there’s a department store, a bank and a casino between them and it. And there’s a voice on the radio at two in the morning, with a roof that leaks. Both of them change how yours ends.
 - Then play **Krysha 2**: Moscow, in October 2000. It’s on the title screen, or take the train at the end of the first one, whatever the ending, and bring what’s in your pockets. You get the rings, the radial streets and the river where they really are, at about a quarter of the size, with Red Square, the seven Stalin towers, three stations and ten metro stops. Ninety-six chapters in eight acts, from October 2000 to January 2012. You go to find out who had your father killed, and the order turns out to have come from the very top. So you start with one house, and work your way up until you’re the one who can put it right, if you can do it without turning into them. Six endings, depending on what you chose on the way. You can go back to any chapter from the menu.
+- Between missions, Moscow’s yours. The next one’s a yellow flag on the map: choose it when you’re ready, and there’s a line to it. Until then it waits.
+  - **Walk in.** Nearly nine hundred shop doors open: grocers, cafés, chemists, bookshops, hairdressers, internet cafés, slot halls, banks, bars, GUM, the casino, Arsen’s lock-up, a cellar where they fight, and the metro, with trains in it.
+  - **Earn some money.** Give lifts, drive a minibus round route 47, find cars to order, race after nine by Gorky Park, or work your way through eight men in the cellar. Buy a shawarma window, and then a sushi bar: the tills fill up while you’re out, and now and then somebody comes for them.
+  - **Spend it.** Three flats, a dozen cars, clothes, and a telephone the size of a brick that has your car brought round.
+  - **Help somebody.** Twenty favours for a painter, a yard-sweeper, a zoo vet, a singer and a man who used to drive the metro. One of them’s about a penguin.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
 
@@ -69,6 +74,10 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/venues.js`, `src/furnish.js` | The bar, the bank, the department store, the casino and the radio station: what’s in them |
 | `src/moscow.js`, `src/landmarks.js` | Moscow: the city, and the buildings you’d know it by |
 | `src/krysha2.js` | The running order of Krysha 2: every chapter, and the month it happens in |
+| `src/life.js` | Moscow between missions: which doors open, who’s behind them, where you live, the metro, and what’s buried where |
+| `src/work.js`, `src/business.js` | Ways to earn money there, and places that earn it for you |
+| `src/sides3.js` | The twenty Moscow favours |
+| `src/rooms-moscow.js`, `src/boards-moscow.js` | Moscow’s insides, and everything with writing on it in them |
 | `src/moscow1.js` to `moscow3.js`, `src/act2.js` to `act8.js` | The chapters themselves. `moscow1` is act one, `moscow2` and `moscow3` have the oldest chapters of the later acts, and the endings |
 | `src/kit.js`, `src/puzzles.js` | What those chapters are built from: driving somebody, following on foot, standing your ground, convoys, signatures, counting lorries, reading a typewriter ribbon |
 | `tools/moscow/build.py` | Draws `moscow/map.json` and two pictures from longitudes and latitudes |
@@ -123,6 +132,9 @@ python tools/test-game.py sides 0  # a bot does all hundred favours
 python tools/test-steal.py         # picks locks, gets plates, and does a dozen cars to order
 python tools/test-shops.py         # goes shopping, moves house, saves, comes back, and jumps over a bench
 python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both of the other threads
+python tools/test-moscow.py        # what went wrong in Moscow once, and mustn’t again
+python tools/test-free.py          # Moscow between missions: the flag waits, every sort of door opens, and everybody in every room does what they say
+python tools/test-work.py          # a bot does every sort of work, sees off every sort of trouble, and does the twenty favours
 python tools/test-aim.py           # does the pistol hit what the dot’s on, and nothing else
 python tools/test-lads.py          # do your lads keep up, get in and stay out of the way, and does the militsiya go home
 ```

@@ -1,7 +1,7 @@
 """Krysha 2 between missions: nothing starts by itself, every sort of door opens, and everybody behind a counter does what they say.
    python3 tools/test-free.py"""
-import sys, os, json; sys.path.insert(0, os.environ.get('BENCH', '/tmp/k/n'))
-from msk import game
+import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bench import moscow as game
 from playwright.sync_api import sync_playwright
 JS = """
 window.T = {

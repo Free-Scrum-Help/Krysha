@@ -8,7 +8,7 @@ import { Npc } from './crowd.js';
 import { world } from './people.js';
 import * as snd from './sound.js';
 import * as radio from './radio.js';
-let G, town = null, shut = 0; const Y = -60, VENUES = MSK ? { ...OLD, bank: { ...OLD.bank, name: 'A bank', where: 'front' }, store: { ...OLD.store, name: 'GUM', where: 'gum' }, casino: { ...OLD.casino, name: 'Casino Metelitsa-2' }, bar: { ...OLD.bar, where: 'front' }, ...ROOMS } : OLD, X0 = 1000, GAP = 100, LIST = [], BY = {}, crowds = {};
+let G, town = null, shut = 0; const Y = -60, VENUES = MSK ? { ...OLD, bank: { ...OLD.bank, name: 'A bank', where: 'front', go: 'Go into the bank', out: 'Back out to the street' }, store: { ...OLD.store, name: 'GUM', where: 'gum', out: 'Back out to the street' }, casino: { ...OLD.casino, name: 'Casino Metelitsa-2' }, bar: { ...OLD.bar, name: 'A bar', where: 'front', go: 'Go down to the bar', out: 'Back up to the street' }, ...ROOMS } : OLD, X0 = 1000, GAP = 100, LIST = [], BY = {}, crowds = {};
 // Keep the exit ahead of nearby conversations at the arrival point, allowing for rounding.
 const entryOffset = 1.1, exitPriorityRadius = entryOffset + 0.05;
 export const all = BY, at = (x) => (x > 900 ? LIST[Math.round((x - X0) / GAP)] || null : null), here = () => at(G.you.x);

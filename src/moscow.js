@@ -2,7 +2,7 @@
 // It answers to everything the town in the first part does, so that people, cars, fights and doors don't have to know which of the two they're in.
 import { moscowBoards } from './boards-moscow.js';
 import { prepareGiven } from './given.js';
-import { sure } from './assets.js';
+import { sure, load as loading } from './assets.js';
 import * as T from '../vendor/three.js';
 import { City } from './city.js';
 import { hex as G } from './mesher.js';
@@ -52,7 +52,7 @@ const STREETS = { 'Садовое кольцо': ['Garden Ring', 24, [0.1, 0.32,
 const where = (lon, lat) => [(lon - 37.6175) * 111320 * Math.cos((55.7535 * Math.PI) / 180) * D.scale, -(lat - 55.7535) * 111320 * D.scale];
 export class Moscow {
   constructor(scene, look) {
-    Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], hands: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {}, fronts: [] }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(moscowBoards); look.materials(); this.group = new T.Group(); scene.add(this.group);
+    Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], hands: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {}, fronts: [] }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(moscowBoards, loading.small); look.materials(); this.group = new T.Group(); scene.add(this.group);
     this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); dress(this, D, (x, z) => look1(ROAD, x, z)); this.lights(); this.floods();
   }
   // ── The ground, and what's under it ──

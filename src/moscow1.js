@@ -66,7 +66,7 @@ export const MOSCOW1 = [
       nyura: Forty dollars a month. No women, no guitars. The last one was a poet, and I’m still scrubbing. | Сорок долларов в месяц. Женщин не водить, на гитаре не играть. До тебя поэт жил, так я до сих пор отмываю.
       me: I’m quiet. | Я тихий.
       nyura: That’s what the quiet ones always say. | Все тихие так говорят.`);
-    S.car = 'semyorka'; S.cars = ['semyorka']; S.homes = ['mum']; S.home = 'mum';
+    S.car = 'semyorka'; S.cars = [...new Set(['semyorka', ...S.cars.filter((k) => k !== 'kopeyka')])]; if (!S.homes.includes('mum')) S.homes.unshift('mum'); S.home = 'mum';
     if (!A.gone) await talk(A, `
       arsen: Keep the car. I can’t drive it, and it cries if it stands. When you’re rich, you’ll remember Arsen. | Машину оставь себе. Мне за руль нельзя, а она стоять не любит, плачет. Разбогатеешь — вспомни Арсена.`);
   } },

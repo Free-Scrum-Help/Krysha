@@ -1,7 +1,7 @@
 """Krysha 2: the bot does every sort of work, every bit of trouble and all twenty favours.
    python3 tools/test-work.py [work|firm|side] [which choice] [only this id]"""
-import sys, os; sys.path.insert(0, os.environ.get('BENCH', '/tmp/k/n'))
-from msk import game
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bench import moscow as game
 from playwright.sync_api import sync_playwright
 WHAT = sys.argv[1] if len(sys.argv) > 1 else 'all'; CH = int(sys.argv[2]) if len(sys.argv) > 2 else 0; ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
 BOT = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bot.js')).read()
