@@ -1,3 +1,8 @@
+## Review update
+
+[19 replacement lines](review-19.mp3) from two new Candidate 1 sessions are indexed in the manifest. The remaining 453 entries are unchanged. The combined replacements score 0.80 at 96 Hz against the 100 Hz reference with same.py. Short individual lines vary. Please listen to «С поезда.» and «Мимо „Щита“.» in context, especially the proper name that automatic transcription spells phonetically. The two quieter sessions are unchanged. This is still a review asset.
+
+
 # Kostya — complete Part 2 review handover
 
 **472/472 distinct script lines represented in recorded review assets.** The last 31 unrecorded lines are now present in three short, whole-chapter recordings (33 lines including two neighbouring lines for chapter completeness). Same saved Candidate 1 voice, current dev script and reference `cc74768`. All 3 recordings pass the revised voice/pitch test.
