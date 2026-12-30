@@ -12,12 +12,32 @@ import { now, at, until, wait, go, todo, aim, cast, foe, free, gang, loose, beat
 let G; export const init = (g) => (G = g);
 const Z = () => ownerOf('zina') || cast('zina', at('zina', 1.5, -0.5));
 
+// The first thing anybody sees: the Moscow train coming in out of the fog, the brakes, a lad in a coat, and the town he's come back to
+const arrival = async (p, said) => {
+  const y = G.you, R = G.city.rolling; G.cutting = true; G.hud.hide(true); void G.hud.fade(true, 0); y.x = p.x + 40; y.z = p.z + 60; let T = 0, shook = 0; const on = () => ['use', 'space', 'hit'].some((k) => input.eat(k)), rest = (s) => { let t = 0; return until(() => (t += G.dt) >= s || on()); }; /* E, a click or a tap moves it along */
+  const sx = p.x - 8.4, film = (x, z, h, lx, ly, lz, fov) => (G.shot = { x, y: h, z, lx, ly, lz, cut: true, fov }), wife = cast('woman', { x: p.x + 1.4, z: p.z - 3.5, face: -1.4 }), man = cast('worker', { x: p.x - 1.2, z: p.z - 13, face: -0.6 }); for (const n of [wife, man]) { n.watch = false; n.fixed = true; }
+  const off = st.each((dt) => { T += dt;
+    if (T < 7) { const k = 192 - T * 12.4, nose = p.z - 52.4 + k; R.to(k); film(sx + 3.8, p.z + 52, 1.85, sx + 0.4, 2.35, Math.max(nose, p.z + 57), 46); if (nose < p.z + 64) { G.shake = 0.16; if (!shook++) snd.play('train'); } }
+    else if (T < 12) { const u = Math.min(1, (T - 7) / 4.2); R.to(24 * (1 - u) ** 2); film(p.x - 3, p.z + 14 + (T - 7) * 0.12, 2.7, p.x - 7, 2.25, p.z - 20, 54); if (T > 7.1 && shook < 1000) { shook = 1000; snd.play('brakes'); } }
+    else if (T < 200) { const u = Math.min(1, (T - 12) / 8); film(p.x + 3.2 - u * 0.75, p.z + 6.8 - u * 0.65, 2.92, p.x - 0.35, 2.58, p.z + 3.9, 39); }
+    else { const u = T - 200; film(p.x - 24 + u * 0.3, p.z + 40, 21 + u * 0.35, p.x + 46, 5, p.z - 10, 50); } });
+  await wait(0.2); snd.play('rails'); void G.hud.fade(false, 1400); await rest(1.7);
+  await st.say(said[0]);
+  if (T < 6) T = 7; /* somebody who's seen it before */ await until(() => T >= 11.9 || on()); y.x = p.x; y.z = p.z + 4; y.face = Math.PI / 2; y.hold('bag'); wife.fixed = man.fixed = false; st.walkOff(wife, 1, 0.8, 1.3); st.walkOff(man, 1, 0.5, 1.2); T = Math.max(T, 12); await rest(0.9);
+  await st.say(said[1]); await rest(0.5);
+  T = 200; G.hud.card('ДЕМБЕЛЬ', 'Coming home', 3.6); await rest(1); await st.say(said[2]); await rest(1.1);
+  await G.hud.fade(true, 450); off(); R.to(0); G.shot = null; G.cutting = false; G.hud.hide(false); G.arm(); void G.hud.fade(false, 600);
+};
+
 export const ACT1 = [
-  { id: 'home', at: 0, where: 'platform', title: 'ДЕМБЕЛЬ', sub: 'Coming home', run: async () => {
-    const p = at('platform'), y = G.you; y.x = p.x; y.z = p.z + 4; y.face = Math.PI / 2; cam.yaw = Math.PI / 2; snd.play('train'); S.hour = 9;
-    G.stone(5, { name: 'НИКОЛАЙ', nick: 'Дёмин', years: '1944 – 1990', look: 'father' });
-    const L = cast('lyokha', { x: -222, z: -34, face: -1.6 }); G.bring('kopeyka', -206.4, -30, 0, '#C8C2A8'); await wait(4.4);
-    await go('Your friend Lyokha’s waiting outside the station. Walk round to him.', L, 3.2);
+  { id: 'home', at: 0, where: 'platform', title: 'ДЕМБЕЛЬ', sub: 'Coming home', quiet: true, run: async () => {
+    const p = at('platform'), y = G.you; S.hour = 9; G.stone(5, { name: 'НИКОЛАЙ', nick: 'Дёмин', years: '1944 – 1990', look: 'father' });
+    const L = cast('lyokha', { x: -222, z: -34, face: -1.6 }); G.bring('kopeyka', -206.4, -30, 0, '#C8C2A8'); await arrival(p, [
+      'me: I left one country, and I’m coming back to another. Same train, though. Same cold tea. | Уезжал из одной страны, а возвращаюсь в другую. Поезд тот же. И чай такой же холодный.',
+      'me: Two years in the army. I got a coat, a ticket home, and a telegram about my father. | Два года в армии. Выдали шинель, билет домой и телеграмму про отца.',
+      'me: Zavodogorsk. Nobody gets off here by mistake. | Заводогорск. Здесь случайно не выходят.']);
+    y.x = p.x + 19.5; y.z = p.z + 33.5; y.face = cam.yaw = Math.atan2(L.x - y.x, L.z - y.z); cam.pitch = 0.12; y.hold('bag');
+    await go('That’s your friend <b>Lyokha</b>, waiting outside the station. Go over to him.', L, 3.2);
     await talk(L, `
       lyokha: Kostya! Two years! And you’re still wearing the coat! | Костян! Два года! И всё в той же шинели!
       me: They let you keep it. | Сказали: носи, не жалко.
