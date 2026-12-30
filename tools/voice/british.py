@@ -11,14 +11,14 @@ KOKORO = dict(alice=20, emma=21, isabella=22, lily=23, daniel=24, fable=25, geor
 V = {
     'me': P('lewis'),
     # The first town
-    'lyokha': P('p243', 0.92, fast=1.06), 'mum': P('emma', 1.0, f=1), 'zina': P('p268', 0.85, f=1), 'tolik': P('p256', 0.85), 'sanya': P('p258', 1.0), 'shurup': P('daniel', 1.042, fast=1.1),
+    'lyokha': P('p243', 0.92, fast=1.06), 'mum': P('emma', 1.0, f=1), 'zina': P('p268', 0.85, f=1), 'tolik': P('p256', 0.85), 'sanya': P('george', 0.92), 'shurup': P('daniel', 1.042, fast=1.1),
     'dima': P('p273', 1.035), 'sveta': P('p233', 1.07, f=1), 'palych': P('p256+p226', 1.0, rough=0.07), 'kastet': P('p226', 1.08, fast=1.05, rough=0.13), 'director': P('p259', 0.92), 'captain': P('p243+p259', 0.9),
-    'foreman': P('p274', 0.952, rough=0.08), 'mason': P('p274+p259', 0.9, fast=0.95, old=1, rough=0.07), 'teacher': P('p259', 1.0), 'changer': P('p273+p258', 1.0, fast=1.1),
+    'foreman': P('p274', 0.952, rough=0.08), 'mason': P('daniel', 0.888, fast=0.95, old=1, rough=0.07), 'teacher': P('p259', 1.0), 'changer': P('p273+p258', 1.0, fast=1.1),
     'lena': P('isabella', 1.07, f=1, fast=1.08), 'vera': P('isabella', 0.85, f=1, fast=0.95, old=1), 'klava': P('alice', 0.85, f=1, fast=0.95, old=1), 'nina': P('p231', 1.0, f=1),
     'genka': P('daniel', 1.08, fast=1.15, nose=1), 'gia': P('p226+p274', 0.9), 'slava': P('p274', 0.92, fast=1.05), 'rimma': P('p250', 0.85, f=1), 'raisa': P('emma', 0.85, f=1, fast=1.06),
-    'semyonych': P('p258+p278', 0.9, fast=0.95, old=1), 'edik': P('p273+p258', 1.035, fast=1.12), 'lyuda': P('alice', 0.92, f=1, fast=1.06), 'doctor': P('p244', 1.0, f=1, fast=1.06),
+    'semyonych': P('p258+p278', 0.9, fast=0.95, old=1), 'edik': P('p273+p258', 1.035, fast=1.12), 'lyuda': P('p231', 0.88, f=1, fast=1.06), 'doctor': P('p244', 1.0, f=1, fast=1.06),
     'vovka': P('george', 1.18, fast=1.08), 'pasha': P('p258', 0.92), 'misha': P('p258', 0.952, fast=0.95), 'tyoma': P('p226', 1.118, fast=1.05), 'ryzhy': P('p273', 1.0, fast=1.1), 'marat': P('p243', 0.952),
-    'inga': P('isabella', 1.0, f=1), 'valentin': P('p243+p259', 0.965), 'katya': P('p268', 0.92, f=1, near=1), 'tamara': P('p231+p257', 1.0, f=1), 'boris': P('p256+p278', 0.931, rough=0.07),
+    'inga': P('isabella', 1.0, f=1), 'valentin': P('p243+p259', 0.965), 'katya': P('p268', 0.92, f=1, near=1), 'tamara': P('lily', 0.952, f=1), 'boris': P('p256+p278', 0.931, rough=0.07),
     'zhora': P('p256', 0.88, rough=0.1), 'diktor': P('p226+p274', 1.035, mic=1), 'vova': P('p226+p274', 0.931, fast=1.04, rough=0.08, mic=1), 'kristina': P('alice', 1.0, f=1, fast=1.12, mic=1),
     'gosha': P('p259', 1.035, fast=1.06, mic=1),
     # People in the street, in either town
@@ -27,11 +27,11 @@ V = {
     'drunk': P('p258', 1.035, fast=0.9, rough=0.08, drunk=1), 'militsiya': P('p226', 1.035, fast=1.05), 'radio': P('p268', 1.0, f=1, fast=1.04, radio=1),
     # Moscow
     'lavrova': P('p231', 0.92, f=1, fast=0.96), 'arsen': P('p226', 1.0, fast=1.08), 'grachyov': P('p274', 1.0, fast=0.95), 'zhenya': P('lily', 1.07, f=1, fast=1.08), 'tanya': P('p250', 1.0, f=1, fast=1.08),
-    'lebedev': P('p274+p259', 1.0), 'judge': P('p244', 0.85, f=1, fast=0.98), 'rudakov': P('p256', 1.118, rough=0.08), 'nyura': P('p231+p257', 0.9, f=1, fast=1.02, old=1), 'rosa': P('emma', 1.07, f=1, old=1),
+    'lebedev': P('p274+p259', 1.0), 'judge': P('p276', 0.85, f=1, fast=0.98), 'rudakov': P('p256', 1.118, rough=0.08), 'nyura': P('p231+p257', 0.9, f=1, fast=1.02, old=1), 'rosa': P('emma', 1.07, f=1, old=1),
     'belova': P('isabella', 0.92, f=1, fast=1.08), 'pilyugin': P('p273', 0.952, fast=1.06, old=1), 'senka': P('daniel', 1.118, fast=1.1), 'orlov': P('p243+p259', 1.0, fast=1.05), 'karelin': P('p259', 0.952),
-    'five': P('p259', 0.952, radio=1), 'masha': P('p257', 1.07, f=1, young=1.16), 'potapov': P('p274', 1.035, nose=1), 'engineer': P('p274+p259', 1.035, old=1), 'keeper': P('p243+p259', 0.931),
+    'five': P('p259', 0.952, radio=1), 'masha': P('p257', 1.07, f=1, young=1.16), 'potapov': P('p258', 1.09, nose=1), 'engineer': P('p274+p259', 1.035, old=1), 'keeper': P('p243+p259', 0.931),
     'stroev': P('p243', 1.118, fast=1.06), 'host': P('p276', 1.07, f=1), 'double': P('p243+p259', 1.035, fast=1.06), 'yegorych': P('p258+p278', 0.931, fast=0.95, old=1, rough=0.08),
-    'inspector': P('p273+p258', 0.931), 'alina': P('p233+p257', 1.0, f=1), 'operator': P('p231', 0.85, f=1, fast=0.96, old=1), 'typist': P('p244', 1.07, f=1), 'porter': P('p256+p226', 1.035, old=1),
+    'inspector': P('p273+p258', 0.931), 'alina': P('p233+p257', 1.0, f=1), 'operator': P('p233', 1.05, f=1, fast=0.96, old=1), 'typist': P('p244', 1.07, f=1), 'porter': P('p256+p226', 1.035, old=1),
     'lyova': P('p273+p258', 0.9), 'rinat': P('p274+p259', 0.931, fast=0.96), 'elvira': P('p233+p231', 1.0, f=1), 'zhanna': P('p257', 1.0, f=1, fast=1.08), 'sanych': P('p274', 1.118, fast=0.95, old=1),
     'lydia': P('p231', 1.035, f=1, fast=0.94, old=1), 'galya': P('emma', 1.035, f=1), 'grisha': P('p256+p226', 0.931), 'valya': P('isabella', 0.952, f=1, fast=1.06), 'valet': P('p274+p259', 0.965, fast=1.14),
     'ferrari': P('p273', 0.888, fast=1.12), 'kuzmich': P('p256+p226', 0.9, fast=0.96, old=1, rough=0.08),

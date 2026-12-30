@@ -14,9 +14,9 @@ from num2words import num2words
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import british, speak; from speak import bell
 from same import person
-RATE = 24000
+RATE = 24000; THREADS = int(os.environ.get('THREADS', 2))
 # How to say the names. English readers get these wrong if they're left as they are.
-SAY = [(r'\bLyokha', 'Lyoha'), (r'\bKrysha\b', 'Kreesha'), (r'\bkrysha\b', 'kreesha'), (r'\bShchit\b', 'Shcheet'), (r'\bBumer', 'Boomer'), (r'\bGUM\b', 'Goom'), (r'\bGia\b', 'Ghia'), (r'\bGenka\b', 'Ghenka'), (r'\bGennady\b', 'Ghennady'), (r'\bPalych\b', 'Pahlich'), (r'\bShurup\b', 'Shoo-roop'),
+SAY = [(r'\bLyokha', 'Lyoha'), (r'\bK\. N\.', 'Kay Enn.'), (r'\bKrysha\b', 'Kreesha'), (r'\bkrysha\b', 'kreesha'), (r'\bShchit\b', 'Shcheet'), (r'\bBumer', 'Boomer'), (r'\bGUM\b', 'Goom'), (r'\bGia\b', 'Ghia'), (r'\bGenka\b', 'Ghenka'), (r'\bGennady\b', 'Ghennady'), (r'\bPalych\b', 'Pahlich'), (r'\bShurup\b', 'Shoo-roop'),
        (r'\bGrachyov\b', 'Grachoff'), (r'\bDyomin', 'Dyomin'), (r'\bLebedev\b', 'Lebedeff'), (r'\bOrlov\b', 'Orloff'), (r'\bPetrov\b', 'Petroff'), (r'\bRyabov\b', 'Ryaboff'), (r'\bStroev\b', 'Stroyeff'), (r'\bVitya\b', 'Veetya'), (r'\bMisha\b', 'Meesha'), (r'\bSklif\b', 'Skleef'), (r'\bKopeyka\b', 'Kopayka'), (r'\bShestisoty\b', 'Shesti-soty'),
        (r'\bGrisha\b', 'Greesha'), (r'\b([Mm])ilitsiya\b', r'\1ilitsia'), (r'\bSeryozha\b', 'Seryozha'), (r'\bRyzhy\b', 'Reezhy'), (r'\bNyura\b', 'Nyoora'), (r'\bLida\b', 'Leeda'), (r'\bPyotr\b', 'Pyotr'), (r'\bIlyich\b', 'Ilyeech'), (r'\bTyumen\b', 'Tyoomen'), (r'\bTula\b', 'Toola'), (r'\bFyodor\b', 'Fyodor'), (r'\bGusev\b', 'Goosseff'),
        (r'\bN\. Dyomin', 'N Dyomin'), (r'“?Dyomin, K\. N\.', 'Dyomin, K N.'), (r'Dyomin, N\.', 'Dyomin, N.'), (r'\bA\.K\.', 'A K.'), (r'\b([Rr])oom 412', r'\1oom four twelve'), (r'23:56', 'Twenty-three fifty-six'), (r'Diskoteka 128', 'Diskoteka one two eight'), (r'six-P-three-S', 'six P three S'), (r'\bBMW\b', 'B M W'), (r'\bX-ray\b', 'X-ray'),
@@ -38,7 +38,7 @@ def intro(w, m, accent): return BRITISH[m] if accent == 'uk' and w != 'me' else 
 def mood(t): n = max(1, len(re.findall(r'[.!?…]+', t))); return 'loud' if t.count('!') / n >= .5 else 'soft' if '…' in t else 'calm'
 class Super:   # Supertonic, run directly, so that it can be told which accent to have
     def __init__(s, d):
-        o = ort.SessionOptions(); o.intra_op_num_threads = 2; s.N = {k: ort.InferenceSession(f'{d}/{k}.int8.onnx', o, providers=['CPUExecutionProvider']) for k in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder')}
+        o = ort.SessionOptions(); o.intra_op_num_threads = THREADS; s.N = {k: ort.InferenceSession(f'{d}/{k}.int8.onnx', o, providers=['CPUExecutionProvider']) for k in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder')}
         s.ix = np.fromfile(f'{d}/unicode_indexer.bin', np.int32); c = json.load(open(f'{d}/tts.json')); s.rate = c['ae']['sample_rate']; k = c['ttl']['chunk_compress_factor']; s.hop, s.dim = c['ae']['base_chunk_size'] * k, c['ttl']['latent_dim'] * k
         b = open(f'{d}/voice.bin', 'rb').read(); n = np.frombuffer(b[:48], np.int64); k = int(n[:3].prod()); x = np.frombuffer(b[48:], np.float32); s.A, s.B = x[:k].reshape(n[:3]), x[k:].reshape(n[3:])
     def say(s, t, mix, speed, accent, seed=0, steps=20):
@@ -49,8 +49,8 @@ class Super:   # Supertonic, run directly, so that it can be told which accent t
         return s.N['vocoder'].run(None, {'latent': x})[0].reshape(-1)[:int(d * s.rate)].astype(np.float32)
 def pocket(d):
     f = lambda n: next(p for p in (f'{d}/{n}.onnx', f'{d}/{n}.int8.onnx') if os.path.exists(p))
-    return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=f('lm_flow'), lm_main=f('lm_main'), encoder=f('encoder'), decoder=f('decoder'), text_conditioner=f('text_conditioner'), vocab_json=f'{d}/vocab.json', token_scores_json=f'{d}/token_scores.json'), num_threads=2)))
-def listener(d): f = lambda n: next(f'{d}/{q}' for q in sorted(os.listdir(d)) if q.startswith(n) and q.endswith(('.onnx', '.txt'))); return so.OfflineRecognizer.from_transducer(encoder=f('encoder'), decoder=f('decoder'), joiner=f('joiner'), tokens=f('tokens'), num_threads=2, model_type='nemo_transducer')
+    return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=f('lm_flow'), lm_main=f('lm_main'), encoder=f('encoder'), decoder=f('decoder'), text_conditioner=f('text_conditioner'), vocab_json=f'{d}/vocab.json', token_scores_json=f'{d}/token_scores.json'), num_threads=THREADS)))
+def listener(d): f = lambda n: next(f'{d}/{q}' for q in sorted(os.listdir(d)) if q.startswith(n) and q.endswith(('.onnx', '.txt'))); return so.OfflineRecognizer.from_transducer(encoder=f('encoder'), decoder=f('decoder'), joiner=f('joiner'), tokens=f('tokens'), num_threads=THREADS, model_type='nemo_transducer')
 LATER = ('radio', 'mic', 'drunk')   # what's done to the sound afterwards, not part of the person
 def age(x, v):   # an old voice shakes, and a rough one's had a lifetime of Belomor
     t = np.arange(len(x)) / RATE
@@ -66,7 +66,7 @@ def third(y, f=False):
 RS = re.compile(r"[aeiou]r(?![aeiouyr])|[aeiou]re\b(?! [aeiou])|[aeiou]r\b(?! [aeiou])", re.I)
 class Cast:
     def __init__(s, st, po, asr, spk, keep, accent):
-        s.V = british.V if accent == 'uk' else speak.V; s.S, s.P, s.R, s.M, s.keep, s.accent = british.British(st) if accent == 'uk' else Super(st), pocket(po), listener(asr), so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=spk, num_threads=2)), keep, accent; os.makedirs(f'{keep}/who', exist_ok=True); s.known = {}
+        s.V = british.V if accent == 'uk' else speak.V; s.S, s.P, s.R, s.M, s.keep, s.accent = british.British(st) if accent == 'uk' else Super(st), pocket(po), listener(asr), so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=spk, num_threads=THREADS)), keep, accent; os.makedirs(f'{keep}/who', exist_ok=True); s.known = {}
         try: import utmos; s.nice = utmos.score
         except ImportError: s.nice = None
     def who(s, w, m):   # one of their three samples, made the first time it's wanted
@@ -93,7 +93,7 @@ class Cast:
 # ── Were those the words? ── Names are let through however they're heard, and so are two ways of writing the same sound.
 SAME = [('roubles', 'rubles'), ('rouble', 'ruble'), ('kopecks', 'kopeks'), ('kopeck', 'kopek'), ('mum', 'mom'), ('mums', 'moms'), ('metre', 'meter'), ('litre', 'liter'), ('litres', 'liters'), ('favour', 'favor'), ('favourite', 'favorite'), ('honour', 'honor'), ('harbour', 'harbor'), ('plough', 'plow'), ('whisky', 'whiskey'), ('jewellery', 'jewelry'), ('moustache', 'mustache'), ('doughnut', 'donut'), ('draught', 'draft'), ('draughty', 'drafty'), ('storeyed', 'storied'), ('yoghurt', 'yogurt'), ('aluminium', 'aluminum'), ('apologise', 'apologize'), ('recognise', 'recognize'), ('realise', 'realize'), ('organised', 'organized'), ('travelling', 'traveling'), ('travelled', 'traveled'), ('cancelled', 'canceled'), ('modelled', 'modeled'), ('defence', 'defense'), ('offence', 'offense'), ('practising', 'practicing'), ('spelt', 'spelled'), ('learnt', 'learned'), ('burnt', 'burned'), ('dreamt', 'dreamed'), ('oh', 'o'), ('ah', 'uh'), ('gonna', 'going'), ('tonnes', 'tons'), ('tonne', 'ton'), ('ok', 'okay'), ('mister', 'mr'), ('goodbye', 'bye'), ('metres', 'meters'), ('kilometres', 'kilometers'), ('centre', 'center'), ('colour', 'color'), ('grey', 'gray'), ('storeys', 'stories'), ('storey', 'story'), ('pyjamas', 'pajamas'), ('shh', 'sh'), ('theatre', 'theater'), ('programme', 'program'), ('cheque', 'check'), ('kerb', 'curb'), ('tyre', 'tire'), ('tyres', 'tires'), ('neighbour', 'neighbor'), ('neighbours', 'neighbors'), ('licence', 'license'), ('grandad', 'granddad'), ('goalie', 'goaly'), ('alright', 'all right')]
 FLAT = {b: a for a, b in SAME if ' ' not in b}
-ALIKE = [set(q.split()) for q in ("their there they're", "your you're", "its it's", "to too two", "whose who's", "right write", "would wood", "hole whole", "won one", "for four", "no know", "new knew", "our hour are", "buy by bye", "meet meat", "piece peace", "wait weight", "week weak", "sun son", "red read", "sale sail", "steal steel", "here hear", "eight ate", "wear where", "mail male", "past passed", "allowed aloud", "bored board", "brake break", "were we're", "he's his", "banks bank's", "then than", "of off", "lads lad's", "cafe café", "ah uh a")]
+ALIKE = [set(q.split()) for q in ("their there they're", "your you're", "its it's", "to too two", "whose who's", "right write", "would wood", "hole whole", "won one", "for four", "no know", "new knew", "our hour are", "buy by bye", "meet meat", "piece peace", "wait weight", "week weak", "sun son", "red read", "sale sail", "steal steel", "here hear", "eight ate", "wear where", "mail male", "past passed", "allowed aloud", "bored board", "brake break", "were we're", "he's his", "banks bank's", "then than", "of off", "flour flower", "storeys stories", "stork stalk", "queue cue", "residents residence", "councillor counselor counsellor", "councillors counselors counsellors", "drawer draw", "which witch", "way's weighs", "i'm am", "their there", "stairs stares", "plain plane", "hall haul", "board bored", "sweet suite", "kilometres kilometers", "metres meters", "want wanna", "sat sad", "lads lad's", "cafe café", "ah uh a")]
 LONG = {"would've": 'would have', "could've": 'could have', "should've": 'should have', "that'll": 'that will', "who'll": 'who will', "there'll": 'there will', "it'll": 'it will', "nobody'd": 'nobody would', "nobody'll": 'nobody will', "somebody'll": 'somebody will', "everybody'll": 'everybody will', "tonight": 'to night', "today": 'to day', "tomorrow": 'to morrow', "anybody": 'any body', "cannot": 'can not', "gonna": 'going to'}
 def words(t, heard=False):
     t = t.lower().replace('’', "'").replace('all right', 'alright').replace('-', ' ').replace('per cent', '%').replace('percent', '%').replace('%', ' percent ').replace('$', ' dollars '); t = re.sub(r'(\d),(\d)', r'\1\2', t); return [FLAT.get(q, q) for w in re.findall(r"[a-z0-9'é]+", t) for q in LONG.get(w, w).split()]
@@ -159,10 +159,11 @@ def finish(x, v, m):   # levels, and whatever they're talking through
 # The very beginning's what goes wrong most, and a word or two by itself comes out badly, so they say something else first, and that's cut off
 BEFORE = dict(calm="Well, now you know. ", loud="Stop right there! ", soft="I don't know. ")
 AGAIN = int(os.environ.get('AGAIN', 0))   # for having another go at the ones that didn't come out
-def record(C, who, en, tries=7):
-    t, m = spoken(en), mood(en); x, me, note, sweet, r3 = C.who(who, m); him = me; rs = C.accent == 'uk' and bool(RS.search(t)); f = 'f' in C.V[who]; sweet = min(3.7, sweet - .2); free = names(t); short = len(t.split()) < 5; best = None; heard = {}
+if AGAIN > 3: BEFORE = dict(calm="That is all I know. ", loud="Now look at this mess! ", soft="I'm not sure. ")   # the usual one got stuck to a few of them
+def take(C, who, en, m, tries=7, lead=False):
+    t = spoken(en); x, me, note, sweet, r3 = C.who(who, m); him = me; rs = C.accent == 'uk' and bool(RS.search(t)); f = 'f' in C.V[who]; sweet = min(3.7, sweet - .2); free = names(t); short = len(t.split()) < 5; best = None; heard = {}
     for n in range(tries):
-        pre = BEFORE[m] if (n < tries - 2 if short else n % 2) else ''; y = C.act(pre + t, x, 11 * n + len(t) + 1000 * AGAIN, (.5, .5, .35, .6, .5, .7, .4)[n % 7])
+        pre = BEFORE[m] if (n < tries - 2 if short or lead else n % 2) else ''; y = C.act(pre + t, x, 11 * n + len(t) + 1000 * AGAIN, (.5, .5, .35, .6, .5, .7, .4)[n % 7])
         if pre:
             _, marks = C.hear(y); y = cut(y, marks, len(pre.split()))
             if y is None or len(y) < .15 * RATE: continue
@@ -174,7 +175,17 @@ def record(C, who, en, tries=7):
         said = heard.get(got, 0) + 1; heard[got] = said
         if best[0] < (.12 if n < 2 else .3 if n < 4 else .5) or (said > 1 and best[0] < 2.3): break   # heard the same way twice, it's most likely the listener
     if best is None: y = edges(C.act(t, x, 5, .7)); best = (9, y, dict(off=9, heard=C.hear(y)[0], tries=tries))
-    return finish(best[1], C.V[who], m), dict(best[2], bad=round(best[0], 2))
+    return best
+def record(C, who, en):
+    m = mood(en); part = re.split(r'(?<=[.!?…])(?<!\b[A-Z]\.)\s+(?=[A-ZА-Я“])', en) if os.environ.get('PIECES') else [en]
+    part = [p for p in part if re.search(r'\w', p)]
+    if len(part) < 2: bad, y, q = take(C, who, en, m, lead=len(part) and bool(os.environ.get('PIECES')))
+    else:   # a line that won't come out whole: a sentence at a time, and then put together
+        got = [take(C, who, p, m, 6, True) for p in part]; y = []
+        for p, (_, x, _) in zip(part, got): e = np.sqrt(np.convolve(x * x, np.ones(480) / 480, 'same')); y += [x * .1 / np.sqrt((e[e > e.max() * .15] ** 2).mean()), np.zeros(int(RATE * (.34 if p.endswith('…') else .2 if p[-1] in '!?' else .26)), np.float32)]
+        y = np.concatenate(y[:-1]); k = [q for _, _, q in got]; q = dict(k[0], **{w: round(f(z[w] for z in k if w in z), 2) for w, f in dict(off=sum, like=min, nice=min, brit=min, pace=max, secs=sum, tries=sum).items()}, heard=' '.join(z['heard'] for z in k), parts=len(part))
+        bad = q['off'] * 2 + max(b - z['off'] * 2 for b, _, z in got)
+    return finish(y, C.V[who], m), dict(q, bad=round(bad, 2))
 name = lambda who, en, accent: hashlib.sha1(f"{who}|{spoken(en)}|{(british if accent == 'uk' else speak).V[who]}|{accent}|1".encode()).hexdigest()[:16]
 def save(x, f): sf.write(f + '.wav', x, RATE); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1', f + '.mp3'], check=True); os.remove(f + '.wav')
 def learn(lines):   # words that aren't names just because they start a sentence
@@ -182,8 +193,11 @@ def learn(lines):   # words that aren't names just because they start a sentence
 if __name__ == '__main__':
     lines, (st, po, asr, spk, keep) = json.load(open(sys.argv[1])), sys.argv[2:7]; accent = sys.argv[7] if len(sys.argv) > 7 else 'uk'; learn(lines); os.makedirs(keep, exist_ok=True)
     only, packs = (set(filter(None, (sys.argv[i] if len(sys.argv) > i else '').split(','))) for i in (8, 9)); todo = [l for l in lines if (not only or l['who'] in only) and (not packs or l['pack'] in packs) and not os.path.exists(f"{keep}/{name(l['who'], l['en'], accent)}.mp3")]
-    print(len(todo), 'to record', flush=True); C = Cast(st, po, asr, spk, keep, accent) if todo else None; log = open(f'{keep}/log.txt', 'a'); t0 = time.time(); poor = done = 0
+    print(len(todo), 'to record', flush=True); left = len(todo); room = float(os.environ.get('ROOM', 1e9))   # it takes more and more memory: with ROOM (in MB) it stops when it's had that much, and you run it again for the rest
+    C = Cast(st, po, asr, spk, keep, accent) if todo else None; log = open(f'{keep}/log.txt', 'a'); t0 = time.time(); poor = done = 0
     for i, l in enumerate(todo):
         x, q = record(C, l['who'], l['en']); save(x, f"{keep}/{name(l['who'], l['en'], accent)}"); poor += q['bad'] > .6; done += q.get('secs', 0); log.write(json.dumps({'who': l['who'], 'pack': l['pack'], 'en': l['en'], 'file': name(l['who'], l['en'], accent), **q}, ensure_ascii=False) + '\n'); log.flush()
+        left -= 1; full = int(open('/proc/self/statm').read().split()[1]) / 256 > room if room < 1e9 else False
+        if full: break
         if i % 25 == 24: print(i + 1, f'{time.time() - t0:.0f}s for {done:.0f}s', poor, 'poor', flush=True)
-    print('done', len(todo), f'{time.time() - t0:.0f}s for {done:.0f}s', poor, 'poor', flush=True)
+    print('more to do' if left else 'all done', left, f'{time.time() - t0:.0f}s for {done:.0f}s', poor, 'poor', flush=True)
