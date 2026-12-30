@@ -1,5 +1,6 @@
 """Has a bot live through the whole story in a real browser, and says what it saw.
    pip install playwright, then:  python tools/test-game.py [which choice to prefer: 0, 1 or 2]
+   With TONGUE=en in front, they speak English.
    Or every favour people ask for:  python tools/test-game.py sides [choice] [from] [to]
 """
 import functools, http.server, os, pathlib, sys, threading, time
@@ -31,7 +32,7 @@ def sides(p):
         if not r[0] or r[1]: bad.append(f'{id} {r[1][:200]}'); print('   ' + '\n   '.join(p.evaluate('__k.bot.log.slice(-7)')), flush=True)
         p.evaluate("()=>{const G=__k;G.story.fail();G.hud.fade(false,1)}"); p.evaluate(RUN, [45, '', 'false'])
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); c = b.new_context(viewport={'width': 640, 'height': 360}); c.add_init_script("localStorage.setItem('krysha.quality','0')"); p = c.new_page()
+    b = pw.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); c = b.new_context(viewport={'width': 640, 'height': 360}); c.add_init_script("localStorage.setItem('krysha.quality','0')"); c.add_init_script(f"localStorage.setItem('krysha.tongue','\"{os.environ.get('TONGUE', 'ru')}\"')"); p = c.new_page()
     p.on('pageerror', lambda e: bad.append(str(e.stack or e))); p.on('console', lambda m: bad.append(m.text) if m.type == 'error' else None); p.goto(f'http://127.0.0.1:{srv.server_port}/?dev'); p.wait_for_selector('text=Get off the train', timeout=120000); p.click('text=Get off the train'); time.sleep(1.5)
     (sides if SIDES else story)(p)
 print('\n'.join(['WRONG ' + x[:500] for x in bad]) or 'No problems.'); sys.exit(bool(bad))

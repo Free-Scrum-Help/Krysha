@@ -34,7 +34,7 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
   - **Spend it.** Three flats, a dozen cars, clothes, and a telephone the size of a brick that has your car brought round.
   - **Help somebody.** Twenty favours for a painter, a yard-sweeper, a zoo vet, a singer and a man who used to drive the metro. One of them’s about a penguin.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
-- Hear everybody speak Russian, each in their own voice, with subtitles in English, Russian or both.
+- Hear everybody speak Russian or English, each in their own voice, with subtitles in English, Russian or both. You choose on the first screen, or in Settings.
 
 ## What's real
 
@@ -116,7 +116,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 
 ## Changing what people say
 
-Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не ходи, Костя.` Change the Russian and it has to be recorded again. `tools/voice/README.md` says how. A line without a recording still works, it's just silent.
+Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не ходи, Костя.` Change either and that language has to be recorded again. `tools/voice/README.md` says how. A line that isn't recorded in English is said in Russian, and one that isn't recorded in Russian is silent.
 
 ## The realistic street
 

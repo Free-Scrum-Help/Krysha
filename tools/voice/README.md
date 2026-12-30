@@ -31,6 +31,8 @@ python tools/voice/pack_en.py lines-en.json <that folder>
 
 - It only records what's new or changed. All of it takes about five hours. `log.txt` says what it heard.
 - Every take's checked four ways: the right words, the same person, how natural it is, and whether it's still British. That last one matters: a voice that's called British can come out American, and it's the r's that give it away.
+- Some lines won't come out right however often you ask, usually because a first word gets swallowed. Take those recordings away and run it again with `PIECES=1 AGAIN=1` in front: it records them a sentence at a time and puts them together. A different number after `AGAIN` gives different takes.
+- It takes more and more memory as it goes. `ROOM=3500` makes it stop when it's had that many megabytes, so run it again until it says `all done`.
 - Names are spelt out near the top of `speak_en.py`. If one's said wrong, change it there.
 - `AGAIN=1` has a different go at whatever isn't there, for lines that came out badly and were deleted.
 - The recordings go in `voice/en`. The choice only shows in Settings once there are some, and a line that isn't recorded is said in Russian.
