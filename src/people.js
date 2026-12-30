@@ -1,7 +1,7 @@
 // People: real bodies, dressed for the job, moving the way somebody once really moved.
 import * as T from '../vendor/three.js';
 import { lit } from './light.js';
-import { shape, picture, load } from './assets.js';
+import { shape, picture, load, later } from './assets.js';
 import { LOOKS, SUMMER, read } from './cast.js';
 import { clamp, lerp, rnd } from './state.js';
 import { hatOn, collarOn, chainOn } from './hats.js';
@@ -49,7 +49,11 @@ const timing = (r) => {
 };
 // Something made to measure: a look that isn't in the cast list, ready to wear once this comes back
 export const tailor = async (id, spec) => { if (!ready[id]) ready[id] = [await dress(read(spec))]; return id; };
-export const prepare = async () => { moves = await shape('moves'); await Promise.all(Object.entries(everyLook).map(async ([k, l]) => { ready[k] = await Promise.all(l.map(dress)); if (SUMMER[k]) ready[k + '_'] = await Promise.all(SUMMER[k].map((s) => dress(read(s)))); })); timing(rigs.M); };
+const gather = async (k, few) => { const a = []; await Promise.all(everyLook[k].map(async (o, i) => { if (!few || few.includes(i)) a[i] = await dress(o); })); const b = !few && SUMMER[k] && await Promise.all(SUMMER[k].map((s) => dress(read(s)))); ready[k] = a; if (b) ready[k + '_'] = b; };
+// `first`: who's needed straight away, if it isn't everybody, and which of them: { man: [0, 3] }
+export const prepare = async (first) => { moves = await shape('moves'); const all = Object.keys(everyLook), now = first ? Object.keys(first) : all; await Promise.all(now.map((k) => gather(k, first && first[k]))); if (first) for (const k of [...now, ...all.filter((q) => !now.includes(q))]) later(() => gather(k));  timing(rigs.M); };
+// Of these, the ones who've arrived
+export const has = (k) => !!ready[k], here = (L) => { const q = L.filter((k) => ready[k]); return q.length ? q : L; };
 
 let shadowGeo, shadowMat; const getShadow = () => { if (shadowGeo) return [shadowGeo, shadowMat]; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), q = g.createRadialGradient(32, 32, 4, 32, 32, 30); q.addColorStop(0, 'rgba(0,0,0,0.5)'); q.addColorStop(0.5, 'rgba(0,0,0,0.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); shadowGeo = new T.PlaneGeometry(0.85, 0.85).rotateX(-PI / 2); shadowMat = new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false }); return [shadowGeo, shadowMat]; };
 
@@ -66,7 +70,7 @@ export class Person {
     this.now = null; this.was = null; this.mix = 1; this.go(this.base()); this.body.rotation.y = 0;
   }
   wear(look, n) {
-    this.warm = world.warm;     const all = (world.warm && ready[look + '_']) || ready[look] || ready.leather, v = all[n ?? Math.floor(rnd(all.length))]; for (const m of this.meshes || []) m.removeFromParent(); this.root?.removeFromParent(); this.skeleton?.dispose(); this.look = look; this.made = v; const r = (this.rig = v.rig); this.o = { female: r.female, big: v.o.big, wide: 1 + v.o.wide * 0.05, old: look === 'babushka' }; this.tall = v.o.big;
+    this.warm = world.warm;     const all = (world.warm && ready[look + '_']) || ready[look] || ready.leather, v = all[n ?? Math.floor(rnd(all.length))] || all.find(Boolean); for (const m of this.meshes || []) m.removeFromParent(); this.root?.removeFromParent(); this.skeleton?.dispose(); this.look = look; this.made = v; const r = (this.rig = v.rig); this.o = { female: r.female, big: v.o.big, wide: 1 + v.o.wide * 0.05, old: look === 'babushka' }; this.tall = v.o.big;
     this.bones = r.loc.map((l, i) => { const b = new T.Bone(); l.decompose(b.position, b.quaternion, b.scale); b.userData.rest = b.quaternion.clone(); b.userData.bind = new T.Quaternion().setFromRotationMatrix(r.world[i]); b.matrixAutoUpdate = false; b.updateMatrix(); return b; }); r.bones.forEach((b, i) => b.p >= 0 && this.bones[b.p].add(this.bones[i])); this.root = this.bones[0]; this.fig.add(this.root); this.skeleton = new T.Skeleton(this.bones, r.bind);
     this.meshes = v.parts.map(({ k, g, m }) => { const s = new T.SkinnedMesh(g, m); s.bind(this.skeleton, new T.Matrix4()); s.castShadow = k !== 'glasses'; s.receiveShadow = true; s.frustumCulled = false; s.name = k; this.fig.add(s); return s; }); const on = (list, bone) => { for (const { g, m } of list) { const h = new T.Mesh(g, m), i = r.at[bone]; h.matrixAutoUpdate = false; h.matrix.copy(r.bind[i]); h.castShadow = true; h.receiveShadow = true; h.frustumCulled = false; this.bones[i].add(h); } }; if (v.hat) on(v.hat, 'Head'); if (v.collar) on(v.collar, 'Spine2'); if (v.chain) on(v.chain, 'Spine2');
     this.fig.scale.setScalar(this.tall); this.sole = new T.Box3(); const w = this.held; this.held = null; this.prop = null; if (w) this.hold(w); if (this.now) { const n = this.now.name; this.now = this.was = null; this.go(n, 0); }

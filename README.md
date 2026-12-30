@@ -102,6 +102,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/people.js`, `src/crowd.js` | How people move, fight, fall over and run away |
 | `src/hats.js`, `src/props.js` | Ushankas, fur, caps, and what people hold |
 | `src/autos.js`, `models/` | Bodywork, wheels, dirt, rust and number plates; the modelled people and cars, and the scanned surfaces |
+| `src/assets.js`, `models/z/`, `models/small/` | Fetching all of that. People download the squeezed shapes and half-size pictures first, a new game starts with whoever's in its first scene, and the rest arrive while you play. Change anything in `models/` and run `python tools/models/squeeze.py`, or nobody will see it |
 | `src/drivers.js`, `src/faces.js` | The people in everybody else’s cars, and the photographs of your lads |
 | `src/drive.js` | How your car behaves: tyres, gears and springs |
 | `src/cars.js`, `src/law.js` | Cars and traffic, and the militsiya |
@@ -126,6 +127,7 @@ Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не 
 
 ```
 node tools/test-rules.mjs          # the sums
+node tools/test-squeezed.mjs                  # what people download is the same as what's in models/
 node tools/test-models.mjs src/lib-street.js   # checks library models against docs/models/README.md
 python tools/test-game.py 0        # a bot lives the whole story, liking the first choice best (needs Playwright and Chrome)
 python tools/test-game.py sides 0  # a bot does all hundred favours

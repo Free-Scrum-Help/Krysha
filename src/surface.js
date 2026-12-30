@@ -1,6 +1,6 @@
 // What the town is made of: scanned concrete, plaster, brick, paint and tarmac, worn and dirtied where they would be.
 import * as T from '../vendor/three.js';
-import { image, picture, load } from './assets.js';
+import { image, picture, load, soft } from './assets.js';
 import { lit, U as LIGHT } from './light.js';
 export const LAYER = ['concrete', 'plaster', 'metal', 'wood', 'planks', 'tile', 'snow', 'asphalt', 'tar', 'earth', 'grass', 'gravel', 'cobble', 'leaves', 'brick', 'slab'], SIZE = [3, 3, 1.7, 1.3, 2.2, 1.25, 2.3, 2.7, 3.3, 3, 2.6, 1.7, 2.4, 2.4, 1.2, 2];
 const L = Object.fromEntries(LAYER.map((n, i) => [n, i]));
@@ -15,14 +15,14 @@ const clouds = (n = 256) => {
   const t = new T.DataTexture(out, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 };
 // All the surfaces in one stack, so a whole block of the town can be drawn at once
-const stack = (pics, n, srgb) => {
+const stack = (pics, n, srgb, names) => {
   const d = new Uint8Array(n * n * 4 * pics.length), c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.translate(0, n); g.scale(1, -1);
-  pics.forEach((p, i) => { g.drawImage(p, 0, 0, n, n); d.set(g.getImageData(0, 0, n, n).data, i * n * n * 4); }); const t = new T.DataArrayTexture(d, n, n, pics.length); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = load.sharp; t.needsUpdate = true; return t;
+  pics.forEach((p, i) => { g.drawImage(p, 0, 0, n, n); d.set(g.getImageData(0, 0, n, n).data, i * n * n * 4); }); const t = new T.DataArrayTexture(d, n, n, pics.length); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = load.sharp; t.needsUpdate = true; names.forEach((k, i) => soft(k, (p) => { g.clearRect(0, 0, n, n); g.drawImage(p, 0, 0, n, n); d.set(g.getImageData(0, 0, n, n).data, i * n * n * 4); t.addLayerUpdate(i); t.needsUpdate = true; })); return t;
 };
 export const tex = {};
 export const prepareTown = async () => {
   const [day, night, goods, print, farc, farl, ...p] = await Promise.all([...['day', 'night', 'goods', 'print', 'far-c', 'far-l'].map((n) => picture('t-' + n, { srgb: true, clamp: !n.startsWith('far') })), ...LAYER.map((n) => image('s-' + n)), ...LAYER.map((n) => image(`s-${n}-n`))]), n = load.small ? 512 : 1024, k = LAYER.length;
-  W.tC.value = stack(p.slice(0, k), n, true); W.tN.value = stack(p.slice(k), n, false); W.tZ.value = clouds(); for (const t of [day, night, goods, print, farc, farl]) { t.flipY = true; t.needsUpdate = true; } Object.assign(tex, { day, night, goods, print, farc, farl });
+  W.tC.value = stack(p.slice(0, k), n, true, LAYER.map((q) => 's-' + q)); W.tN.value = stack(p.slice(k), n, false, LAYER.map((q) => `s-${q}-n`)); W.tZ.value = clouds(); for (const t of [day, night, goods, print, farc, farl]) { t.flipY = true; t.needsUpdate = true; } Object.assign(tex, { day, night, goods, print, farc, farl });
 };
 
 // ── Shader parts ──

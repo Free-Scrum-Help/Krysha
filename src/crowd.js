@@ -1,5 +1,5 @@
 // Everybody who isn't you: passers-by, your lads, the other lot, and the men in grey hats.
-import { Person } from './people.js';
+import { Person, here } from './people.js';
 import { S, rnd, pick, clamp, angle, far, CREW, SEATS, beside as withYou } from './state.js';
 import { HALF, PITCH, N, line } from './city.js';
 import * as snd from './sound.js';
@@ -42,7 +42,7 @@ const startle = (n, from) => { if (n.mode === 'script' || n.owner) return; n.mod
 const ring = 40.9, corner = (b, i) => ({ x: b.x + [1, 1, -1, -1][i & 3] * ring, z: b.z + [1, -1, -1, 1][i & 3] * ring });
 // In Moscow the pavements are any shape they like: see moscow.js
 const MOB = ['babushka', 'woman', 'woman', 'woman', 'man', 'man', 'man', 'worker', 'clerk', 'clerk', 'clerk', 'girl', 'girl', 'lad'], walker = (near) => {
-  for (let t = 0; t < 14; t++) { const s = G.city.beside(near, G.warm ? 30 : 8, 85); if (!s) return null; const d = far(s.x, s.z, near.x, near.z); if (d < (G.warm ? 30 : 8) || d > 88 || (d < 55 && G.warm && G.onScreen(s.x, s.z)) || G.folk.some((n) => far(n.x, n.z, s.x, s.z) < 1.5) || (t < 11 && G.city.ray(near.x, 1.5, near.z, s.x, 1.5, s.z) < 0.98)) continue; const h = S.hour, late = h > 23 || h < 5.5, look = late ? pick(['drunk', 'lad', 'man', 'girl', 'clerk']) : pick(MOB), up = rnd() < 0.5, n = new Npc(look, s.x, s.z, { mode: 'walk', block: s.b, at: up ? s.i + 1 : s.i, way: up ? 1 : -1, pace: look === 'babushka' ? 0.9 : rnd(1.25, 1.85) }); if (look === 'drunk') n.sway = 0.8; if (['babushka', 'woman', 'clerk'].includes(look) && rnd() < 0.6) n.hold(look === 'clerk' ? 'case' : 'bag'); return n; } return null;
+  for (let t = 0; t < 14; t++) { const s = G.city.beside(near, G.warm ? 30 : 8, 85); if (!s) return null; const d = far(s.x, s.z, near.x, near.z); if (d < (G.warm ? 30 : 8) || d > 88 || (d < 55 && G.warm && G.onScreen(s.x, s.z)) || G.folk.some((n) => far(n.x, n.z, s.x, s.z) < 1.5) || (t < 11 && G.city.ray(near.x, 1.5, near.z, s.x, 1.5, s.z) < 0.98)) continue; const h = S.hour, late = h > 23 || h < 5.5, look = pick(here(late ? ['drunk', 'lad', 'man', 'girl', 'clerk'] : MOB)), up = rnd() < 0.5, n = new Npc(look, s.x, s.z, { mode: 'walk', block: s.b, at: up ? s.i + 1 : s.i, way: up ? 1 : -1, pace: look === 'babushka' ? 0.9 : rnd(1.25, 1.85) }); if (look === 'drunk') n.sway = 0.8; if (['babushka', 'woman', 'clerk'].includes(look) && rnd() < 0.6) n.hold(look === 'clerk' ? 'case' : 'bag'); return n; } return null;
 }, along = (n, dt) => {
   const P = n.block.pts || (Object.assign(n, G.city.join(n)), n.block.pts), k = P.length, c = n.via || { x: P[((n.at % k) + k) % k][0], z: P[((n.at % k) + k) % k][1] }, d = far(n.x, n.z, c.x, c.z); if (d < 1.4 || (d < 3 && n.sideT > 0)) { if (n.via) n.via = null; else { if (rnd() < 0.2) { const o = G.city.across(n); if (o) { n.block = o.b; n.via = { x: o.x, z: o.z }; n.at = o.i + (n.way > 0 ? 1 : 0); return; } } n.at += n.way; } }
   step(n, c.x - n.x, c.z - n.z, n.pace, dt, 5); if (!n.said && rnd() < dt * 0.02 && dist(n) < 9 && !G.cutting) { n.said = true; G.bark(n, 'mutter'); } if (n.look === 'drunk' && rnd() < dt * 0.05) n.sideT = 0.6;

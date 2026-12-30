@@ -1,0 +1,6 @@
+// Is what people download the same as what's in models/? If this fails, run python tools/models/squeeze.py
+//   node tools/test-squeezed.mjs
+import fs from 'node:fs'; import zlib from 'node:zlib';
+const at = new URL('../models/', import.meta.url), src = fs.readFileSync(new URL('../src/assets.js', import.meta.url), 'utf8'), unsqueeze = new Function(`const ${src.match(/KIND = \{.*?\}/)[0]}; ${src.match(/export (const unsqueeze[\s\S]*?return out; \};)/)[1]} return unsqueeze;`)(); let bad = 0, n = 0;
+for (const f of fs.readdirSync(at)) { const own = new URL(f, at); if (f.endsWith('.bin')) { n++; const z = new URL(`z/${f.replace('.bin', '.z')}`, at); if (!fs.existsSync(z)) { bad++; console.log('Not squeezed:', f); continue; } const d = zlib.inflateSync(fs.readFileSync(z)), b = Buffer.from(unsqueeze(d.buffer.slice(d.byteOffset, d.byteOffset + d.length))); if (!b.equals(fs.readFileSync(own))) { bad++; console.log('Comes out different:', f); } } else if (f.endsWith('.webp')) { n++; const s = new URL(`small/${f}`, at); if (!fs.existsSync(s) || fs.statSync(s).mtimeMs < 0) { bad++; console.log('No small one:', f); } } }
+console.log(bad ? `${bad} wrong. Run python tools/models/squeeze.py` : `All ${n} are right.`); process.exit(bad ? 1 : 0);

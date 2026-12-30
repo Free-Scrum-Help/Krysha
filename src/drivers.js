@@ -1,6 +1,6 @@
 // Somebody at every wheel. They're people like everybody else, sat down once in each sort of car and then kept as they are, so that a street full of traffic costs next to nothing.
 import * as T from '../vendor/three.js';
-import { Person, world } from './people.js';
+import { Person, world, has } from './people.js';
 import { seatOf } from './cars.js';
 import { pick } from './state.js';
 const WHO = { van: ['worker', 'man'], truck: ['worker'], bus: ['worker', 'man'], bobik: ['militsiya'], bumer: ['rival', 'crimson'], treshka: ['lad', 'rival'], gazelle: ['man', 'worker'], omega: ['clerk', 'man', 'crimson'], volvo850: ['clerk', 'woman', 'man'], pajero: ['crimson', 'man'], shestisoty: ['crimson'], volga: ['clerk', 'man'], devyatka: ['lad', 'man', 'girl'], golf: ['lad', 'clerk', 'woman'], semyorka: ['man', 'clerk', 'woman'], kopeyka: ['man', 'worker', 'woman'] };
@@ -15,7 +15,7 @@ export const still = (mesh, bones) => {
   out.setAttribute('position', new T.BufferAttribute(P, 3)); out.setAttribute('normal', new T.BufferAttribute(Q, 3)); return out;
 };
 const seated = (kind, look, seat) => {
-  const id = `${kind} ${look} ${seat} ${world.warm}`; if (kept[id]) return kept[id]; if (spare > 0) return null; spare = 1; const p = new Person(stage, look), c = { kind, x: 0, y: 0, z: 0, face: 0, roll: 0, pitch: 0, turn: 0 }, s = seatOf(c, seat, p); p.inCar = c; p.pose = 'drive'; Object.assign(p, { x: s.x, y: s.y, z: s.z, face: 0 }); for (let i = 0; i < 24; i++) p.animate(0.05);
+  const id = `${kind} ${look} ${seat} ${world.warm}`; if (kept[id]) return kept[id]; if (spare > 0 || !has(look)) return null; spare = 1; const p = new Person(stage, look), c = { kind, x: 0, y: 0, z: 0, face: 0, roll: 0, pitch: 0, turn: 0 }, s = seatOf(c, seat, p); p.inCar = c; p.pose = 'drive'; Object.assign(p, { x: s.x, y: s.y, z: s.z, face: 0 }); for (let i = 0; i < 24; i++) p.animate(0.05);
   stage.updateMatrixWorld(true); p.skeleton.update(); const L = []; p.fig.traverse((m) => { if (m.isMesh) L.push([still(m, m.isSkinnedMesh && p.skeleton.boneMatrices), m.material, m.name]); }); p.remove(); return (kept[id] = L);
 };
 const put = (c, look, seat) => { const L = seated(c.kind, look, seat); if (!L) return null; const g = new T.Group(); for (const [geo, m, name] of L) { const q = new T.Mesh(geo, m); q.name = name || 'driver'; q.receiveShadow = true; g.add(q); } c.inner.add(g); return g; };
