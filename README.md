@@ -127,6 +127,7 @@ Each line is written once, in both languages: `zina: Don’t go, Kostya. | Не 
 
 ```
 node tools/test-rules.mjs          # the sums
+python tools/test-phone.py                    # plays with real touches on four sizes of phone
 node tools/test-squeezed.mjs                  # what people download is the same as what's in models/
 node tools/test-models.mjs src/lib-street.js   # checks library models against docs/models/README.md
 python tools/test-game.py 0        # a bot lives the whole story, liking the first choice best (needs Playwright and Chrome)
