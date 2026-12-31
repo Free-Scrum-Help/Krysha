@@ -14,6 +14,7 @@ import { Plants } from './plants.js';
 import { SHARED, groundMaterial, flatGround, paintMask } from './ground.js';
 import { landmarks } from './landmarks.js';
 import { dress, pavilion } from './dress.js';
+import { raise as yard } from './yard.js';
 import { eatWord } from './input.js';
 let D = null, PIC = null, FREE = null, ROAD = null, M = 900; const SZ = 170;
 const img = (u) => sure(() => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(u)); i.src = u; }));
@@ -53,7 +54,7 @@ const where = (lon, lat) => [(lon - 37.6175) * 111320 * Math.cos((55.7535 * Math
 export class Moscow {
   constructor(scene, look) {
     Object.assign(this, { look, data: D, half: D.half, edge: 895, solids: [], grid: new Map(), lamps: [], spots: {}, smoke: [[0, -40, 0, 0.1]], trees: [], spruce: [], outer: [], parks: [], blocks: [], hot: [], decks: [], hands: [], paths: [], far: [], details: [], grounds: [], signAt, near_: new Map(), sectors: [], labels: [], places: [], stones: {}, fronts: [] }); again(2000); tex.signs = signs(SIGNS); tex.stencils = stencils(); tex.boards = boards(moscowBoards, loading.small); look.materials(); this.group = new T.Group(); scene.add(this.group);
-    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); dress(this, D, (x, z) => look1(ROAD, x, z)); this.lights(); this.floods();
+    this.earth(); this.kinds = D.kinds.map((k, i) => this.prefab(k, i)); this.clear(); this.address(); this.town(); landmarks(this, D); this.trading(); this.beyond(); this.traffic(); this.pavements(); this.standing(); dress(this, D, (x, z) => look1(ROAD, x, z)); yard(this); this.lights(); this.floods();
   }
   // ── The ground, and what's under it ──
   earth() {

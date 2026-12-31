@@ -10,6 +10,7 @@ import * as st from './stage.js';
 import * as snd from './sound.js';
 import * as voice from './voice.js';
 import * as work from './work.js';
+import * as yard from './yard.js';
 import * as firm from './business.js';
 import * as input from './input.js';
 let G; const P2 = Math.PI / 2;
@@ -18,9 +19,9 @@ let G; const P2 = Math.PI / 2;
 export const ROOM = { prod: 'prod', bread: 'prod', cheese: 'prod', coffee: 'cafe', sushi: 'cafe', shaurma: 'cafe', furs: 'clothes', shoes: 'clothes', apteka: 'apteka', optika: 'apteka', phones: 'tech', music: 'tech', video: 'tech', net: 'net', slots: 'slots', books: 'books', bilety: 'books', notary: 'office', travel: 'office', salon: 'salon', flowers: 'flowers', bar: 'bar', obmen: 'bank', bank: 'bank', vesta: 'bank' };
 const NOT = new Set(['kontrol', 'lavrova', 'arsen', 'home', 'presnya', 'patriarch', 'cellar', 'casino']), FLATS = { mum: 'home', estate: 'flatA', centre: 'flatB', cottage: 'flatC' }, flat = (k) => (k === 'mum' && S.flags.flat ? 'flatK' : FLATS[k]);
 export const init = (g) => {
-  G = g; if (!MSK) return; for (const m of [work, firm]) m.init(g);
+  G = g; if (!MSK) return; for (const m of [work, firm, yard]) m.init(g);
   Object.defineProperty(HOMES.mum, 'name', { get: () => (S.flags.flat ? 'Your flat, Kotelnicheskaya' : 'Your room, Pyatnitskaya') }); Object.assign(HOMES.mum, { text: 'A bed, a window and seven neighbours. Baba Nyura counts them every night.' }); Object.assign(HOMES.estate, { name: 'One room on Krasnaya Presnya', where: 'presnya', cost: 4500, text: 'Your own bath, and nobody else’s hair in it. You can see the zoo from the kitchen, if you lean.' }); Object.assign(HOMES.centre, { name: 'Three rooms by Patriarch’s Ponds', where: 'patriarch', cost: 16000, text: 'Oak floors, a chandelier, and a neighbour who says a cat used to live here. He says it as if you ought to know which one.' }); Object.assign(HOMES.cottage, { name: 'The tower on Kudrinskaya', where: 'tower', cost: 60000, text: 'Twenty-two floors up in one of Stalin’s wedding cakes. There’s a piano. It came with the ceiling.' });
-  G.note = () => work.note() || firm.note(); G.extra = () => { const L = [...firm.extra(), ...work.extra()]; if (S.flags.stash && !S.flags[`stash_${S.flags.stash}`]) { const p = stashes()[S.flags.stash - 1]; if (p) L.push({ id: 'stash', x: p.x, z: p.z, name: 'What it says in the margin', icon: 'bag', col: '#F0A03C', sort: 'stash' }); } for (const k of ['estate', 'centre', 'cottage']) { const p = G.city.spots[HOMES[k].where], own = S.homes.includes(k); L.push({ id: k, x: p.x, z: p.z, name: own ? HOMES[k].name : `For sale: ${HOMES[k].name}, ${dollars(HOMES[k].cost)}`, icon: own ? 'roof' : 'tag', col: own ? '#7FC4FF' : '#BFE3B4', heals: own, sort: own ? 'home' : 'sale' }); } const c = G.city.spots.cellar; L.push({ id: 'cellar', x: c.x, z: c.z, name: 'The cellar: weights by day, fights by night', icon: 'dumb', col: '#C9C4F2', sort: 'shop' }); const u = G.city.spots.gum; L.push({ id: 'gum', x: u.x, z: u.z, name: 'GUM', icon: 'jacket', col: '#C9C4F2', sort: 'shop' }); return L; };
+  G.note = () => work.note() || firm.note(); G.extra = () => { const L = [...firm.extra(), ...work.extra(), ...yard.extra()]; if (S.flags.stash && !S.flags[`stash_${S.flags.stash}`]) { const p = stashes()[S.flags.stash - 1]; if (p) L.push({ id: 'stash', x: p.x, z: p.z, name: 'What it says in the margin', icon: 'bag', col: '#F0A03C', sort: 'stash' }); } for (const k of ['estate', 'centre', 'cottage']) { const p = G.city.spots[HOMES[k].where], own = S.homes.includes(k); L.push({ id: k, x: p.x, z: p.z, name: own ? HOMES[k].name : `For sale: ${HOMES[k].name}, ${dollars(HOMES[k].cost)}`, icon: own ? 'roof' : 'tag', col: own ? '#7FC4FF' : '#BFE3B4', heals: own, sort: own ? 'home' : 'sale' }); } const c = G.city.spots.cellar; L.push({ id: 'cellar', x: c.x, z: c.z, name: 'The cellar: weights by day, fights by night', icon: 'dumb', col: '#C9C4F2', sort: 'shop' }); const u = G.city.spots.gum; L.push({ id: 'gum', x: u.x, z: u.z, name: 'GUM', icon: 'jacket', col: '#C9C4F2', sort: 'shop' }); return L; };
 };
 // ── Doors ──
 const shutAt = { bank: [9, 19], office: [9, 20], store: [9, 22], salon: [8, 22] };
@@ -30,7 +31,7 @@ const front = (y) => { let b = null, bd = 2.5; for (const f of G.city.fronts) { 
 export const uses = (scrap) => {
   const y = G.you, L = [], run = G.story.running(), near = (id) => { const p = G.city.spots[id]; return p ? far(p.x, p.z, y.x, y.z) : 1e9; };
   if (G.hall) { L.push(...halls.uses(scrap)); if (!scrap) for (const n of G.folk) if (n.use && !n.down && n.hall === G.hall) { const d = far(n.x, n.z, y.x, y.z); if (d < (n.near || 2.2)) L.push({ d: d - 1, label: n.useLabel || 'Talk', act: () => n.use(n) }); } return L.sort((a, b) => a.d - b.d); }
-  if (run) { if (G.car) return work.inCar(); return scrap ? [] : G.city.uses(G, S); } if (scrap) return L; const here = G.story.here(); if (here && G.car) L.push(here); L.push(...work.near()); if (G.car) { L.push(...work.inCar()); return L.sort((a, b) => a.d - b.d); }
+  if (run) { if (G.car) return work.inCar(); return scrap ? [] : G.city.uses(G, S); } if (scrap) return L; const here = G.story.here(); if (here && G.car) L.push(here); L.push(...work.near(), ...yard.uses()); if (G.car) { L.push(...work.inCar()); return L.sort((a, b) => a.d - b.d); }
   for (const n of G.folk) if (n.use && !n.down && !n.gone) { const d = far(n.x, n.z, y.x, y.z); if (d < 2.6) L.push({ d: d - 2.6, label: n.useLabel || 'Talk', act: () => n.use(n) }); }
   for (const k in FLATS) { const d = near(HOMES[k].where); if (d < 2.6) L.push(S.homes.includes(k) ? { d, label: k === 'mum' && !S.flags.flat ? 'Go up to your room' : 'Go up to your flat', act: () => into(flat(k)) } : { d, label: `For sale: ${dollars(HOMES[k].cost)}`, act: () => buyHome(k) }); }
   for (const [id, room, label] of [['arsen', 'garage', 'Go into Arsen’s'], ['cellar', 'cellar', 'Go down to the cellar'], ['casino', 'casino', 'Go into the Metelitsa'], ['gum', 'store', 'Go into GUM']]) { const d = near(id); if (d < 2.7) L.push({ d, label, act: () => into(room) }); }
@@ -40,7 +41,7 @@ export const uses = (scrap) => {
   // The next mission starts from the same doorstep as something else: which was it you wanted?
   if (!L.length) return [here]; const other = L[0]; return [{ d: -1, label: `${here.label}, or ${other.label.replace(/^./, (c) => c.toLowerCase())}`, act: async () => { const c = await G.hud.ask([{ icon: 'flag', title: here.label, sub: 'The next mission.' }, { icon: 'hand', title: other.label, sub: 'The mission will wait.' }]); if (c === 0) here.act(); if (c === 1) await other.act(); } }, ...L];
 };
-let t = 0; export const update = (dt) => { work.update(dt); firm.update(dt); digging(); if (G.hall?.id === 'metro') trains(dt); if ((t -= dt) > 0) return; t = 1; };
+let t = 0; export const update = (dt) => { work.update(dt); yard.update(dt); firm.update(dt); digging(); if (G.hall?.id === 'metro') trains(dt); if ((t -= dt) > 0) return; t = 1; };
 // Six in the morning
 export const dawn = (slept) => firm.dawn(slept);
 
