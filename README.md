@@ -32,6 +32,7 @@ It runs in a browser, on a computer or a phone. There's nothing to install, no a
   - **Walk in.** Nearly nine hundred shop doors open: grocers, cafés, chemists, bookshops, hairdressers, internet cafés, slot halls, banks, bars, GUM, the casino, Arsen’s lock-up, a cellar where they fight, and the metro, with trains in it.
   - **Earn some money.** Give lifts, drive a minibus round route 47, find cars to order, race after nine by Gorky Park, or work your way through eight men in the cellar. Buy a shawarma window, and then a sushi bar: the tills fill up while you’re out, and now and then somebody comes for them.
   - **Spend it.** Three flats, a dozen cars, clothes, and a telephone the size of a brick that has your car brought round.
+  - **Take five shots.** There’s a football pitch in the yard behind Kostya’s place, and a goalkeeper who’ll bet you $300 that he saves three of them.
   - **Help somebody.** Twenty favours for a painter, a yard-sweeper, a zoo vet, a singer and a man who used to drive the metro. One of them’s about a penguin.
 - Do a hundred favours for fifteen people who live there: races, chases, tailing, sneaking, deliveries, fights, and a cat. Look for the **!**.
 - Hear everybody speak Russian or English, each in their own voice, with subtitles in English, Russian or both. You choose on the first screen, or in Settings.
@@ -76,6 +77,7 @@ Then open http://localhost:8000. To put it on GitHub Pages, serve the `main` bra
 | `src/krysha2.js` | The running order of Krysha 2: every chapter, and the month it happens in |
 | `src/life.js` | Moscow between missions: which doors open, who’s behind them, where you live, the metro, and what’s buried where |
 | `src/work.js`, `src/business.js` | Ways to earn money there, and places that earn it for you |
+| `src/yard.js` | The yard behind Kostya’s place: the pitch, the goalkeeper’s bets, the sandpit and the fence, which came from [Dvor](https://github.com/Free-Scrum-Help/Dvor) |
 | `src/sides3.js` | The twenty Moscow favours |
 | `src/rooms-moscow.js`, `src/boards-moscow.js` | Moscow’s insides, and everything with writing on it in them |
 | `src/moscow1.js` to `moscow3.js`, `src/act2.js` to `act8.js` | The chapters themselves. `moscow1` is act one, `moscow2` and `moscow3` have the oldest chapters of the later acts, and the endings |
@@ -137,6 +139,7 @@ python tools/test-shops.py         # goes shopping, moves house, saves, comes ba
 python tools/test-inside.py        # goes into every building, tries everything, follows the rumours, and lives both of the other threads
 python tools/test-moscow.py        # what went wrong in Moscow once, and mustn’t again
 python tools/test-free.py          # Moscow between missions: the flag waits, every sort of door opens, and everybody in every room does what they say
+python tools/test-yard.py          # takes the shots at the goalkeeper, at every stake, with the keyboard and with a thumb
 python tools/test-work.py          # a bot does every sort of work, sees off every sort of trouble, and does the twenty favours
 python tools/test-aim.py           # does the pistol hit what the dot’s on, and nothing else
 python tools/test-lads.py          # do your lads keep up, get in and stay out of the way, and does the militsiya go home

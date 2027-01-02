@@ -1,7 +1,7 @@
 """Things that have gone wrong once, and mustn't again: somebody the story needs under a car, a bus that's burnt out before you've got in it, a graphics card that forgets everything, a file that doesn't come first time.
    python tools/test-snags.py
 """
-import functools, http.server, json, os, pathlib, threading
+import functools, http.server, json, os, pathlib, re, threading
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -30,6 +30,6 @@ with sync_playwright() as pw:
     SEE = "()=>{const G=__k,L=G.look;L.camera.updateMatrixWorld();for(let i=0;i<3;i++){G.tick(1/30);G.draw(1/30)}const c=document.createElement('canvas');c.width=64;c.height=36;const g=c.getContext('2d');g.drawImage(L.canvas,0,0,64,36);const s=(y0,y1)=>{const d=g.getImageData(0,y0,64,y1-y0).data;let t=0;for(let i=0;i<d.length;i+=4)t+=d[i]+d[i+1]+d[i+2];return t/(d.length*.75)};return [s(0,10),s(24,36)]}"
     ev("()=>{const G=__k;G.mods.player.cam.pitch=.05}"); one = ev(SEE); lost = ev("async()=>{const G=__k,x=G.look.r.getContext().getExtension('WEBGL_lose_context');x.loseContext();await new Promise(r=>setTimeout(r,300));const m=G.mode;x.restoreContext();await new Promise(r=>setTimeout(r,600));G.resume();return m}"); two = ev(SEE)
     ok('the game waits when the graphics card’s gone', lost == 'pause', lost); ok('and the sky and the light come back with it', all(abs(i - j) < 9 for i, j in zip(one, two)), [[round(v) for v in q] for q in (one, two)])
-    p.context.close(); p = page('**/models/*.bin', 2); p.wait_for_selector('.menu .big'); ok('files that fail twice still arrive', True); p.context.close()
-    p = page('**/models/people.bin', 99) if (ROOT / 'models/people.bin').exists() else page('**/models/*.webp', 99); p.wait_for_function("()=>/didn’t arrive/.test(document.querySelector('#screen').textContent)"); ok('and one that never does gets a message, and a way to try again', p.locator('#screen .big').count() == 1); b.close()
+    p.context.close(); p = page(re.compile(r'/models/.*\.(bin|z)$'), 2); p.wait_for_selector('.menu .big'); ok('files that fail twice still arrive', True); p.context.close()
+    p = page(re.compile(r'/models/.*people\.(bin|z)$'), 99) # squeezed or not; p.wait_for_function("()=>/didn’t arrive/.test(document.querySelector('#screen').textContent)"); ok('and one that never does gets a message, and a way to try again', p.locator('#screen .big').count() == 1); b.close()
 print('No problems.' if not bad else 'PROBLEMS:\n' + '\n'.join(bad)); raise SystemExit(bool(bad))
